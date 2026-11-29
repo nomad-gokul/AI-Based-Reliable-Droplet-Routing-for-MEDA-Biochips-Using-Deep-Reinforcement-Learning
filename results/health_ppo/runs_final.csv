@@ -1,0 +1,100 @@
+blockage,method,variant,seed,success_deadline,success_no_deadline,n
+0.1,A*,A*,,288,300,300
+0.1,Health-aware A*,Health-aware A*,,294,300,300
+0.1,PPO (no health),nohealth,0,284,300,300
+0.1,PPO (no health),nohealth,1,285,300,300
+0.1,PPO (no health),nohealth,2,285,300,300
+0.1,PPO (health map),health,0,283,299,300
+0.1,PPO (health map),health,1,280,297,300
+0.1,PPO (health map),health,2,284,299,300
+0.1,"Health-aware PPO (new, warm start)",ego_bc,0,293,300,300
+0.1,"Health-aware PPO (new, warm start)",ego_bc,1,292,300,300
+0.1,"Health-aware PPO (new, warm start)",ego_bc,2,291,300,300
+0.2,A*,A*,,274,300,300
+0.2,Health-aware A*,Health-aware A*,,283,300,300
+0.2,PPO (no health),nohealth,0,267,300,300
+0.2,PPO (no health),nohealth,1,263,300,300
+0.2,PPO (no health),nohealth,2,268,300,300
+0.2,PPO (health map),health,0,262,299,300
+0.2,PPO (health map),health,1,258,297,300
+0.2,PPO (health map),health,2,267,299,300
+0.2,"Health-aware PPO (new, warm start)",ego_bc,0,283,300,300
+0.2,"Health-aware PPO (new, warm start)",ego_bc,1,284,300,300
+0.2,"Health-aware PPO (new, warm start)",ego_bc,2,282,300,300
+0.3,A*,A*,,199,300,300
+0.3,Health-aware A*,Health-aware A*,,229,300,300
+0.3,PPO (no health),nohealth,0,197,300,300
+0.3,PPO (no health),nohealth,1,195,300,300
+0.3,PPO (no health),nohealth,2,190,298,300
+0.3,PPO (health map),health,0,197,298,300
+0.3,PPO (health map),health,1,176,297,300
+0.3,PPO (health map),health,2,202,299,300
+0.3,"Health-aware PPO (new, warm start)",ego_bc,0,219,300,300
+0.3,"Health-aware PPO (new, warm start)",ego_bc,1,218,300,300
+0.3,"Health-aware PPO (new, warm start)",ego_bc,2,222,300,300
+0.4,A*,A*,,156,299,300
+0.4,Health-aware A*,Health-aware A*,,194,300,300
+0.4,PPO (no health),nohealth,0,145,300,300
+0.4,PPO (no health),nohealth,1,150,299,300
+0.4,PPO (no health),nohealth,2,150,299,300
+0.4,PPO (health map),health,0,157,295,300
+0.4,PPO (health map),health,1,141,298,300
+0.4,PPO (health map),health,2,155,300,300
+0.4,"Health-aware PPO (new, warm start)",ego_bc,0,187,300,300
+0.4,"Health-aware PPO (new, warm start)",ego_bc,1,188,300,300
+0.4,"Health-aware PPO (new, warm start)",ego_bc,2,187,299,300
+0.5,A*,A*,,92,297,300
+0.5,Health-aware A*,Health-aware A*,,121,300,300
+0.5,PPO (no health),nohealth,0,90,297,300
+0.5,PPO (no health),nohealth,1,97,299,300
+0.5,PPO (no health),nohealth,2,96,298,300
+0.5,PPO (health map),health,0,84,296,300
+0.5,PPO (health map),health,1,82,292,300
+0.5,PPO (health map),health,2,96,297,300
+0.5,"Health-aware PPO (new, warm start)",ego_bc,0,117,300,300
+0.5,"Health-aware PPO (new, warm start)",ego_bc,1,109,300,300
+0.5,"Health-aware PPO (new, warm start)",ego_bc,2,116,298,300
+0.6,A*,A*,,44,284,300
+0.6,Health-aware A*,Health-aware A*,,63,294,300
+0.6,PPO (no health),nohealth,0,38,283,300
+0.6,PPO (no health),nohealth,1,37,283,300
+0.6,PPO (no health),nohealth,2,35,284,300
+0.6,PPO (health map),health,0,38,280,300
+0.6,PPO (health map),health,1,35,275,300
+0.6,PPO (health map),health,2,42,280,300
+0.6,"Health-aware PPO (new, warm start)",ego_bc,0,58,293,300
+0.6,"Health-aware PPO (new, warm start)",ego_bc,1,58,293,300
+0.6,"Health-aware PPO (new, warm start)",ego_bc,2,56,291,300
+0.7,A*,A*,,19,244,300
+0.7,Health-aware A*,Health-aware A*,,33,279,300
+0.7,PPO (no health),nohealth,0,15,234,300
+0.7,PPO (no health),nohealth,1,17,235,300
+0.7,PPO (no health),nohealth,2,18,232,300
+0.7,PPO (health map),health,0,18,210,300
+0.7,PPO (health map),health,1,14,213,300
+0.7,PPO (health map),health,2,18,236,300
+0.7,"Health-aware PPO (new, warm start)",ego_bc,0,28,276,300
+0.7,"Health-aware PPO (new, warm start)",ego_bc,1,30,266,300
+0.7,"Health-aware PPO (new, warm start)",ego_bc,2,28,272,300
+0.8,A*,A*,,10,186,300
+0.8,Health-aware A*,Health-aware A*,,14,238,300
+0.8,PPO (no health),nohealth,0,7,168,300
+0.8,PPO (no health),nohealth,1,9,165,300
+0.8,PPO (no health),nohealth,2,10,159,300
+0.8,PPO (health map),health,0,5,102,300
+0.8,PPO (health map),health,1,4,130,300
+0.8,PPO (health map),health,2,10,166,300
+0.8,"Health-aware PPO (new, warm start)",ego_bc,0,12,225,300
+0.8,"Health-aware PPO (new, warm start)",ego_bc,1,14,215,300
+0.8,"Health-aware PPO (new, warm start)",ego_bc,2,13,229,300
+0.9,A*,A*,,5,63,300
+0.9,Health-aware A*,Health-aware A*,,5,106,300
+0.9,PPO (no health),nohealth,0,3,50,300
+0.9,PPO (no health),nohealth,1,3,56,300
+0.9,PPO (no health),nohealth,2,3,55,300
+0.9,PPO (health map),health,0,1,10,300
+0.9,PPO (health map),health,1,1,26,300
+0.9,PPO (health map),health,2,2,40,300
+0.9,"Health-aware PPO (new, warm start)",ego_bc,0,4,100,300
+0.9,"Health-aware PPO (new, warm start)",ego_bc,1,4,91,300
+0.9,"Health-aware PPO (new, warm start)",ego_bc,2,5,96,300

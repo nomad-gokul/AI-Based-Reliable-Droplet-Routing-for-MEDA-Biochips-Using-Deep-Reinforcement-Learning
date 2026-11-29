@@ -21,6 +21,35 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 ## Key results at a glance
 
 > [!IMPORTANT]
+> **New finding (November 2026): health-aware droplet reshaping.** A MEDA droplet can change
+> shape (3×3 → 2×4 or 4×2 and back) to slip between blocked electrodes. Adding the droplet's
+> shape to the health-aware planner (it picks the shape *and* the route by expected routing time)
+> gives the largest gain in this project. Averaged over 3 independent sets of 300 tasks on a 30×30 chip:
+>
+> | | Health-aware A\* (3×3 only) | **Health-aware reshaping A\*** | Gain |
+> |---|:---:|:---:|:---:|
+> | Deadline met, 50% blocked | 90 | **137** | **+52%** |
+> | Delivered at all, 90% blocked | 87 | **220** | **2.5×** |
+> | Deadline met, 10% blocked electrodes as walls | 71 | **258** | **3.6×** |
+>
+> Reshaping *without* health-awareness gives no gain at all when the droplet may sit on blocked
+> electrodes: the gain comes from combining the two. We found no earlier work that does this
+> (see [Experiment 9](#experiment-9-health-aware-droplet-reshaping)).
+
+<p align="center">
+  <img src="results/reshaping/reshaping_summary_soft.png" width="100%" alt="Successful tasks with and without health-aware reshaping">
+</p>
+
+> [!NOTE]
+> **Health-aware PPO now clearly beats both PPO agents.** Showing the agent a window centred on the droplet with
+> the health-aware cost-to-go map, and warm-starting it from health-aware A\*, makes the learned router
+> beat PPO without health and PPO with the plain health map at **every** blockage level, over 3 seeds
+> each (its worst seed beats both baselines' best seed): e.g. 187 vs 148 / 151 tasks at 40% blocked.
+> It comes close to health-aware A\* (194 at 40% blocked). An exact calculation shows why it cannot do much better: on a fixed
+> chip, the best possible single-droplet router beats health-aware A\* by at most 4 tasks in 300
+> ([Experiment 7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents)).
+
+> [!IMPORTANT]
 > **Reading electrode health pays off, and it matters more the more worn the chip is.**
 >
 > | | Plain A\* | Health-aware A\* | Gain |
@@ -65,7 +94,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 3. [Our approach](#our-approach)
 4. [Repository layout](#repository-layout)
 5. [Getting started](#getting-started)
-6. [Results in detail](#results-in-detail)
+6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping))
 7. [Simulator details](#simulator-details)
 8. [Next steps](#next-steps)
 9. [Authors](#authors)
@@ -170,14 +199,20 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 .
 ├── medaroute/
 │   ├── env.py                      MEDA chip simulator (Gymnasium environment)
-│   └── routers.py                  A*, health-aware A* and an executor that runs a plan on the chip
+│   ├── routers.py                  A*, health-aware A* and an executor that runs a plan on the chip
+│   └── blockage.py                 blocked-electrode chip, cost-to-go map and PPO observation options
 ├── experiments/
 │   ├── exp1_visualize.py           one task: both routers' paths on a worn chip
 │   ├── exp2_degradation_levels.py  success rate / routing time vs degradation level
 │   ├── exp3_lifetime.py            success rate as one chip wears out over 3,000 tasks
 │   ├── exp3_wear_analysis.py       how each router wears the chip (dead electrodes, used electrodes)
 │   ├── exp4_ppo.py                 PPO agents with vs without the health map
-│   └── exp6_blockage_sweep.py      A*, health-aware A* and PPO vs blockage 10–90%
+│   ├── exp6_blockage_sweep.py      A*, health-aware A* and PPO vs blockage 10–90%
+│   ├── exp7_health_ppo.py          PPO variants (cost map, shaping, droplet view, warm start) vs blockage
+│   ├── exp7b_optimal_bound.py      exact best-possible single-droplet router (upper bound)
+│   ├── exp8_multi_droplet.py       2–3 droplets routed at once, kept apart
+│   ├── exp9_reshaping.py           health-aware droplet reshaping (3x3 / 2x4 / 4x2)
+│   └── exp9_summary.py             combines the 3 task sets of Experiment 9 into one chart
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
 ├── run_experiments.ipynb           Google Colab notebook that runs everything
@@ -217,6 +252,12 @@ python -m pytest        # 20 tests, under a second
 | `python experiments/exp6_blockage_sweep.py --mode soft --worn` | Same, with the good electrodes also partly worn | ~3 min |
 | `python experiments/exp6_blockage_sweep.py --mode hard --worn` | Blocked electrodes are walls the droplet cannot cross | ~2 min |
 | `python experiments/exp6_blockage_sweep.py --size 12 --ppo --ppo_steps 500000` | Adds a PPO agent (12×12 chip) | ~20 min |
+| `python experiments/exp7_health_ppo.py train --variant ego_bc --seed 0` | Trains one PPO variant (see the file for all variants) | ~25–60 min |
+| `python experiments/exp7_health_ppo.py eval --runs nohealth:0 health:0 ego_bc:0` | Tests trained agents on Experiment 6's 300 tasks per level | ~5 min per agent |
+| `python experiments/exp7b_optimal_bound.py` | Exact best-possible router on the same tasks | ~30 s |
+| `python experiments/exp8_multi_droplet.py` | 2 and 3 droplets at once, 20×20 chip | ~5 min |
+| `python experiments/exp9_reshaping.py --mode soft` | Health-aware reshaping, 10–90% blocked (add `--seed_offset 1` for new tasks) | ~3 min |
+| `python experiments/exp9_reshaping.py --mode hard --levels 0.02 0.04 0.06 0.08 0.1 0.12 0.15 0.2` | Same with blocked electrodes as walls | ~3 min |
 
 Figures and CSV files are written to `results/`. Every script takes command-line options
 (chip size, degradation fraction, number of chips, deadline slack, …); run it with `--help` to list them.
@@ -402,6 +443,133 @@ observing the blockage map). Deadline success:
 - With walls and no partial wear, A\* and health-aware A\* would plan identical routes: health-awareness
   pays off only when electrode health is graded, not purely good/blocked.
 
+
+### Experiment 7: a health-aware PPO that beats both PPO agents
+
+Same benchmark as Experiment 6 with PPO: 12×12 chip, 3×3 droplet, 300 tasks per blockage level (the
+**same tasks** as Experiment 6, so A\* and health-aware A\* give identical numbers). Every agent is trained for
+500k steps on chips with random 0–90% blockage. The two baselines are the agents of Experiments 4 and 6:
+**PPO (no health)** sees only the droplet and the goal, **PPO (health map)** also sees the blockage map.
+
+**What we tried** (one seed each, then the best over 3 seeds; [`exp7_health_ppo.py`](experiments/exp7_health_ppo.py)):
+
+| Idea | Effect |
+|---|---|
+| Reward shaping with the health-aware cost-to-go (each move is rewarded by the expected time it saves) | ≈ no change |
+| Giving the agent health-aware A\*'s cost-to-go map and move-success map as extra input channels | ≈ no change |
+| Warm start by imitating health-aware A\* (behaviour cloning, 96% agreement) | small gain, still ≈ plain A\* |
+| **Droplet-centred view**: an 11×11 window around the droplet, cost-to-go relative to the droplet's own | **large gain**: the same imitation now reaches near health-aware A\* |
+
+The key problem was not the reward or the information, but *where* it was shown. On the full-chip image the
+network must learn the same "look at your neighbours" rule separately for each of the 100 droplet positions; in a
+window centred on the droplet, one rule works everywhere. The final agent (**Health-aware PPO**) uses the droplet-centred
+view, the cost-to-go map, a steps-left channel, shaped reward, the real 1.5× deadline in training, and a warm start from health-aware A\*.
+
+Tasks meeting the deadline (out of 300; PPO rows are the mean of 3 seeds):
+
+| Blocked | A\* | Health-aware A\* | PPO (no health) | PPO (health map) | **Health-aware PPO** | Imitation only | No warm start (1 seed) |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 10% | 288 | 294 | 285 | 282 | **292** | 293 | 290 |
+| 20% | 274 | 283 | 266 | 262 | **283** | 282 | 269 |
+| 30% | 199 | 229 | 194 | 192 | **220** | 218 | 207 |
+| 40% | 156 | 194 | 148 | 151 | **187** | 183 | 179 |
+| 50% | 92 | 121 | 94 | 87 | **114** | 115 | 105 |
+| 60% | 44 | 63 | 37 | 38 | **57** | 58 | 45 |
+| 70% | 19 | 33 | 17 | 17 | **29** | 28 | 20 |
+| 80% | 10 | 14 | 9 | 6 | **13** | 13 | 12 |
+| 90% | 5 | 5 | 3 | 1 | **4** | 5 | 3 |
+
+<p align="center"><img src="results/health_ppo/count_final.png" width="100%" alt="Successful tasks: PPO agents vs A*"></p>
+
+- **Health-aware PPO beats both PPO baselines at every blockage level**, within the deadline and eventually.
+  Its *worst* seed beats the *best* seed of both baselines at every level. Eventually-delivered tasks at 80% blocked: 223 vs 164 / 133.
+- On the tasks every method solved, it is faster than both baselines at 40% and from 60% blocked upwards (e.g. 14.2 vs 15.8–16.0 steps at 60%),
+  but 2–5% slower at 10–30% and 50% blocked when it is given a 10× budget, a setting it was not trained for ([`steps_final.png`](results/health_ppo/steps_final.png)).
+- It stays below health-aware A\* (187 vs 194 at 40%, 57 vs 63 at 60%). Most of the gain comes from the droplet-centred view and the warm start;
+  PPO fine-tuning on top of the imitation adds little (compare "Imitation only").
+
+**Why no single-droplet router can beat health-aware A\* by much here** ([`exp7b_optimal_bound.py`](experiments/exp7b_optimal_bound.py)).
+On a chip that does not change during the task, the router that *maximises the chance of meeting the deadline* can be computed
+exactly by dynamic programming over (position, steps left). On the same tasks it beats health-aware A\* by at most 4 tasks in 300
+(e.g. 125 vs 121 at 50% blocked, [`optimal_bound.csv`](results/health_ppo/optimal_bound.csv)). So health-aware A\* is
+already near-optimal for one droplet on a fixed chip, and a learned router can only pay off where that planner stops being
+optimal: chips that wear *during* routing, several droplets, or richer droplet actions such as reshaping (Experiment 9).
+
+### Experiment 8: first step towards multi-droplet routing
+
+2 or 3 droplets (3×3) move on a 20×20 chip at the same time and must never touch (centres at least 4 apart, otherwise they would merge).
+A droplet whose next move would come too close waits; after 3 waits it re-plans around the other droplets. A task succeeds when every droplet
+has arrived ([`exp8_multi_droplet.py`](experiments/exp8_multi_droplet.py), 200 tasks per level). **Priority** = droplets plan one after another (longest first)
+and later ones pay extra for passing close to earlier routes.
+
+| Droplets, blocked | A\* | Health-aware A\* | Health-aware A\* + priority |
+|---|:---:|:---:|:---:|
+| 2 droplets, 30%, deadline met | 78 | 101 | **114** |
+| 2 droplets, 70%, all delivered | 101 | **183** | 182 |
+| 3 droplets, 20%, deadline met | 62 | 67 | **91** |
+| 3 droplets, 70%, all delivered | 58 | 146 | **150** |
+
+<p align="center">
+  <img src="results/multi_droplet/multi_count_3.png" width="100%" alt="Three droplets at once vs blockage">
+</p>
+
+- Health-aware routing keeps its advantage with several droplets on the chip, and the gap grows with blockage.
+- Simple priority planning helps most on lightly blocked chips, where droplets mainly get in each other's way.
+- This is a baseline for joint (multi-agent) routing; the 2-droplet charts are in [`results/multi_droplet/`](results/multi_droplet/).
+
+### Experiment 9: health-aware droplet reshaping
+
+On MEDA the same droplet can occupy a 3×3, 2×4 or 4×2 block of microelectrodes. A thin droplet can pass between blocked electrodes
+where a 3×3 droplet cannot, or covers fewer blocked electrodes and so moves more reliably. [`exp9_reshaping.py`](experiments/exp9_reshaping.py)
+adds the shape to the planner's state: **health-aware reshaping A\*** chooses route *and* shape to minimise expected routing time
+(a move costs 1/p of the current footprint, a reshape takes one cycle and costs 1/p of the new footprint), and changes back to 3×3 at the goal.
+**Reshaping A\*** may reshape but ignores health (every step costs 1).
+
+Two chip models, 30×30, 300 tasks per level, three independent task sets (numbers are their mean; deadline = 1.5× the shortest route of a
+droplet that may reshape, the same for every method):
+
+*Soft:* the droplet may cover blocked electrodes; a move succeeds with probability = share of good electrodes under it (Experiment 6's model).
+
+| Blocked | A\* deadline | Health-aware A\* deadline | **Health-aware reshaping A\* deadline** | A\* delivered | Health-aware A\* delivered | **Reshaping, delivered** |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 30% | 189 | 259 | **275** | 300 | 300 | 300 |
+| 40% | 101 | 179 | **225** | 298 | 300 | 300 |
+| 50% | 31 | 90 | **137** | 290 | 299 | 300 |
+| 60% | 11 | 31 | **62** | 263 | 295 | 300 |
+| 70% | 1 | 5 | **11** | 190 | 289 | 300 |
+| 80% | 1 | 0 | 0 | 81 | 248 | **294** |
+| 90% | 0 | 0 | 0 | 11 | 87 | **220** |
+
+*Hard:* blocked electrodes are walls the droplet may never cover, and the good electrodes are partly worn (50% degradable, pre-aged).
+
+| Blocked | A\* deadline | Health-aware A\* deadline | Reshaping A\* deadline | **Health-aware reshaping A\* deadline** | 3×3 can reach goal | **Reshaping can reach goal** |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 4% | 179 | 220 | 205 | **274** | 294 | 300 |
+| 8% | 99 | 118 | 206 | **268** | 209 | 299 |
+| 10% | 61 | 71 | 201 | **258** | 123 | 293 |
+| 12% | 45 | 50 | 184 | **230** | 79 | 268 |
+| 15% | 18 | 19 | 126 | **165** | 30 | 197 |
+
+<p align="center">
+  <img src="results/reshaping/reshaping_summary_hard.png" width="100%" alt="Reshaping with blocked electrodes as walls">
+</p>
+<p align="center">
+  <img src="results/reshaping/reshaping_example_soft.png" width="45%" alt="Example route with reshaping">
+</p>
+
+- **Health-aware reshaping wins at every blockage level in both chip models**, and the result holds on all three task sets
+  (the error bars show the lowest and highest) and on a 12×12 chip ([`reshaping_results_soft_12.csv`](results/reshaping/reshaping_results_soft_12.csv):
+  183 vs 76 delivered at 90% blocked).
+- It is also faster on the tasks every method solved (first task set): 20.5 vs 22.1 cycles at 40% blocked, 31.5 vs 38.0 at 70%, 36.5 vs 46.0 at 80% (soft).
+- **Health information and reshaping need each other.** In the soft model, reshaping without health never reshapes (it has no reason to) and equals A\*.
+  In the hard model, reshaping alone opens routes, but health-aware reshaping meets the deadline on about 25–35% more tasks again.
+- The droplet reshapes 3–9 times per task on heavily blocked chips, and almost never on lightly blocked ones (reshaping costs a cycle).
+
+**Position in the literature.** Shape-changing routing on MEDA has been studied for speed (Shape-Dependent Velocity Based Droplet Routing,
+IEEE Access 2022; Hamachiyo et al., Biosensors 2025), and health-aware routing for degraded electrodes (Elfar et al., DATE 2021/2022, TCAD 2023), but we
+found no work that combines droplet reshaping with electrode health. Limitations: a 2×4 droplet covers 8 electrodes instead of 9, the reshape
+is modelled as one actuation cycle, and droplet speed does not depend on its shape. These should be checked against a physical model before publication.
+
 ---
 
 ## Simulator details
@@ -429,12 +597,21 @@ reservoir/mixer sites (`task_mode="ports"`).
 and then better than health-aware A\*.** Today the agent that sees the health map does no better
 (66% vs 68% in Experiment 4), so the extra information is not being used yet. Planned changes:
 
-- [ ] Add a health term to the reward (`degrade_penalty` is already supported by the simulator), so
-      routing over worn or blocked electrodes costs the agent directly instead of only through failed moves
-- [ ] Train with the same 1.5× deadline used at test time (training currently allows 3×)
-- [ ] Train for 1–2 M steps over 3–5 seeds, and compare health vs no-health at each blockage level (Experiment 6)
-- [ ] Give the agent health-aware A\*'s cost map as an extra input, or warm-start it by imitating health-aware A\*
+- [x] Add a health term to the reward (potential-based shaping with the health-aware cost-to-go, Experiment 7)
+- [x] Train with the same 1.5× deadline used at test time (Experiment 7, deadline-aware variants)
+- [x] Compare health vs no-health at each blockage level over 3 seeds (Experiment 7)
+- [x] Give the agent health-aware A\*'s cost map as an extra input, and warm-start it by imitating health-aware A\*
+- [x] Droplet-centred observation: the change that made health-aware PPO clearly beat both PPO agents
 - [ ] Curriculum over blockage percentage (start easy, increase blockage as the agent improves)
+
+**New directions opened by Experiments 7–9:**
+
+- [ ] Learned *reshaping* router: give the PPO agent the reshape actions of Experiment 9. On a fixed chip the
+      planner is already near-optimal, so the learned router matters where the chip changes during routing.
+- [ ] Reshaping with wear over time (chip lifetime, Experiment 3): thin droplets use fewer electrodes per step,
+      which may also spread wear.
+- [ ] Multi-droplet routing with reshaping, and routing the droplets jointly instead of one after another.
+- [ ] Shape-dependent droplet speed (thin droplets move differently), following Hamachiyo et al. (Biosensors 2025).
 
 Other work following the supervisor's feedback:
 

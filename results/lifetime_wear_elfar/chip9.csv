@@ -1,0 +1,5 @@
+chip,method,tasks,success,tasks_before_first_failure,success_last_500,dead_electrodes,mean_health_used,electrodes_used,total_time
+9,Health-aware A* (fixed shape),1000,0.202,10,0.0,6,0.5343748556560295,836,65903
+9,Velocity-aware routing [Shiro 2022],1000,0.198,74,0.004,80,0.444203357416208,447,65542
+9,Health- and velocity-aware reshaping,1000,0.287,75,0.018,14,0.5634721213241682,860,64658
+9,+ wear anticipation (new),1000,0.245,93,0.01,22,0.5624155330440582,818,65157

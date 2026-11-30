@@ -21,6 +21,21 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 ## Key results at a glance
 
 > [!IMPORTANT]
+> **Against published MEDA routers (Experiments 10–12).** With a realistic droplet (same volume while it changes shape,
+> speed that depends on its shape) our health- and velocity-aware reshaping router beats two published routers, the exact
+> MEDA router of Keszocze et al. (ASP-DAC 2017) and the shape-dependent-speed router of Shiro et al. (IEEE Access 2022),
+> reimplemented on the same chips and tasks, at every blockage level:
+>
+> | 30×30 chip, mean of 3 task sets of 300 | Keszocze 2017 | Shiro 2022 | **New** |
+> |---|:---:|:---:|:---:|
+> | Deadline met, 40% blocked | 46 | 79 | **125** |
+> | Delivered at all, 90% blocked | 12 | 17 | **162** |
+> | Share of 1,000 back-to-back tasks met on a wearing chip (10 chips) | – | 38% | **49%** |
+> | 2 droplets at once, 30% blocked, deadline met (of 200) | – | 67 | **102** |
+>
+> An extra wear-anticipating cost did **not** improve chip lifetime (Experiment 11, reported as a negative result).
+
+> [!IMPORTANT]
 > **New finding (November 2026): health-aware droplet reshaping.** A MEDA droplet can change
 > shape (3×3 → 2×4 or 4×2 and back) to slip between blocked electrodes. Adding the droplet's
 > shape to the health-aware planner (it picks the shape *and* the route by expected routing time)
@@ -94,7 +109,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 3. [Our approach](#our-approach)
 4. [Repository layout](#repository-layout)
 5. [Getting started](#getting-started)
-6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping))
+6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once))
 7. [Simulator details](#simulator-details)
 8. [Next steps](#next-steps)
 9. [Authors](#authors)
@@ -200,7 +215,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 ├── medaroute/
 │   ├── env.py                      MEDA chip simulator (Gymnasium environment)
 │   ├── routers.py                  A*, health-aware A* and an executor that runs a plan on the chip
-│   └── blockage.py                 blocked-electrode chip, cost-to-go map and PPO observation options
+│   ├── blockage.py                 blocked-electrode chip, cost-to-go map and PPO observation options
+│   └── shapes.py                   volume-preserving reshaping, shape-dependent speed, planners and executor
 ├── experiments/
 │   ├── exp1_visualize.py           one task: both routers' paths on a worn chip
 │   ├── exp2_degradation_levels.py  success rate / routing time vs degradation level
@@ -212,7 +228,10 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── exp7b_optimal_bound.py      exact best-possible single-droplet router (upper bound)
 │   ├── exp8_multi_droplet.py       2–3 droplets routed at once, kept apart
 │   ├── exp9_reshaping.py           health-aware droplet reshaping (3x3 / 2x4 / 4x2)
-│   └── exp9_summary.py             combines the 3 task sets of Experiment 9 into one chart
+│   ├── exp9_summary.py             combines the 3 task sets of Experiment 9 into one chart
+│   ├── exp10_published_baselines.py  new router vs Keszocze 2017 and Shiro 2022, realistic droplet
+│   ├── exp11_lifetime_wear.py      chip lifetime with reshaping, wear-anticipating routing
+│   └── exp12_multi_reshaping.py    2–3 shape-changing droplets at once
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
 ├── run_experiments.ipynb           Google Colab notebook that runs everything
@@ -258,6 +277,9 @@ python -m pytest        # 20 tests, under a second
 | `python experiments/exp8_multi_droplet.py` | 2 and 3 droplets at once, 20×20 chip | ~5 min |
 | `python experiments/exp9_reshaping.py --mode soft` | Health-aware reshaping, 10–90% blocked (add `--seed_offset 1` for new tasks) | ~3 min |
 | `python experiments/exp9_reshaping.py --mode hard --levels 0.02 0.04 0.06 0.08 0.1 0.12 0.15 0.2` | Same with blocked electrodes as walls | ~3 min |
+| `python experiments/exp10_published_baselines.py --mode soft --seed_offset 0` (then `--mode hard`, offsets 1 and 2, and `--summary`) | New router vs published routers | ~3 min per run |
+| `python experiments/exp11_lifetime_wear.py --chips 2 3 4 5 6 7 8 9 10 11 --tasks 1000 --lam 2` (then `--summary`) | Chip lifetime with reshaping | ~3 min per chip |
+| `python experiments/exp12_multi_reshaping.py` (then `--summary`) | 2–3 shape-changing droplets | ~40 min |
 
 Figures and CSV files are written to `results/`. Every script takes command-line options
 (chip size, degradation fraction, number of chips, deadline slack, …); run it with `--help` to list them.
@@ -567,8 +589,112 @@ droplet that may reshape, the same for every method):
 
 **Position in the literature.** Shape-changing routing on MEDA has been studied for speed (Shape-Dependent Velocity Based Droplet Routing,
 IEEE Access 2022; Hamachiyo et al., Biosensors 2025), and health-aware routing for degraded electrodes (Elfar et al., DATE 2021/2022, TCAD 2023), but we
-found no work that combines droplet reshaping with electrode health. Limitations: a 2×4 droplet covers 8 electrodes instead of 9, the reshape
-is modelled as one actuation cycle, and droplet speed does not depend on its shape. These should be checked against a physical model before publication.
+found no work that combines droplet reshaping with electrode health. Limitations of this first model: a 2×4 droplet covers 8 electrodes instead of 9,
+the reshape is modelled as one actuation cycle, and droplet speed does not depend on its shape. Experiment 10 removes all three.
+
+### Experiment 10: comparison with published MEDA routers, with a realistic droplet
+
+[`exp10_published_baselines.py`](experiments/exp10_published_baselines.py) and [`medaroute/shapes.py`](medaroute/shapes.py) make the droplet model
+follow the MEDA literature and compare against two published routers, reimplemented inside our simulator so that all
+routers run on exactly the same chips and tasks:
+
+| Model element | Source |
+|---|---|
+| The droplet keeps its volume: 12 electrodes as 3×4, 4×3, 2×6 or 6×2 (aspect ratio ≤ 3) | shape library of Keszocze et al. (ASP-DAC 2017), volume conservation of Shiro et al. |
+| One step moves every edge of the droplet by at most one electrode, so a reshape can also shift it | Keszocze et al. 2017, constraint (1) |
+| Speed depends on shape: a horizontal move takes *w* time steps, a vertical one *h*, a diagonal one max(*w*, *h*) | Shiro et al. (IEEE Access 2022), formula 10 of the Biosensors 2025 follow-up |
+| A reshape takes max(*w′*, *h′*) time steps of the new shape | our conservative choice (the papers' morph formula is ambiguous) |
+| A move succeeds with probability = mean health under the droplet; a failed attempt costs its full time | this project / Elfar et al. |
+
+Routers (each is solved *exactly* for its own cost model with A\*, so the published methods are given their best possible result):
+
+| Router | Reshaping | Shape-dependent speed | Electrode health |
+|---|:---:|:---:|:---:|
+| A\* (fixed 3×4 shape) | | | |
+| Health-aware A\* (fixed shape) | | | ✓ |
+| **Exact MEDA routing** (Keszocze et al., ASP-DAC 2017): fewest steps | ✓ | | |
+| **Velocity-aware routing** (Shiro et al., IEEE Access 2022): least time | ✓ | ✓ | |
+| **Health- and velocity-aware reshaping (new)**: least expected time, duration ÷ p | ✓ | ✓ | ✓ |
+
+Deadline: 1.5× the least possible time on that chip (ignoring health), the same for every router. 30×30 chips, 300 tasks per level,
+mean of 3 independent task sets. Tasks meeting the deadline (soft blockage) / delivered eventually:
+
+| Blocked | A\* | Health-aware A\* | Keszocze 2017 | Shiro 2022 | **New** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 20% | 189 / 300 | 240 / 300 | 189 / 300 | 265 / 300 | **283** / 300 |
+| 30% | 111 / 300 | 166 / 300 | 111 / 300 | 179 / 300 | **226** / 300 |
+| 40% | 46 / 300 | 92 / 300 | 46 / 300 | 79 / 300 | **125** / 300 |
+| 50% | 19 / 299 | 36 / 300 | 19 / 299 | 31 / 299 | **50** / 300 |
+| 70% | 0 / 244 | 2 / 292 | 0 / 244 | 0 / 247 | **3 / 299** |
+| 80% | 0 / 131 | 1 / 278 | 0 / 131 | 0 / 129 | **1 / 294** |
+| 90% | 0 / 12 | 0 / 104 | 0 / 12 | 0 / 17 | **0 / 162** |
+
+With blocked electrodes as walls (good electrodes partly worn), tasks meeting the deadline:
+
+| Blocked | A\* | Health-aware A\* | Keszocze 2017 | Shiro 2022 | **New** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 2% | 138 | 186 | 140 | 204 | **228** |
+| 6% | 103 | 124 | 140 | 202 | **218** |
+| 10% | 42 | 49 | 111 | 154 | **165** |
+| 15% | 12 | 14 | 37 | 50 | **53** |
+
+<p align="center"><img src="results/published_baselines/published_baselines_soft.png" width="100%" alt="New router vs published MEDA routers, soft blockage"></p>
+<p align="center"><img src="results/published_baselines/published_baselines_hard.png" width="100%" alt="New router vs published MEDA routers, walls"></p>
+
+- **The new router beats both published routers at every blockage level, in both chip models, on all three task sets**, and it is the
+  fastest on the tasks every router solved (e.g. 74.8 vs 83.6 time steps for Shiro et al. at 40% blocked, soft).
+- With the realistic droplet the gains are smaller than in Experiment 9, because Shiro et al.'s router already exploits shape-dependent
+  speed. The gain over it is largest where health matters: +58% deadline successes at 40% blocked (soft), 9.5× more deliveries at 90%.
+  With walls, where geometry dominates, it is 6–12% over Shiro et al.
+- On soft chips Keszocze et al.'s fewest-steps router never reshapes (it has no reason to) and equals A\*.
+- Reimplementation notes: the published methods are re-solved exactly (A\*/Dijkstra) for one droplet, which gives the same optimum as their
+  SMT / integer-programming formulations; Keszocze et al.'s safety margin around blockages is set to 0, because our blockages are single
+  scattered electrodes rather than rectangular modules. Results of their original benchmarks are not reproduced here.
+
+### Experiment 11: chip lifetime with reshaping, and wear anticipation (a negative result)
+
+[`exp11_lifetime_wear.py`](experiments/exp11_lifetime_wear.py): 10 fresh 30×30 chips (50% degradable electrodes) each run 1,000 back-to-back
+tasks between 6 fixed sites, with the 12-electrode droplet of Experiment 10. Every time step a droplet spends on a move actuates (wears) the electrodes under it.
+We also tested a **wear-anticipating** router: the controller estimates each electrode's decay factor from the health it senses and the number
+of decay events its own actuations have caused, and adds a cost for using electrodes that are likely to wear fast (λ = 2, tuned on a separate chip).
+
+| Router | Tasks meeting the deadline | Tasks before first failure | Success in the last 500 tasks |
+|---|:---:|:---:|:---:|
+| Health-aware A\* (fixed shape) | 33% | 26 | 18% |
+| Velocity-aware routing [Shiro 2022] | 38% | 71 | 20% |
+| **Health- and velocity-aware reshaping** | **49%** | 92 | **29%** |
+| + wear anticipation | 47% | **95** | 28% |
+
+<p align="center"><img src="results/lifetime_wear/lifetime_wear.png" width="95%" alt="Chip lifetime with reshaping"></p>
+
+- Over a chip's life, health- and velocity-aware reshaping completes **47% more tasks than health-aware A\*** and 29% more than Shiro et al.
+- **Wear anticipation did not help**: it beat the reactive router on only 3 of 10 chips, and is 1.5 points lower on average (within the spread).
+  With fixed sites, most traffic must cross the same regions, and reacting to the sensed health already steers droplets away from worn electrodes.
+  We report this as a negative result: anticipating wear needs either more freedom of where to route (e.g. moving the sites) or a better wear model.
+
+### Experiment 12: several shape-changing droplets at once
+
+[`exp12_multi_reshaping.py`](experiments/exp12_multi_reshaping.py): 2 or 3 droplets of Experiment 10 on one 30×30 blockage chip. Droplets keep at least one
+free electrode between them (the fluidic constraint of Keszocze et al.); they run on a common clock, wait when a step would bring them too close,
+and re-plan around each other after 6 time steps of waiting. All routers use the same prioritised planning; only the step cost differs.
+200 tasks per level; a task succeeds when every droplet has arrived.
+
+| Droplets, blocked | Health-aware A\* | Shiro 2022 | **New** |
+|---|:---:|:---:|:---:|
+| 2 droplets, 30%, deadline met | 58 | 67 | **102** |
+| 2 droplets, 40%, deadline met | 24 | 27 | **48** |
+| 2 droplets, 80%, all delivered | 167 | 39 | **191** |
+| 3 droplets, 20%, deadline met | 69 | 83 | **98** |
+| 3 droplets, 40%, deadline met | 15 | 8 | **27** |
+| 3 droplets, 80%, all delivered | 142 | 15 | **179** |
+
+<p align="center"><img src="results/multi_reshaping/multi_reshaping.png" width="100%" alt="Several shape-changing droplets at once"></p>
+
+- The advantage carries over to several droplets: the new router has the most (or equal most) successes at every level but one (3 droplets, 60% blocked:
+  1 deadline success for health-aware A\*, 0 for the others), and is the fastest on the tasks all routers solved.
+- Shiro et al.'s health-unaware router collapses at high blockage with several droplets (39 of 200 delivered at 80%), because droplets waiting
+  on bad electrodes block each other.
+- Planning is still one droplet after another; joint planning is the next step.
 
 ---
 
@@ -608,10 +734,13 @@ and then better than health-aware A\*.** Today the agent that sees the health ma
 
 - [ ] Learned *reshaping* router: give the PPO agent the reshape actions of Experiment 9. On a fixed chip the
       planner is already near-optimal, so the learned router matters where the chip changes during routing.
-- [ ] Reshaping with wear over time (chip lifetime, Experiment 3): thin droplets use fewer electrodes per step,
-      which may also spread wear.
-- [ ] Multi-droplet routing with reshaping, and routing the droplets jointly instead of one after another.
-- [ ] Shape-dependent droplet speed (thin droplets move differently), following Hamachiyo et al. (Biosensors 2025).
+- [x] Reshaping with wear over time (chip lifetime, Experiment 11)
+- [x] Multi-droplet routing with reshaping (Experiment 12, prioritised planning)
+- [x] Shape-dependent droplet speed and volume-preserving shapes (Experiment 10)
+- [x] Compare against published MEDA routers (Keszocze 2017, Shiro 2022; Experiment 10)
+- [ ] Joint planning of several droplets instead of one after another
+- [ ] Wear anticipation that works: moving the sites, or a learned wear model (Experiment 11 was negative)
+- [ ] Compare with Elfar et al.'s DRL router on their own benchmark, and run our routers on published MEDA benchmarks (in-vitro, protein)
 
 Other work following the supervisor's feedback:
 

@@ -1,0 +1,46 @@
+mode,seed_offset,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,reachable,reshapes_per_task
+soft,0,0.1,A* (fixed shape),300,256,300,60.63666666666666,300,300,0.0
+soft,0,0.1,Health-aware A* (fixed shape),300,287,300,56.86666666666667,300,300,0.0
+soft,0,0.1,Exact MEDA routing [Keszocze 2017],300,256,300,60.63666666666666,300,300,0.0
+soft,0,0.1,Velocity-aware routing [Shiro 2022],300,296,300,52.72666666666667,300,300,1.6866666666666668
+soft,0,0.1,Health- and velocity-aware reshaping (new),300,298,300,51.39666666666667,300,300,1.5466666666666666
+soft,0,0.2,A* (fixed shape),300,208,300,66.56333333333333,300,300,0.0
+soft,0,0.2,Health-aware A* (fixed shape),300,240,300,60.766666666666666,300,300,0.0
+soft,0,0.2,Exact MEDA routing [Keszocze 2017],300,208,300,66.56333333333333,300,300,0.0
+soft,0,0.2,Velocity-aware routing [Shiro 2022],300,274,300,57.906666666666666,300,300,1.5533333333333332
+soft,0,0.2,Health- and velocity-aware reshaping (new),300,288,300,55.48,300,300,1.4333333333333333
+soft,0,0.3,A* (fixed shape),300,100,300,81.50333333333333,300,300,0.0
+soft,0,0.3,Health-aware A* (fixed shape),300,155,300,71.02,300,300,0.0
+soft,0,0.3,Exact MEDA routing [Keszocze 2017],300,100,300,81.50333333333333,300,300,0.0
+soft,0,0.3,Velocity-aware routing [Shiro 2022],300,177,300,68.95333333333333,300,300,1.6466666666666667
+soft,0,0.3,Health- and velocity-aware reshaping (new),300,227,300,64.95333333333333,300,300,1.4466666666666668
+soft,0,0.4,A* (fixed shape),300,51,300,96.71666666666667,300,300,0.0
+soft,0,0.4,Health-aware A* (fixed shape),300,89,300,82.00666666666666,300,300,0.0
+soft,0,0.4,Exact MEDA routing [Keszocze 2017],300,51,300,96.71666666666667,300,300,0.0
+soft,0,0.4,Velocity-aware routing [Shiro 2022],300,82,300,84.81666666666666,300,300,1.62
+soft,0,0.4,Health- and velocity-aware reshaping (new),300,132,300,75.29333333333334,300,300,1.3933333333333333
+soft,0,0.5,A* (fixed shape),300,18,297,125.10774410774411,297,300,0.0
+soft,0,0.5,Health-aware A* (fixed shape),300,40,300,100.92929292929293,297,300,0.0
+soft,0,0.5,Exact MEDA routing [Keszocze 2017],300,18,297,125.10774410774411,297,300,0.0
+soft,0,0.5,Velocity-aware routing [Shiro 2022],300,31,300,106.96632996632997,297,300,1.64
+soft,0,0.5,Health- and velocity-aware reshaping (new),300,47,300,92.73400673400674,297,300,1.4666666666666666
+soft,0,0.6,A* (fixed shape),300,1,291,164.1951219512195,287,300,0.0
+soft,0,0.6,Health-aware A* (fixed shape),300,7,299,123.88501742160278,287,300,0.0
+soft,0,0.6,Exact MEDA routing [Keszocze 2017],300,1,291,164.1951219512195,287,300,0.0
+soft,0,0.6,Velocity-aware routing [Shiro 2022],300,2,292,143.7665505226481,287,300,1.53
+soft,0,0.6,Health- and velocity-aware reshaping (new),300,8,300,116.00348432055749,287,300,1.5866666666666667
+soft,0,0.7,A* (fixed shape),300,0,241,203.95871559633028,218,300,0.0
+soft,0,0.7,Health-aware A* (fixed shape),300,1,292,154.8348623853211,218,300,0.0
+soft,0,0.7,Exact MEDA routing [Keszocze 2017],300,0,241,203.95871559633028,218,300,0.0
+soft,0,0.7,Velocity-aware routing [Shiro 2022],300,0,250,183.4954128440367,218,300,1.5066666666666666
+soft,0,0.7,Health- and velocity-aware reshaping (new),300,1,299,143.41743119266056,218,300,1.7933333333333332
+soft,0,0.8,A* (fixed shape),300,0,122,237.5609756097561,82,300,0.0
+soft,0,0.8,Health-aware A* (fixed shape),300,0,275,178.1341463414634,82,300,0.0
+soft,0,0.8,Exact MEDA routing [Keszocze 2017],300,0,122,237.5609756097561,82,300,0.0
+soft,0,0.8,Velocity-aware routing [Shiro 2022],300,0,122,216.7439024390244,82,300,1.1266666666666667
+soft,0,0.8,Health- and velocity-aware reshaping (new),300,0,291,166.6219512195122,82,300,2.3266666666666667
+soft,0,0.9,A* (fixed shape),300,0,19,237.36363636363637,11,300,0.0
+soft,0,0.9,Health-aware A* (fixed shape),300,0,105,191.1818181818182,11,300,0.0
+soft,0,0.9,Exact MEDA routing [Keszocze 2017],300,0,19,237.36363636363637,11,300,0.0
+soft,0,0.9,Velocity-aware routing [Shiro 2022],300,0,18,217.72727272727272,11,300,0.5533333333333333
+soft,0,0.9,Health- and velocity-aware reshaping (new),300,0,157,176.8181818181818,11,300,2.56

@@ -1,0 +1,13 @@
+droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired
+2,0.5,Health-aware A* (fixed shape),200,8,200,138.31155778894473,199
+2,0.5,Velocity-aware routing [Shiro 2022],200,6,199,144.74874371859298,199
+2,0.5,Health- and velocity-aware reshaping (new),200,9,200,127.25125628140704,199
+2,0.6,Health-aware A* (fixed shape),200,1,197,162.32972972972973,185
+2,0.6,Velocity-aware routing [Shiro 2022],200,1,186,179.2108108108108,185
+2,0.6,Health- and velocity-aware reshaping (new),200,3,200,147.83783783783784,185
+2,0.7,Health-aware A* (fixed shape),200,0,193,200.20666666666668,150
+2,0.7,Velocity-aware routing [Shiro 2022],200,0,151,245.56666666666666,150
+2,0.7,Health- and velocity-aware reshaping (new),200,0,200,185.51333333333332,150
+2,0.8,Health-aware A* (fixed shape),200,0,167,287.6388888888889,36
+2,0.8,Velocity-aware routing [Shiro 2022],200,0,39,317.5833333333333,36
+2,0.8,Health- and velocity-aware reshaping (new),200,0,191,279.6388888888889,36

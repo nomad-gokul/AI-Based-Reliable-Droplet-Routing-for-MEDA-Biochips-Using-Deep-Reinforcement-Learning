@@ -21,7 +21,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 ## Key results at a glance
 
 > [!IMPORTANT]
-> **Against published MEDA routers (Experiments 10–12).** With a realistic droplet (same volume while it changes shape,
+> **Against published MEDA routers (Experiments 10–13).** With a realistic droplet (same volume while it changes shape,
 > speed that depends on its shape) our health- and velocity-aware reshaping router beats two published routers, the exact
 > MEDA router of Keszocze et al. (ASP-DAC 2017) and the shape-dependent-speed router of Shiro et al. (IEEE Access 2022),
 > reimplemented on the same chips and tasks, at every blockage level:
@@ -31,8 +31,9 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 > | Deadline met, 40% blocked | 46 | 79 | **125** |
 > | Delivered at all, 90% blocked | 12 | 17 | **162** |
 > | Share of 1,000 back-to-back tasks met on a wearing chip (10 chips) | – | 38% | **49%** |
-> | 2 droplets at once, 30% blocked, deadline met (of 200) | – | 67 | **102** |
+> | 3 droplets at once, 20% blocked, deadline met (of 200), joint planning | – | 83 | **155** |
 >
+> Planning several droplets jointly (Experiment 13) adds 40–62% more on-time tasks with 3 droplets at 10–30% blocked.
 > An extra wear-anticipating cost did **not** improve chip lifetime (Experiment 11, reported as a negative result).
 
 > [!IMPORTANT]
@@ -109,7 +110,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 3. [Our approach](#our-approach)
 4. [Repository layout](#repository-layout)
 5. [Getting started](#getting-started)
-6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once))
+6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once), [13](#experiment-13-joint-planning-of-several-droplets))
 7. [Simulator details](#simulator-details)
 8. [Next steps](#next-steps)
 9. [Authors](#authors)
@@ -216,7 +217,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── env.py                      MEDA chip simulator (Gymnasium environment)
 │   ├── routers.py                  A*, health-aware A* and an executor that runs a plan on the chip
 │   ├── blockage.py                 blocked-electrode chip, cost-to-go map and PPO observation options
-│   └── shapes.py                   volume-preserving reshaping, shape-dependent speed, planners and executor
+│   ├── shapes.py                   volume-preserving reshaping, shape-dependent speed, planners and executor
+│   └── multi.py                    several droplets: sequential and joint (CBS) planning, dependency-graph execution
 ├── experiments/
 │   ├── exp1_visualize.py           one task: both routers' paths on a worn chip
 │   ├── exp2_degradation_levels.py  success rate / routing time vs degradation level
@@ -231,7 +233,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── exp9_summary.py             combines the 3 task sets of Experiment 9 into one chart
 │   ├── exp10_published_baselines.py  new router vs Keszocze 2017 and Shiro 2022, realistic droplet
 │   ├── exp11_lifetime_wear.py      chip lifetime with reshaping, wear-anticipating routing
-│   └── exp12_multi_reshaping.py    2–3 shape-changing droplets at once
+│   ├── exp12_multi_reshaping.py    2–3 shape-changing droplets at once
+│   └── exp13_joint_multi.py        joint planning of several droplets (conflict-based search)
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
 ├── run_experiments.ipynb           Google Colab notebook that runs everything
@@ -280,6 +283,7 @@ python -m pytest        # 20 tests, under a second
 | `python experiments/exp10_published_baselines.py --mode soft --seed_offset 0` (then `--mode hard`, offsets 1 and 2, and `--summary`) | New router vs published routers | ~3 min per run |
 | `python experiments/exp11_lifetime_wear.py --chips 2 3 4 5 6 7 8 9 10 11 --tasks 1000 --lam 2` (then `--summary`) | Chip lifetime with reshaping | ~3 min per chip |
 | `python experiments/exp12_multi_reshaping.py` (then `--summary`) | 2–3 shape-changing droplets | ~40 min |
+| `python experiments/exp13_joint_multi.py --droplets 3 --levels 0.3 --tag k3_3` (one window per level, then `--summary`) | Joint planning of several droplets | ~1.5 h in 10 windows |
 
 Figures and CSV files are written to `results/`. Every script takes command-line options
 (chip size, degradation fraction, number of chips, deadline slack, …); run it with `--help` to list them.
@@ -694,7 +698,44 @@ and re-plan around each other after 6 time steps of waiting. All routers use the
   1 deadline success for health-aware A\*, 0 for the others), and is the fastest on the tasks all routers solved.
 - Shiro et al.'s health-unaware router collapses at high blockage with several droplets (39 of 200 delivered at 80%), because droplets waiting
   on bad electrodes block each other.
-- Planning is still one droplet after another; joint planning is the next step.
+- Planning is still one droplet after another here; Experiment 13 plans them jointly.
+
+### Experiment 13: joint planning of several droplets
+
+[`exp13_joint_multi.py`](experiments/exp13_joint_multi.py) and [`medaroute/multi.py`](medaroute/multi.py) plan all droplets **together**:
+
+- **Conflict-Based Search** (Sharon et al., AIJ 2015) in space and time, with the health- and velocity-aware step cost of Experiment 10
+  and the droplets' changing shapes. Time in the plan is the expected time of each step, ⌈duration ÷ p⌉. A conflict is two droplets
+  closer than one free electrode at overlapping times. If the search does not finish within 120 nodes, it falls back to prioritised
+  planning in space and time.
+- **Execution with an action dependency graph** (Hönig et al., 2019): a droplet starts a step only after every step of another droplet that the plan
+  put earlier at a conflicting place has finished. Moves fail at random, so the plan's timing is never exact; the dependency graph keeps its
+  *order*, which is what avoids collisions and blocking.
+
+Same chips, droplets and random streams as Experiment 12 (200 tasks per level). Tasks meeting the deadline:
+
+| Droplets, blocked | Health-aware A\* | Shiro 2022 | Sequential reshaping (Exp. 12) | **Joint planning** |
+|---|:---:|:---:|:---:|:---:|
+| 2 droplets, 10% | 152 | 163 | 171 | **197** |
+| 2 droplets, 20% | 115 | 141 | 156 | **176** |
+| 2 droplets, 30% | 58 | 67 | 102 | **119** |
+| 3 droplets, 10% | 109 | 130 | 134 | **187** |
+| 3 droplets, 20% | 69 | 83 | 98 | **155** |
+| 3 droplets, 30% | 48 | 52 | 66 | **107** |
+| 3 droplets, 40% | 15 | 8 | 27 | **34** |
+
+<p align="center"><img src="results/joint_multi/joint_multi.png" width="100%" alt="Joint vs sequential planning of several droplets"></p>
+
+- **Joint planning gives the largest multi-droplet gain**: with 3 droplets it meets the deadline on 40–62% more tasks than sequential
+  planning at 10–30% blocked, and on the tasks both solved it is 12–19% faster at every level from 10% to 80% (e.g. 94.0 vs 114.5 time steps at 30%).
+  With 2 droplets the gain is smaller (+6–17% deadline successes at 10–40%, 5–10% faster).
+- **Cost:** with 3 droplets it fails to deliver every droplet on up to 5% of tasks (e.g. 195 vs 200 at 10% blocked, 191 vs 200 at 70%),
+  when an execution order planned around expected times blocks itself after unlucky failures. Sequential planning with local re-planning
+  never has that problem below 80% blocked. Planning takes 1–9 s per task in Python (CBS solved 76–86% of the 3-droplet tasks within its
+  node limit, 95–99% of the 2-droplet tasks; the rest used the fallback).
+- At 50% blocked and above almost no task meets the deadline with several droplets for any router; there joint planning mainly makes
+  routing faster (and delivers more at 80%: 195 vs 179 with 3 droplets).
+- Joint planning with re-planning when execution drifts far from the plan is the natural fix for the remaining failures.
 
 ---
 
@@ -738,7 +779,8 @@ and then better than health-aware A\*.** Today the agent that sees the health ma
 - [x] Multi-droplet routing with reshaping (Experiment 12, prioritised planning)
 - [x] Shape-dependent droplet speed and volume-preserving shapes (Experiment 10)
 - [x] Compare against published MEDA routers (Keszocze 2017, Shiro 2022; Experiment 10)
-- [ ] Joint planning of several droplets instead of one after another
+- [x] Joint planning of several droplets instead of one after another (Experiment 13)
+- [ ] Re-plan jointly when execution drifts far from the joint plan (removes Experiment 13's 1–5% failures)
 - [ ] Wear anticipation that works: moving the sites, or a learned wear model (Experiment 11 was negative)
 - [ ] Compare with Elfar et al.'s DRL router on their own benchmark, and run our routers on published MEDA benchmarks (in-vitro, protein)
 

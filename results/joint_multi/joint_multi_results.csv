@@ -1,0 +1,65 @@
+droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,solved_by_cbs,mean_plan_seconds
+2,0.1,Health-aware A* (fixed shape) (sequential),200,152,200,78.915,200,,
+2,0.1,Velocity-aware routing [Shiro 2022] (sequential),200,163,200,74.815,200,,
+2,0.1,Sequential reshaping (Experiment 12),200,171,200,71.345,200,,
+2,0.1,Joint planning (new),200,197,200,64.015,200,194,1.0332511758804321
+2,0.2,Health-aware A* (fixed shape) (sequential),200,115,200,85.735,200,,
+2,0.2,Velocity-aware routing [Shiro 2022] (sequential),200,141,200,80.31,200,,
+2,0.2,Sequential reshaping (Experiment 12),200,156,200,75.9,200,,
+2,0.2,Joint planning (new),200,176,200,70.87,200,198,0.7462420904636383
+2,0.3,Health-aware A* (fixed shape) (sequential),200,58,200,94.305,200,,
+2,0.3,Velocity-aware routing [Shiro 2022] (sequential),200,67,200,94.02,200,,
+2,0.3,Sequential reshaping (Experiment 12),200,102,200,86.485,200,,
+2,0.3,Joint planning (new),200,119,200,78.91,200,189,1.3636989772319794
+2,0.4,Health-aware A* (fixed shape) (sequential),200,24,200,113.485,200,,
+2,0.4,Velocity-aware routing [Shiro 2022] (sequential),200,27,200,112.77,200,,
+2,0.4,Sequential reshaping (Experiment 12),200,48,200,102.00502512562814,199,,
+2,0.4,Joint planning (new),200,51,199,95.8140703517588,199,193,1.1492994511127472
+2,0.5,Health-aware A* (fixed shape) (sequential),200,8,200,138.31155778894473,199,,
+2,0.5,Velocity-aware routing [Shiro 2022] (sequential),200,6,199,144.74874371859298,199,,
+2,0.5,Sequential reshaping (Experiment 12),200,9,200,127.99,200,,
+2,0.5,Joint planning (new),200,12,200,118.44,200,194,1.0263562548160552
+2,0.6,Health-aware A* (fixed shape) (sequential),200,1,197,162.32972972972973,185,,
+2,0.6,Velocity-aware routing [Shiro 2022] (sequential),200,1,186,179.2108108108108,185,,
+2,0.6,Sequential reshaping (Experiment 12),200,3,200,149.475,200,,
+2,0.6,Joint planning (new),200,2,200,140.53,200,199,1.2902805829048156
+2,0.7,Health-aware A* (fixed shape) (sequential),200,0,193,200.20666666666668,150,,
+2,0.7,Velocity-aware routing [Shiro 2022] (sequential),200,0,151,245.56666666666666,150,,
+2,0.7,Sequential reshaping (Experiment 12),200,0,200,197.605,200,,
+2,0.7,Joint planning (new),200,0,200,186.77,200,196,1.8563298034667968
+2,0.8,Health-aware A* (fixed shape) (sequential),200,0,167,287.6388888888889,36,,
+2,0.8,Velocity-aware routing [Shiro 2022] (sequential),200,0,39,317.5833333333333,36,,
+2,0.8,Sequential reshaping (Experiment 12),200,0,191,308.71204188481676,191,,
+2,0.8,Joint planning (new),200,0,197,286.9109947643979,191,199,3.545715157985687
+3,0.1,Health-aware A* (fixed shape) (sequential),200,109,200,98.04,200,,
+3,0.1,Velocity-aware routing [Shiro 2022] (sequential),200,130,200,90.175,200,,
+3,0.1,Sequential reshaping (Experiment 12),200,134,200,85.77948717948718,195,,
+3,0.1,Joint planning (new),200,187,195,71.7948717948718,195,157,3.117467174530029
+3,0.2,Health-aware A* (fixed shape) (sequential),200,69,200,110.29,200,,
+3,0.2,Velocity-aware routing [Shiro 2022] (sequential),200,83,200,107.655,200,,
+3,0.2,Sequential reshaping (Experiment 12),200,98,200,102.6751269035533,197,,
+3,0.2,Joint planning (new),200,155,197,83.51776649746193,197,155,3.554897285699844
+3,0.3,Health-aware A* (fixed shape) (sequential),200,48,200,124.125,200,,
+3,0.3,Velocity-aware routing [Shiro 2022] (sequential),200,52,200,119.755,200,,
+3,0.3,Sequential reshaping (Experiment 12),200,66,200,114.5427135678392,199,,
+3,0.3,Joint planning (new),200,107,199,94.03015075376885,199,157,4.327339998483658
+3,0.4,Health-aware A* (fixed shape) (sequential),200,15,200,143.895,200,,
+3,0.4,Velocity-aware routing [Shiro 2022] (sequential),200,8,200,146.55,200,,
+3,0.4,Sequential reshaping (Experiment 12),200,27,200,136.67,200,,
+3,0.4,Joint planning (new),200,34,200,112.975,200,160,3.844761358499527
+3,0.5,Health-aware A* (fixed shape) (sequential),200,1,198,180.83248730964468,197,,
+3,0.5,Velocity-aware routing [Shiro 2022] (sequential),200,2,198,186.10152284263958,197,,
+3,0.5,Sequential reshaping (Experiment 12),200,4,200,165.56060606060606,198,,
+3,0.5,Joint planning (new),200,6,198,135.97979797979798,198,152,5.491387827396393
+3,0.6,Health-aware A* (fixed shape) (sequential),200,1,195,196.8125,176,,
+3,0.6,Velocity-aware routing [Shiro 2022] (sequential),200,0,177,230.7215909090909,176,,
+3,0.6,Sequential reshaping (Experiment 12),200,0,200,188.1377551020408,196,,
+3,0.6,Joint planning (new),200,0,196,161.48469387755102,196,170,5.310644654035568
+3,0.7,Health-aware A* (fixed shape) (sequential),200,0,193,267.8543689320388,103,,
+3,0.7,Velocity-aware routing [Shiro 2022] (sequential),200,0,105,323.7281553398058,103,,
+3,0.7,Sequential reshaping (Experiment 12),200,0,200,269.586387434555,191,,
+3,0.7,Joint planning (new),200,0,191,223.53403141361255,191,162,8.458261590003968
+3,0.8,Health-aware A* (fixed shape) (sequential),200,0,142,381.0,15,,
+3,0.8,Velocity-aware routing [Shiro 2022] (sequential),200,0,15,375.26666666666665,15,,
+3,0.8,Sequential reshaping (Experiment 12),200,0,179,384.5310734463277,177,,
+3,0.8,Joint planning (new),200,0,195,337.6666666666667,177,171,8.932778009176253

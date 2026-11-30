@@ -1,0 +1,3 @@
+droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,solved_by_cbs,mean_plan_seconds
+3,0.7,Sequential reshaping (Experiment 12),200,0,200,269.586387434555,191,,
+3,0.7,Joint planning (new),200,0,191,223.53403141361255,191,162,8.458261590003968

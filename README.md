@@ -21,7 +21,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 ## Key results at a glance
 
 > [!IMPORTANT]
-> **Against published MEDA routers (Experiments 10–13).** With a realistic droplet (same volume while it changes shape,
+> **Against published MEDA routers (Experiments 10–14).** With a realistic droplet (same volume while it changes shape,
 > speed that depends on its shape) our health- and velocity-aware reshaping router beats two published routers, the exact
 > MEDA router of Keszocze et al. (ASP-DAC 2017) and the shape-dependent-speed router of Shiro et al. (IEEE Access 2022),
 > reimplemented on the same chips and tasks, at every blockage level:
@@ -34,6 +34,8 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 > | 3 droplets at once, 20% blocked, deadline met (of 200), joint planning | – | 83 | **162** |
 >
 > Planning several droplets jointly (Experiment 13) adds 41–65% more on-time tasks with 3 droplets at 10–30% blocked.
+> The ranking holds under Elfar et al.'s published degradation model, where the margins grow (e.g. 140 vs 61 on-time tasks at 30% blocked),
+> and on published in-vitro, protein and PCR bioassays (Experiment 14). A paper draft is in [`paper/draft.md`](paper/draft.md).
 > An extra wear-anticipating cost did **not** improve chip lifetime (Experiment 11, reported as a negative result).
 
 > [!IMPORTANT]
@@ -110,7 +112,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 3. [Our approach](#our-approach)
 4. [Repository layout](#repository-layout)
 5. [Getting started](#getting-started)
-6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once), [13](#experiment-13-joint-planning-of-several-droplets))
+6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once), [13](#experiment-13-joint-planning-of-several-droplets), [14](#experiment-14-published-degradation-model-and-published-bioassays))
 7. [Simulator details](#simulator-details)
 8. [Next steps](#next-steps)
 9. [Authors](#authors)
@@ -234,7 +236,9 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── exp10_published_baselines.py  new router vs Keszocze 2017 and Shiro 2022, realistic droplet
 │   ├── exp11_lifetime_wear.py      chip lifetime with reshaping, wear-anticipating routing
 │   ├── exp12_multi_reshaping.py    2–3 shape-changing droplets at once
-│   └── exp13_joint_multi.py        joint planning of several droplets (conflict-based search)
+│   ├── exp13_joint_multi.py        joint planning of several droplets (conflict-based search)
+│   └── exp14_bioassays.py          published bioassays (in-vitro, protein, PCR) on a degrading chip
+├── paper/draft.md                  short paper draft of Experiments 7–14
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
 ├── run_experiments.ipynb           Google Colab notebook that runs everything
@@ -284,6 +288,8 @@ python -m pytest        # 20 tests, under a second
 | `python experiments/exp11_lifetime_wear.py --chips 2 3 4 5 6 7 8 9 10 11 --tasks 1000 --lam 2` (then `--summary`) | Chip lifetime with reshaping | ~3 min per chip |
 | `python experiments/exp12_multi_reshaping.py` (then `--summary`) | 2–3 shape-changing droplets | ~40 min |
 | `python experiments/exp13_joint_multi.py --droplets 3 --levels 0.3 --tag k3_3` (one window per level, then `--summary`) | Joint planning of several droplets | ~1.5 h in 10 windows |
+| `python experiments/exp10_published_baselines.py --model elfar ...` / `exp11_lifetime_wear.py --model elfar ...` | Experiments 10 and 11 under Elfar et al.'s degradation model | as above |
+| `python experiments/exp14_bioassays.py --assay invitro --chips 0` (also `protein`, `pcr --runs 150`; then `--summary`) | Published bioassays on a degrading chip | ~10–15 min per chip |
 
 Figures and CSV files are written to `results/`. Every script takes command-line options
 (chip size, degradation fraction, number of chips, deadline slack, …); run it with `--help` to list them.
@@ -741,6 +747,56 @@ Same chips, droplets and random streams as Experiment 12 (200 tasks per level). 
   finished within its node limit on 76–86% of the 3-droplet tasks and 95–100% of the 2-droplet tasks; the rest used the fallback.
 - At 50% blocked and above almost no task meets the deadline with several droplets for any router; there joint planning mainly makes routing faster.
 
+### Experiment 14: published degradation model and published bioassays
+
+**Published degradation model.** [`medaroute/shapes.py`](medaroute/shapes.py) (`FrontierChip`) implements the MEDA model of Elfar et al.
+(DATE 2021, DATE 2022): electrode health *D* = τ^(*n*/*c*) after *n* actuations, with their measured τ ∈ [0.5, 0.7] and *c* ∈ [500, 800].
+A step succeeds with probability equal to the mean health of its *frontier set*, the electrodes that pull the droplet; a diagonal move needs
+both of its frontier sets. The router senses health through a 3-bit sensor. Experiments 10 and 11 were rerun with it
+(`--model elfar`; results in [`results/published_baselines_elfar/`](results/published_baselines_elfar/) and
+[`results/lifetime_wear_elfar/`](results/lifetime_wear_elfar/)).
+
+Tasks meeting the deadline / delivered eventually, mean of 3 task sets of 300 (soft blockage):
+
+| Blocked | A\* | Health-aware A\* | Keszocze 2017 | Shiro 2022 | **New** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 10% | 156 / 294 | 270 / 300 | 156 / 294 | 258 / 298 | **294 / 300** |
+| 20% | 42 / 264 | 176 / 300 | 42 / 264 | 146 / 281 | **243 / 300** |
+| 30% | 11 / 186 | 77 / 300 | 11 / 186 | 61 / 234 | **140 / 300** |
+| 40% | 2 / 106 | 27 / 300 | 2 / 106 | 19 / 164 | **43 / 300** |
+| 60% | 0 / 8 | 0 / 276 | 0 / 8 | 1 / 34 | **1 / 297** |
+| 80% | 0 / 0 | 0 / 10 | 0 / 0 | 0 / 0 | **0 / 120** |
+
+<p align="center"><img src="results/published_baselines_elfar/published_baselines_soft.png" width="100%" alt="Published routers under Elfar et al.'s model"></p>
+
+- The ranking holds, and the margins grow: at 30% blocked 140 vs 61 tasks meet the deadline (Shiro et al.); at 80% blocked 120 tasks are
+  delivered against at most 10 for any other router. With walls the new router leads Shiro et al. by 44–72% at 2–12% blocked
+  (e.g. 146 vs 85 at 2%, [`published_baselines_hard.png`](results/published_baselines_elfar/published_baselines_hard.png)).
+- Chip lifetime under this model (10 chips, 1,000 tasks): **29.7%** of tasks meet the deadline with the new router, against 22.4% (Shiro et al.)
+  and 21.0% (health-aware A\*); first failure at task 105 vs 85 and 38. Wear anticipation was again worse (26.8%, better on 0 of 10 chips).
+
+**Published bioassays.** [`exp14_bioassays.py`](experiments/exp14_bioassays.py) runs the multiplexed in-vitro diagnostics (4 samples × 4
+reagents), protein and PCR benchmark assays of the UCR DMFB synthesis simulator ([MFSimStatic](https://github.com/UCRMicrofluidics/MFSimStatic),
+downloaded on first use, academic licence) on a 24×24 MEDA chip with the published degradation model. Each assay runs again and again on the
+same chip, as in Elfar et al.'s probability-of-success experiments. A run succeeds if it finishes within 1.5× its ideal time. Reservoirs,
+mixers and detectors have a fixed layout, and operations run in graph order, one transport at a time, the same for every router.
+
+| Successful runs per chip (mean of 5 chips) | A\* | Health-aware A\* | Keszocze 2017 | Shiro 2022 | **New** |
+|---|:---:|:---:|:---:|:---:|:---:|
+| In-vitro, 64 transports per run (of 60 runs) | 2.0 | 2.8 | 2.0 | 2.8 | **3.6** |
+| Protein, 107 transports per run (of 60 runs) | 1.0 | **2.0** | 1.0 | 1.0 | **2.0** |
+| PCR, 14 transports per run (of 150 runs) | 7.2 | 11.8 | 7.2 | 11.0 | **14.8** |
+
+<p align="center"><img src="results/bioassays/bioassays.png" width="100%" alt="Published bioassays on a degrading chip"></p>
+
+- The new router completes the most runs on every assay: 25–29% more than the best other router on in-vitro and PCR; on protein it ties health-aware A\*.
+- **Realistic caveat:** the absolute numbers are small. Under the published wear rates the large assays wear out the electrodes at the fixed module
+  sites within a few runs for every router, because every transport ends at the same few sites. The original benchmark placements are not public,
+  so the layout is ours; moving modules between runs would be the obvious remedy and is a synthesis question, not a routing one.
+
+**Paper draft:** [`paper/draft.md`](paper/draft.md) summarises Experiments 7–14 as a short paper (problem, gap, method, comparison with
+Keszocze 2017 and Shiro 2022, lifetime, multi-droplet and bioassay results, negative results, limitations).
+
 ---
 
 ## Simulator details
@@ -787,7 +843,9 @@ and then better than health-aware A\*.** Today the agent that sees the health ma
 - [x] Remove the joint planner's failed deliveries (Experiment 13: try every planning order; joint re-planning as a safeguard)
 - [ ] Faster joint planning (3 droplets take 5–19 s per task in Python)
 - [ ] Wear anticipation that works: moving the sites, or a learned wear model (Experiment 11 was negative)
-- [ ] Compare with Elfar et al.'s DRL router on their own benchmark, and run our routers on published MEDA benchmarks (in-vitro, protein)
+- [x] Published degradation model (Elfar et al.) and published bioassays (in-vitro, protein, PCR) (Experiment 14)
+- [ ] Compare with Elfar et al.'s DRL router on their own benchmark
+- [ ] Module placement that moves between bioassay runs to spread wear (Experiment 14's limit)
 
 Other work following the supervisor's feedback:
 

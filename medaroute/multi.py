@@ -116,7 +116,7 @@ def route_sequential(chip, S, G, cost, reshape, budget, rng):
                         paths[i], idx[i] = new, 0
                 continue
             waited[i] = 0
-            pp = chip.prob(pos[i]) if v[2] == pos[i][2] else chip.prob(v)
+            pp = chip.step_prob(pos[i], v)
             pending[i], nxt_state[i], busy[i] = (v, pp), v, t + dur
         if all(pos[i] == G[i] for i in range(k)):
             return True, t
@@ -146,10 +146,8 @@ def cost_to_go(chip, goal, cost, reshape):
         done.add(v)
         for u, dur_uv, _ in chip.transitions(v, reshape):      # transitions are symmetric
             # cost of the step u -> v (move: p of u, same duration; reshape: p of v, duration of v's shape)
-            if u[2] == v[2]:
-                dur, p = dur_uv, chip.prob(u)
-            else:
-                dur, p = max(chip.shapes[v[2]]), chip.prob(v)
+            dur = dur_uv if u[2] == v[2] else max(chip.shapes[v[2]])
+            p = chip.step_prob(u, v, true=False)
             nd = d + f(dur, p)
             if nd < dist.get(u, INF):
                 dist[u], nxt[u] = nd, (v, dur, p)
@@ -382,9 +380,9 @@ def execute_joint(chip, S, G, paths, budget, rng, replan=None, stall=12, max_rep
                 if idle >= 30 + stall * (replan is not None) or all(over(i2, sid) for i2, sid in deps[i][b]):
                     if u[2] == v[2]:
                         dur = chip.shapes[u[2]][1] if u[0] == v[0] else chip.shapes[u[2]][0] if u[1] == v[1]                             else max(chip.shapes[u[2]])
-                        pp = chip.prob(u)
                     else:
-                        dur, pp = max(chip.shapes[v[2]]), chip.prob(v)
+                        dur = max(chip.shapes[v[2]])
+                    pp = chip.step_prob(u, v)
                     active[i] = (b, t + dur, pp); started = True
         idle = 0 if (started or any(a is not None for a in active)) else idle + 1
         if all(pos[i] == G[i] for i in range(k)):

@@ -31,7 +31,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-from medaroute.shapes import ShapeChip, shape_library, plan, execute
+from medaroute.shapes import ShapeChip, FrontierChip, elfar_degradation, shape_library, plan, execute
 
 p = argparse.ArgumentParser()
 p.add_argument("--chips", type=int, nargs="+", default=[0])
@@ -40,8 +40,12 @@ p.add_argument("--size", type=int, default=30)
 p.add_argument("--lam", type=float, default=5.0)
 p.add_argument("--slack", type=float, default=1.5)
 p.add_argument("--summary", action="store_true")
-p.add_argument("--out", default=os.path.join(HERE, "..", "results", "lifetime_wear"))
+p.add_argument("--model", choices=["simple", "elfar"], default="simple",
+               help="simple: this repo's decay model; elfar: D = tau ** (n / c) with Elfar et al.'s measured "
+                    "parameters, frontier-set move success and a 3-bit health sensor (results_wear_elfar/)")
+p.add_argument("--out", default=None)
 args = p.parse_args()
+args.out = args.out or os.path.join(HERE, "..", "results", "lifetime_wear" + ("_elfar" if args.model == "elfar" else ""))
 os.makedirs(args.out, exist_ok=True)
 THRESH, PRIOR_D = 50, 0.9          # actuations per decay event; prior mean decay factor
 METHODS = ["Health-aware A* (fixed shape)", "Velocity-aware routing [Shiro 2022]",
@@ -56,10 +60,20 @@ class WearingChip:
         self.health = np.ones((size, size))
         self.usage = np.zeros((size, size), np.int64)       # since the last decay event
         self.events = np.zeros((size, size), np.int64)      # decay events so far (known to the controller)
-        self.chip = ShapeChip(self.health, shapes)
+        if args.model == "elfar":
+            self.tau, self.c = elfar_degradation(rng, size, size)
+            self.n = np.zeros((size, size))                  # actuations so far
+            self.chip = FrontierChip(self.health, shapes, bits=3)
+        else:
+            self.chip = ShapeChip(self.health, shapes)
 
-    def wear(self, st, dur):
-        ys, xs = self.chip.footprint(st)
+    def wear(self, cur, v, dur):
+        if args.model == "elfar":                            # the electrodes pulling the droplet are actuated
+            ys, xs = self.chip.footprint(v)
+            self.n[ys, xs] += dur
+            self.health[ys, xs] = self.tau[ys, xs] ** (self.n[ys, xs] / self.c[ys, xs])
+            return
+        ys, xs = self.chip.footprint(v if v[2] != cur[2] else cur)   # simple model: the droplet's footprint
         self.usage[ys, xs] += dur
         hit = self.usage >= THRESH
         if hit.any():
@@ -68,13 +82,22 @@ class WearingChip:
             self.events[hit] += k
             self.usage[hit] -= k * THRESH
 
+    def used(self):
+        return self.n > 0 if args.model == "elfar" else self.events + self.usage > 0
+
     def refresh(self):
         self.chip.h = self.health
         self.chip.refresh()
 
     def fragility(self):
         """Estimated 1 - decay factor per electrode, from sensed health and the
-        number of decay events the controller has caused (prior if none yet)."""
+        number of decay events the controller has caused (prior if none yet).
+        Elfar model: the same quantity for 50 actuations, from the per-actuation
+        decay rate the controller can infer from sensed health and its own count."""
+        if args.model == "elfar":
+            obs = np.clip(self.chip.obs, 1e-3, 1.0)
+            rate = np.where(self.n > 0, -np.log(obs) / np.maximum(self.n, 1), -np.log(0.6) / 650)
+            return 1.0 - np.exp(-50 * rate)
         d = np.full(self.health.shape, PRIOR_D)
         seen = self.events > 0
         d[seen] = np.clip(self.health[seen], 1e-6, 1) ** (1.0 / self.events[seen])
@@ -123,8 +146,8 @@ def run_chip(c, method, shapes, base):
             "tasks_before_first_failure": first_fail,
             "success_last_500": succ[-500:].mean(),
             "dead_electrodes": int((W.health < 0.1).sum()),
-            "mean_health_used": float(W.health[W.events + W.usage > 0].mean()),
-            "electrodes_used": int((W.events + W.usage > 0).sum()),
+            "mean_health_used": float(W.health[W.used()].mean()),
+            "electrodes_used": int(W.used().sum()),
             "total_time": int(np.sum(times))}, succ
 
 

@@ -30,7 +30,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-from medaroute.shapes import ShapeChip, shape_library, plan, execute
+from medaroute.shapes import ShapeChip, FrontierChip, shape_library, plan, execute
 
 p = argparse.ArgumentParser()
 p.add_argument("--mode", choices=["soft", "hard"], default="soft")
@@ -41,8 +41,13 @@ p.add_argument("--volume", type=int, default=12)
 p.add_argument("--slack", type=float, default=1.5)
 p.add_argument("--seed_offset", type=int, default=0)
 p.add_argument("--summary", action="store_true", help="combine finished runs into charts")
-p.add_argument("--out", default=os.path.join(HERE, "..", "results", "published_baselines"))
+p.add_argument("--model", choices=["mean", "elfar"], default="mean",
+               help="move success: mean health under the droplet, or Elfar et al.'s frontier-set model "
+                    "with a 3-bit health sensor (results go to results/published_baselines_elfar/)")
+p.add_argument("--out", default=None)
 args = p.parse_args()
+args.out = args.out or os.path.join(HERE, "..", "results",
+                                    "published_baselines" + ("_elfar" if args.model == "elfar" else ""))
 os.makedirs(args.out, exist_ok=True)
 NO_DEADLINE = 10.0
 METHODS = {   # name: (cost, reshape)
@@ -76,7 +81,8 @@ def make_task(b, seed, mode, size, shapes, base):
         for (y, x) in (s, g):
             blocked[y:y + hh, x:x + ww] = False
             health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
-    chip = ShapeChip(health, shapes, walls=blocked if mode == "hard" else None)
+    Chip = FrontierChip if args.model == "elfar" else ShapeChip
+    chip = Chip(health, shapes, walls=blocked if mode == "hard" else None)
     return chip, (*s, base), (*g, base)
 
 
@@ -160,7 +166,7 @@ def summary():
         desc = ("droplet may cover blocked electrodes" if mode == "soft"
                 else "blocked electrodes are walls, good ones partly worn")
         fig.suptitle(f"{args.size}x{args.size} chip, {desc}; 12-electrode droplet (3x4/4x3/2x6/6x2), "
-                     f"shape-dependent speed; {n} tasks/level, mean of {len(runs)} task sets (bars: min-max)", fontsize=9)
+                     f"shape-dependent speed{', Elfar frontier-set model' if args.model == 'elfar' else ''}; {n} tasks/level, mean of {len(runs)} task sets (bars: min-max)", fontsize=9)
         fig.tight_layout(); fig.savefig(os.path.join(args.out, f"published_baselines_{mode}.png"), dpi=200)
         plt.close(fig)
         for b in levels:

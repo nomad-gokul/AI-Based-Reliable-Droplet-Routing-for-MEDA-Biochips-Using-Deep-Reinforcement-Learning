@@ -12,3 +12,6 @@ results/smoke/
 *.monitor.csv
 logs/
 tb_logs/
+
+# downloaded benchmark bioassays (UCR MFSimStatic, academic licence; fetched by exp14)
+data/assays/

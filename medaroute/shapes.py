@@ -70,6 +70,11 @@ class ShapeChip:
     def prob(self, st):
         return float(self.p[st[2]][st[0], st[1]])
 
+    def step_prob(self, u, v, true=True):
+        """Success probability of the step u -> v: mean health under the droplet
+        (a reshape: under the new footprint)."""
+        return self.prob(u) if u[2] == v[2] else self.prob(v)
+
     def footprint(self, st):
         y, x, s = st
         hh, ww = self.shapes[s]
@@ -87,7 +92,7 @@ class ShapeChip:
                 nxt = (y + dy, x + dx, s)
                 if self.valid(nxt):
                     dur = ww if dy == 0 else hh if dx == 0 else max(hh, ww)
-                    yield nxt, dur, self.prob(st)
+                    yield nxt, dur, self.step_prob(st, nxt, true=False)
         if not reshape:
             return
         for s2, (h2, w2) in enumerate(self.shapes):
@@ -101,7 +106,63 @@ class ShapeChip:
                         continue
                     nxt = (y2, x2, s2)
                     if self.valid(nxt):
-                        yield nxt, max(h2, w2), self.prob(nxt)
+                        yield nxt, max(h2, w2), self.step_prob(st, nxt, true=False)
+
+
+class FrontierChip(ShapeChip):
+    """The MEDA model of Elfar et al. (DATE 2021, TCAD 2022; DATE 2022):
+    * degradation D = tau ** (n / c) per electrode (n = actuations so far)
+    * a step succeeds with probability = mean D over its *frontier set*, the
+      electrodes that pull the droplet: for a move east, the column just east of
+      the droplet; a diagonal move needs both its frontier sets (probabilities
+      multiplied; a partial diagonal move is counted as a failure here);
+      a reshape: the electrodes the new footprint adds
+    * the controller senses health with a b-bit health sensor, so routers plan
+      with D rounded down to multiples of 1 / 2**b; execution uses the true D."""
+
+    def __init__(self, health, shapes, walls=None, bits=3):
+        self.bits = bits
+        super().__init__(health, shapes, walls)
+
+    def _tables(self):
+        super()._tables()
+        q = 2 ** self.bits if self.bits else None
+        self.obs = np.floor(self.h * q) / q if q else self.h.copy()
+        self._cs = {}
+        for name, D in (("true", self.h), ("obs", self.obs)):
+            self._cs[name] = (np.pad(D, ((1, 0), (1, 0))).cumsum(0).cumsum(1),)
+
+    def _box(self, name, y0, x0, y1, x1):
+        c = self._cs[name][0]
+        return c[y1, x1] - c[y0, x1] - c[y1, x0] + c[y0, x0]
+
+    def step_prob(self, u, v, true=True):
+        name = "true" if true else "obs"
+        (y, x, s), (y2, x2, s2) = u, v
+        h, w = self.shapes[s]
+        if s == s2:
+            dy, dx = y2 - y, x2 - x
+            p = 1.0
+            if dx:
+                col = x + w if dx > 0 else x - 1
+                p *= self._box(name, y2, col, y2 + h, col + 1) / h
+            if dy:
+                row = y + h if dy > 0 else y - 1
+                p *= self._box(name, row, x2, row + 1, x2 + w) / w
+            return float(p)
+        h2, w2 = self.shapes[s2]
+        new = self._box(name, y2, x2, y2 + h2, x2 + w2)
+        iy0, ix0, iy1, ix1 = max(y, y2), max(x, x2), min(y + h, y2 + h2), min(x + w, x2 + w2)
+        inter, n_int = 0.0, 0
+        if iy1 > iy0 and ix1 > ix0:
+            inter, n_int = self._box(name, iy0, ix0, iy1, ix1), (iy1 - iy0) * (ix1 - ix0)
+        n_new = h2 * w2 - n_int
+        return float((new - inter) / n_new) if n_new > 0 else 1.0
+
+
+def elfar_degradation(rng, H, W, tau=(0.5, 0.7), c=(500, 800)):
+    """Per-electrode degradation parameters measured by Elfar et al. (DATE 2022)."""
+    return rng.uniform(*tau, (H, W)), rng.uniform(*c, (H, W))
 
 
 # How each router prices a step (dur = time steps, p = success probability):
@@ -147,24 +208,24 @@ def plan(chip, start, goal, cost="health_time", reshape=True, extra=None):
         s = u
     out.reverse()
     # success probability of each step on the current chip
-    return [(v, dur, chip.prob(u) if v[2] == u[2] else chip.prob(v)) for v, dur, u in out]
+    return [(v, dur, chip.step_prob(u, v, true=False)) for v, dur, u in out]
 
 
 def execute(chip, start, path, budget, rng, wear=None):
     """Run a plan; a failed attempt costs its duration and is retried.
-    wear(state, dur) is called for every attempt (the footprint is actuated).
+    wear(current state, target state, dur) is called for every attempt.
     Returns (success, time used, number of reshapes)."""
     if path is None:
         return False, 0, 0
     t, cur, reshapes = 0, start, 0
     for v, dur, _ in path:
         while True:
-            p = chip.prob(cur) if v[2] == cur[2] else chip.prob(v)
+            p = chip.step_prob(cur, v)
             if t + dur > budget:
                 return False, budget, reshapes
             t += dur
             if wear is not None:
-                wear(v if v[2] != cur[2] else cur, dur)
+                wear(cur, v, dur)
             if rng.random() < p:
                 reshapes += v[2] != cur[2]
                 cur = v

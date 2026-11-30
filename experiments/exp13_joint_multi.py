@@ -4,10 +4,14 @@ Experiment 13 - Joint planning of several shape-changing droplets.
 Same tasks as Experiment 12 (identical chips, droplets and random streams).
 Compares, with the health- and velocity-aware step cost:
   Sequential (Experiment 12)   one droplet after another, wait and re-plan locally
-  Joint (new)                  Conflict-Based Search over space and time for all
+  Joint, no re-planning        Conflict-Based Search over space and time for all
                                droplets together, executed with an action
                                dependency graph so the planned order survives
                                failed moves (see medaroute/multi.py)
+  Joint + re-planning (new)    the same, and all droplets are re-planned jointly
+                               from where they are when none could start a step
+                               for 12 time steps; if no joint plan is found at all,
+                               the droplets are routed sequentially
 The summary also shows Experiment 12's health-aware A* and Shiro et al. rows.
 
   python experiments/exp13_joint_multi.py --droplets 2 --levels 0.1 0.2 0.3 0.4 --tag k2a
@@ -36,15 +40,16 @@ os.makedirs(args.out, exist_ok=True)
 NO_DEADLINE = 10.0
 SHAPES = shape_library(12)
 BASE = SHAPES.index((3, 4))
-SEQ, JOINT = "Sequential reshaping (Experiment 12)", "Joint planning (new)"
+SEQ, JOINT0, JOINT = ("Sequential reshaping (Experiment 12)", "Joint planning, no re-planning",
+                      "Joint planning + joint re-planning (new)")
 
 
 def run():
     rows = []
     for k in args.droplets:
         for b in args.levels:
-            res = {SEQ: [], JOINT: []}
-            by_cbs, plan_s = 0, []
+            res = {SEQ: [], JOINT0: [], JOINT: []}
+            by_cbs, plan_s, replans = 0, [], []
             for i in range(args.n):
                 seed = 7_000_000 + 100_000 * k + 1000 * int(round(100 * b)) + i      # Experiment 12's tasks
                 rng = np.random.default_rng(seed)
@@ -55,14 +60,21 @@ def run():
                 t0 = time.time()
                 paths, _, ok_cbs = cbs(chip, S, G, "health_time", True)
                 plan_s.append(time.time() - t0); by_cbs += ok_cbs
-                for name in (SEQ, JOINT):
+                for name in (SEQ, JOINT0, JOINT):
                     out = {}
                     for tag, sl in (("dl", args.slack), ("nodl", NO_DEADLINE)):
                         budget, r = math.ceil(sl * T), np.random.default_rng(seed + 1)
                         if name == SEQ:
                             out[tag] = route_sequential(chip, S, G, "health_time", True, budget, r)
+                        elif not paths:                # no joint plan found
+                            out[tag] = (route_sequential(chip, S, G, "health_time", True, budget, r)
+                                        if name == JOINT else (False, budget))
                         else:
-                            out[tag] = execute_joint(chip, S, G, paths, budget, r) if paths else (False, budget)
+                            rp = (lambda st: cbs(chip, st, G, "health_time", True)[0]) if name == JOINT else None
+                            ok_, t_, n_rp = execute_joint(chip, S, G, paths, budget, r, replan=rp)
+                            out[tag] = (ok_, t_)
+                            if name == JOINT and tag == "nodl":
+                                replans.append(n_rp)
                     res[name].append(out)
             solved = np.all([[x["nodl"][0] for x in res[m]] for m in res], axis=0)
             for m in res:
@@ -72,12 +84,14 @@ def run():
                              "success_deadline": int(dl.sum()), "success_no_deadline": int(nd.sum()),
                              "time_paired": tt[solved].mean() if solved.any() else float("nan"),
                              "n_paired": int(solved.sum()),
-                             "solved_by_cbs": by_cbs if m == JOINT else "",
-                             "mean_plan_seconds": np.mean(plan_s) if m == JOINT else ""})
+                             "solved_by_cbs": by_cbs if m != SEQ else "",
+                             "mean_plan_seconds": np.mean(plan_s) if m != SEQ else "",
+                             "mean_replans": np.mean(replans) if m == JOINT else ""})
                 r_ = rows[-1]
                 print(f"{k} droplets {b:>4.0%} {m:<38} deadline {r_['success_deadline']:>3}  eventually "
                       f"{r_['success_no_deadline']:>3}  time on same tasks {r_['time_paired']:6.1f} (n={r_['n_paired']})"
-                      + (f"  CBS solved {by_cbs}/{args.n}, {np.mean(plan_s):.2f} s/plan" if m == JOINT else ""),
+                      + (f"  CBS solved {by_cbs}/{args.n}, {np.mean(plan_s):.2f} s/plan, "
+                         f"{np.mean(replans):.2f} re-plans/task" if m == JOINT else ""),
                       flush=True)
     with open(os.path.join(args.out, f"results_{args.tag}.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
@@ -97,9 +111,11 @@ def summary():
         r["droplets"], r["blockage"] = int(r["droplets"]), float(r["blockage"])
         for k_ in ("success_deadline", "success_no_deadline", "n"):
             r[k_] = int(r[k_])
+    # the run without re-planning is kept in the CSV; it was identical (re-planning never triggered)
     methods = [m + " (sequential)" for m in keep] + [SEQ, JOINT]
     colors = ["tab:orange", "tab:purple", "tab:red", "tab:green"]
-    rows.sort(key=lambda r: (r["droplets"], r["blockage"], methods.index(r["method"])))
+    order = methods[:3] + [JOINT0, JOINT]
+    rows.sort(key=lambda r: (r["droplets"], r["blockage"], order.index(r["method"])))
     with open(os.path.join(args.out, "joint_multi_results.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[-1].keys())); w.writeheader(); w.writerows(rows)
     ks = sorted({r["droplets"] for r in rows}); levels = sorted({r["blockage"] for r in rows if r["method"] == JOINT})

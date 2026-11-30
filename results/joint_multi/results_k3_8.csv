@@ -1,3 +1,4 @@
-droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,solved_by_cbs,mean_plan_seconds
-3,0.8,Sequential reshaping (Experiment 12),200,0,179,384.5310734463277,177,,
-3,0.8,Joint planning (new),200,0,195,337.6666666666667,177,171,8.932778009176253
+droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,solved_by_cbs,mean_plan_seconds,mean_replans
+3,0.8,Sequential reshaping (Experiment 12),200,0,179,383.5842696629214,178,,,
+3,0.8,"Joint planning, no re-planning",200,0,197,335.46067415730334,178,171,18.71989542722702,
+3,0.8,Joint planning + joint re-planning (new),200,0,197,335.46067415730334,178,171,18.71989542722702,0.0

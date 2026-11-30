@@ -291,51 +291,63 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120):
             new_paths = list(paths); new_paths[me] = st
             new_costs = list(costs); new_costs[me] = c
             heapq.heappush(open_, (sum(new_costs), next(tie), new_cons, new_paths, new_costs))
-    # fallback: prioritised planning in space and time (longest task first)
-    order = sorted(range(k), key=lambda i: -ctgs[i][0].get(S[i], 0))
-    paths, cons, total = [None] * k, [], 0.0
-    for i in order:
-        st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=200_000)
-        if st is None:
-            return None, INF, False
-        paths[i] = st; total += c
-        cons = cons + _segments(chip, S[i], st)
-    return paths, total, False
+    # fallback: prioritised planning in space and time, longest task first,
+    # then the other orders (a droplet resting at its goal can block a later one)
+    first = sorted(range(k), key=lambda i: -ctgs[i][0].get(S[i], 0))
+    orders = [first] + [list(o) for o in itertools.permutations(range(k)) if list(o) != first]
+    for order in orders:
+        paths, cons, total = [None] * k, [], 0.0
+        for i in order:
+            st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=100_000)
+            if st is None:
+                break
+            paths[i] = st; total += c
+            cons = cons + _segments(chip, S[i], st)
+        else:
+            return paths, total, False
+    return None, INF, False
 
 
-def execute_joint(chip, S, G, paths, budget, rng):
-    """Execute timed plans with an action dependency graph. Waits in the plan
-    are dropped; the order between droplets is kept by the dependencies."""
+def _build(chip, S, paths):
+    """Moves, segments and dependencies of a joint plan (see execute_joint)."""
     k = len(S)
     moves = [[(u, v) for u, v, t0, t1 in paths[i] if u != v] for i in range(k)]
     mtime = [[t0 for u, v, t0, t1 in paths[i] if u != v] for i in range(k)]
-    # occupancy segments per droplet, indexed: ("m", a) move a, ("r", a) rest after move a (a = -1: start)
+    # occupancy segments per droplet: ("m", a) move a, ("r", a) rest after move a (a = -1: start)
     seg = []
     for i in range(k):
-        L = []
+        L, cur, t = [], S[i], 0
         timed = [(u, v, t0, t1) for u, v, t0, t1 in paths[i] if u != v]
-        cur, t = S[i], 0
         for a, (u, v, t0, t1) in enumerate(timed):
             L.append((("r", a - 1), rect(chip, cur), t, t0))
             L.append((("m", a), bbox(rect(chip, u), rect(chip, v)), t0, t1))
             cur, t = v, t1
         L.append((("r", len(timed) - 1), rect(chip, cur), t, INF))
         seg.append(L)
-    # dependencies: before droplet j starts move b, these segments of others must be over
+    # before droplet j starts move b, these segments of other droplets must be over
     deps = [[[] for _ in moves[j]] for j in range(k)]
     for j in range(k):
         for b, (u, v) in enumerate(moves[j]):
-            r = bbox(rect(chip, u), rect(chip, v))
-            tb = mtime[j][b]
+            r, tb = bbox(rect(chip, u), rect(chip, v)), mtime[j][b]
             for i in range(k):
-                if i == j:
-                    continue
-                for sid, R, a0, a1 in seg[i]:
-                    if a1 <= tb and rects_close(r, R):          # i was there earlier in the plan
-                        deps[j][b].append((i, sid))
-    done = [0] * k                    # completed moves
-    active = [None] * k               # (move index, end time, success prob)
-    pos = list(S)
+                if i != j:
+                    for sid, R, a0, a1 in seg[i]:
+                        if a1 <= tb and rects_close(r, R):      # i was there earlier in the plan
+                            deps[j][b].append((i, sid))
+    return moves, deps
+
+
+def execute_joint(chip, S, G, paths, budget, rng, replan=None, stall=12, max_replans=8):
+    """Execute a joint plan with an action dependency graph (Hoenig et al. 2019).
+    Waits in the plan are dropped; the order between droplets is kept by the
+    dependencies. With `replan` (a function of the current states returning new
+    joint paths), the droplets are re-planned jointly from where they are when no
+    droplet has been able to start a step for `stall` time steps. Returns
+    (success, time, number of joint re-plans)."""
+    k = len(S)
+    moves, deps = _build(chip, S, paths)
+    done, active, pos = [0] * k, [None] * k, list(S)
+    replans = 0
 
     def over(i, sid):
         kind, a = sid
@@ -352,6 +364,13 @@ def execute_joint(chip, S, G, paths, budget, rng):
                 a, _, pp = active[i]; active[i] = None
                 if rng.random() < pp:
                     pos[i] = moves[i][a][1]; done[i] += 1
+        if idle >= stall and replan is not None and replans < max_replans and all(a is None for a in active):
+            new = replan(list(pos))                     # joint re-plan from the current states
+            replans += 1
+            if new is not None:
+                moves, deps = _build(chip, pos, new)
+                done, idle = [0] * k, 0
+        for i in range(k):
             if active[i] is None and done[i] < len(moves[i]):
                 b = done[i]
                 u, v = moves[i][b]
@@ -359,16 +378,15 @@ def execute_joint(chip, S, G, paths, budget, rng):
                           for st in ([pos[i2]] + ([moves[i2][active[i2][0]][1]] if active[i2] else []))]
                 if any(too_close(chip, v, o) for o in others):          # safety: never touch
                     continue
-                # dependencies; released only if the whole chip has been stuck for a while
-                if idle >= 30 or all(over(i2, sid) for i2, sid in deps[i][b]):
+                # dependencies; released only if the chip has been stuck for long
+                if idle >= 30 + stall * (replan is not None) or all(over(i2, sid) for i2, sid in deps[i][b]):
                     if u[2] == v[2]:
-                        dur = chip.shapes[u[2]][1] if u[0] == v[0] else chip.shapes[u[2]][0] if u[1] == v[1] \
-                            else max(chip.shapes[u[2]])
+                        dur = chip.shapes[u[2]][1] if u[0] == v[0] else chip.shapes[u[2]][0] if u[1] == v[1]                             else max(chip.shapes[u[2]])
                         pp = chip.prob(u)
                     else:
                         dur, pp = max(chip.shapes[v[2]]), chip.prob(v)
                     active[i] = (b, t + dur, pp); started = True
         idle = 0 if (started or any(a is not None for a in active)) else idle + 1
         if all(pos[i] == G[i] for i in range(k)):
-            return True, t
-    return False, budget
+            return True, t, replans
+    return False, budget, replans

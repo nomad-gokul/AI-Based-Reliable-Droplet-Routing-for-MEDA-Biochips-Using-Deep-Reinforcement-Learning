@@ -1,9 +1,13 @@
-droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,solved_by_cbs,mean_plan_seconds
-2,0.1,Sequential reshaping (Experiment 12),200,171,200,71.345,200,,
-2,0.1,Joint planning (new),200,197,200,64.015,200,194,1.0332511758804321
-2,0.2,Sequential reshaping (Experiment 12),200,156,200,75.9,200,,
-2,0.2,Joint planning (new),200,176,200,70.87,200,198,0.7462420904636383
-2,0.3,Sequential reshaping (Experiment 12),200,102,200,86.485,200,,
-2,0.3,Joint planning (new),200,119,200,78.91,200,189,1.3636989772319794
-2,0.4,Sequential reshaping (Experiment 12),200,48,200,102.00502512562814,199,,
-2,0.4,Joint planning (new),200,51,199,95.8140703517588,199,193,1.1492994511127472
+droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,solved_by_cbs,mean_plan_seconds,mean_replans
+2,0.1,Sequential reshaping (Experiment 12),200,171,200,71.345,200,,,
+2,0.1,"Joint planning, no re-planning",200,197,200,63.905,200,194,1.6383855187892913,
+2,0.1,Joint planning + joint re-planning (new),200,197,200,63.905,200,194,1.6383855187892913,0.0
+2,0.2,Sequential reshaping (Experiment 12),200,156,200,75.9,200,,,
+2,0.2,"Joint planning, no re-planning",200,176,200,70.865,200,198,1.1689158499240875,
+2,0.2,Joint planning + joint re-planning (new),200,176,200,70.865,200,198,1.1689158499240875,0.0
+2,0.3,Sequential reshaping (Experiment 12),200,102,200,86.485,200,,,
+2,0.3,"Joint planning, no re-planning",200,122,200,78.735,200,189,2.118880254030228,
+2,0.3,Joint planning + joint re-planning (new),200,122,200,78.735,200,189,2.118880254030228,0.0
+2,0.4,Sequential reshaping (Experiment 12),200,48,200,102.16,200,,,
+2,0.4,"Joint planning, no re-planning",200,52,200,95.175,200,193,1.7313050854206085,
+2,0.4,Joint planning + joint re-planning (new),200,52,200,95.175,200,193,1.7313050854206085,0.0

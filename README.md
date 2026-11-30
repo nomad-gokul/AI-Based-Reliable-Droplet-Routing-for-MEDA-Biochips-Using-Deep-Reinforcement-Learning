@@ -31,9 +31,9 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 > | Deadline met, 40% blocked | 46 | 79 | **125** |
 > | Delivered at all, 90% blocked | 12 | 17 | **162** |
 > | Share of 1,000 back-to-back tasks met on a wearing chip (10 chips) | – | 38% | **49%** |
-> | 3 droplets at once, 20% blocked, deadline met (of 200), joint planning | – | 83 | **155** |
+> | 3 droplets at once, 20% blocked, deadline met (of 200), joint planning | – | 83 | **162** |
 >
-> Planning several droplets jointly (Experiment 13) adds 40–62% more on-time tasks with 3 droplets at 10–30% blocked.
+> Planning several droplets jointly (Experiment 13) adds 41–65% more on-time tasks with 3 droplets at 10–30% blocked.
 > An extra wear-anticipating cost did **not** improve chip lifetime (Experiment 11, reported as a negative result).
 
 > [!IMPORTANT]
@@ -707,10 +707,12 @@ and re-plan around each other after 6 time steps of waiting. All routers use the
 - **Conflict-Based Search** (Sharon et al., AIJ 2015) in space and time, with the health- and velocity-aware step cost of Experiment 10
   and the droplets' changing shapes. Time in the plan is the expected time of each step, ⌈duration ÷ p⌉. A conflict is two droplets
   closer than one free electrode at overlapping times. If the search does not finish within 120 nodes, it falls back to prioritised
-  planning in space and time.
+  planning in space and time, trying every planning order (a droplet resting at its goal can cut off a later droplet in one order but not
+  in another). Only if no order works are the droplets routed one after another as in Experiment 12.
 - **Execution with an action dependency graph** (Hönig et al., 2019): a droplet starts a step only after every step of another droplet that the plan
   put earlier at a conflicting place has finished. Moves fail at random, so the plan's timing is never exact; the dependency graph keeps its
-  *order*, which is what avoids collisions and blocking.
+  *order*, which is what avoids collisions and blocking. If no droplet can start a step for 12 time steps, all droplets are re-planned jointly
+  from where they are.
 
 Same chips, droplets and random streams as Experiment 12 (200 tasks per level). Tasks meeting the deadline:
 
@@ -718,24 +720,26 @@ Same chips, droplets and random streams as Experiment 12 (200 tasks per level). 
 |---|:---:|:---:|:---:|:---:|
 | 2 droplets, 10% | 152 | 163 | 171 | **197** |
 | 2 droplets, 20% | 115 | 141 | 156 | **176** |
-| 2 droplets, 30% | 58 | 67 | 102 | **119** |
-| 3 droplets, 10% | 109 | 130 | 134 | **187** |
-| 3 droplets, 20% | 69 | 83 | 98 | **155** |
-| 3 droplets, 30% | 48 | 52 | 66 | **107** |
-| 3 droplets, 40% | 15 | 8 | 27 | **34** |
+| 2 droplets, 30% | 58 | 67 | 102 | **122** |
+| 2 droplets, 40% | 24 | 27 | 48 | **52** |
+| 3 droplets, 10% | 109 | 130 | 134 | **189** |
+| 3 droplets, 20% | 69 | 83 | 98 | **162** |
+| 3 droplets, 30% | 48 | 52 | 66 | **103** |
+| 3 droplets, 40% | 15 | 8 | 27 | **35** |
 
 <p align="center"><img src="results/joint_multi/joint_multi.png" width="100%" alt="Joint vs sequential planning of several droplets"></p>
 
-- **Joint planning gives the largest multi-droplet gain**: with 3 droplets it meets the deadline on 40–62% more tasks than sequential
-  planning at 10–30% blocked, and on the tasks both solved it is 12–19% faster at every level from 10% to 80% (e.g. 94.0 vs 114.5 time steps at 30%).
-  With 2 droplets the gain is smaller (+6–17% deadline successes at 10–40%, 5–10% faster).
-- **Cost:** with 3 droplets it fails to deliver every droplet on up to 5% of tasks (e.g. 195 vs 200 at 10% blocked, 191 vs 200 at 70%),
-  when an execution order planned around expected times blocks itself after unlucky failures. Sequential planning with local re-planning
-  never has that problem below 80% blocked. Planning takes 1–9 s per task in Python (CBS solved 76–86% of the 3-droplet tasks within its
-  node limit, 95–99% of the 2-droplet tasks; the rest used the fallback).
-- At 50% blocked and above almost no task meets the deadline with several droplets for any router; there joint planning mainly makes
-  routing faster (and delivers more at 80%: 195 vs 179 with 3 droplets).
-- Joint planning with re-planning when execution drifts far from the plan is the natural fix for the remaining failures.
+- **Joint planning gives the largest multi-droplet gain**: with 3 droplets it meets the deadline on 41–65% more tasks than sequential
+  planning at 10–30% blocked, and on the tasks both solved it is 12–20% faster at every level from 10% to 80% (e.g. 94.4 vs 114.7 time steps at 30%).
+  With 2 droplets the gain is smaller (+8–20% deadline successes at 10–40%, 6–10% faster).
+- **Every droplet is delivered** on all 200 tasks at every level up to 70% blocked, as with sequential planning, and on more tasks at 80%
+  (3 droplets: 197 vs 179; 2 droplets: 197 vs 191). A first version failed on up to 5% of 3-droplet tasks because, after the search hit its
+  node limit, the fallback tried only one planning order and found no plan; trying every order removed all of these failures.
+- The joint re-planning step never triggered in these runs (the dependency graph never stalled), so a run without it gave identical
+  results (kept in [`joint_multi_results.csv`](results/joint_multi/joint_multi_results.csv)). It is a safeguard, not the source of the gain.
+- **Cost:** planning takes 1.7–5 s per task with 2 droplets and 5–19 s with 3 droplets in Python, growing with blockage. Conflict-based search
+  finished within its node limit on 76–86% of the 3-droplet tasks and 95–100% of the 2-droplet tasks; the rest used the fallback.
+- At 50% blocked and above almost no task meets the deadline with several droplets for any router; there joint planning mainly makes routing faster.
 
 ---
 
@@ -780,7 +784,8 @@ and then better than health-aware A\*.** Today the agent that sees the health ma
 - [x] Shape-dependent droplet speed and volume-preserving shapes (Experiment 10)
 - [x] Compare against published MEDA routers (Keszocze 2017, Shiro 2022; Experiment 10)
 - [x] Joint planning of several droplets instead of one after another (Experiment 13)
-- [ ] Re-plan jointly when execution drifts far from the joint plan (removes Experiment 13's 1–5% failures)
+- [x] Remove the joint planner's failed deliveries (Experiment 13: try every planning order; joint re-planning as a safeguard)
+- [ ] Faster joint planning (3 droplets take 5–19 s per task in Python)
 - [ ] Wear anticipation that works: moving the sites, or a learned wear model (Experiment 11 was negative)
 - [ ] Compare with Elfar et al.'s DRL router on their own benchmark, and run our routers on published MEDA benchmarks (in-vitro, protein)
 

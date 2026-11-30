@@ -1,0 +1,28 @@
+blockage,method,success_deadline,n
+0.1,A*,288,300
+0.1,Health-aware A*,294,300
+0.1,Deadline-optimal (exact),293,300
+0.2,A*,274,300
+0.2,Health-aware A*,283,300
+0.2,Deadline-optimal (exact),285,300
+0.3,A*,199,300
+0.3,Health-aware A*,229,300
+0.3,Deadline-optimal (exact),231,300
+0.4,A*,156,300
+0.4,Health-aware A*,194,300
+0.4,Deadline-optimal (exact),195,300
+0.5,A*,92,300
+0.5,Health-aware A*,121,300
+0.5,Deadline-optimal (exact),125,300
+0.6,A*,44,300
+0.6,Health-aware A*,63,300
+0.6,Deadline-optimal (exact),64,300
+0.7,A*,19,300
+0.7,Health-aware A*,33,300
+0.7,Deadline-optimal (exact),33,300
+0.8,A*,10,300
+0.8,Health-aware A*,14,300
+0.8,Deadline-optimal (exact),13,300
+0.9,A*,5,300
+0.9,Health-aware A*,5,300
+0.9,Deadline-optimal (exact),5,300

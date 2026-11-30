@@ -1,0 +1,41 @@
+mode,seed_offset,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired,reachable,reshapes_per_task
+hard,0,0.02,A* (fixed shape),300,136,299,82.31103678929766,299,300,0.0
+hard,0,0.02,Health-aware A* (fixed shape),300,191,299,76.12709030100335,299,300,0.0
+hard,0,0.02,Exact MEDA routing [Keszocze 2017],300,144,300,81.84615384615384,299,300,0.19333333333333333
+hard,0,0.02,Velocity-aware routing [Shiro 2022],300,209,300,73.85953177257525,299,300,1.44
+hard,0,0.02,Health- and velocity-aware reshaping (new),300,229,300,71.11036789297658,299,300,1.2266666666666666
+hard,0,0.04,A* (fixed shape),300,132,279,90.69175627240143,279,299,0.0
+hard,0,0.04,Health-aware A* (fixed shape),300,166,279,85.45878136200717,279,299,0.0
+hard,0,0.04,Exact MEDA routing [Keszocze 2017],300,146,299,86.43727598566308,279,299,0.68
+hard,0,0.04,Velocity-aware routing [Shiro 2022],300,210,299,78.74193548387096,279,299,1.46
+hard,0,0.04,Health- and velocity-aware reshaping (new),300,235,299,75.59139784946237,279,299,1.3333333333333333
+hard,0,0.06,A* (fixed shape),300,112,223,91.99103139013452,223,299,0.0
+hard,0,0.06,Health-aware A* (fixed shape),300,124,223,87.66816143497758,223,299,0.0
+hard,0,0.06,Exact MEDA routing [Keszocze 2017],300,145,299,87.42600896860986,223,299,1.2266666666666666
+hard,0,0.06,Velocity-aware routing [Shiro 2022],300,203,299,79.65022421524664,223,299,1.78
+hard,0,0.06,Health- and velocity-aware reshaping (new),300,216,299,77.43497757847534,223,299,1.7266666666666666
+hard,0,0.08,A* (fixed shape),300,69,132,89.04545454545455,132,272,0.0
+hard,0,0.08,Health-aware A* (fixed shape),300,80,132,85.43181818181819,132,272,0.0
+hard,0,0.08,Exact MEDA routing [Keszocze 2017],300,126,272,83.6969696969697,132,272,1.9333333333333333
+hard,0,0.08,Velocity-aware routing [Shiro 2022],300,185,272,77.93939393939394,132,272,2.3266666666666667
+hard,0,0.08,Health- and velocity-aware reshaping (new),300,192,272,75.5,132,272,2.3666666666666667
+hard,0,0.1,A* (fixed shape),300,45,79,70.0632911392405,79,234,0.0
+hard,0,0.1,Health-aware A* (fixed shape),300,50,79,68.11392405063292,79,234,0.0
+hard,0,0.1,Exact MEDA routing [Keszocze 2017],300,121,234,68.0379746835443,79,234,2.2666666666666666
+hard,0,0.1,Velocity-aware routing [Shiro 2022],300,154,234,64.89873417721519,79,234,2.453333333333333
+hard,0,0.1,Health- and velocity-aware reshaping (new),300,168,234,63.037974683544306,79,234,2.4066666666666667
+hard,0,0.12,A* (fixed shape),300,34,43,60.41860465116279,43,152,0.0
+hard,0,0.12,Health-aware A* (fixed shape),300,34,43,59.674418604651166,43,152,0.0
+hard,0,0.12,Exact MEDA routing [Keszocze 2017],300,80,152,59.55813953488372,43,152,1.4466666666666668
+hard,0,0.12,Velocity-aware routing [Shiro 2022],300,103,152,56.83720930232558,43,152,1.5533333333333332
+hard,0,0.12,Health- and velocity-aware reshaping (new),300,108,152,55.72093023255814,43,152,1.5266666666666666
+hard,0,0.15,A* (fixed shape),300,14,26,52.73076923076923,26,86,0.0
+hard,0,0.15,Health-aware A* (fixed shape),300,16,26,51.5,26,86,0.0
+hard,0,0.15,Exact MEDA routing [Keszocze 2017],300,44,86,52.73076923076923,26,86,0.76
+hard,0,0.15,Velocity-aware routing [Shiro 2022],300,62,86,51.57692307692308,26,86,0.82
+hard,0,0.15,Health- and velocity-aware reshaping (new),300,64,86,50.96153846153846,26,86,0.8
+hard,0,0.2,A* (fixed shape),300,4,4,38.5,4,25,0.0
+hard,0,0.2,Health-aware A* (fixed shape),300,4,4,38.5,4,25,0.0
+hard,0,0.2,Exact MEDA routing [Keszocze 2017],300,15,25,38.5,4,25,0.25333333333333335
+hard,0,0.2,Velocity-aware routing [Shiro 2022],300,20,25,38.0,4,25,0.2733333333333333
+hard,0,0.2,Health- and velocity-aware reshaping (new),300,21,25,38.5,4,25,0.26666666666666666

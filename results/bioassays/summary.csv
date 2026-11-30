@@ -1,0 +1,16 @@
+assay,method,chips,runs,ideal_time,limit,successful_runs_mean,successful_runs_min,successful_runs_max,runs_before_first_failure_mean,time_first10_mean
+invitro,A* (fixed shape),5,60,2238,3357,2.0,2.0,2.0,2.0,3604.4
+invitro,Health-aware A* (fixed shape),5,60,2238,3357,2.8,2.0,3.0,2.8,4718.077777777778
+invitro,Exact MEDA routing [Keszocze 2017],5,60,2238,3357,2.0,2.0,2.0,2.0,3604.4
+invitro,Velocity-aware routing [Shiro 2022],5,60,2238,3357,2.8,2.0,3.0,2.8,3031.75
+invitro,Health- and velocity-aware reshaping (new),5,60,2238,3357,3.6,3.0,4.0,3.6,4262.357777777777
+protein,A* (fixed shape),5,60,3584,5376,1.0,1.0,1.0,1.0,4811.2
+protein,Health-aware A* (fixed shape),5,60,3584,5376,2.0,2.0,2.0,2.0,5764.416666666666
+protein,Exact MEDA routing [Keszocze 2017],5,60,3584,5376,1.0,1.0,1.0,1.0,4811.2
+protein,Velocity-aware routing [Shiro 2022],5,60,3584,5376,1.0,1.0,1.0,1.0,4820.3
+protein,Health- and velocity-aware reshaping (new),5,60,3584,5376,2.0,2.0,2.0,2.0,6209.82
+pcr,A* (fixed shape),5,150,507,761,7.2,6.0,8.0,7.2,704.9399999999999
+pcr,Health-aware A* (fixed shape),5,150,507,761,11.8,11.0,13.0,11.4,623.46
+pcr,Exact MEDA routing [Keszocze 2017],5,150,507,761,7.2,6.0,8.0,7.2,704.9399999999999
+pcr,Velocity-aware routing [Shiro 2022],5,150,507,761,11.0,10.0,13.0,10.8,594.28
+pcr,Health- and velocity-aware reshaping (new),5,150,507,761,14.8,14.0,16.0,14.4,573.68

@@ -1,0 +1,49 @@
+droplets,blockage,method,n,success_deadline,success_no_deadline,time_paired,n_paired
+2,0.1,Health-aware A* (fixed shape),200,152,200,78.915,200
+2,0.1,Velocity-aware routing [Shiro 2022],200,163,200,74.815,200
+2,0.1,Health- and velocity-aware reshaping (new),200,171,200,71.345,200
+2,0.2,Health-aware A* (fixed shape),200,115,200,85.735,200
+2,0.2,Velocity-aware routing [Shiro 2022],200,141,200,80.31,200
+2,0.2,Health- and velocity-aware reshaping (new),200,156,200,75.9,200
+2,0.3,Health-aware A* (fixed shape),200,58,200,94.305,200
+2,0.3,Velocity-aware routing [Shiro 2022],200,67,200,94.02,200
+2,0.3,Health- and velocity-aware reshaping (new),200,102,200,86.485,200
+2,0.4,Health-aware A* (fixed shape),200,24,200,113.485,200
+2,0.4,Velocity-aware routing [Shiro 2022],200,27,200,112.77,200
+2,0.4,Health- and velocity-aware reshaping (new),200,48,200,102.16,200
+2,0.5,Health-aware A* (fixed shape),200,8,200,138.31155778894473,199
+2,0.5,Velocity-aware routing [Shiro 2022],200,6,199,144.74874371859298,199
+2,0.5,Health- and velocity-aware reshaping (new),200,9,200,127.25125628140704,199
+2,0.6,Health-aware A* (fixed shape),200,1,197,162.32972972972973,185
+2,0.6,Velocity-aware routing [Shiro 2022],200,1,186,179.2108108108108,185
+2,0.6,Health- and velocity-aware reshaping (new),200,3,200,147.83783783783784,185
+2,0.7,Health-aware A* (fixed shape),200,0,193,200.20666666666668,150
+2,0.7,Velocity-aware routing [Shiro 2022],200,0,151,245.56666666666666,150
+2,0.7,Health- and velocity-aware reshaping (new),200,0,200,185.51333333333332,150
+2,0.8,Health-aware A* (fixed shape),200,0,167,287.6388888888889,36
+2,0.8,Velocity-aware routing [Shiro 2022],200,0,39,317.5833333333333,36
+2,0.8,Health- and velocity-aware reshaping (new),200,0,191,279.6388888888889,36
+3,0.1,Health-aware A* (fixed shape),200,109,200,98.04,200
+3,0.1,Velocity-aware routing [Shiro 2022],200,130,200,90.175,200
+3,0.1,Health- and velocity-aware reshaping (new),200,134,200,86.835,200
+3,0.2,Health-aware A* (fixed shape),200,69,200,110.29,200
+3,0.2,Velocity-aware routing [Shiro 2022],200,83,200,107.655,200
+3,0.2,Health- and velocity-aware reshaping (new),200,98,200,104.005,200
+3,0.3,Health-aware A* (fixed shape),200,48,200,124.125,200
+3,0.3,Velocity-aware routing [Shiro 2022],200,52,200,119.755,200
+3,0.3,Health- and velocity-aware reshaping (new),200,66,200,114.72,200
+3,0.4,Health-aware A* (fixed shape),200,15,200,143.895,200
+3,0.4,Velocity-aware routing [Shiro 2022],200,8,200,146.55,200
+3,0.4,Health- and velocity-aware reshaping (new),200,27,200,136.67,200
+3,0.5,Health-aware A* (fixed shape),200,1,198,180.83248730964468,197
+3,0.5,Velocity-aware routing [Shiro 2022],200,2,198,186.10152284263958,197
+3,0.5,Health- and velocity-aware reshaping (new),200,4,200,165.11675126903555,197
+3,0.6,Health-aware A* (fixed shape),200,1,195,196.8125,176
+3,0.6,Velocity-aware routing [Shiro 2022],200,0,177,230.7215909090909,176
+3,0.6,Health- and velocity-aware reshaping (new),200,0,200,186.98863636363637,176
+3,0.7,Health-aware A* (fixed shape),200,0,193,267.8543689320388,103
+3,0.7,Velocity-aware routing [Shiro 2022],200,0,105,323.7281553398058,103
+3,0.7,Health- and velocity-aware reshaping (new),200,0,200,259.4757281553398,103
+3,0.8,Health-aware A* (fixed shape),200,0,142,381.0,15
+3,0.8,Velocity-aware routing [Shiro 2022],200,0,15,375.26666666666665,15
+3,0.8,Health- and velocity-aware reshaping (new),200,0,179,329.4,15

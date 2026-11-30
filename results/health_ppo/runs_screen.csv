@@ -1,0 +1,73 @@
+blockage,method,variant,seed,success_deadline,success_no_deadline,n
+0.1,A*,A*,,288,300,300
+0.1,Health-aware A*,Health-aware A*,,294,300,300
+0.1,PPO (no health),nohealth,0,284,300,300
+0.1,PPO (health map),health,0,283,299,300
+0.1,PPO (health map + shaped reward),shaped,0,287,300,300
+0.1,PPO (health cost map),costmap,0,278,300,300
+0.1,PPO (cost map + shaped reward),costmap_shaped,0,285,300,300
+0.1,Health-aware PPO (new),full,0,288,300,300
+0.2,A*,A*,,274,300,300
+0.2,Health-aware A*,Health-aware A*,,283,300,300
+0.2,PPO (no health),nohealth,0,267,300,300
+0.2,PPO (health map),health,0,262,299,300
+0.2,PPO (health map + shaped reward),shaped,0,264,300,300
+0.2,PPO (health cost map),costmap,0,251,298,300
+0.2,PPO (cost map + shaped reward),costmap_shaped,0,265,299,300
+0.2,Health-aware PPO (new),full,0,273,300,300
+0.3,A*,A*,,199,300,300
+0.3,Health-aware A*,Health-aware A*,,229,300,300
+0.3,PPO (no health),nohealth,0,197,300,300
+0.3,PPO (health map),health,0,197,298,300
+0.3,PPO (health map + shaped reward),shaped,0,203,298,300
+0.3,PPO (health cost map),costmap,0,191,299,300
+0.3,PPO (cost map + shaped reward),costmap_shaped,0,199,295,300
+0.3,Health-aware PPO (new),full,0,204,300,300
+0.4,A*,A*,,156,299,300
+0.4,Health-aware A*,Health-aware A*,,194,300,300
+0.4,PPO (no health),nohealth,0,145,300,300
+0.4,PPO (health map),health,0,157,295,300
+0.4,PPO (health map + shaped reward),shaped,0,154,296,300
+0.4,PPO (health cost map),costmap,0,152,300,300
+0.4,PPO (cost map + shaped reward),costmap_shaped,0,152,300,300
+0.4,Health-aware PPO (new),full,0,163,297,300
+0.5,A*,A*,,92,297,300
+0.5,Health-aware A*,Health-aware A*,,121,300,300
+0.5,PPO (no health),nohealth,0,90,297,300
+0.5,PPO (health map),health,0,84,296,300
+0.5,PPO (health map + shaped reward),shaped,0,91,293,300
+0.5,PPO (health cost map),costmap,0,89,297,300
+0.5,PPO (cost map + shaped reward),costmap_shaped,0,88,291,300
+0.5,Health-aware PPO (new),full,0,99,294,300
+0.6,A*,A*,,44,284,300
+0.6,Health-aware A*,Health-aware A*,,63,294,300
+0.6,PPO (no health),nohealth,0,38,283,300
+0.6,PPO (health map),health,0,38,280,300
+0.6,PPO (health map + shaped reward),shaped,0,34,279,300
+0.6,PPO (health cost map),costmap,0,39,275,300
+0.6,PPO (cost map + shaped reward),costmap_shaped,0,36,277,300
+0.6,Health-aware PPO (new),full,0,42,279,300
+0.7,A*,A*,,19,244,300
+0.7,Health-aware A*,Health-aware A*,,33,279,300
+0.7,PPO (no health),nohealth,0,15,234,300
+0.7,PPO (health map),health,0,18,210,300
+0.7,PPO (health map + shaped reward),shaped,0,13,221,300
+0.7,PPO (health cost map),costmap,0,13,213,300
+0.7,PPO (cost map + shaped reward),costmap_shaped,0,13,218,300
+0.7,Health-aware PPO (new),full,0,19,229,300
+0.8,A*,A*,,10,186,300
+0.8,Health-aware A*,Health-aware A*,,14,238,300
+0.8,PPO (no health),nohealth,0,7,168,300
+0.8,PPO (health map),health,0,5,102,300
+0.8,PPO (health map + shaped reward),shaped,0,5,120,300
+0.8,PPO (health cost map),costmap,0,7,113,300
+0.8,PPO (cost map + shaped reward),costmap_shaped,0,4,123,300
+0.8,Health-aware PPO (new),full,0,10,143,300
+0.9,A*,A*,,5,63,300
+0.9,Health-aware A*,Health-aware A*,,5,106,300
+0.9,PPO (no health),nohealth,0,3,50,300
+0.9,PPO (health map),health,0,1,10,300
+0.9,PPO (health map + shaped reward),shaped,0,0,15,300
+0.9,PPO (health cost map),costmap,0,1,11,300
+0.9,PPO (cost map + shaped reward),costmap_shaped,0,0,12,300
+0.9,Health-aware PPO (new),full,0,1,24,300

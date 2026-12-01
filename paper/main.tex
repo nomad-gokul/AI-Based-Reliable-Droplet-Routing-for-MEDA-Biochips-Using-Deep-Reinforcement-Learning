@@ -940,17 +940,17 @@ about 0.1\,ms instead of 1.6\,s.
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-Set-up & 3 drops, 30$\times$30 & 4 drops, 30$\times$30 & 3 drops, 40$\times$40 \\
+Droplets, chip & 3, 30$\times$30 & 4, 30$\times$30 & 3, 40$\times$40 \\
 \midrule
 Training seeds & 5 & 3 & 3 \\
 Joint plan (CBS) & 54.0\% & 45.4\% & 60.8\% \\
-Simulation pick, 40 runs/plan & 58.3\% & \textbf{50.2\%} & 64.5\% \\
+Sim. pick, 40 runs/plan & 58.3\% & \textbf{50.2\%} & 64.5\% \\
 \quad decision time & 945\,ms & 1{,}591\,ms & 1{,}232\,ms \\
 \textbf{Learned critic} & \textbf{58.4\%} & 48.9\% & \textbf{64.6\%} \\
 \quad gain vs joint plan & $+4.4$ & $+3.5$ & $+3.8$ \\
 \quad 95\% CI & (2.9, 6.1) & (1.4, 5.7) & (2.3, 5.5) \\
 \quad range over seeds & 58.0--58.9 & 48.7--49.2 & 64.5--64.9 \\
-Best candidate in hindsight & 61.8\% & 53.6\% & 66.8\% \\
+Best in hindsight & 61.8\% & 53.6\% & 66.8\% \\
 \bottomrule
 \end{tabular}
 \end{table}

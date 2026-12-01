@@ -38,8 +38,9 @@ probability) beats shortest-path routing at every blockage level. For one drople
 droplet-centred view and an imitation warm start, does not beat it, and an exact dynamic program shows why: on a static
 chip no single-droplet router beats it by more than 4 tasks in 300. Upper bounds locate where learning can pay: in choosing
 the joint plan for several droplets. There, a learned plan critic, a neural value function trained on 264{,}704 simulated
-runs, raises the share of three-droplet tasks with every droplet on time from 54.0\% to 58.5\%, as well as simulating every
-candidate plan 40 times, but in 0.1\,ms instead of 388\,ms. (ii)~Letting the planner also choose the droplet's
+runs, raises the share of three-droplet tasks with every droplet on time from 54.0\% to 58.4\%, as well as simulating every
+candidate plan 40 times, but in 0.1\,ms instead of about 1\,s, and it also beats the joint planner with four droplets and on a
+40$\times$40 chip. (ii)~Letting the planner also choose the droplet's
 shape, at constant volume and with shape-dependent speed, gives the largest gain. Against reimplementations of two
 published MEDA routers it meets the deadline on 125 of 300 tasks at 40\% blockage against 79 and 46, and the gain carries
 over to two reliability models, to wearing chips, to joint routing of up to three droplets, and to published bioassays.
@@ -918,17 +919,45 @@ Setting & Planner & Bound & Room \\
 \end{tabular}
 \end{table}
 
-\textbf{Learned plan critic} (Exp.~20). Table~\ref{tab:critic} and Fig.~\ref{fig:critic} test the critic on all 300 three-droplet
-tasks of Exp.~13 (100 per blockage level), 8 random seeds each, paired with the joint planner. The critic beats the joint planner with
+\textbf{Learned plan critic} (Exp.~20). Table~\ref{tab:critic} and Fig.~\ref{fig:critic} show a first test of the critic, with three
+training seeds, on all 300 three-droplet tasks of Exp.~13 (100 per blockage level), 8 random seeds each, paired with the joint planner. The critic beats the joint planner with
 every training seed (58.9\%, 58.1\% and 58.5\% of tasks with every droplet on time, against 54.0\%), by 4.5 points overall (95\% CI
 3.0--6.2) and by 8.6 points at 30\% blocked (CI 5.3--12.2), i.e., 16\% more tasks. It takes 57\% of the room to the best candidate in
-hindsight. It is as good as simulating every candidate 40 times before choosing, but decides in 0.1\,ms instead of 388\,ms. Both still
+hindsight. It is as good as simulating every candidate 40 times before choosing, but decides in 0.1\,ms instead of 388\,ms in that run. Both still
 need the candidate plans, which take about 1\,s per task to build in Python. At 40\% blocked the gain (2.1 points) is not
 significant.
 
+\textbf{Larger run.} Table~\ref{tab:critic-big} repeats the test on 300 new test tasks per set-up (20/30/40\% blocked, 8 random seeds
+each), with more droplets and a larger chip. Every training seed beats the joint planner in every set-up. With three droplets the
+critic matches simulating each candidate 40 times, on both chip sizes; with four droplets it is 1.3 points behind it, but decides in
+about 0.1\,ms instead of 1.6\,s.
+
 \begin{table}[t]
 \centering
-\caption{Three droplets, share of tasks with every droplet on time (Exp.~20). Gain vs the joint plan in points, 95\% CI}
+\caption{Learned plan critic, larger run: share of tasks with every droplet on time, 300 test tasks per set-up (Exp.~20)}
+\label{tab:critic-big}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Set-up & 3 drops, 30$\times$30 & 4 drops, 30$\times$30 & 3 drops, 40$\times$40 \\
+\midrule
+Training seeds & 5 & 3 & 3 \\
+Joint plan (CBS) & 54.0\% & 45.4\% & 60.8\% \\
+Simulation pick, 40 runs/plan & 58.3\% & \textbf{50.2\%} & 64.5\% \\
+\quad decision time & 945\,ms & 1{,}591\,ms & 1{,}232\,ms \\
+\textbf{Learned critic} & \textbf{58.4\%} & 48.9\% & \textbf{64.6\%} \\
+\quad gain vs joint plan & $+4.4$ & $+3.5$ & $+3.8$ \\
+\quad 95\% CI & (2.9, 6.1) & (1.4, 5.7) & (2.3, 5.5) \\
+\quad range over seeds & 58.0--58.9 & 48.7--49.2 & 64.5--64.9 \\
+Best candidate in hindsight & 61.8\% & 53.6\% & 66.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Three droplets, share of tasks with every droplet on time, first run with 3 training seeds on the Exp.~13 tasks (Exp.~20). Gain vs the joint plan in points, 95\% CI}
 \label{tab:critic}
 \footnotesize
 \setlength{\tabcolsep}{2.4pt}
@@ -1119,8 +1148,8 @@ droplet volume in the bioassay simulation.
 \item \emph{Baselines.} The published routers were re-solved exactly with \Astar{} for one droplet rather than with their own SMT or
 heuristic formulations, which gives each its best possible result for its own objective. We did not reproduce their original benchmark
 numbers, and the bioassay layout and schedule are ours.
-\item \emph{Learned critic.} It was tested on up to three droplets and three blockage levels, and it chooses only among the
-candidate plans it is given.
+\item \emph{Learned critic.} It was tested on up to four droplets, chips up to 40$\times$40, and 20--40\% blocked, and it chooses
+only among the candidate plans it is given.
 \item \emph{Statistics.} Several experiments use one task set or one seed; where we repeated them (three task sets in Exps.~9--10, three
 seeds in Exp.~7, 8--16 chips with bootstrap intervals in Exp.~18) the ranking held. With 300 tasks per level, differences of a few tasks
 are within noise.
@@ -1133,7 +1162,8 @@ are within noise.
 On degrading MEDA chips, an exact planner with expected time as its step cost is a strong baseline. Step-by-step deep reinforcement
 learning did not beat it, and an exact bound shows that on single-droplet routing over a static chip almost nothing is left to gain.
 Bounds of the same kind showed where learning could win, and there a learned critic that chooses among joint plans for three droplets
-raised on-time tasks by 4.5 points, matching a 40-run simulation search at a fraction of its cost. Letting the planner also
+raised on-time tasks by 4.4 points, matching a 40-run simulation search at a fraction of its cost, and it kept its gain with four droplets
+and on a larger chip. Letting the planner also
 choose the droplet's shape gives the largest gain we found, and the gain holds against two published routers, under two reliability models,
 over a chip's life, for several droplets planned jointly, and on published bioassays. Health information is not free: in our model reading
 the full map wears the chip, and routing on known charge counts is close to perfect knowledge. Defects that sensing cannot see can still be

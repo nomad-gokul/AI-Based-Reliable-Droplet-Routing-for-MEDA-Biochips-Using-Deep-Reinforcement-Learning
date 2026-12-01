@@ -995,13 +995,15 @@ before training more agents we measured that room with upper bounds
 | One droplet, 50% blocked | 121 | 125 | +4 |
 | 2 droplets, 30% blocked: who goes first while moving | 59.0% | 59.3% (best order in hindsight) | +0.3 pts |
 | 2 droplets, 40% blocked: who goes first | 26.7% | 28.0% | +1.3 pts |
+| 3 droplets, 30% blocked: who goes first | 50.3% | 53.3% | +3.0 pts |
 | 2 droplets, 30% / 40%: each droplet alone on the chip | 59.0% / 26.7% | 70.3% / 39.3% | +11 / +13 pts (mostly unavoidable) |
+| 3 droplets, 30% / 40%: each droplet alone on the chip | 50.3% / 16.3% | 73.7% / 30.3% | +23 / +14 pts (mostly unavoidable) |
 | 3 droplets, all levels: which joint plan to run (Exp 20) | 54.0% | 61.8% (best candidate in hindsight) | **+7.9 pts** |
 
 - **One droplet:** nothing to win. Our best PPO (Experiment 7) is already close to the proven optimum (187 vs 195 tasks at 40% blocked).
-- **Execution decisions** (which droplet goes first when plans meet) are worth at most 1.3 points, even for an
-  all-knowing chooser. **Re-planning after every failed move hurts**: −10.3 points at 30% blocked (the droplets have
-  to stop while the new plan is made).
+- **Execution decisions** (which droplet goes first when plans meet) are worth at most 1.3 points with 2 droplets
+  and 3 points with 3, even for an all-knowing chooser. **Re-planning after every failed move hurts**: −10 to −18
+  points (the droplets have to stop while the new plan is made).
 - **The real room is in choosing the joint plan** for 3 droplets: up to +7.9 points. Experiment 20 goes after it.
 
 ### Experiment 20: a learned plan critic for several droplets

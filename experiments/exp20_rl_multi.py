@@ -27,10 +27,21 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 from medaroute.rl_multi import (Task, run_episode, planner_policy, candidate_plans, plan_features,  # noqa: E402
                                 N_FEAT, N_ACT, N_PFEAT, MAX_CAND)
 
+LEVELS = (0.2, 0.3, 0.4)
+# number of droplets and chip size; the defaults (3 droplets, 30x30) are the published Experiment 20 set-up,
+# other set-ups get their own output and task folders (set by the --droplets / --size options below)
+K, SIZE = 3, 30
 OUT = os.path.join(HERE, "..", "results", "rl_multi")
 TASKS = os.environ.get("MEDA_TASKS", os.path.join(HERE, "..", "results", "rl_multi", "tasks"))
-LEVELS = (0.2, 0.3, 0.4)
-K = 3
+
+
+def configure(k, size):
+    global K, SIZE, OUT, TASKS
+    K, SIZE = k, size
+    if (k, size) != (3, 30):
+        OUT = os.path.join(HERE, "..", "results", "rl_multi", f"k{k}_s{size}")
+        TASKS = os.path.join(os.environ.get("MEDA_TASKS", os.path.join(HERE, "..", "results", "rl_multi", "tasks")),
+                             f"k{k}_s{size}")
 
 
 # ------------------------------------------------------------------ policy (numpy forward, torch training)
@@ -90,16 +101,38 @@ def task_path(set_, seed, b):
     return os.path.join(TASKS, set_, f"k{K}_b{b}_s{seed}.pkl")
 
 
-def build(set_, seeds):
+def _build_one(job):
+    set_, s, b, k, size, tasks = job
+    f = os.path.join(tasks, set_, f"k{k}_b{b}_s{s}.pkl")
+    if os.path.exists(f):
+        return 0
+    seed = s + 1000 * int(round(100 * b)) if s >= 1_000_000 else 7_000_000 + 100_000 * k + 1000 * int(round(100 * b)) + s
+    if size != 30:
+        seed += 10_000_000 * size                      # other chips than Experiment 13's
+    try:
+        T = Task(seed, k, b, size=size)
+    except RuntimeError:                              # droplets could not be placed on this chip
+        return 0
+    c = candidate_plans(T)
+    T.cand_names = sorted(c, key=lambda n: n != "cbs")[:MAX_CAND]
+    T.cands = [c[n] for n in T.cand_names]
+    T.cbs_paths = T.paths
+    T.pf = np.array([plan_features(T, c[n], n == "cbs") for n in T.cand_names])
+    tmp = f + ".tmp"
+    pickle.dump(T, open(tmp, "wb"))
+    os.replace(tmp, f)
+    return 1
+
+
+def build(set_, seeds, workers=1):
+    """Build tasks (chip, droplets, CBS plan, candidate plans) in parallel; already built ones are skipped."""
     os.makedirs(os.path.join(TASKS, set_), exist_ok=True)
-    for s in seeds:
-        for b in LEVELS:
-            f = task_path(set_, s, b)
-            if os.path.exists(f):
-                continue
-            seed = s + 1000 * int(round(100 * b)) if s >= 1_000_000 else 7_000_000 + 100_000 * K + 1000 * int(round(100 * b)) + s
-            pickle.dump(Task(seed, K, b), open(f, "wb"))
-            print(f, flush=True)
+    jobs = [(set_, s, b, K, SIZE, TASKS) for s in seeds for b in LEVELS]
+    t0, n = time.time(), 0
+    with mp.Pool(workers) as pool:
+        for i, _ in enumerate(pool.imap_unordered(_build_one, jobs), 1):
+            if i % 25 == 0 or i == len(jobs):
+                print(f"  built {i}/{len(jobs)} {set_} tasks ({K} droplets, {SIZE}x{SIZE})  {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
 _cache = {}
@@ -301,6 +334,9 @@ def _all_cands(job):
 
 
 def collect(args):
+    if os.path.exists(os.path.join(OUT, "experience.pkl")) and not args.force:
+        print("simulated experience already collected, skipping", flush=True)
+        return
     """Simulated experience for the critic: every candidate plan of every training task,
     run with `train_dice` different dice (none of them used for validation or test)."""
     os.makedirs(OUT, exist_ok=True)
@@ -314,6 +350,9 @@ def collect(args):
 
 
 def train_critic(args):
+    if os.path.exists(os.path.join(OUT, f"critic_seed{args.seed}.pkl")) and not args.force:
+        print(f"critic seed {args.seed} already trained, skipping", flush=True)
+        return
     """Fit Q(plan) = chance that every droplet arrives on time when this joint plan is
     run, from the simulated runs (Monte-Carlo value learning). Early stopping on 15% of
     the training tasks; at run time the controller picks the plan with the highest Q."""
@@ -455,13 +494,15 @@ def plot(rows, crit, ms):
         ax.hlines(bv, i - 1.5 * w, i + 1.5 * w, colors="#333333", linestyles="dashed", linewidth=1, zorder=4,
                   label="Best candidate plan in hindsight (bound)" if i == 0 else None)
     ax.set_xticks(np.arange(len(levels)), [f"{100 * b:.0f}% blocked" for b in levels])
-    ax.set_ylabel("Tasks with all 3 droplets on time (%)")
+    ax.set_ylabel(f"Tasks with all {K} droplets on time (%)")
     ax.set_ylim(0, 105)
     ax.grid(axis="y", color="#e5e5e5", zorder=0)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.legend(fontsize=8, frameon=False, loc="upper right")
-    ax.set_title("3 droplets, 30x30 chip, Exp 13 tasks (100 per level x 8 dice): picking the joint plan", fontsize=10)
+    n_lv = len(rows) // max(1, len(levels))
+    src = "Exp 13 tasks" if (K, SIZE) == (3, 30) else "new test tasks"
+    ax.set_title(f"{K} droplets, {SIZE}x{SIZE} chip, {src} (about {n_lv} per level): picking the joint plan", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "rl_multi.png"), dpi=200)
     plt.close(fig)
@@ -471,6 +512,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("cmd", choices=["tasks", "collect", "critic", "ppo", "test", "summary"])
     p.add_argument("--set", default="train")
+    p.add_argument("--droplets", type=int, default=3)
+    p.add_argument("--force", action="store_true", help="redo a step that already has results")
+    p.add_argument("--size", type=int, default=30)
     p.add_argument("--first", type=int, default=0)
     p.add_argument("--n", type=int, default=100)
     p.add_argument("--seed", type=int, default=0)
@@ -491,8 +535,9 @@ if __name__ == "__main__":
     p.add_argument("--dice", type=int, default=5)
     p.add_argument("--train_dice", type=int, default=32)
     a = p.parse_args()
+    configure(a.droplets, a.size)
     if a.cmd == "tasks":
-        build(a.set, range(a.first, a.first + a.n))
+        build(a.set, range(a.first, a.first + a.n), a.workers)
     elif a.cmd == "collect":
         collect(a)
     elif a.cmd == "critic":

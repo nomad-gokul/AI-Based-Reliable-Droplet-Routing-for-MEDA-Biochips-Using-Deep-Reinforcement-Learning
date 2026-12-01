@@ -224,13 +224,22 @@ def planner_policy(f, mask, ready):
 
 
 # ------------------------------------------------------------------ candidate joint plans
-def candidate_plans(task):
-    """The CBS plan plus prioritised space-time plans in every droplet order."""
+def candidate_plans(task, max_orders=6):
+    """The CBS plan plus prioritised space-time plans in up to `max_orders` droplet orders
+    (all orders for 3 droplets; for more droplets longest-first, shortest-first and a
+    fixed random sample of the others)."""
     import itertools
     from .multi import low_level, _segments
     out = {"cbs": task.paths} if task.paths is not None else {}
     k = task.k
-    for order in itertools.permutations(range(k)):
+    orders = list(itertools.permutations(range(k)))
+    if len(orders) > max_orders:
+        L = [task.ctg[i][0].get(task.S[i], 0.0) for i in range(k)]
+        first = tuple(sorted(range(k), key=lambda i: -L[i]))
+        rest = [o for o in orders if o not in (first, first[::-1])]
+        pick = np.random.default_rng(task.seed).choice(len(rest), max_orders - 2, replace=False)
+        orders = [first, first[::-1]] + [rest[j] for j in pick]
+    for order in orders:
         paths, cons = [None] * k, []
         for i in order:
             st, c = low_level(task.chip, task.S[i], task.G[i], "health_time", True, cons, task.ctg[i], max_exp=100_000)

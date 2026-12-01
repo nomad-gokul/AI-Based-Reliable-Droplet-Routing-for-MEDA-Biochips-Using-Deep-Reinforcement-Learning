@@ -1,5 +1,5 @@
 """
-Experiment 15 - Sensing-aware routing over a chip's life.
+Experiment 17 - Sensing-aware routing over a chip's life.
 
 Every method routes the same sequence of jobs between fixed sites (reservoirs /
 mixers) on the same fresh chip, whose electrodes wear by actuation AND by health
@@ -16,8 +16,8 @@ read and when (see medaroute/sensing.py):
   ablations   ours_noreshape, ours_nooutcome, route_all (reads every frontier
               electrode of the planned route), random (20 random reads per job)
 
-  python experiments/exp15_sensing_lifetime.py --chips 0 1 2 --tasks 1500
-  python experiments/exp15_sensing_lifetime.py --summary
+  python experiments/exp17_sensing_lifetime.py --chips 0 1 2 --tasks 1500
+  python experiments/exp17_sensing_lifetime.py --summary
 Outputs: results/sensing/<tag>/
 """
 import argparse

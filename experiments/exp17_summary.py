@@ -1,5 +1,5 @@
 """
-Summary of Experiment 15 runs: per regime and method, mean over chips of
+Summary of Experiment 17 runs: per regime and method, mean over chips of
   * met     share of jobs that met their deadline
   * life    usable life: jobs until the rolling share of deadline-met jobs
             (window 50) first drops below 50%
@@ -7,8 +7,8 @@ Summary of Experiment 15 runs: per regime and method, mean over chips of
 with paired statistics against `--ref` (default: ours): mean difference with a
 95% bootstrap CI over chips, and the Wilcoxon signed-rank p-value.
 
-  python experiments/exp15_summary.py                 # every regime in results/sensing
-  python experiments/exp15_summary.py --tags dev       # selected regimes
+  python experiments/exp17_summary.py                 # every regime in results/sensing
+  python experiments/exp17_summary.py --tags dev       # selected regimes
 """
 import argparse
 import glob
@@ -67,7 +67,7 @@ def fmt_cmp(a, b):
 
 
 tags = args.tags or sorted(os.path.basename(d) for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
-lines = ["# Experiment 15: sensing-aware routing, summary", ""]
+lines = ["# Experiment 17: sensing-aware routing, summary", ""]
 for tag in tags:
     R = load(tag)
     if not R:

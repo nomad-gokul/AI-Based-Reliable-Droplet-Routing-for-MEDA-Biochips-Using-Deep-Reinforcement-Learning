@@ -1,5 +1,5 @@
 """
-Runs every configuration of Experiment 15 (sensing-aware routing) in parallel,
+Runs every configuration of Experiment 17 (sensing-aware routing) in parallel,
 then writes the summary and figures. Finished runs are skipped, so it can be
 stopped and restarted at any time.
 
@@ -15,7 +15,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXP = os.path.join(HERE, "exp15_sensing_lifetime.py")
+EXP = os.path.join(HERE, "exp17_sensing_lifetime.py")
 p = argparse.ArgumentParser()
 p.add_argument("--chips", type=int, default=10)
 p.add_argument("--tasks", type=int, default=600)
@@ -72,6 +72,6 @@ with ThreadPoolExecutor(args.workers) as ex:
         eta = el / k * (len(todo) - k)
         print(f"[{k}/{len(todo)}] {tag:20s} {line}   (about {eta / 60:.0f} min left)", flush=True)
 
-subprocess.run([sys.executable, os.path.join(HERE, "exp15_summary.py")])
-subprocess.run([sys.executable, os.path.join(HERE, "exp15_figures.py")])
+subprocess.run([sys.executable, os.path.join(HERE, "exp17_summary.py")])
+subprocess.run([sys.executable, os.path.join(HERE, "exp17_figures.py")])
 print("All done. Results are in results/sensing/ (SUMMARY.md and the .png figures).")

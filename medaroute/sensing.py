@@ -1,5 +1,5 @@
 """
-Sensing-aware droplet routing on degrading MEDA biochips (Experiments 15-17).
+Sensing-aware droplet routing on degrading MEDA biochips (Experiment 17).
 
 Why: health-aware MEDA routers (Elfar et al., DATE 2021; DATE 2022; IEEE TCAD 2023)
 read the b-bit health of every microelectrode, per routing job or per step. But a

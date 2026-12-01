@@ -1,4 +1,4 @@
-"""Figures for Experiment 15 (sensing-aware routing). Writes results/sensing/*.png."""
+"""Figures for Experiment 17 (sensing-aware routing). Writes results/sensing/*.png."""
 import glob
 import json
 import os

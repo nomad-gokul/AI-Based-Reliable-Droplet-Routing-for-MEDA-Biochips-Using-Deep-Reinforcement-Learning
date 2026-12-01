@@ -37,7 +37,7 @@ On-time = delivered within 1.5x the shortest time. Gains are paired by chip, wit
 ## Negative results and limits (honest)
 - **Single scattered defects plus sudden faults: no significant gain** over the whole life (+0.3). The method still helps early in the chip's life, at 94.0% vs 91.5% on-time in the first quarter of jobs. The gain is lost later, when wear and new faults dominate and some electrodes are wrongly flagged (about 12 of 32 flags are false).
 - Late in life, wear makes every method fail (last-quarter on-time is 5-14% for all of them, including the oracle). Defect learning cannot fix that.
-- Simulation only. The "dead electrode, healthy reading" model is our reading of Elfar et al.'s sentence, not a measured fault model.
+- Simulation only. The "dead electrode, healthy reading" model is our reading of Elfar et al.'s sentence, not a measured fault model, and their 5% figure (and the wear parameters) come from PCB-based DMFB boards, not a MEDA chip.
 - **Deep RL is not what wins here.** The method is a Bayesian filter plus an exact planner. The sensing-aware routing pilot showed that routing on actuation counts is already within 1-2% of perfect wear knowledge, so a learned "which electrode to sense" policy has almost nothing left to gain on wear. The only clear headroom we found is defects that sensing cannot see, and sensing cannot locate those by definition. An honest place for deep RL would be learning *exploratory* routes that test suspected electrodes on purpose. We did not try that.
 
 ## Reproduce (cloud, about 15 minutes on 4 cores)

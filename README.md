@@ -1033,10 +1033,22 @@ Test: all 300 three-droplet tasks of Experiment 13 (100 per blockage level), 8 d
   blocked (+8.6 points, +16% more tasks with every droplet on time). It closes 57% of the gap to the best candidate in hindsight.
 - It is as good as a planner that **simulates every candidate 40 times** before choosing, but decides in 0.1 ms instead of
   388 ms. The candidate plans themselves still have to be built (about 1 s per task in Python) for both.
+**Bigger run on more droplets and a larger chip** ([`run_exp20_big.py`](experiments/run_exp20_big.py), 1,200 training
+and 300 new test tasks per set-up, 20/30/40% blocked, 8 dice per test task):
+
+| Set-up | Joint plan (CBS, as Exp 13) | Simulation pick, 40 runs/plan | **Learned critic** | Best candidate in hindsight |
+|---|:---:|:---:|:---:|:---:|
+| 3 droplets, 30×30, 5 seeds | 54.0% | 58.3% (945 ms) | **58.4%** (+4.4 pts, CI +2.9 to +6.1; seeds 58.0–58.9%) | 61.8% |
+| 4 droplets, 30×30, 3 seeds | 45.4% | 50.2% (1,591 ms) | **48.9%** (+3.5 pts, CI +1.4 to +5.7; seeds 48.7–49.2%) | 53.6% |
+| 3 droplets, 40×40, 3 seeds | 60.8% | 64.5% (1,232 ms) | **64.6%** (+3.8 pts, CI +2.3 to +5.5; seeds 64.5–64.9%) | 66.8% |
+
+Every seed in every set-up beats the joint planner. The critic matches the 40-run simulation pick with 3 droplets
+(both chip sizes); with 4 droplets it is 1.3 points behind it, at about 0.1 ms instead of 1.6 s per decision.
+
 - **Honest limits.** The win comes from a learned *value* (one decision per task), not from end-to-end deep RL.
   A PPO controller that also steers the droplets step by step (wait, take the planned move, or detour), warm-started as an
   exact copy of the planner, did **not** improve on it in training: those decisions are worth at most ~1–3 points
-  (Experiment 19) and the 0/1 reward was too noisy. Simulation only; more than 3 droplets were not tested.
+  (Experiment 19) and the 0/1 reward was too noisy. Simulation only; up to 4 droplets tested.
 
 ## Simulator details
 

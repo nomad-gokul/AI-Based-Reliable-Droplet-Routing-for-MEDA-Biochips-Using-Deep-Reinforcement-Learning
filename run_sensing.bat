@@ -1,5 +1,5 @@
 @echo off
-REM Runs every sensing-aware routing experiment (Experiment 15) in this window.
+REM Runs every sensing-aware routing experiment (Experiment 17) in this window.
 REM Safe to close and start again: finished runs are skipped.
 cd /d "%~dp0"
 call .venv\Scripts\activate.bat

@@ -1,6 +1,6 @@
-# Paper (IEEE conference format)
+# Paper (IEEE journal format)
 
-`main.tex` is the paper in IEEEtran format, `refs.bib` its references and `main.pdf` the compiled version.
+`main.tex` is the paper in IEEEtran journal format (12 pages), `refs.bib` its references and `main.pdf` the compiled version.
 It covers all experiments in this repository (1-16) plus the sensing-cost study (Experiment 17) and the
 hidden-defect study (Experiment 18) from the `sensing-aware-routing` and `sensing-next` branches.
 

@@ -95,3 +95,44 @@ ax.grid(axis="x", visible=False)
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(HERE, "fig_hidden.pdf"))
 print("figures written to", HERE)
+
+# ---------------------------------------------------------------- Figure: learned routers (Exp. 7, README table)
+lv = [10, 20, 30, 40, 50, 60, 70, 80, 90]
+ppo = {"A*": [288, 274, 199, 156, 92, 44, 19, 10, 5],
+       "Health-aware A*": [294, 283, 229, 194, 121, 63, 33, 14, 5],
+       "PPO (no health)": [285, 266, 194, 148, 94, 37, 17, 9, 3],
+       "PPO (health map)": [282, 262, 192, 151, 87, 38, 17, 6, 1],
+       "Health-aware PPO": [292, 283, 220, 187, 114, 57, 29, 13, 4]}
+fig, ax = plt.subplots(figsize=(3.5, 2.1))
+ref = ppo["Health-aware A*"]
+for j, lab in enumerate(["A*", "PPO (no health)", "PPO (health map)", "Health-aware PPO"]):
+    ax.plot(lv, [a - b for a, b in zip(ppo[lab], ref)], color=[C[0], C[2], C[3], C[4]][j],
+            marker=[MK[0], MK[2], MK[3], MK[4]][j], label=lab)
+ax.axhline(0, color="#666666", lw=0.8)
+ax.text(90, 1.5, "Health-aware A*", ha="right", va="bottom", fontsize=6.5, color="#666666")
+ax.set_xlabel("Blocked electrodes (%)")
+ax.set_ylabel("Tasks vs HA-A*")
+ax.legend(fontsize=6.5, loc="lower right")
+fig.tight_layout(pad=0.3)
+fig.savefig(os.path.join(HERE, "fig_ppo.pdf"))
+
+# ---------------------------------------------------------------- Figure: several droplets (Exp. 12, 13)
+multi = {2: {"HA-A*": [152, 115, 58, 24], "Shiro 2022": [163, 141, 67, 27],
+             "Ours, sequential": [171, 156, 102, 48], "Ours, joint": [197, 176, 122, 52]},
+         3: {"HA-A*": [109, 69, 48, 15], "Shiro 2022": [130, 83, 52, 8],
+             "Ours, sequential": [134, 98, 66, 27], "Ours, joint": [189, 162, 103, 35]}}
+fig, axs = plt.subplots(1, 2, figsize=(3.5, 2.2), sharey=True)
+for k, nd in enumerate((2, 3)):
+    for j, (lab, v) in enumerate(multi[nd].items()):
+        axs[k].bar([i + (j - 1.5) * 0.2 for i in range(4)], v, 0.18, color=[C[1], C[3], C[2], C[0]][j], label=lab)
+    axs[k].set_xticks(range(4))
+    axs[k].set_xticklabels(["10", "20", "30", "40"])
+    axs[k].set_xlabel("Blocked electrodes (%)")
+    axs[k].set_title(f"{nd} droplets", fontsize=8)
+    axs[k].grid(axis="x", visible=False)
+axs[0].set_ylabel("Deadline met (of 200)")
+h, l = axs[0].get_legend_handles_labels()
+fig.legend(h, l, fontsize=6, loc="upper center", ncol=4, frameon=False)
+fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.9))
+fig.savefig(os.path.join(HERE, "fig_multi.pdf"))
+print("extra figures written")

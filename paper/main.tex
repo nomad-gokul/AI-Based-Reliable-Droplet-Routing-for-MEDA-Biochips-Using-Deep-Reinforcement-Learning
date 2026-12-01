@@ -37,9 +37,12 @@ Micro-electrode-dot-array (MEDA) biochips move droplets by actuating microelectr
 so droplet moves fail more often as the chip ages and bioassays miss their time limits. We study droplet routing on such
 chips in simulation, with the fraction of blocked electrodes from 10\% to 90\% as the main axis, and report four findings.
 (i)~A planner whose step cost is the expected time of the step (duration divided by the health-dependent success
-probability) beats shortest-path routing at every blockage level. Deep reinforcement learning (PPO), even with a
+probability) beats shortest-path routing at every blockage level. For one droplet, deep reinforcement learning (PPO), even with a
 droplet-centred view and an imitation warm start, does not beat it, and an exact dynamic program shows why: on a static
-chip no single-droplet router beats it by more than 4 tasks in 300. (ii)~Letting the planner also choose the droplet's
+chip no single-droplet router beats it by more than 4 tasks in 300. Upper bounds locate where learning can pay: in choosing
+the joint plan for several droplets. There, a learned plan critic, a neural value function trained on 264{,}704 simulated
+runs, raises the share of three-droplet tasks with every droplet on time from 54.0\% to 58.5\%, as well as simulating every
+candidate plan 40 times, but in 0.1\,ms instead of 388\,ms. (ii)~Letting the planner also choose the droplet's
 shape, at constant volume and with shape-dependent speed, gives the largest gain. Against reimplementations of two
 published MEDA routers it meets the deadline on 125 of 300 tasks at 40\% blockage against 79 and 46, and the gain carries
 over to two reliability models, to wearing chips, to joint routing of up to three droplets, and to published bioassays.
@@ -79,7 +82,8 @@ DRL router beat a classical health-aware planner? Following our supervisor's fee
 share of blocked electrodes grows from 10\% to 90\%. The answer to the first question was negative, and an exact
 optimality bound explained why. The bound also pointed to the three places where a better router could still gain:
 richer droplet actions, several droplets at once, and information the planner does not have. Each of these led to a gap
-in the literature, and to one part of this paper.
+in the literature, and to one part of this paper. Bounds of the same kind then showed where a learned component could still win,
+which led to a learned critic for multi-droplet plans.
 
 \subsection{Contributions}
 \begin{enumerate}
@@ -95,6 +99,9 @@ over a chip's life, and on published bioassays.
 \item \emph{Joint routing of shape-changing droplets} (Section~\ref{sec:res-multi}). Conflict-based search in space and time
 over droplets that change shape and move with random, health-dependent delays, executed through an action dependency graph.
 With three droplets it meets the deadline on 41--65\% more tasks than planning the droplets one after another.
+\item \emph{Where learning pays, and a learned plan critic} (Section~\ref{sec:res-rl}). Upper bounds show that a learned
+router has almost no room for one droplet or for execution decisions, but up to 7.9 points of room in choosing which joint plan
+to run for three droplets. A learned critic that picks among candidate joint plans takes 57\% of that room.
 \item \emph{The cost of health sensing} (Section~\ref{sec:res-sensing}). Liang et al.\ observed that ``the droplet-sensing
 operations contribute up to 94\% of all microelectrode actuation in MEDA''~\cite{liang2020selective}, yet health-aware
 routers read the full health map per job or per step~\cite{elfar2021formal,elfar2023drl}. We model the charge a read adds,
@@ -102,15 +109,15 @@ keep a per-electrode belief over wear rates, and compare sensing policies over a
 \item \emph{Online inference of hidden defects} (Section~\ref{sec:res-hidden}). Elfar et al.\ report that inherent defects
 ``cannot be easily sensed'' and are not given to their routing agent~\cite{elfar2023drl}. We locate such defects from move
 outcomes alone with a per-electrode Bayesian belief, without any extra sensing.
-\item \emph{Negative results} (Section~\ref{sec:discussion}). Wear-anticipating costs did not extend chip life, a learned
-router did not beat the planner, and defect inference did not help with scattered defects plus sudden faults.
+\item \emph{Negative results} (Section~\ref{sec:discussion}). Wear-anticipating costs did not extend chip life, step-by-step
+learned controllers (PPO) did not beat the planners, and defect inference did not help with scattered defects plus sudden faults.
 \end{enumerate}
 
 \subsection{Scope}
 All results come from our own simulator, with published degradation and velocity models and our own chip layouts. No
-hardware experiment was done. The project's original title referred to deep reinforcement learning; we state plainly that
-DRL was not what produced the gains reported here. We describe what we tried with DRL and why it could not win on the
-problems we studied.
+hardware experiment was done. We are explicit about the role of learning. End-to-end deep RL, where a PPO agent steers the droplet
+step by step, did not beat the planners on any problem we studied, and we show why with exact bounds. Learning paid off in one
+place: as a learned value function that chooses among joint plans for several droplets, one decision per task.
 
 The rest of the paper is organised as follows. Section~\ref{sec:related} reviews related work, Section~\ref{sec:model}
 defines the chip, droplet, reliability and sensing models, and Section~\ref{sec:methods} describes the routers.
@@ -314,6 +321,17 @@ start a step for 12 time steps, all droplets are re-planned jointly from where t
 \end{algorithmic}
 \end{algorithm}
 
+\subsection{Learned plan critic for several droplets}
+The joint planner minimises the \emph{sum of expected} routing times. The real goal is that \emph{every} droplet arrives before
+the deadline while moves fail at random, and solving that exactly is intractable. For each task we therefore build seven
+candidate joint plans, the CBS plan and prioritised plans in every droplet order, and let a learned critic pick one. The critic is
+a multilayer perceptron with two hidden layers of 64 units. It reads 19 features of a plan: the planned finish times against the
+deadline, the planned waits, and the worst and mean move-success probability on each droplet's route. It predicts the probability
+that every droplet arrives on time, and is trained by Monte-Carlo value learning on 264{,}704 simulated executions (1{,}200
+training tasks $\times$ every candidate $\times$ 32 random seeds). No test task or test seed is used in training. As
+non-learned references we use a \emph{simulation pick}, which executes every candidate 10 or 40 times and picks the best, and
+the best candidate in hindsight for the test seeds, an upper bound for any chooser.
+
 \subsection{Learned routers and an exact bound}
 PPO agents~\cite{schulman2017ppo,raffin2021sb3} with a small three-layer CNN observe the droplet, the goal, the blocked cells
 and, optionally, the health map. The reward is $+1$ at the goal, $-0.05$ for a step that gets closer, and $-0.1$ otherwise. To
@@ -417,6 +435,7 @@ Exp. & Question & Sec. \\
 8, 12, 13 & Two and three droplets: sequential and joint & \ref{sec:res-multi} \\
 17 & Cost of health sensing; sensing policies & \ref{sec:res-sensing} \\
 18 & Defects that sensing cannot see & \ref{sec:res-hidden} \\
+19, 20 & Room for a learned router; learned plan critic & \ref{sec:res-rl} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -872,6 +891,76 @@ Droplets, blocked & HA-\Astar & Shiro~\cite{shiro2022shape} & Ours, seq. & \text
 \label{fig:multi}
 \end{figure}
 
+\subsection{Where learning pays: a learned plan critic}
+\label{sec:res-rl}
+\textbf{Room for a learned router} (Exp.~19). A learned router can only beat a planner if the best possible router is clearly
+better than that planner. Table~\ref{tab:room} measures that room on the earlier tasks, with common random numbers. For one droplet
+it is at most 4 tasks in 300 (Section~\ref{sec:res-learned}). For two droplets, deciding during execution which droplet goes first
+when plans meet is worth at most 1.3 points, even for a chooser that knows the outcome of every move in advance. Re-planning after
+every failed move hurts, by 10.3 points at 30\% blocked, because the droplets must stop while the new plan is made. Routing each
+droplet as if it were alone on the chip would gain 11--13 points, but this is mostly unavoidable interference. The real room is in
+choosing the joint plan for three droplets: up to 7.9 points.
+
+\begin{table}[t]
+\centering
+\caption{Room for a learned router: best planner vs an upper bound (Exp.~19)}
+\label{tab:room}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.43\columnwidth}ccc@{}}
+\toprule
+Setting & Planner & Bound & Room \\
+\midrule
+1 droplet, 40\% blocked (of 300) & 194 & 195 & +1 \\
+1 droplet, 50\% blocked (of 300) & 121 & 125 & +4 \\
+2 droplets, 30\%: who goes first & 59.0\% & 59.3\% & +0.3 \\
+2 droplets, 40\%: who goes first & 26.7\% & 28.0\% & +1.3 \\
+3 droplets: which joint plan & 54.0\% & 61.8\% & \textbf{+7.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Learned plan critic} (Exp.~20). Table~\ref{tab:critic} and Fig.~\ref{fig:critic} test the critic on all 300 three-droplet
+tasks of Exp.~13 (100 per blockage level), 8 random seeds each, paired with the joint planner. The critic beats the joint planner with
+every training seed (58.9\%, 58.1\% and 58.5\% of tasks with every droplet on time, against 54.0\%), by 4.5 points overall (95\% CI
+3.0--6.2) and by 8.6 points at 30\% blocked (CI 5.3--12.2), i.e., 16\% more tasks. It takes 57\% of the room to the best candidate in
+hindsight. It is as good as simulating every candidate 40 times before choosing, but decides in 0.1\,ms instead of 388\,ms. Both still
+need the candidate plans, which take about 1\,s per task to build in Python. At 40\% blocked the gain (2.1 points) is not
+significant.
+
+\begin{table}[t]
+\centering
+\caption{Three droplets, share of tasks with every droplet on time (Exp.~20). Gain vs the joint plan in points, 95\% CI}
+\label{tab:critic}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Blocked & 20\% & 30\% & 40\% & All \\
+\midrule
+Joint plan (Exp.~13) & 85.0 & 53.9 & 23.0 & 54.0 \\
+Simulation pick, 10 runs/plan & 87.9 & 61.9 & 24.0 & 57.9 \\
+Simulation pick, 40 runs/plan & 88.2 & 62.3 & 24.5 & 58.3 \\
+\textbf{Learned critic} (3 seeds) & \textbf{87.9} & \textbf{62.5} & \textbf{25.1} & \textbf{58.5} \\
+\quad gain & +2.9 & +8.6 & +2.1 & +4.5 \\
+\quad 95\% CI & (0.7, 5.3) & (5.3, 12.2) & ($-0.1$, 4.5) & (3.0, 6.2) \\
+Best candidate in hindsight & 90.6 & 66.0 & 28.9 & 61.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/rl_multi.png}
+\caption{Three droplets: choosing the joint plan with simulation (40 runs per plan) or with the learned critic, against the joint plan
+of Exp.~13 and the best candidate in hindsight (dashed) (Exp.~20).}
+\label{fig:critic}
+\end{figure}
+
+We also trained a PPO controller that steers the droplets step by step on top of the joint plan (wait, take the planned move, or
+detour), warm-started as an exact copy of the planner. It did not improve on the planner: those decisions are worth at most about
+1--3 points (Exp.~19), and the 0/1 reward was too noisy to learn them.
+
 \subsection{The cost of health sensing}
 \label{sec:res-sensing}
 All health-aware routers above, like those of~\cite{elfar2021formal,elfar2023drl}, read the full health map for free. With a read
@@ -965,11 +1054,12 @@ None & 68.6\% & 41.1\% & 69.0\% & 68.9\% & 68.0\% \\
 %=====================================================================
 \subsection{What did not work}
 \begin{itemize}
-\item \emph{Deep RL did not beat the planner.} Plain PPO stayed at about plain \Astar{} whatever we changed. Imitation and a
-droplet-centred view brought a learned agent close to health-aware \Astar{}, but never above it, and the exact bound shows that there was
-almost nothing left to gain on single-droplet routing over a static chip. A learned router might still pay off where planning is
-expensive or the model is unknown, for example in deciding where to sense, or in exploratory routes that test suspected electrodes on
-purpose. We did not try these.
+\item \emph{Step-by-step deep RL did not beat the planners.} Plain PPO stayed at about plain \Astar{} whatever we changed.
+Imitation and a droplet-centred view brought a learned agent close to health-aware \Astar{}, but never above it, and the exact bound
+shows that there was almost nothing left to gain on single-droplet routing over a static chip. A PPO controller for multi-droplet
+execution decisions did not beat the joint planner either. Learning paid off only where the bounds left room: choosing among joint
+plans (Section~\ref{sec:res-rl}). That success is a learned value for one decision per task, not end-to-end RL. Other places a learned
+component might pay are deciding where to sense, and exploratory routes that test suspected electrodes on purpose; we did not try these.
 \item \emph{Wear anticipation did not extend chip life} (Section~\ref{sec:res-lifetime}). With fixed sites, most wear happens where no
 route can avoid it, and reacting to the sensed health already moves traffic off worn electrodes.
 \item \emph{Defect inference with scattered defects and sudden faults} gave no significant gain over a chip's whole life (+0.3 points).
@@ -992,6 +1082,8 @@ droplet volume in the bioassay simulation.
 \item \emph{Baselines.} The published routers were re-solved exactly with \Astar{} for one droplet rather than with their own SMT or
 heuristic formulations, which gives each its best possible result for its own objective. We did not reproduce their original benchmark
 numbers, and the bioassay layout and schedule are ours.
+\item \emph{Learned critic.} It was tested on up to three droplets and three blockage levels, and it chooses only among the
+candidate plans it is given.
 \item \emph{Statistics.} Several experiments use one task set or one seed; where we repeated them (three task sets in Exps.~9--10, three
 seeds in Exp.~7, 8--16 chips with bootstrap intervals in Exp.~18) the ranking held. With 300 tasks per level, differences of a few tasks
 are within noise.
@@ -1001,8 +1093,10 @@ are within noise.
 \section{Conclusion}
 \label{sec:conclusion}
 %=====================================================================
-On degrading MEDA chips, an exact planner with expected time as its step cost is a strong baseline. Deep reinforcement learning did not
-beat it, and an exact bound shows that on single-droplet routing over a static chip almost nothing is left to gain. Letting the planner also
+On degrading MEDA chips, an exact planner with expected time as its step cost is a strong baseline. Step-by-step deep reinforcement
+learning did not beat it, and an exact bound shows that on single-droplet routing over a static chip almost nothing is left to gain.
+Bounds of the same kind showed where learning could win, and there a learned critic that chooses among joint plans for three droplets
+raised on-time tasks by 4.5 points, matching a 40-run simulation search at a fraction of its cost. Letting the planner also
 choose the droplet's shape gives the largest gain we found, and the gain holds against two published routers, under two reliability models,
 over a chip's life, for several droplets planned jointly, and on published bioassays. Health information is not free: in our model reading
 the full map wears the chip, and routing on known charge counts is close to perfect knowledge. Defects that sensing cannot see can still be

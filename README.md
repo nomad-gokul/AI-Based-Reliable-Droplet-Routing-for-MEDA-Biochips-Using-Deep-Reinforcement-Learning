@@ -8,7 +8,7 @@ using health-aware path planning and deep reinforcement learning.**
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](requirements.txt)
 [![Gymnasium](https://img.shields.io/badge/env-Gymnasium-0081a5)](medaroute/env.py)
 [![Stable-Baselines3](https://img.shields.io/badge/RL-Stable--Baselines3%20PPO-orange)](experiments/exp4_ppo.py)
-[![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 B.Tech Project · Department of Computer Science and Engineering ·
@@ -86,7 +86,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 > against **66%** for the same agent without the health map and **64%** for plain A\*; plain PPO stays at 65–69%
 > however it is trained. It does not beat health-aware A\* (**79%**), and no router can by much: the exact
 > deadline-optimal router reaches only **79.6%**, so health-aware A\* is already near-optimal on this task
-> (see [Experiment 7](#experiment-7-improving-the-health-aware-ppo-agent)).
+> (see [Experiment 15](#experiment-15-a-health-aware-learned-router-by-imitation)).
 
 > [!NOTE]
 > **New focus: performance vs blockage percentage.** Following our supervisor's feedback
@@ -114,7 +114,7 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 3. [Our approach](#our-approach)
 4. [Repository layout](#repository-layout)
 5. [Getting started](#getting-started)
-6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once), [13](#experiment-13-joint-planning-of-several-droplets), [14](#experiment-14-published-degradation-model-and-published-bioassays))
+6. [Results in detail](#results-in-detail) (new: [7](#experiment-7-a-health-aware-ppo-that-beats-both-ppo-agents), [8](#experiment-8-first-step-towards-multi-droplet-routing), [9](#experiment-9-health-aware-droplet-reshaping), [10](#experiment-10-comparison-with-published-meda-routers-with-a-realistic-droplet), [11](#experiment-11-chip-lifetime-with-reshaping-and-wear-anticipation-a-negative-result), [12](#experiment-12-several-shape-changing-droplets-at-once), [13](#experiment-13-joint-planning-of-several-droplets), [14](#experiment-14-published-degradation-model-and-published-bioassays), [15](#experiment-15-a-health-aware-learned-router-by-imitation), [16](#experiment-16-chip-lifetime-benchmark-and-wear-aware-a))
 7. [Simulator details](#simulator-details)
 8. [Next steps](#next-steps)
 9. [Authors](#authors)
@@ -174,7 +174,7 @@ degrade and the ones no route uses.
 1. Blockage percentage (10–90%) is the headline benchmark for every router.
 2. Lifetime results use dead-electrode count and used-electrode health instead of chip-wide mean health.
 3. **Make the health-aware PPO agent beat the PPO agent without health, and then health-aware A\*.**
-   Done for the first part in [Experiment 7](#experiment-7-improving-the-health-aware-ppo-agent): with an imitation
+   Done for the first part in [Experiment 15](#experiment-15-a-health-aware-learned-router-by-imitation): with an imitation
    warm start the agent that sees the health map is 8 points better than the one that doesn't (2 seeds each). The second part is
    not achievable on single-droplet deadline routing, where health-aware A\* is within 1 point of the best
    possible router; see [Next steps](#next-steps) for where a learned router can still win.
@@ -221,37 +221,35 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 .
 ├── medaroute/
 │   ├── env.py                      MEDA chip simulator (Gymnasium environment)
-│   ├── routers.py                  A*, health-aware A* and an executor that runs a plan on the chip
-│   ├── blockage.py                 blocked-electrode chip, cost-to-go map and PPO observation options
+│   ├── routers.py                  A*, health-aware A*, wear-aware A*, the deadline-optimal upper bound,
+│   │                               and an executor that runs a plan on the chip
+│   ├── blockage.py                 blocked-electrode chip (soft / hard / worn), cost-to-go map and
+│   │                               PPO observation options
 │   ├── shapes.py                   volume-preserving reshaping, shape-dependent speed, planners and executor
-│   └── multi.py                    several droplets: sequential and joint (CBS) planning, dependency-graph execution
-│   ├── blockage.py                 binary good/blocked chip used by Experiments 6 and 7
-│   ├── routers.py                  A*, health-aware A*, wear-aware A*, cost-to-go maps, the deadline-optimal
-│   │                               upper bound, and an executor that runs a plan on the chip
-│   ├── rl.py                       PPO building blocks: task wrapper, extra input channels, reward
-│   │                               shaping, curriculum, imitation warm start (behaviour cloning + DAgger)
-│   └── lifetime.py                 chip-lifetime benchmark: many tasks on one wearing chip, wear over time
+│   ├── multi.py                    several droplets: sequential and joint (CBS) planning, dependency-graph execution
+│   ├── rl.py                       imitation-agent building blocks: task wrapper, extra input channels,
+│   │                               reward shaping, curriculum, behaviour cloning + DAgger
+│   └── lifetime.py                 chip-lifetime benchmark: many tasks on one wearing chip
 ├── experiments/
-│   ├── exp1_visualize.py           one task: both routers' paths on a worn chip
-│   ├── exp2_degradation_levels.py  success rate / routing time vs degradation level
-│   ├── exp3_lifetime.py            success rate as one chip wears out over 3,000 tasks
-│   ├── exp3_wear_analysis.py       how each router wears the chip (dead electrodes, used electrodes)
-│   ├── exp4_ppo.py                 PPO agents with vs without the health map
-│   ├── exp6_blockage_sweep.py      A*, health-aware A* and PPO vs blockage 10–90%
-│   ├── exp7_health_ppo.py          improving the health-aware PPO agent (one run per variant and seed)
-│   └── exp8_lifetime.py            chip-lifetime benchmark: wear-aware A*, the fixed sites, learned agents
-│   ├── exp7_health_ppo.py          PPO variants (cost map, shaping, droplet view, warm start) vs blockage
-│   ├── exp7b_optimal_bound.py      exact best-possible single-droplet router (upper bound)
-│   ├── exp8_multi_droplet.py       2–3 droplets routed at once, kept apart
-│   ├── exp9_reshaping.py           health-aware droplet reshaping (3x3 / 2x4 / 4x2)
-│   ├── exp9_summary.py             combines the 3 task sets of Experiment 9 into one chart
-│   ├── exp10_published_baselines.py  new router vs Keszocze 2017 and Shiro 2022, realistic droplet
-│   ├── exp11_lifetime_wear.py      chip lifetime with reshaping, wear-anticipating routing
-│   ├── exp12_multi_reshaping.py    2–3 shape-changing droplets at once
-│   ├── exp13_joint_multi.py        joint planning of several droplets (conflict-based search)
-│   └── exp14_bioassays.py          published bioassays (in-vitro, protein, PCR) on a degrading chip
+│   ├── exp1_visualize.py           1: both routers' paths on one worn chip
+│   ├── exp2_degradation_levels.py  2: success rate / routing time vs degradation level
+│   ├── exp3_lifetime.py            3: success rate as one chip wears out over 3,000 tasks
+│   ├── exp3_wear_analysis.py       3b: how each router wears the chip (dead electrodes, used electrodes)
+│   ├── exp4_ppo.py                 4: PPO agents with vs without the health map
+│   ├── exp6_blockage_sweep.py      6: A*, health-aware A* and PPO vs blockage 10–90%
+│   ├── exp7_health_ppo.py          7: PPO variants (cost map, shaping, droplet view, warm start) vs blockage
+│   ├── exp7b_optimal_bound.py      7b: exact best-possible single-droplet router (upper bound)
+│   ├── exp8_multi_droplet.py       8: 2–3 droplets routed at once, kept apart
+│   ├── exp9_reshaping.py           9: health-aware droplet reshaping (3x3 / 2x4 / 4x2)
+│   ├── exp9_summary.py             9: combines the 3 task sets into one chart
+│   ├── exp10_published_baselines.py  10: new router vs Keszocze 2017 and Shiro 2022, realistic droplet
+│   ├── exp11_lifetime_wear.py      11: chip lifetime with reshaping, wear-anticipating routing
+│   ├── exp12_multi_reshaping.py    12: 2–3 shape-changing droplets at once
+│   ├── exp13_joint_multi.py        13: joint planning of several droplets (conflict-based search)
+│   ├── exp14_bioassays.py          14: published bioassays (in-vitro, protein, PCR) on a degrading chip
+│   ├── exp15_imitation_agent.py    15: health-aware learned router by imitation + cautious PPO fine-tuning
+│   └── exp16_lifetime_benchmark.py 16: chip-lifetime benchmark: wear-aware A*, the fixed sites, learned agents
 ├── paper/draft.md                  short paper draft of Experiments 7–14
-│   └── exp7_health_ppo.py          improving the health-aware PPO agent (one run per variant and seed)
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
 ├── run_experiments.ipynb           Google Colab notebook that runs everything
@@ -282,33 +280,39 @@ python -m pytest        # 38 tests, a few seconds
 
 | Command | What it does | Time (4-core CPU) |
 |---|---|---|
-| `python experiments/exp1_visualize.py` | Draws both routers' paths on one worn chip | ~2 s |
-| `python experiments/exp2_degradation_levels.py` | 500 chips × 5 degradation levels | ~15 s |
-| `python experiments/exp3_lifetime.py` | 10 chips × 3,000 tasks each | ~1 min |
-| `python experiments/exp4_ppo.py --timesteps 300000` | Trains and evaluates both PPO agents | ~12 min |
-| `python experiments/exp3_wear_analysis.py` | Re-runs Experiment 3 and measures wear per router | ~3 min |
-| `python experiments/exp6_blockage_sweep.py --mode soft` | A\* vs health-aware A\*, 10–90% blocked, 30×30 | ~3 min |
-| `python experiments/exp6_blockage_sweep.py --mode soft --worn` | Same, with the good electrodes also partly worn | ~3 min |
-| `python experiments/exp6_blockage_sweep.py --mode hard --worn` | Blocked electrodes are walls the droplet cannot cross | ~2 min |
-| `python experiments/exp6_blockage_sweep.py --size 12 --ppo --ppo_steps 500000` | Adds a PPO agent (12×12 chip) | ~20 min |
-| `python experiments/exp7_health_ppo.py train --variant ego_bc --seed 0` | Trains one PPO variant (see the file for all variants) | ~25–60 min |
-| `python experiments/exp7_health_ppo.py eval --runs nohealth:0 health:0 ego_bc:0` | Tests trained agents on Experiment 6's 300 tasks per level | ~5 min per agent |
-| `python experiments/exp7b_optimal_bound.py` | Exact best-possible router on the same tasks | ~30 s |
-| `python experiments/exp8_multi_droplet.py` | 2 and 3 droplets at once, 20×20 chip | ~5 min |
-| `python experiments/exp9_reshaping.py --mode soft` | Health-aware reshaping, 10–90% blocked (add `--seed_offset 1` for new tasks) | ~3 min |
-| `python experiments/exp9_reshaping.py --mode hard --levels 0.02 0.04 0.06 0.08 0.1 0.12 0.15 0.2` | Same with blocked electrodes as walls | ~3 min |
-| `python experiments/exp10_published_baselines.py --mode soft --seed_offset 0` (then `--mode hard`, offsets 1 and 2, and `--summary`) | New router vs published routers | ~3 min per run |
-| `python experiments/exp11_lifetime_wear.py --chips 2 3 4 5 6 7 8 9 10 11 --tasks 1000 --lam 2` (then `--summary`) | Chip lifetime with reshaping | ~3 min per chip |
-| `python experiments/exp12_multi_reshaping.py` (then `--summary`) | 2–3 shape-changing droplets | ~40 min |
-| `python experiments/exp13_joint_multi.py --droplets 3 --levels 0.3 --tag k3_3` (one window per level, then `--summary`) | Joint planning of several droplets | ~1.5 h in 10 windows |
-| `python experiments/exp10_published_baselines.py --model elfar ...` / `exp11_lifetime_wear.py --model elfar ...` | Experiments 10 and 11 under Elfar et al.'s degradation model | as above |
-| `python experiments/exp14_bioassays.py --assay invitro --chips 0` (also `protein`, `pcr --runs 150`; then `--summary`) | Published bioassays on a degrading chip | ~10–15 min per chip |
-| `python experiments/exp7_health_ppo.py --variant bc-ft` | Trains and tests the main Experiment 7 agent (imitation + cautious PPO fine-tuning) | ~50 min |
-| `python experiments/exp7_health_ppo.py --setting blockage --variant bc-ft --eval_episodes 100` | Same agent on blockage chips, tested at 10–90% | ~55 min |
-| `python experiments/exp7_health_ppo.py --report` | Collects all Experiment 7 runs into a table and figures | seconds |
-| `python experiments/exp8_lifetime.py --part routers` | Lifetime benchmark: A\*, health-aware A\*, wear-aware A\* (10 chips × 3,000 tasks) | ~4 min |
-| `python experiments/exp8_lifetime.py --part sites` | How much lifetime is lost at the fixed sites | ~4 min |
-| `python experiments/exp8_lifetime.py --part agents` | Experiment 7's agents on a 12×12 lifetime benchmark (needs their models) | ~5 min |
+| `python experiments/exp1_visualize.py` | 1: draws both routers' paths on one worn chip | ~2 s |
+| `python experiments/exp2_degradation_levels.py` | 2: 500 chips × 5 degradation levels | ~15 s |
+| `python experiments/exp3_lifetime.py` | 3: 10 chips × 3,000 tasks each | ~1 min |
+| `python experiments/exp3_wear_analysis.py` | 3b: re-runs Experiment 3 and measures wear per router | ~3 min |
+| `python experiments/exp4_ppo.py --timesteps 300000` | 4: trains and evaluates both PPO agents | ~12 min |
+| `python experiments/exp6_blockage_sweep.py --mode soft` | 6: A\* vs health-aware A\*, 10–90% blocked, 30×30 | ~3 min |
+| `python experiments/exp6_blockage_sweep.py --mode soft --worn` | 6: same, with the good electrodes also partly worn | ~3 min |
+| `python experiments/exp6_blockage_sweep.py --mode hard --worn` | 6: blocked electrodes are walls the droplet cannot cross | ~2 min |
+| `python experiments/exp6_blockage_sweep.py --size 12 --ppo --ppo_steps 500000` | 6: adds a PPO agent (12×12 chip) | ~20 min |
+| `python experiments/exp7_health_ppo.py train --variant ego_bc --seed 0` | 7: trains one PPO variant (see the file for all variants) | ~25–60 min |
+| `python experiments/exp7_health_ppo.py eval --runs nohealth:0 health:0 ego_bc:0` | 7: tests trained agents on Experiment 6's 300 tasks per level | ~5 min per agent |
+| `python experiments/exp7b_optimal_bound.py` | 7b: exact best-possible router on the same tasks | ~30 s |
+| `python experiments/exp8_multi_droplet.py` | 8: 2 and 3 droplets at once, 20×20 chip | ~5 min |
+| `python experiments/exp9_reshaping.py --mode soft` | 9: health-aware reshaping, 10–90% blocked (add `--seed_offset 1` for new tasks) | ~3 min |
+| `python experiments/exp9_reshaping.py --mode hard --levels 0.02 0.04 0.06 0.08 0.1 0.12 0.15 0.2` | 9: same with blocked electrodes as walls | ~3 min |
+| `python experiments/exp10_published_baselines.py --mode soft --seed_offset 0` (then `--mode hard`, offsets 1 and 2, and `--summary`) | 10: new router vs published routers | ~3 min per run |
+| `python experiments/exp11_lifetime_wear.py --chips 2 3 4 5 6 7 8 9 10 11 --tasks 1000 --lam 2` (then `--summary`) | 11: chip lifetime with reshaping | ~3 min per chip |
+| `python experiments/exp12_multi_reshaping.py` (then `--summary`) | 12: 2–3 shape-changing droplets | ~40 min |
+| `python experiments/exp13_joint_multi.py --droplets 3 --levels 0.3 --tag k3_3` (one window per level, then `--summary`) | 13: joint planning of several droplets | ~1.5 h in 10 windows |
+| `python experiments/exp14_bioassays.py --assay invitro --chips 0` (also `protein`, `pcr --runs 150`; then `--summary`) | 14: published bioassays on a degrading chip | ~10–15 min per chip |
+| `python experiments/exp10_published_baselines.py --model elfar ...` / `exp11_lifetime_wear.py --model elfar ...` | 14: Experiments 10 and 11 under Elfar et al.'s degradation model | as above |
+| `python experiments/exp15_imitation_agent.py --variant bc-ft` | 15: trains and tests the main imitation agent (imitation + cautious PPO fine-tuning) | ~50 min |
+| `python experiments/exp15_imitation_agent.py --setting blockage --variant bc-ft --eval_episodes 100` | 15: same agent on blockage chips, tested at 10–90% | ~55 min |
+| `python experiments/exp15_imitation_agent.py --report` | 15: collects all runs into a table and figures | seconds |
+| `python experiments/exp16_lifetime_benchmark.py --part routers` | 16: A\*, health-aware A\*, wear-aware A\* (10 chips × 3,000 tasks) | ~4 min |
+| `python experiments/exp16_lifetime_benchmark.py --part sites` | 16: how much lifetime is lost at the fixed sites | ~4 min |
+| `python experiments/exp16_lifetime_benchmark.py --part agents` | 16: Experiment 15's agents on a 12×12 lifetime benchmark (needs their models) | ~5 min |
+
+There is no Experiment 5 in this repository (that number was used for an animated demo that was never committed).
+Experiments 15 and 16 were first called "Experiment 7" and "Experiment 8" on a separate branch; they were renumbered
+when the two branches were merged, and their results moved from `results/exp7/` and `results/exp8/` to
+[`results/exp15/`](results/exp15/) and [`results/exp16/`](results/exp16/). Trained models are not committed: if you
+trained Experiment 15 agents before the renumbering, move `results/exp7/runs/` to `results/exp15/runs/`.
 
 Figures and CSV files are written to `results/`. Every script takes command-line options
 (chip size, degradation fraction, number of chips, deadline slack, …); run it with `--help` to list them.
@@ -769,7 +773,8 @@ Same chips, droplets and random streams as Experiment 12 (200 tasks per level). 
 ### Experiment 14: published degradation model and published bioassays
 
 **Published degradation model.** [`medaroute/shapes.py`](medaroute/shapes.py) (`FrontierChip`) implements the MEDA model of Elfar et al.
-(DATE 2021, DATE 2022): electrode health *D* = τ^(*n*/*c*) after *n* actuations, with their measured τ ∈ [0.5, 0.7] and *c* ∈ [500, 800].
+(DATE 2021; IEEE TCAD 2023): electrode health *D* = τ^(*n*/*c*) after *n* actuations, with τ ∈ [0.5, 0.7] and *c* ∈ [500, 800]
+(estimated by Elfar et al. from electrode degradation they monitored on PCB-based digital microfluidic chips).
 A step succeeds with probability equal to the mean health of its *frontier set*, the electrodes that pull the droplet; a diagonal move needs
 both of its frontier sets. The router senses health through a 3-bit sensor. Experiments 10 and 11 were rerun with it
 (`--model elfar`; results in [`results/published_baselines_elfar/`](results/published_baselines_elfar/) and
@@ -815,12 +820,13 @@ mixers and detectors have a fixed layout, and operations run in graph order, one
 
 **Paper draft:** [`paper/draft.md`](paper/draft.md) summarises Experiments 7–14 as a short paper (problem, gap, method, comparison with
 Keszocze 2017 and Shiro 2022, lifetime, multi-droplet and bioassay results, negative results, limitations).
-### Experiment 7: improving the health-aware PPO agent
+
+### Experiment 15: a health-aware learned router by imitation
 
 Goal from the supervisor meeting: make the PPO agent that sees the health map clearly better than the one
 that doesn't, and then better than health-aware A\*. Same task and the same 500 unseen test chips as
 Experiment 4 (12×12, 50% degradable, pre-aged, deadline 1.5× the shortest path). Every variant changes one
-thing; 500k PPO steps, one seed unless noted. Script: [`experiments/exp7_health_ppo.py`](experiments/exp7_health_ppo.py),
+thing; 500k PPO steps, one seed unless noted. Script: [`experiments/exp15_imitation_agent.py`](experiments/exp15_imitation_agent.py),
 building blocks in [`medaroute/rl.py`](medaroute/rl.py).
 
 **How much better than health-aware A\* can any router be?** With one droplet, a move from a position succeeds
@@ -855,7 +861,7 @@ can beat it by a meaningful margin here; the realistic target is to match it.
 | … without the health map (`bc-ft-nohealth`) |  | 0.662 ± 0.004 (2 seeds) |
 
 <p align="center">
-  <img src="results/exp7/exp7_degraded.png" width="90%" alt="Experiment 7: test success of every variant">
+  <img src="results/exp15/exp15_degraded.png" width="90%" alt="Experiment 15: test success of every variant">
 </p>
 
 - **Plain PPO stays at 0.65–0.69 whatever we change.** The reward terms, the 1.5× training deadline, the extra
@@ -884,14 +890,14 @@ can beat it by a meaningful margin here; the realistic target is to match it.
 | Imitation + fine-tuning, with health map | 0.61 | 0.38 | 0.23 | 0.22 | 0.09 | 0.07 | 0.04 | 0.01 | 0.00 | 0.183 |
 | Imitation + fine-tuning, without health map | 0.62 | 0.38 | 0.27 | 0.19 | 0.06 | 0.09 | 0.03 | 0.00 | 0.00 | 0.182 |
 
-<p align="center"><img src="results/exp7/exp7_blockage.png" width="60%" alt="Health vs no-health agents vs blockage"></p>
+<p align="center"><img src="results/exp15/exp15_blockage.png" width="60%" alt="Health vs no-health agents vs blockage"></p>
 
 - On blockage chips the two learned agents are level (0.183 vs 0.182 averaged over the levels)
   and both sit close to plain A\*. Here the agent without the health map still sees which electrodes are
   blocked, which is most of what matters, and one network has to cover 0–90% blockage. The upper bound again
   stays within a few points of health-aware A\* at every level.
 
-### Experiment 8: chip-lifetime benchmark
+### Experiment 16: chip-lifetime benchmark and wear-aware A\*
 
 Can a router keep the chip usable for longer by planning for the wear its own routes cause? A fresh 30×30 chip
 (50% degradable) runs 3,000 tasks between 6 fixed sites with a 1.5× deadline: the same 10 chips and task sequences
@@ -912,7 +918,7 @@ chosen on 4 separate validation chips.
 | **Wear-aware A\*** | 0.715 ± 0.041 | 1396 | 13.9% |
 | Wear-aware A\* with the true decay factors (analysis only) | 0.722 ± 0.039 | 1411 | 13.5% |
 
-<p align="center"><img src="results/exp8/exp8_routers.png" width="95%" alt="Lifetime: rolling success and blocked electrodes over time"></p>
+<p align="center"><img src="results/exp16/exp16_routers.png" width="95%" alt="Lifetime: rolling success and blocked electrodes over time"></p>
 
 - **Wear-aware routing barely changes chip life.** Wear-aware A\* matches health-aware A\* (0.715 vs 0.716), and even
   the version that knows every electrode's true decay factor gains less than 1 point (0.722). The blocked percentage
@@ -929,7 +935,7 @@ lifetime they account for (health-aware A\*, same chips):
 | Within 2 cells of each site | 0.956 | 3000 |
 | Within 4 cells of each site | 0.998 | 3000 |
 
-<p align="center"><img src="results/exp8/exp8_sites.png" width="80%" alt="Lifetime vs electrodes made wear-free around the sites"></p>
+<p align="center"><img src="results/exp16/exp16_sites.png" width="80%" alt="Lifetime vs electrodes made wear-free around the sites"></p>
 
 - Of the success health-aware A\* loses over 3,000 tasks (1 − 0.716), the sites' own electrodes (r = 1), which no
   route can avoid, account for 57%, and the ring around them (r = 2), which routes could at most spread over,
@@ -938,7 +944,7 @@ lifetime they account for (health-aware A\*, same chips):
   mixing can happen anywhere, so moving mixer sites off worn electrodes is a scheduling decision that routing
   cannot make.
 
-**The learned agents of Experiment 7** (trained on single tasks, not for lifetime), on a 12×12 version of the
+**The learned agents of Experiment 15** (trained on single tasks, not for lifetime), on a 12×12 version of the
 benchmark with 4 sites (10 chips × 1,000 tasks):
 
 | Router | Overall success | Usable life (tasks) |
@@ -950,9 +956,9 @@ benchmark with 4 sites (10 chips × 1,000 tasks):
 | Imitation + fine-tuning, **with** health map (2 seeds) | 0.738 | 591 |
 | Imitation + fine-tuning, without health map (2 seeds) | 0.633 | 442 |
 
-<p align="center"><img src="results/exp8/exp8_agents.png" width="60%" alt="Experiment 7 agents on the lifetime benchmark"></p>
+<p align="center"><img src="results/exp16/exp16_agents.png" width="60%" alt="Experiment 15 agents on the lifetime benchmark"></p>
 
-- The ranking of Experiment 7 carries over to a wearing chip: the agent that sees the health map stays about
+- The ranking of Experiment 15 carries over to a wearing chip: the agent that sees the health map stays about
   10 points ahead of the same agent without it, and about 4 points behind health-aware A\*.
 
 ---
@@ -1006,7 +1012,8 @@ and then better than health-aware A\*.** Today the agent that sees the health ma
 - [ ] Module placement that moves between bioassay runs to spread wear (Experiment 14's limit)
 
 Other work following the supervisor's feedback:
-**Status of the health-aware PPO goal (Experiment 7).** The agent that sees the health map is now clearly better
+
+**Status of the imitation agent (Experiment 15).** The agent that sees the health map is now clearly better
 than the one that doesn't (74% vs 66%), but it does not beat health-aware A\* (79%), and on this task no router
 can by more than about 1 point.
 
@@ -1018,7 +1025,7 @@ can by more than about 1 point.
       over the no-health agent
 - [x] Curriculum over chip wear (`curriculum`); a curriculum over blockage percentage is supported
       (`--setting blockage`) but was not run
-- [x] Compare health vs no-health at each blockage level: level on blockage chips (Experiment 7)
+- [x] Compare health vs no-health at each blockage level: level on blockage chips (Experiment 15)
 - [ ] Train for 1–2 M steps over 3–5 seeds (done: 500k steps, 2 seeds for the main comparison, 1 for the others)
 
 **Where a learned router can still beat health-aware A\*.** Health-aware A\* is near-optimal for one droplet,
@@ -1026,12 +1033,12 @@ one task and a fixed deadline, because it plans on the health the chip has *now*
 own routes cause, nor for several droplets sharing the chip. Those are the objectives to give the RL agent next:
 
 - [x] Lifetime benchmark with wear tracked over time, and a stronger lifetime baseline: wear-aware A\*, which
-      charges routes for the wear they cause (Experiment 8)
-- [x] Evaluate the learned router on the lifetime benchmark (Experiment 8): same ranking as Experiment 7
-- [x] Track how the blocked percentage grows over time for each router (Experiment 8)
+      charges routes for the wear they cause (Experiment 16)
+- [x] Evaluate the learned router on the lifetime benchmark (Experiment 16): same ranking as Experiment 15
+- [x] Track how the blocked percentage grows over time for each router (Experiment 16)
 - [ ] ~~Train the learned router with a lifetime reward~~: on this benchmark even wear-aware routing that knows the
       true decay factors gains under 1 point, so there is little for a lifetime-trained router to find
-- [ ] **Move the mixer sites as the chip wears** (Experiment 8 shows most of the lifetime is lost at the fixed
+- [ ] **Move the mixer sites as the chip wears** (Experiment 16 shows most of the lifetime is lost at the fixed
       sites): a site-relocation policy, classical or learned, on the lifetime benchmark
 - [ ] Multiple droplets routed at once (Liang et al.'s multi-agent setting)
 - [ ] Close the remaining 4-point gap of the imitation agent (larger network, more DAgger data), and train
@@ -1060,6 +1067,7 @@ See also [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
 
 - T.-C. Liang, J. Zhou, Y.-S. Chan, T.-Y. Ho, K. Chakrabarty and C.-Y. Lee, "Parallel droplet control in MEDA biochips using multi-agent reinforcement learning," *Proc. 38th ICML*, PMLR vol. 139, pp. 6588–6599, 2021.
 - M. Elfar, Y.-C. Chang, H. H.-Y. Ku, T.-C. Liang, K. Chakrabarty and M. Pajic, "Deep reinforcement learning-based approach for efficient and reliable droplet routing on MEDA biochips," *IEEE Trans. CAD*, vol. 42, no. 4, pp. 1212–1222, 2023.
-- The full reference list is in the [report](report/BTP_report_Final.pdf).
+- The full reference list is in the [report](report/BTP_report_Final.pdf); the paper draft's references, checked against the
+  publishers' records, are in [`paper/draft.md`](paper/draft.md#references).
 
 Released under the [MIT License](LICENSE).

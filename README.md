@@ -998,7 +998,7 @@ before training more agents we measured that room with upper bounds
 | 2 droplets, 30% / 40%: each droplet alone on the chip | 59.0% / 26.7% | 70.3% / 39.3% | +11 / +13 pts (mostly unavoidable) |
 | 3 droplets, all levels: which joint plan to run (Exp 20) | 54.0% | 61.8% (best candidate in hindsight) | **+7.9 pts** |
 
-- **One droplet:** nothing to win. Our best PPO (Experiment 7) is already within 2–4% of the proven optimum.
+- **One droplet:** nothing to win. Our best PPO (Experiment 7) is already close to the proven optimum (187 vs 195 tasks at 40% blocked).
 - **Execution decisions** (which droplet goes first when plans meet) are worth at most 1.3 points, even for an
   all-knowing chooser. **Re-planning after every failed move hurts**: −10.3 points at 30% blocked (the droplets have
   to stop while the new plan is made).

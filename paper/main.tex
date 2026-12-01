@@ -10,9 +10,6 @@
 \usepackage{algpseudocode}
 \usepackage[hidelinks]{hyperref}
 
-% Values still to come from the final sensing runs (Experiment 17).
-% Every \TBD{} is printed in red so that none can be missed.
-\newcommand{\TBD}[1]{\textcolor{red}{[#1]}}
 \newcommand{\Astar}{\texorpdfstring{A\textsuperscript{*}}{A*}}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
@@ -47,8 +44,9 @@ shape, at constant volume and with shape-dependent speed, gives the largest gain
 published MEDA routers it meets the deadline on 125 of 300 tasks at 40\% blockage against 79 and 46, and the gain carries
 over to two reliability models, to wearing chips, to joint routing of up to three droplets, and to published bioassays.
 (iii)~Reading the health map is not free, because sensing charges the electrodes. In our wear model a router that never
-reads health and predicts it from charge counts stays within \TBD{X} points of perfect knowledge, while reading the whole
-array before every job loses \TBD{Y} points of on-time jobs. (iv)~Defects that health sensing cannot see can be located
+reads health and predicts it from charge counts stays within 1.0 point of perfect knowledge, while reading the whole
+array before every job loses 17.3 points of on-time jobs; selective reads pay off only where counts cannot predict health,
+such as electrodes dead from manufacture (+4.6 points). (iv)~Defects that health sensing cannot see can be located
 from move outcomes alone. With clustered defects a per-electrode Bayesian belief closes 72--88\% of the gap to perfect
 knowledge, against 15--40\% for a failure-count blacklist. All results come from simulation with published models, and
 we report the negative results alongside the positive ones.
@@ -964,42 +962,81 @@ detour), warm-started as an exact copy of the planner. It did not improve on the
 \subsection{The cost of health sensing}
 \label{sec:res-sensing}
 All health-aware routers above, like those of~\cite{elfar2021formal,elfar2023drl}, read the full health map for free. With a read
-charging an electrode like one actuation cycle ($\omega=1$), we compared sensing policies over the life of 30$\times$30 chips
-(\TBD{N} chips, \TBD{600} jobs each, frontier wear model with sudden faults, 2-bit sensor, six sites; Exp.~17). Table~\ref{tab:sensing}
-gives the results.
+charging an electrode like one actuation cycle ($\omega=1$), we compared sensing policies over the life of 30$\times$30 chips: 600 jobs
+per chip between six fixed sites, the 12-electrode droplet, the published wear model with sudden faults, a 2-bit sensor, and a deadline of
+$1.5\times$ the least time on the fresh chip (Exp.~17). Each method ran on the same 10 chips (3 chips for the very slow full read every
+step), and differences are tested with a paired Wilcoxon test over chips; with 10 chips the smallest possible $p$ is 0.002. Usable life is
+the number of jobs until the on-time rate over 50 jobs first drops below 50\%. Table~\ref{tab:sensing} gives the results.
 
 \begin{table}[t]
 \centering
-\caption{Sensing policies over a chip's life (Exp.~17). \TBD{Final values pending.}}
+\caption{Sensing policies over a chip's life, published wear model, 10 chips (Exp.~17)}
 \label{tab:sensing}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lccc@{}}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Policy & On-time jobs & Reads per job & vs counts (pts) \\
+Policy & On-time & Reads/job & vs counts & Usable life \\
 \midrule
-Oracle (true health, no reads) & \TBD{--} & 0 & \TBD{--} \\
-Counts (no reads) & \TBD{--} & 0 & -- \\
-Outcomes only (no reads) & \TBD{--} & 0 & \TBD{--} \\
-Full read every step~\cite{elfar2023drl} & \TBD{--} & \TBD{--} & \TBD{--} \\
-Full read every job~\cite{elfar2021formal} & \TBD{--} & 900 & \TBD{--} \\
-Periodic (every 25 jobs) & \TBD{--} & 36 & \TBD{--} \\
-Selective (ours) & \TBD{--} & \TBD{--} & \TBD{--} \\
-Selective, no reshaping & \TBD{--} & \TBD{--} & \TBD{--} \\
+Oracle (true health) & 44.3\% & 0 & $+1.0$ & 282 \\
+No health, fixed shape & 20.8\% & 0 & $-22.5$ & 143 \\
+Counts (no reads) & 43.3\% & 0 & -- & 278 \\
+Counts + outcomes & 44.4\% & 0 & $+1.1$ & 292 \\
+Full read every step~\cite{elfar2023drl}\textsuperscript{a} & 2.8\% & 103{,}954 & $-40.5$ & 50 \\
+Full read every job~\cite{elfar2021formal} & 26.0\% & 900 & $-17.3$ & 176 \\
+Full read every 25 jobs & 43.4\% & 36 & $+0.1$ & 278 \\
+Random reads & 43.9\% & 20 & $+0.6$ & 284 \\
+\textbf{Selective (ours)} & 44.0\% & 21 & $+0.7$ & 283 \\
+Selective, no reshaping & 30.4\% & 25 & $-12.9$ & 202 \\
 \bottomrule
+\multicolumn{5}{@{}l}{\textsuperscript{a}3 chips.}
 \end{tabular}
 \end{table}
 
-A pilot run on fewer chips gave the following picture, which the final runs are checking. Reading the full array before every job cut
-on-time jobs by 35--40\% relative to not reading at all, because the reads themselves wear the chip. Routing on the health predicted from
-charge counts, with zero reads, came within 1--2 points of perfect knowledge. Selective reads paid off only when some electrodes were dead
-from manufacture, which counts cannot predict. Turning reshaping off dropped on-time jobs from 44\% to 31\%. The full-read penalty is
-confirmed independently in Exp.~18, where reading the full map before every job is 13--28 points worse than counts in every setting
-(Table~\ref{tab:hidden}).
+\textbf{Full reads wear the chip.} Reading the whole array before every job, as health-aware routers do, costs 17.3 points of on-time jobs
+against reading nothing, and shortens usable life from 278 to 176 jobs. Reading before every step leaves only 2.8\% of jobs on time.
+Selective reads beat a full read every job by 18.0 points (95\% CI 16.3--19.9, $p=0.002$) at 21 instead of 900 reads per job. On a
+60$\times$60 chip (3 chips) the gap is larger: 88.6\% at 8 reads per job against 39.1\% at 3{,}600.
 
-\TBD{Final numbers to add: (a) the read-cost sweep $\omega\in\{0,0.1,0.3,1\}$, which shows at which read cost full sensing stops
-hurting; (b) wear-model mismatch, where the true wear curve is $e^{-(\lambda n)^k}$ with $k=0.5$ or $2$ but the controller assumes $k=1$;
-(c) unknown initial health, $D_i(0)\sim U(0.8,1)$; (d) 5\% manufacturing-dead electrodes in 2$\times$2 clusters; (e) a 60$\times$60 chip.}
+\textbf{Counts are almost as good as perfect knowledge.} The controller knows how often it has charged every electrode, and with the
+published wear model that is enough: routing on the health predicted from counts reaches 43.3\%, within 1.0 point of the oracle, with no
+reads at all. Selective reads add only 0.7 points over counts on the base chips, which is not significant ($p=0.19$), and random reads at
+the same budget do as well. Learning from move outcomes adds about one point, also without reads.
+
+\textbf{When reads pay.} Table~\ref{tab:sensing-cond} repeats the comparison in seven further conditions. A full read every job loses
+6.5--27.7 points against selective reads in every one of them. Selective reads beat counts significantly only where counts cannot predict
+health: with 5\% of electrodes dead from manufacture (+4.6 points, $p=0.002$), with a high sudden-fault rate (+2.4, $p=0.004$), with unknown
+initial health plus dead electrodes (+2.0, $p=0.002$), and with a wear curve steeper than the model assumes (+1.4, $p=0.04$).
+
+\textbf{Read cost.} The penalty of full reads grows with the charge a read adds. With $\omega=0$ a full read every job ties with selective
+reads (44.5\% vs 44.1\%); with $\omega=0.1$ it is 2.9 points worse, with $\omega=0.3$ 8.0 points, and with $\omega=1$ 18.0 points. Selective
+reads stay at 44.0--44.4\% across the sweep.
+
+\textbf{Reshaping matters most.} Turning reshaping off drops selective sensing from 44.0\% to 30.4\% on-time jobs ($-13.6$ points, CI
+11.9--15.5, $p=0.002$), much more than any sensing choice.
+
+\begin{table}[t]
+\centering
+\caption{On-time jobs in further conditions, 10 chips each (Exp.~17). Ours = selective reads}
+\label{tab:sensing-cond}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & Oracle & Counts & Full/job & \textbf{Ours} & Ours$-$counts & Reads \\
+\midrule
+Base & 44.3 & 43.3 & 26.0 & 44.0 & $+0.7$ & 21 \\
+Simulation $\tau,c$ & 33.6 & 32.4 & 19.4 & 33.5 & $+1.1$ & 40 \\
+5\% dead at start & 36.4 & 31.5 & 21.7 & 36.1 & $\mathbf{+4.6}$ & 31 \\
+High fault rate & 34.4 & 31.0 & 20.0 & 33.5 & $\mathbf{+2.4}$ & 56 \\
+Unknown initial health & 27.1 & 26.3 & 16.5 & 26.1 & $-0.2$ & 43 \\
+\quad + 5\% dead & 20.9 & 17.9 & 13.3 & 19.8 & $\mathbf{+2.0}$ & 59 \\
+Wear curve $k=0.5$ & 16.8 & 16.2 & 9.4 & 16.5 & $+0.2$ & 44 \\
+Wear curve $k=2$ & 72.9 & 69.8 & 43.5 & 71.2 & $\mathbf{+1.4}$ & 10 \\
+\bottomrule
+\multicolumn{7}{@{}p{0.95\columnwidth}@{}}{Bold: significant at $p<0.05$ (paired Wilcoxon). Simulation $\tau\in[0.5,0.9]$, $c\in[200,500]$; high fault rate $3\times10^{-4}$; unknown initial health $D_i(0)\sim U(0.8,1)$; wear curve $e^{-(\lambda n)^k}$ while the controller assumes $k=1$.}
+\end{tabular}
+\end{table}
 
 \subsection{Defects that sensing cannot see}
 \label{sec:res-hidden}

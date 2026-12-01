@@ -3,3 +3,4 @@ gymnasium>=0.29
 matplotlib>=3.7
 torch>=2.0
 stable-baselines3>=2.3
+scipy>=1.10

@@ -1,0 +1,33 @@
+blockage,method,tasks,on_time,vs_exp13_pts,ci_lo,ci_hi
+0.2,Joint plan (Exp 13),100,77.9,0.0,0.0,0.0
+0.2,Simulation pick (10 runs per plan),100,84.2,6.4,2.8,10.2
+0.2,Simulation pick (40 runs per plan),100,85.5,7.6,4.1,11.6
+0.2,Best plan for these dice (bound),100,88.6,10.8,7.0,15.0
+0.2,Learned plan critic (mean of seeds),100,83.7,5.8,1.4,10.2
+0.2,"Learned plan critic, seed 0",100,83.9,6.0,1.6,10.5
+0.2,"Learned plan critic, seed 1",100,83.2,5.4,1.1,10.0
+0.2,"Learned plan critic, seed 2",100,83.9,6.0,1.8,10.5
+0.3,Joint plan (Exp 13),100,44.9,0.0,0.0,0.0
+0.3,Simulation pick (10 runs per plan),100,48.5,3.6,0.5,7.1
+0.3,Simulation pick (40 runs per plan),100,48.9,4.0,0.9,7.5
+0.3,Best plan for these dice (bound),100,53.2,8.4,5.5,11.6
+0.3,Learned plan critic (mean of seeds),100,48.2,3.3,-0.4,7.1
+0.3,"Learned plan critic, seed 0",100,47.8,2.9,-0.8,6.8
+0.3,"Learned plan critic, seed 1",100,48.5,3.6,0.0,7.5
+0.3,"Learned plan critic, seed 2",100,48.2,3.4,-0.2,7.1
+0.4,Joint plan (Exp 13),100,13.5,0.0,0.0,0.0
+0.4,Simulation pick (10 runs per plan),100,15.0,1.5,-0.5,3.6
+0.4,Simulation pick (40 runs per plan),100,16.1,2.6,0.1,5.2
+0.4,Best plan for these dice (bound),100,18.9,5.4,3.2,7.8
+0.4,Learned plan critic (mean of seeds),100,15.0,1.5,-1.2,4.0
+0.4,"Learned plan critic, seed 0",100,15.0,1.5,-1.2,4.2
+0.4,"Learned plan critic, seed 1",100,14.4,0.9,-1.5,3.4
+0.4,"Learned plan critic, seed 2",100,15.6,2.1,-0.6,4.9
+all,Joint plan (Exp 13),300,45.4,0.0,0.0,0.0
+all,Simulation pick (10 runs per plan),300,49.2,3.8,2.0,5.8
+all,Simulation pick (40 runs per plan),300,50.2,4.8,2.9,6.7
+all,Best plan for these dice (bound),300,53.6,8.2,6.4,10.1
+all,Learned plan critic (mean of seeds),300,48.9,3.5,1.4,5.7
+all,"Learned plan critic, seed 0",300,48.9,3.5,1.4,5.6
+all,"Learned plan critic, seed 1",300,48.7,3.3,1.2,5.4
+all,"Learned plan critic, seed 2",300,49.2,3.8,1.7,6.0

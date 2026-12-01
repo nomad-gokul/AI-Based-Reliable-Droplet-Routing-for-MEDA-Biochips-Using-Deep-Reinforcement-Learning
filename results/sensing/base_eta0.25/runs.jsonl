@@ -1,0 +1,10 @@
+{"chip": 0, "policy": "ours", "met": 0.42, "got": 1.0, "reads": 13456, "secs": 127.8}
+{"chip": 1, "policy": "ours", "met": 0.42333333333333334, "got": 1.0, "reads": 14855, "secs": 139.0}
+{"chip": 2, "policy": "ours", "met": 0.44333333333333336, "got": 1.0, "reads": 14385, "secs": 142.7}
+{"chip": 3, "policy": "ours", "met": 0.4533333333333333, "got": 1.0, "reads": 11752, "secs": 116.6}
+{"chip": 4, "policy": "ours", "met": 0.49666666666666665, "got": 1.0, "reads": 13709, "secs": 134.4}
+{"chip": 6, "policy": "ours", "met": 0.495, "got": 1.0, "reads": 11350, "secs": 101.7}
+{"chip": 5, "policy": "ours", "met": 0.4166666666666667, "got": 1.0, "reads": 13008, "secs": 126.2}
+{"chip": 8, "policy": "ours", "met": 0.475, "got": 1.0, "reads": 10959, "secs": 111.6}
+{"chip": 9, "policy": "ours", "met": 0.38, "got": 0.9983333333333333, "reads": 15719, "secs": 114.4}
+{"chip": 7, "policy": "ours", "met": 0.39166666666666666, "got": 0.9783333333333334, "reads": 20707, "secs": 169.7}

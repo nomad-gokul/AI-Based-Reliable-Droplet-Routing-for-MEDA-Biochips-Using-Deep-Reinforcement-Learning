@@ -1,0 +1,15 @@
+{"chip": 0, "policy": "oracle", "met": 0.8833333333333333, "got": 1.0, "reads": 0, "secs": 440.6}
+{"chip": 0, "policy": "counts", "met": 0.8683333333333333, "got": 1.0, "reads": 0, "secs": 465.6}
+{"chip": 1, "policy": "oracle", "met": 0.905, "got": 1.0, "reads": 0, "secs": 434.5}
+{"chip": 0, "policy": "none", "met": 0.87, "got": 1.0, "reads": 0, "secs": 496.9}
+{"chip": 1, "policy": "counts", "met": 0.885, "got": 1.0, "reads": 0, "secs": 452.0}
+{"chip": 2, "policy": "oracle", "met": 0.8983333333333333, "got": 1.0, "reads": 0, "secs": 451.8}
+{"chip": 1, "policy": "none", "met": 0.8916666666666667, "got": 1.0, "reads": 0, "secs": 488.4}
+{"chip": 0, "policy": "ours", "met": 0.855, "got": 1.0, "reads": 5102, "secs": 536.8}
+{"chip": 2, "policy": "counts", "met": 0.9016666666666666, "got": 1.0, "reads": 0, "secs": 480.0}
+{"chip": 1, "policy": "ours", "met": 0.89, "got": 1.0, "reads": 4220, "secs": 499.1}
+{"chip": 2, "policy": "none", "met": 0.9033333333333333, "got": 1.0, "reads": 0, "secs": 499.8}
+{"chip": 2, "policy": "ours", "met": 0.9133333333333333, "got": 1.0, "reads": 4807, "secs": 469.2}
+{"chip": 0, "policy": "full_job", "met": 0.39666666666666667, "got": 1.0, "reads": 2160000, "secs": 947.8}
+{"chip": 1, "policy": "full_job", "met": 0.39666666666666667, "got": 1.0, "reads": 2160000, "secs": 904.0}
+{"chip": 2, "policy": "full_job", "met": 0.37833333333333335, "got": 1.0, "reads": 2160000, "secs": 897.4}

@@ -1,0 +1,23 @@
+{
+ "size": 30,
+ "ports": 6,
+ "tasks": 600,
+ "chips": [
+  9
+ ],
+ "policies": [
+  "route_all"
+ ],
+ "omega": 0.3,
+ "bits": 2,
+ "fault": 5e-05,
+ "params": "pcb",
+ "defects": 0.0,
+ "k": 1.0,
+ "a_min": 1.0,
+ "period": 25,
+ "eta": 0.5,
+ "slack": 1.5,
+ "tag": "omega0.3",
+ "summary": false
+}

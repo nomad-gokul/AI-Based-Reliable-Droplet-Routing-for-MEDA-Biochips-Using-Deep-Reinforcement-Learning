@@ -1,0 +1,491 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Values still to come from the final sensing runs (Experiment 17).
+% Every \TBD{} is printed in red so that none can be missed.
+\newcommand{\TBD}[1]{\textcolor{red}{[#1]}}
+\newcommand{\Astar}{\texorpdfstring{A\textsuperscript{*}}{A*}}
+
+\begin{document}
+
+\title{Reliable Droplet Routing on Degrading MEDA Biochips: Droplet Reshaping, Sensing Cost, and Hidden-Defect Inference}
+
+\author{\IEEEauthorblockN{Gokul Kumar}
+\IEEEauthorblockA{Department of Computer Science and Engineering\\
+Netaji Subhas University of Technology (NSUT), New Delhi, India}}
+
+\maketitle
+
+\begin{abstract}
+Micro-electrode-dot-array (MEDA) biochips move droplets by actuating microelectrodes, and the
+electrodes degrade with use, so droplet moves fail more often as the chip ages. We study droplet
+routing on such chips in simulation, with the fraction of blocked electrodes from 10\% to 90\% as the main axis.
+Four findings result. (i) A planner whose step cost is the expected time of the step
+(duration divided by health-dependent success probability) beats plain shortest-path routing at every
+blockage level, and deep reinforcement learning (PPO) does not beat it; an exact dynamic program shows that
+on a static chip no single-droplet router can beat it by more than 4 tasks in 300. (ii) Letting the
+planner also choose the droplet's shape, at constant volume and with shape-dependent speed, gives the
+largest gain. Against faithful reimplementations of two published MEDA routers, it meets the deadline on
+125 of 300 tasks at 40\% blockage against 79 and 46, and it carries over to wearing chips, to joint routing
+of three droplets, and to published bioassays. (iii) Reading the full health map is not free, because sensing
+charges the electrodes. In our wear model a count-based router that never reads health stays within
+\TBD{X} points of perfect knowledge, while reading the whole array before every job loses
+\TBD{Y} points of on-time jobs. (iv) Defects that health sensing cannot see can be located online from
+move outcomes alone. With clustered defects this closes 72--88\% of the gap to perfect knowledge, against
+15--40\% for a failure-count blacklist. All results are from simulation with published models, and we
+report the negative results.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Digital microfluidics, MEDA biochips, droplet routing, reliability, electrode degradation,
+health sensing, fault inference, reinforcement learning.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Digital microfluidic biochips run laboratory protocols such as dilution, mixing and detection on
+droplets of picolitre to nanolitre volume. A micro-electrode-dot-array (MEDA) biochip replaces the large
+electrodes of a conventional chip with a dense array of microelectrodes, each with its own actuation and
+sensing circuit~\cite{li2017size,keszocze2017exact}. The chip can therefore sense where a droplet is,
+measure the health of each microelectrode, and form droplets of different sizes and shapes.
+
+Microelectrodes degrade. Repeated charging traps charge in the dielectric, the electrowetting force drops,
+and a droplet over degraded electrodes moves with a lower probability~\cite{elfar2021formal,elfar2023drl}.
+A router that always takes the shortest path keeps driving droplets over the same electrodes, wears out whole
+corridors, and makes bioassays miss their time limits. Health-aware routers, synthesised with formal
+methods~\cite{elfar2021formal} or learned with deep reinforcement learning
+(DRL)~\cite{elfar2022adaptive,elfar2023drl,liang2021parallel}, use a sensed health map to steer droplets
+around worn electrodes. Shape-aware routers~\cite{keszocze2017exact,shiro2022shape,shiro2025washing,hamachiyo2025target}
+exploit the fact that a MEDA droplet can change its aspect ratio and that its speed depends on its shape, but
+they do not model degradation.
+
+This paper reports a semester-long simulation study of this problem. It began with the question of whether a
+DRL router beats a classical health-aware planner, and, following our supervisor's feedback, it measures every
+router as the share of blocked electrodes grows from 10\% to 90\%. The answers led to three further questions,
+each of which addresses a gap we found in the literature.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item \emph{A blockage-sweep benchmark and an optimality bound.} Health-aware \Astar{} with an expected-time
+step cost beats plain \Astar{} at every blockage level. PPO agents, including an improved one that beats two
+standard PPO agents over three seeds, stay below it, and an exact dynamic program shows why: on a static chip it
+is within 4 tasks in 300 of the best possible single-droplet router (Section~\ref{sec:res-health}).
+\item \emph{Health- and velocity-aware droplet reshaping.} An exact planner over droplet position \emph{and}
+shape, with the expected time of each step as its cost. We found no earlier router that changes a droplet's shape
+in order to avoid degraded electrodes. It beats reimplementations of Keszocze et al.~\cite{keszocze2017exact}
+and Shiro et al.~\cite{shiro2022shape} at every blockage level, under two reliability models, over a chip's life,
+with up to three droplets planned jointly, and on published bioassays (Section~\ref{sec:res-reshape}).
+\item \emph{The cost of health sensing.} Liang et al.\ observed that ``the droplet-sensing operations contribute
+up to 94\% of all microelectrode actuation in MEDA''~\cite{liang2020selective}, yet health-aware routers read the
+full health map per job or per step~\cite{elfar2021formal,elfar2023drl}. We model the charge a read adds and compare
+sensing policies over a chip's life (Section~\ref{sec:res-sensing}).
+\item \emph{Online inference of hidden defects.} Elfar et al.\ report that inherent defects ``cannot be easily
+sensed'' and are not given to their routing agent~\cite{elfar2023drl}. We locate such defects from move outcomes
+alone with a per-electrode Bayesian belief, without any extra sensing (Section~\ref{sec:res-hidden}).
+\item \emph{Negative results}: wear-anticipating costs did not extend chip life, and a learned router did not beat
+the planner (Section~\ref{sec:discussion}).
+\end{enumerate}
+
+\textbf{Scope.} All results come from our own simulator, with published degradation and velocity models and our
+own chip layouts. No hardware experiment was done. The title of the original project referred to deep reinforcement
+learning; we report honestly that DRL was not what produced the gains.
+
+%=====================================================================
+\section{Background and Related Work}
+%=====================================================================
+\textbf{MEDA routing.} Li et al.\ introduced droplet-size-aware synthesis for MEDA with diagonal moves and
+shape morphing~\cite{li2017size}. Keszocze et al.\ formulated exact MEDA routing as a sequence of SMT problems,
+with droplets as rectangles whose edges move at most one cell per step, a library of allowed aspect ratios, and a
+spacing constraint between droplets~\cite{keszocze2017exact}. Shiro et al.\ and Hamachiyo et al.\ model a droplet's
+speed as a function of its shape and route to minimise time, including with washing droplets and droplet
+splitting~\cite{shiro2022shape,shiro2025washing,hamachiyo2025target}. None of these models electrode degradation.
+
+\textbf{Reliability.} Elfar et al.\ model the health of an electrode after $n$ actuations as $D=\tau^{n/c}$, with
+$\tau$ and $c$ estimated from electrode degradation they monitored on PCB-based digital microfluidic
+chips~\cite{elfar2023drl}, and let a move succeed with a probability given by the health of the electrodes that pull
+the droplet~\cite{elfar2021formal}. Their routers, formal~\cite{elfar2021formal} and DRL-based~\cite{elfar2022adaptive,elfar2023drl},
+observe a quantised health map; Liang et al.\ route several droplets with multi-agent RL~\cite{liang2021parallel}.
+These routers keep the droplet's shape fixed during a job. Wear levelling spreads actuations over the
+array~\cite{zhong2020ijtag}, and selective sensing reduces the sensing charge by sensing only selected
+microelectrodes chosen from the schedule~\cite{liang2020selective}. We found no work that chooses where to sense
+\emph{during routing}, or that infers electrode faults from move outcomes.
+
+\textbf{Planning and learning.} We use \Astar{} search~\cite{hart1968astar}, conflict-based search for several
+agents~\cite{sharon2015cbs}, action dependency graphs for robust execution of multi-agent plans~\cite{honig2019persistent},
+proximal policy optimisation (PPO)~\cite{schulman2017ppo} as implemented in Stable-Baselines3~\cite{raffin2021sb3},
+and DAgger~\cite{ross2011dagger} for imitation learning.
+
+%=====================================================================
+\section{System Model}
+\label{sec:model}
+%=====================================================================
+\textbf{Chip.} A $W\times H$ array of microelectrodes (30$\times$30 unless stated otherwise; 12$\times$12 for the
+learned routers). Each electrode $i$ has a health $D_i\in[0,1]$. We use four chip models:
+\begin{itemize}
+\item \emph{Degradable} (Exps.~1--4): a fraction of electrodes is degradable; each gets a decay factor in
+$[0.6,1]$ that multiplies its health every 50 actuations. Chips are pre-aged.
+\item \emph{Soft blockage} (main axis): each electrode is independently blocked ($D=0$) with probability $b$,
+otherwise good ($D=1$), so chip health is $1-b$. A droplet may cover blocked electrodes.
+\item \emph{Hard blockage}: blocked electrodes are walls the droplet may never cover, and the good electrodes are
+partly worn.
+\item \emph{Frontier/wear model}~\cite{elfar2021formal,elfar2023drl}: $D_i=\tau_i^{\,n_i/c_i}=e^{-\lambda_i n_i}$ with
+$\tau_i\sim U(0.5,0.7)$, $c_i\sim U(500,800)$ and $n_i$ the charge cycles of electrode $i$. These parameter ranges come
+from PCB-based chips, not from a MEDA chip~\cite{elfar2023drl}. Electrodes may also fail suddenly with a small
+hazard per charge cycle.
+\end{itemize}
+
+\textbf{Droplet.} In Exps.~1--8 a 3$\times$3 droplet. In Exp.~9 it may take 3$\times$3, 2$\times$4 or 4$\times$2.
+From Exp.~10 on it keeps a volume of 12 electrodes as 3$\times$4, 4$\times$3, 2$\times$6 or 6$\times$2 (aspect ratio at most 3, after
+the shape library of~\cite{keszocze2017exact}). In one step each edge of the rectangle moves by at most one
+electrode~\cite{keszocze2017exact}, so a step is a move in one of eight directions or a reshape.
+
+\textbf{Speed.} A horizontal move of a $w\times h$ droplet takes $w$ time steps, a vertical one $h$, and a
+diagonal one $\max(w,h)$~\cite{shiro2022shape,shiro2025washing}. A reshape takes $\max(w',h')$ of the new shape. This is
+our conservative choice; charging reshapes more works against our method.
+
+\textbf{Reliability.} A step succeeds with probability $p$, and a failed attempt costs its full duration and is
+retried. In the \emph{mean model}, $p$ is the mean health under the droplet's new footprint. In the \emph{frontier
+model}~\cite{elfar2021formal,elfar2022adaptive}, $p$ is the mean health of the frontier set, the column or row of
+electrodes the droplet moves onto. A diagonal move needs both frontier sets, and a reshape uses the electrodes the new
+footprint adds. The router observes health through a $b$-bit sensor, $q_i=\min(\lfloor 2^b D_i\rfloor, 2^b-1)$.
+
+\textbf{Sensing cost} (Exp.~17). Each read of electrode $i$ adds $\omega$ charge cycles to $n_i$; by default
+$\omega=1$, i.e., a read charges an electrode like one actuation cycle. The controller knows every $n_i$, because it
+issues every actuation and read, but not $\lambda_i$.
+
+\textbf{Hidden defects} (Exp.~18). A fraction of electrodes, single or in 2$\times$2 clusters, gives no force when
+actuated ($D_i=0$) while its health read reports normal ageing. This is our reading of the inherent defects described
+in~\cite{elfar2023drl}, not a measured fault model.
+
+\textbf{Tasks and metrics.} A task moves a droplet from a start to a goal. A task \emph{meets the deadline} if it
+arrives within $1.5\times$ the least possible time on that chip, the same for every router, and is \emph{delivered}
+if it arrives within $10\times$. Lifetime experiments run hundreds to thousands of back-to-back tasks between fixed
+reservoir and module sites on one wearing chip. Routing time is only compared on tasks that every router solved,
+because averaging each router over its own successes favours the router that fails the hard tasks.
+
+%=====================================================================
+\section{Methods}
+\label{sec:methods}
+%=====================================================================
+\subsection{Health-aware \Astar}
+Plain \Astar{} minimises the number of moves. Health-aware \Astar{} minimises the expected routing time: a step of
+duration $d$ and success probability $p$ costs $d/p$, the expected time of a geometric number of attempts. The
+heuristic is the Chebyshev distance times the smallest possible step duration, which is admissible.
+
+\subsection{Health- and velocity-aware reshaping}
+The same \Astar{} search runs over states (position, shape). Every step, a move or a reshape, costs $d/p$, with
+$d$ from the speed model and $p$ from the sensed health, and the droplet returns to its original shape at the goal. A
+thin droplet can pass between blocked electrodes where a square one cannot, and its leading edge, which determines how
+reliably it moves, covers different electrodes. Speed and reliability trade off: a 2$\times$6 droplet moves broadside in
+2 time steps but lengthwise in 6.
+
+\subsection{Published baselines}
+The published routers are the same search with their own step costs, so each is solved exactly for its own
+objective: Keszocze et al.~\cite{keszocze2017exact} minimise steps (cost 1, with reshaping), and Shiro et
+al.~\cite{shiro2022shape} minimise time (cost $d$, fixed shape). For one droplet this gives the same optimum as their
+SMT and heuristic formulations; we did not reproduce their original benchmark numbers.
+
+\subsection{Several droplets}
+Droplets must keep at least one free electrode between them~\cite{keszocze2017exact}. \emph{Sequential} planning routes
+droplets one after another, longest first; later droplets pay extra near earlier routes, and during execution a droplet
+waits, then re-plans, when its next step would come too close. \emph{Joint} planning runs conflict-based
+search~\cite{sharon2015cbs} in space and time, with each step taking its expected time $\lceil d/p\rceil$, and falls back to
+prioritised planning over all droplet orders after 120 search nodes. The plan is executed through an action dependency
+graph~\cite{honig2019persistent}: a droplet starts a step only after every conflicting earlier step of another droplet has
+finished, so the plan's order survives random move failures.
+
+\subsection{Learned routers and an exact bound}
+PPO agents~\cite{schulman2017ppo,raffin2021sb3} with a small CNN observe the droplet, the goal and, optionally, the
+health map. Improvements we tried include reward shaping with the health-aware cost-to-go, extra input channels, a
+curriculum, a droplet-centred 11$\times$11 view, and warm starts by imitating health-aware \Astar{} with behaviour cloning and
+DAgger~\cite{ross2011dagger}. As an upper bound, on a chip that does not change during a task, the router that maximises
+the probability of meeting the deadline is computed exactly by dynamic programming over (position, steps left).
+
+\subsection{Sensing-aware routing}
+The controller keeps, for every electrode, a belief over its wear rate $\lambda_i$ (24 equal-mass bins of the prior
+induced by the published $\tau,c$ ranges) plus a failed state. The belief is updated by quantised reads, by move outcomes
+(assumed-density filtering: each frontier electrode's likelihood with the others at their expected health), and by the
+fault hazard as charge cycles accumulate. The reshaping planner routes on the belief mean. Sensing policies decide which
+electrodes to read: none (\emph{counts}, which routes on the health predicted from the known charge counts); the whole
+array before every step or every job, as in~\cite{elfar2021formal,elfar2023drl}; the whole array periodically; or
+\emph{selective}, reading only electrodes on or near the planned route whose reading could change the route.
+
+\subsection{Hidden-defect inference}
+On top of \emph{counts}, the controller keeps a probability $\pi_i$ that electrode $i$ is defective (prior 5\%).
+After each attempt it updates $\pi_i$ for every electrode of the step's frontier sets. With $w_j$ the predicted wear
+health and $e_j=w_j(1-\pi_j)$, the outcome's likelihood if $i$ is dead is
+$P_{\text{dead}}=\rho\,\frac{1}{m}\sum_{j\ne i}e_j$ and if it is alive
+$P_{\text{alive}}=\rho\,\frac{1}{m}\big(\sum_{j\ne i}e_j+w_i\big)$, where $m$ is the size of the frontier set and $\rho$
+the success probability of the step's other frontier sets. A success uses these likelihoods, a failure their
+complements, and Bayes' rule gives the new $\pi_i$. The planner routes on the expected health $w_i(1-\pi_i)$. No extra
+sensing is needed. Baselines: \emph{counts} (no defect knowledge), a \emph{failure-count blacklist} that marks an
+electrode dead once its frontier failed 3 times more than it succeeded, a full read before every job, and an
+\emph{oracle} that knows every defect.
+
+%=====================================================================
+\section{Experimental Setup}
+%=====================================================================
+The simulator is a Gymnasium environment written in Python, with the planners, multi-droplet, sensing and
+hidden-defect modules in the same package; it is open source along with every experiment script and result
+file\footnote{\url{https://github.com/nomad-gokul/AI-Based-Reliable-Droplet-Routing-for-MEDA-Biochips-Using-Deep-Reinforcement-Learning}}.
+Every router gets identical chips, tasks and random streams. Table~\ref{tab:exps} lists the experiments. Blockage
+sweeps use 300 tasks per level, repeated on three independent task sets where stated; lifetime experiments use 10 fresh
+chips; learned agents are trained for 300k--500k steps with up to 3 seeds. In Exp.~18, gains are paired by chip with 95\%
+bootstrap confidence intervals.
+
+\begin{table}[t]
+\centering
+\caption{Experiments in this study}
+\label{tab:exps}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Exp. & Question \\
+\midrule
+1--3 & Health-aware vs plain \Astar: one task, degradation level, lifetime \\
+4, 7, 7b, 15 & PPO and imitation agents; exact deadline-optimal bound \\
+6 & All routers vs blockage 10--90\% (main axis) \\
+8, 12, 13 & Two and three droplets: sequential and joint planning \\
+9, 10 & Health-aware reshaping; vs published routers \\
+11, 16 & Chip lifetime; wear-anticipating routing \\
+14 & Frontier degradation model; published bioassays \\
+17 & Cost of health sensing; sensing policies \\
+18 & Inference of defects that sensing cannot see \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+\subsection{Health awareness and the blockage sweep}
+\label{sec:res-health}
+On a 30$\times$30 chip where half the electrodes can degrade, plain \Astar{} and health-aware \Astar{} plan paths of
+almost the same length, but health-aware \Astar{} curves around weak electrodes: its expected routing time on an example
+task is about 12\% lower (Exp.~1). Over 500 pre-aged chips per level, its success rate rises from 22.8\% to 49.2\% when 70\%
+of electrodes are degradable (Exp.~2). Over 3{,}000 back-to-back tasks on 10 chips it completes 72\% of tasks against 47\%,
+and its first failure comes after 397 tasks against 241 (Exp.~3). Its chip-wide mean health is nevertheless slightly lower
+(0.755 vs 0.79), because it spreads wear over about 40\% more electrodes; it ends with fewer dead electrodes (127 vs 144)
+on all 10 chips. Mean chip health is therefore a misleading lifetime metric, and we report dead electrodes and success over
+time instead (Exp.~3b).
+
+Fig.~\ref{fig:blockage} shows the blockage sweep (Exp.~6). Health-aware \Astar{} meets the deadline on more tasks at
+every level, with the largest gap at 30--50\% blocked (e.g. 62\% vs 31\% at 40\%), and it delivers 82\% vs 29\% of droplets
+at 80\% blocked with no deadline. On tasks both routers solved it is also faster, by 6\% at 10\% blocked and 17\% at 40\%.
+With walls and no partial wear the two planners would choose identical routes: health awareness pays off only when health
+is graded.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_blockage.pdf}
+\caption{Blockage sweep, 30$\times$30 chip, 3$\times$3 droplet, 300 tasks per level (Exp.~6).}
+\label{fig:blockage}
+\end{figure}
+
+\textbf{Learned routers.} Two PPO agents trained on 12$\times$12 degradable chips reach 68.4\% (without the health map) and
+66.2\% (with it) on 500 unseen chips, above plain \Astar{} (64.4\%) but below health-aware \Astar{} (78.8\%) (Exp.~4). On the
+blockage sweep, a PPO agent performs about like plain \Astar{}. Reward shaping, extra input channels and a curriculum each
+moved plain PPO by at most about 3 points (Exp.~15). Two changes helped: a droplet-centred view and a warm start by imitating
+health-aware \Astar. The resulting agent beats PPO with and without the health map at every blockage level over 3 seeds (187
+vs 148 and 151 tasks of 300 at 40\% blocked), but stays below health-aware \Astar{} (194) (Exp.~7). On the degradable chips,
+imitation with DAgger is the first setting in which seeing the health map clearly helps a learned agent: 74.0\% vs 66.2\% over
+two seeds each (Exp.~15).
+
+\textbf{Why the planner is hard to beat.} The exact deadline-optimal router succeeds on 79.6\% of the degradable test chips,
+against 78.8\% for health-aware \Astar, and beats it by at most 4 tasks in 300 on the blockage sweep (e.g. 125 vs 121 at 50\%)
+(Exp.~7b). On a static chip with one droplet, health-aware \Astar{} is already near-optimal, so a learned router can only pay
+off where that planner stops being optimal: richer actions, several droplets, or information the planner lacks. The rest of
+this paper follows those three directions.
+
+\subsection{Health- and velocity-aware reshaping}
+\label{sec:res-reshape}
+With a 3$\times$3/2$\times$4/4$\times$2 droplet, adding the shape to the health-aware planner meets the deadline on 137 vs 90 tasks at
+50\% blocked and delivers 220 vs 87 at 90\% blocked, averaged over three task sets (Exp.~9). With blocked electrodes as walls,
+it meets the deadline on 258 vs 71 tasks at 10\% blocked. Reshaping without health information gives no gain on soft chips (it
+has no reason to reshape), so the gain comes from combining the two. Fig.~\ref{fig:example} shows an example route.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/reshaping_example_soft.png}
+\caption{Example route on a chip with 60\% blocked electrodes (Exp.~9). Dashed: health-aware \Astar{} with a fixed
+3$\times$3 droplet. Solid, with thin red footprints: the reshaping planner, which narrows the droplet to pass between blocked electrodes.}
+\label{fig:example}
+\end{figure}
+
+Table~\ref{tab:published} and Fig.~\ref{fig:published} compare the realistic 12-electrode droplet with the published routers
+(Exps.~10 and 14). Our router is best at every level on every task set, under both reliability models, and fastest on the tasks
+every router solved (74.8 vs 83.6 time steps for Shiro et al.\ at 40\%). On soft chips, the fewest-steps router of Keszocze et
+al.\ never reshapes and equals \Astar. Under the frontier model the margins grow, because a droplet's reliability depends on the
+electrodes ahead of it, so a shape whose leading edge lies on healthy electrodes pays off directly. With walls, the lead over
+Shiro et al.\ is smaller (6--12\% under the mean model), since geometry then matters more than health.
+
+\begin{table}[t]
+\centering
+\caption{Tasks meeting the deadline / delivered, of 300 (mean of 3 task sets, soft blockage)}
+\label{tab:published}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Blocked & \Astar & HA-\Astar & Keszocze~\cite{keszocze2017exact} & Shiro~\cite{shiro2022shape} & \textbf{Ours} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Mean-health model (Exp.~10)}}\\
+20\% & 189/300 & 240/300 & 189/300 & 265/300 & \textbf{283/300} \\
+40\% & 46/300 & 92/300 & 46/300 & 79/300 & \textbf{125/300} \\
+50\% & 19/299 & 36/300 & 19/299 & 31/299 & \textbf{50/300} \\
+90\% & 0/12 & 0/104 & 0/12 & 0/17 & \textbf{0/162} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Frontier-set degradation model, 3-bit sensor (Exp.~14)}}\\
+10\% & 156/294 & 270/300 & 156/294 & 258/298 & \textbf{294/300} \\
+30\% & 11/186 & 77/300 & 11/186 & 61/234 & \textbf{140/300} \\
+40\% & 2/106 & 27/300 & 2/106 & 19/164 & \textbf{43/300} \\
+80\% & 0/0 & 0/10 & 0/0 & 0/0 & \textbf{0/120} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_published.pdf}
+\caption{Tasks meeting the deadline vs blockage, 12-electrode droplet, mean of 3 task sets of 300 (bars: lowest and highest
+task set). Keszocze et al.\ (dashed) coincides with \Astar{} on soft chips.}
+\label{fig:published}
+\end{figure*}
+
+\textbf{Chip lifetime.} Over 1{,}000 back-to-back tasks on 10 fresh chips, our router meets the deadline on 49\% of tasks
+against 38\% for Shiro et al.\ and 33\% for fixed-shape health-aware \Astar, and its first failure comes at task 92 against 71
+and 26 (Exp.~11). Under the frontier wear model with the published parameters, on 10 further chips, it meets the deadline on
+29.7\% against 22.4\% and 21.0\%, with the first failure at task 105 against 85 and 38.
+
+\textbf{Several droplets.} With two or three droplets on the chip, health awareness keeps its advantage and the gap grows with
+blockage (Exp.~8: three droplets at 70\% blocked, all delivered on 146 vs 58 of 200 tasks). With reshaping droplets
+(Table~\ref{tab:multi}), joint planning meets the deadline on 41--65\% more tasks than sequential planning with three droplets,
+routes 12--20\% faster, and delivers every droplet on all tasks up to 70\% blocked (Exps.~12, 13). Its cost is planning time,
+5--19\,s per three-droplet task in Python.
+
+\begin{table}[t]
+\centering
+\caption{Tasks meeting the deadline, of 200 (Exps.~12, 13)}
+\label{tab:multi}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Droplets, blocked & HA-\Astar & Shiro~\cite{shiro2022shape} & Ours, seq. & \textbf{Ours, joint} \\
+\midrule
+2, 10\% & 152 & 163 & 171 & \textbf{197} \\
+2, 30\% & 58 & 67 & 102 & \textbf{122} \\
+3, 10\% & 109 & 130 & 134 & \textbf{189} \\
+3, 20\% & 69 & 83 & 98 & \textbf{162} \\
+3, 30\% & 48 & 52 & 66 & \textbf{103} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Published bioassays.} We ran the multiplexed in-vitro diagnostics, protein and PCR assays of the UCR MFSimStatic
+benchmark suite~\cite{mfsim} repeatedly on a 24$\times$24 chip under the frontier wear model, 5 chips per assay, with our own
+module layout and one transport at a time (Exp.~14). A run succeeds if it finishes within $1.5\times$ its ideal time. Our router
+completes the most runs on every assay (in-vitro 3.6 of 60 vs at most 2.8; PCR 14.8 of 150 vs at most 11.8; protein 2.0 of 60,
+tied with health-aware \Astar). The absolute numbers are small for every router: with the published wear rates, the large assays
+wear out the electrodes at the fixed module sites within a few runs, because every transport converges on them.
+
+\subsection{The cost of health sensing}
+\label{sec:res-sensing}
+All health-aware routers above, like those of~\cite{elfar2021formal,elfar2023drl}, read the full health map for free. With a
+read charging an electrode like one actuation cycle ($\omega=1$), we compared sensing policies over the life of 30$\times$30 chips
+(\TBD{N} chips, \TBD{600} jobs each, frontier wear model, sudden faults, 2-bit sensor; Exp.~17). Table~\ref{tab:sensing} gives
+the final results.
+
+\begin{table}[t]
+\centering
+\caption{Sensing policies over a chip's life (Exp.~17). \TBD{Final values pending.}}
+\label{tab:sensing}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & On-time jobs & Reads per job & vs counts (pts) \\
+\midrule
+Oracle (true health, no reads) & \TBD{--} & 0 & \TBD{--} \\
+Counts (no reads) & \TBD{--} & 0 & -- \\
+Outcomes only (no reads) & \TBD{--} & 0 & \TBD{--} \\
+Full read every step~\cite{elfar2023drl} & \TBD{--} & \TBD{--} & \TBD{--} \\
+Full read every job~\cite{elfar2021formal} & \TBD{--} & 900 & \TBD{--} \\
+Periodic (every 25 jobs) & \TBD{--} & 36 & \TBD{--} \\
+Selective (ours) & \TBD{--} & \TBD{--} & \TBD{--} \\
+Selective, no reshaping & \TBD{--} & \TBD{--} & \TBD{--} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A pilot run on fewer chips gave the following picture, which the final runs are checking. Reading the full array before every job
+cut on-time jobs by 35--40\% relative to not reading at all, because the reads themselves wear the chip. Routing on the health
+predicted from charge counts, with zero reads, came within 1--2 points of perfect knowledge. Selective reads paid off only when some
+electrodes were dead from manufacture, which counts cannot predict. Turning reshaping off dropped on-time jobs from 44\% to 31\%.
+The full-read penalty is confirmed independently in Exp.~18, where reading the full map before every job is 13--28 points worse than
+counts in every setting. \TBD{Final numbers: model-mismatch, initial-health and manufacturing-defect settings, and the read-cost sweep
+$\omega\in\{0,0.1,0.3,1\}$.}
+
+\subsection{Defects that sensing cannot see}
+\label{sec:res-hidden}
+Fig.~\ref{fig:hidden} shows the gain of each method over counts in on-time jobs (400 jobs over each chip's life, 8--16 chips
+per setting, frontier wear model; Exp.~18). With 5\% of electrodes defective in 2$\times$2 clusters, our belief raises on-time jobs
+by 6.5 points (95\% CI 5.0--7.8), closing 88\% of the gap to the oracle (7.4); the blacklist gains 2.9. With 10\% clustered defects
+it gains 7.3 (78\% of the gap), and with clustered defects plus sudden faults 5.1 (72\%). Single scattered defects are harder,
+because a failure says less about which electrode is to blame: +2.3 at 5\% and +3.7 at 10\%. Our defect flags are right 70--83\% of
+the time, against 33--58\% for the blacklist. The assumed defect rate matters little between 1\% and 5\%; assuming 20\% is slightly
+worse than counts. With no defects the method costs 1.1 points (not significant).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_hidden.pdf}
+\caption{Gain in on-time jobs over the count-based router, with 95\% bootstrap CIs (Exp.~18).}
+\label{fig:hidden}
+\end{figure}
+
+%=====================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+%=====================================================================
+\textbf{What did not work.} (i) \emph{Wear anticipation.} Penalising electrodes that the routes would wear did not extend chip
+life: 47\% vs 49\% of tasks on time with reshaping (better on 3 of 10 chips), 26.8\% vs 29.7\% under the frontier model (better on 0
+of 10), and 0.715 vs 0.716 for fixed-shape routing over 3{,}000 tasks, even with the true decay factors (0.722) (Exps.~11, 16). The
+reason is the layout: every task starts and ends at a fixed site, and making only the sites' own electrodes wear-free recovers 57\% of
+the lost success. Moving modules off worn electrodes is a scheduling decision that routing cannot make. (ii) \emph{Deep RL} did not
+beat the planner, for the reason given by the exact bound. (iii) With single defects plus sudden faults, defect inference gave no
+significant gain over a chip's whole life (+0.3 points); it helped early in life and lost the gain later, when wear dominated and
+about 12 of 32 flags were false.
+
+\textbf{Limitations.} All results come from simulation. The wear parameters were estimated on PCB-based chips, not on MEDA, and our
+hidden-defect model is an interpretation of~\cite{elfar2023drl}. The reshape duration is our choice, a partial diagonal move counts as
+a failure, mixing does not change droplet volume, and the bioassay layout and schedule are ours, since the original placements are not
+public. The published routers were re-solved exactly with \Astar{} rather than with their own formulations. The read cost
+$\omega$ is an assumption; the share of actuations due to sensing reported in~\cite{liang2020selective} is a count of charge events, not
+a measured share of wear. A hardware check on a MEDA prototype is the necessary next step.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+On degrading MEDA chips, an exact planner with expected time as its step cost is a strong baseline that deep reinforcement learning did
+not beat. Letting it also choose the droplet's shape gives the largest gain we found, and the gain holds against published routers, over
+a chip's life, for several droplets and on published bioassays. Health information is not free: in our model reading the full map wears the
+chip, and routing on known charge counts is close to perfect knowledge. Defects that sensing cannot see can still be located from move
+outcomes alone. Open questions are a physically validated reshape model, faster joint planning, and moving module sites as the chip wears.
+
+\section*{Acknowledgment}
+The author thanks Dr.~Ankur Gupta, NSUT, for supervising this project.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

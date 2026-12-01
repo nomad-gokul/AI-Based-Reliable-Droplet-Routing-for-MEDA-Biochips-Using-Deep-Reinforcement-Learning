@@ -36,8 +36,8 @@ microelectrode has its own control and sensing circuit [Keszocze 2017; Li 2017],
 measure the health of each microelectrode, and form droplets of different sizes and shapes.
 
 Microelectrodes degrade: repeated charging traps charge in the dielectric, the electrowetting force drops, and a droplet over
-degraded electrodes moves with lower probability. Elfar et al. measured this on fabricated chips and modelled the health of an
-electrode after *n* actuations as *D = τ^(n/c)*, with τ ∈ [0.5, 0.7] and c ∈ [500, 800] [Elfar DATE 2022]. A move succeeds with a
+degraded electrodes moves with lower probability. Elfar et al. monitored electrode degradation on PCB-based digital microfluidic chips and modelled the health of an
+electrode after *n* actuations as *D = τ^(n/c)*, with τ ∈ [0.5, 0.7] and c ∈ [500, 800] [Elfar TCAD 2023]. A move succeeds with a
 probability given by the health of the electrodes that pull the droplet (the *frontier set*) [Elfar DATE 2021].
 
 Prior MEDA routers address either the droplet's shape or the electrodes' health:
@@ -76,7 +76,7 @@ model a droplet's speed as proportional to the number of electrodes on its leadi
 route to minimise time, including with splitting and washing droplets [IEEE Access 2022; Biosensors 2025].
 
 **Reliability.** Microelectrode degradation by charge trapping is a central reliability problem for MEDA, since sensing also
-charges the electrodes [Liang TCAD 2020]. Wear-levelling synthesis spreads actuations over the array ["Enhancing the reliability of MEDA biochips using IJTAG and wear leveling", IEEE TCAD], selective sensing reduces
+charges the electrodes [Liang TCAD 2020]. Wear-levelling synthesis spreads actuations over the array [Zhong TCAD 2020], selective sensing reduces
 them [Liang TCAD 2020], and adaptive routing uses real-time health feedback [Elfar 2021, 2022, 2023]. A recent RL synthesis method plans
 reliability-aware placement and collision-free routing for droplets of different sizes [ACM TODAES 2025]. We could not access its full
 text, so we do not claim it ignores shape changes during routing. Its abstract targets placement and chip area rather than health-aware reshaping.
@@ -169,7 +169,7 @@ the electrodes ahead of it, so choosing a shape whose leading edge lies on healt
 | **Ours** | **49%** | 92 |
 | Ours + wear anticipation | 47% | 95 |
 
-Under the published degradation model (D = τ^(n/c), Elfar et al.'s measured parameters, frontier-set moves, 3-bit sensor), on 10 further
+Under the published degradation model (D = τ^(n/c), Elfar et al.'s estimated parameters, frontier-set moves, 3-bit sensor), on 10 further
 chips: our router meets the deadline on **29.7%** of 1,000 tasks, against 22.4% for Shiro et al. and 21.0% for health-aware A\*. Its first
 failure comes at task 105 on average, against 85 and 38. Wear anticipation was again worse (26.8%, better on 0 of 10 chips).
 
@@ -237,18 +237,21 @@ reshape model and faster joint planning.
 
 ## References
 
-* O. Keszocze, Z. Li, A. Grimmer, R. Wille, K. Chakrabarty, R. Drechsler, "Exact routing for micro-electrode-dot-array digital microfluidic biochips," *ASP-DAC*, 2017.
-* C. Shiro, H. Nishikawa, X. Kong, H. Tomiyama, S. Yamashita, S. Roy, "Shape-dependent velocity based droplet routing on MEDA biochips," *IEEE Access*, 2022, doi:10.1109/ACCESS.2022.3223054.
-* "Simultaneous routing with washing droplets based on shape-dependent velocity model in MEDA biochips," *Biosensors*, 15(8):533, 2025; "Target-guided droplet routing on MEDA biochips considering shape-dependent velocity models and droplet splitting," *Biosensors*, 15(8):500, 2025.
-* Z. Li, K. Y.-T. Lai, P.-H. Yu, K. Chakrabarty, T.-Y. Ho, C.-Y. Lee, "Droplet size-aware high-level synthesis for micro-electrode-dot-array digital microfluidic biochips," *IEEE TBioCAS*, 2017.
-* M. Elfar, T.-C. Liang, K. Chakrabarty, M. Pajic, "Formal synthesis of adaptive droplet routing for MEDA biochips," *DATE*, 2021.
-* M. Elfar, Y.-C. Chang, H. H.-Y. Ku, T.-C. Liang, K. Chakrabarty, M. Pajic, "Adaptive droplet routing for MEDA biochips via deep reinforcement learning," *DATE*, 2022; extended in *IEEE TCAD*, 42(4):1212–1222, 2023.
-* T.-C. Liang, J. Zhou, Y.-S. Chan, T.-Y. Ho, K. Chakrabarty, C.-Y. Lee, "Parallel droplet control in MEDA biochips using multi-agent reinforcement learning," *ICML*, PMLR 139, 2021.
-* T.-C. Liang et al., "Extending the lifetime of MEDA biochips by selective sensing on microelectrodes," *IEEE TCAD*, 39(11), 2020.
-* "Enhancing the reliability of MEDA biochips using IJTAG and wear leveling," *IEEE TCAD*.
-* "Reinforcement learning-based reliable synthesis of bioassays on MEDA digital microfluidic biochips," *ACM TODAES*, 2025, doi:10.1145/3773910.
-* G. Sharon, R. Stern, A. Felner, N. Sturtevant, "Conflict-based search for optimal multi-agent pathfinding," *Artificial Intelligence*, 219, 2015.
-* W. Hönig, S. Kiesel, A. Tinka, J. Durham, N. Ayanian, "Persistent and robust execution of MAPF schedules in warehouses," *IEEE RA-L*, 4(2), 2019.
-* UCR Digital Microfluidic Static Synthesis Simulator (MFSimStatic) benchmark assays, github.com/UCRMicrofluidics/MFSimStatic.
+Checked on 1 December 2026 against the publishers' or authors' own records (IEEE/DATE/PMLR/MDPI/Elsevier pages, university
+repositories and author PDFs). Items marked *(unverified)* could not be confirmed from a reachable source.
 
-*Author lists, venues and years taken from memory (Li 2017, Hönig 2019, the TCAD wear-levelling paper) must be checked against the published versions before submission.*
+* O. Keszocze, Z. Li, A. Grimmer, R. Wille, K. Chakrabarty, R. Drechsler, "Exact routing for micro-electrode-dot-array digital microfluidic biochips," *Proc. 22nd ASP-DAC*, pp. 708–713, 2017, doi:10.1109/ASPDAC.2017.7858407.
+* C. Shiro, H. Nishikawa, X. Kong, H. Tomiyama, S. Yamashita, S. Roy, "Shape-dependent velocity based droplet routing on MEDA biochips," *IEEE Access*, 2022. *(Volume, pages and the DOI 10.1109/ACCESS.2022.3223054 unverified: IEEE Xplore was not reachable.)*
+* C. Shiro, H. Nishikawa, X. Kong, H. Tomiyama, S. Yamashita, "Simultaneous routing with washing droplets based on shape-dependent velocity model in MEDA biochips," *Biosensors*, 15(8):533, 2025, doi:10.3390/bios15080533.
+* Y. Hamachiyo, C. Shiro, H. Nishikawa, H. Tomiyama, S. Yamashita, "Target-guided droplet routing on MEDA biochips considering shape-dependent velocity models and droplet splitting," *Biosensors*, 15(8):500, 2025, doi:10.3390/bios15080500.
+* Z. Li, K. Y.-T. Lai, P.-H. Yu, K. Chakrabarty, T.-Y. Ho, C.-Y. Lee, "Droplet size-aware high-level synthesis for micro-electrode-dot-array digital microfluidic biochips," *IEEE Trans. Biomedical Circuits and Systems*, 11:612–626, 2017, doi:10.1109/TBCAS.2017.2653808.
+* M. Elfar, T.-C. Liang, K. Chakrabarty, M. Pajic, "Formal synthesis of adaptive droplet routing for MEDA biochips," *Proc. DATE*, pp. 324–329, 2021, doi:10.23919/DATE51398.2021.9474144.
+* M. Elfar, T.-C. Liang, K. Chakrabarty, M. Pajic, "Adaptive droplet routing for MEDA biochips via deep reinforcement learning," *Proc. DATE*, pp. 640–645, 2022, doi:10.23919/DATE54114.2022.9774737.
+* M. Elfar, Y.-C. Chang, H. H.-Y. Ku, T.-C. Liang, K. Chakrabarty, M. Pajic, "Deep reinforcement learning-based approach for efficient and reliable droplet routing on MEDA biochips," *IEEE Trans. CAD*, 42(4):1212–1222, 2023, doi:10.1109/TCAD.2022.3194808.
+* T.-C. Liang, J. Zhou, Y.-S. Chan, T.-Y. Ho, K. Chakrabarty, C.-Y. Lee, "Parallel droplet control in MEDA biochips using multi-agent reinforcement learning," *Proc. 38th ICML*, PMLR vol. 139, pp. 6588–6599, 2021.
+* T.-C. Liang, Z. Zhong, M. Pajic, K. Chakrabarty, "Extending the lifetime of MEDA biochips by selective sensing on microelectrodes," *IEEE Trans. CAD*, 39(11):3531–3543, 2020, doi:10.1109/TCAD.2020.3012746.
+* Z. Zhong, T.-C. Liang, K. Chakrabarty, "Enhancing the reliability of MEDA biochips using IJTAG and wear leveling," *IEEE Trans. CAD*, doi:10.1109/TCAD.2020.3032629 (early access 2020). *(Final volume, issue and pages unverified.)*
+* "Reinforcement learning-based reliable synthesis of bioassays on MEDA digital microfluidic biochips," *ACM Trans. Design Automation of Electronic Systems (TODAES)*, doi:10.1145/3773910. *(Title and DOI confirmed by the ACM listing; authors, year, volume and full text unverified: the ACM page and the author PDF were not reachable.)*
+* G. Sharon, R. Stern, A. Felner, N. R. Sturtevant, "Conflict-based search for optimal multi-agent pathfinding," *Artificial Intelligence*, 219:40–66, 2015, doi:10.1016/j.artint.2014.11.006.
+* W. Hönig, S. Kiesel, A. Tinka, J. W. Durham, N. Ayanian, "Persistent and robust execution of MAPF schedules in warehouses," *IEEE Robotics and Automation Letters*, 4(2):1125–1131, 2019. *(DOI not found.)*
+* UCR Digital Microfluidic Static Synthesis Simulator (MFSimStatic) benchmark assays (PCR mixing tree, multiplexed in-vitro diagnostics, protein assay), https://microfluidics.cs.ucr.edu/dmfb_static_simulator/benchmarks, source at github.com/UCRMicrofluidics/MFSimStatic.

@@ -35,7 +35,7 @@ def planner_route(planner):
 
 
 def agent_route(model, features=(), health=True):
-    """A trained PPO agent (Experiment 7) as a route function."""
+    """A trained agent of Experiment 15 as a route function."""
     import gymnasium as gym
     from .rl import run_agent
 

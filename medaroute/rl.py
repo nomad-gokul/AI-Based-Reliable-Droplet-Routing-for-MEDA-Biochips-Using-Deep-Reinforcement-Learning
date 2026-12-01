@@ -1,5 +1,5 @@
 """
-Reinforcement-learning building blocks for the health-aware PPO agent (Experiment 7).
+Reinforcement-learning building blocks for the health-aware imitation agent (Experiment 15).
 
 * SmallCNN           : 3-layer CNN feature extractor for small chips
 * RoutingTask        : Gymnasium wrapper; every episode is a new chip and task, the step limit

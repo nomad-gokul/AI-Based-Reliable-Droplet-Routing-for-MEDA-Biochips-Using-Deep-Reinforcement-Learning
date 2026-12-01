@@ -1,5 +1,5 @@
 """
-Experiment 8 - Chip-lifetime benchmark: can a router keep the chip usable for longer?
+Experiment 16 - Chip-lifetime benchmark: can a router keep the chip usable for longer?
 
 A fresh chip runs 3,000 tasks between 6 fixed sites (Experiment 3's chips and task
 sequences) and wears out as it is used. Parts (--part):
@@ -11,16 +11,16 @@ sequences) and wears out as it is used. Parts (--part):
   sites   : the same chips with the electrodes within r cells of the fixed sites made
             wear-free (r = 0, 1, 2, 4): how much of the lost lifetime comes from the
             sites, which every task must start and end on?
-  agents  : the trained PPO agents of Experiment 7 on a 12x12 lifetime benchmark with 4 sites (needs
-            their models in results/exp7/runs/, which are not committed).
+  agents  : the trained PPO agents of Experiment 15 on a 12x12 lifetime benchmark with 4 sites (needs
+            their models in results/exp15/runs/, which are not committed).
 
 Wear-aware A*'s settings (lam = 1, budget 0.3) were chosen on separate validation chips
 (seeds 900-903), not on these test chips.
 
-  python experiments/exp8_lifetime.py --part routers      # ~4 min on 4 cores
-  python experiments/exp8_lifetime.py --part sites        # ~4 min
-  python experiments/exp8_lifetime.py --part agents       # ~5 min
-Outputs: results/exp8/
+  python experiments/exp16_lifetime_benchmark.py --part routers      # ~4 min on 4 cores
+  python experiments/exp16_lifetime_benchmark.py --part sites        # ~4 min
+  python experiments/exp16_lifetime_benchmark.py --part agents       # ~5 min
+Outputs: results/exp16/
 """
 import argparse, csv, json, os, sys
 from multiprocessing import Pool
@@ -41,10 +41,10 @@ p.add_argument("--tasks", type=int, default=None, help="default 3000 (30x30) or 
 p.add_argument("--slack", type=float, default=1.5)
 p.add_argument("--workers", type=int, default=4)
 p.add_argument("--window", type=int, default=100)
-p.add_argument("--out", default=os.path.join(HERE, "..", "results", "exp8"))
+p.add_argument("--out", default=os.path.join(HERE, "..", "results", "exp16"))
 args = p.parse_args()
 os.makedirs(args.out, exist_ok=True)
-EXP7 = os.path.join(HERE, "..", "results", "exp7", "runs")
+EXP15 = os.path.join(HERE, "..", "results", "exp15", "runs")
 
 PLANNERS = {
     "A*": astar,
@@ -52,7 +52,7 @@ PLANNERS = {
     "Wear-aware A*": make_wear_astar(1.0, budget=0.3),
     "Wear-aware A* (true decay, analysis)": make_wear_astar(2.0, budget=0.3, oracle=True),
 }
-AGENTS = {   # Experiment 7 models: (file, observation channels, sees health)
+AGENTS = {   # Experiment 15 models: (file, observation channels, sees health)
     "PPO, Exp. 4 recipe": ("degraded_base_s0.zip", (), True),
     "Imitation + fine-tuning, health map (seed 0)": ("degraded_bc-ft_s0.zip", ("time", "prob"), True),
     "Imitation + fine-tuning, health map (seed 1)": ("degraded_bc-ft_s1.zip", ("time", "prob"), True),
@@ -77,7 +77,7 @@ def job(a):
         from stable_baselines3 import PPO
         torch.set_num_threads(1)
         f, feats, health = AGENTS[name]
-        route = agent_route(PPO.load(os.path.join(EXP7, f), device="cpu"), feats, health)
+        route = agent_route(PPO.load(os.path.join(EXP15, f), device="cpu"), feats, health)
     else:
         route = planner_route(PLANNERS[name])
     r = run_lifetime(chip(seed, size, protect), route, tasks, slack=args.slack)
@@ -92,7 +92,7 @@ def run(jobs):
 
 def save(rows, tag):
     keys = [k for k in rows[0] if k not in ("success_seq", "snapshots")]
-    with open(os.path.join(args.out, f"exp8_{tag}.csv"), "w", newline="") as f:
+    with open(os.path.join(args.out, f"exp16_{tag}.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader()
         w.writerows([{k: r[k] for k in keys} for r in rows])
     groups = {}
@@ -105,7 +105,7 @@ def save(rows, tag):
                         if k not in ("router", "chip", "protect")},
                      "overall_success_std": round(float(np.std([r["overall_success"] for r in g])), 3)})
         print(summ[-1])
-    with open(os.path.join(args.out, f"exp8_{tag}_summary.csv"), "w", newline="") as f:
+    with open(os.path.join(args.out, f"exp16_{tag}_summary.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=summ[0].keys()); w.writeheader(); w.writerows(summ)
     return groups
 
@@ -133,7 +133,7 @@ def curves(groups, names, tag, title, wear=True):
         axes[0, 1].set_ylabel("Blocked electrodes (% with health < 0.1)")
         axes[0, 1].grid(alpha=0.3); axes[0, 1].legend(fontsize=7)
     fig.suptitle(title, fontsize=10)
-    fig.tight_layout(); fig.savefig(os.path.join(args.out, f"exp8_{tag}.png"), dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(os.path.join(args.out, f"exp16_{tag}.png"), dpi=200); plt.close(fig)
 
 
 if args.part == "routers":
@@ -160,7 +160,7 @@ elif args.part == "sites":
     axes[0].set_ylim(0, 1.02)
     fig.suptitle("How much of the chip's lifetime is lost at the fixed sites "
                  "(r = 0: normal chip; r = 1: the sites' own electrodes)", fontsize=10)
-    fig.tight_layout(); fig.savefig(os.path.join(args.out, "exp8_sites.png"), dpi=200); plt.close(fig)
+    fig.tight_layout(); fig.savefig(os.path.join(args.out, "exp16_sites.png"), dpi=200); plt.close(fig)
 
 else:
     tasks = args.tasks or 1000
@@ -168,5 +168,5 @@ else:
     rows = run([(n, 500 + c, 12, None, tasks) for n in names for c in range(args.chips)])
     groups = save(rows, "agents")
     curves(groups, names, "agents", f"12x12 chips, 4 fixed sites, {args.chips} chips x {tasks} tasks "
-           "(Experiment 7 agents, trained on single tasks)", wear=False)
+           "(Experiment 15 agents, trained on single tasks)", wear=False)
 print("saved to", args.out)

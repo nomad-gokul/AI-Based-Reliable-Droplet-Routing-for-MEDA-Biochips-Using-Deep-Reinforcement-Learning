@@ -1,0 +1,22 @@
+{
+ "size": 30,
+ "ports": 6,
+ "tasks": 400,
+ "chips": [
+  15
+ ],
+ "policies": [
+  "oracle",
+  "elfar",
+  "counts",
+  "blacklist",
+  "ours"
+ ],
+ "hidden": 0.05,
+ "cluster": 1,
+ "prior": 0.05,
+ "fault": 5e-05,
+ "bits": 2,
+ "slack": 1.5,
+ "tag": "h0.05_c1_f5e-5"
+}

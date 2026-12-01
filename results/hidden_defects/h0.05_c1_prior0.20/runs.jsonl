@@ -1,0 +1,8 @@
+{"chip": 0, "policy": "ours", "met": 0.5025, "got": 1.0, "met_first": 0.92, "met_last": 0.1, "time": 70.9125, "reads_per_job": 0.0, "flagged": 27, "true_pos": 21, "hidden_used": 31, "hidden": 45, "secs": 7.3}
+{"chip": 1, "policy": "ours", "met": 0.5175, "got": 1.0, "met_first": 0.96, "met_last": 0.09, "time": 81.5325, "reads_per_job": 0.0, "flagged": 30, "true_pos": 23, "hidden_used": 40, "hidden": 45, "secs": 7.3}
+{"chip": 3, "policy": "ours", "met": 0.5, "got": 1.0, "met_first": 0.88, "met_last": 0.11, "time": 77.98, "reads_per_job": 0.0, "flagged": 38, "true_pos": 25, "hidden_used": 34, "hidden": 45, "secs": 7.5}
+{"chip": 2, "policy": "ours", "met": 0.525, "got": 1.0, "met_first": 0.93, "met_last": 0.11, "time": 83.495, "reads_per_job": 0.0, "flagged": 29, "true_pos": 23, "hidden_used": 33, "hidden": 45, "secs": 7.9}
+{"chip": 4, "policy": "ours", "met": 0.525, "got": 1.0, "met_first": 0.95, "met_last": 0.09, "time": 87.655, "reads_per_job": 0.0, "flagged": 38, "true_pos": 28, "hidden_used": 44, "hidden": 45, "secs": 7.7}
+{"chip": 5, "policy": "ours", "met": 0.4725, "got": 1.0, "met_first": 0.92, "met_last": 0.12, "time": 79.2575, "reads_per_job": 0.0, "flagged": 42, "true_pos": 28, "hidden_used": 35, "hidden": 45, "secs": 7.7}
+{"chip": 6, "policy": "ours", "met": 0.57, "got": 1.0, "met_first": 0.95, "met_last": 0.17, "time": 80.985, "reads_per_job": 0.0, "flagged": 28, "true_pos": 17, "hidden_used": 38, "hidden": 45, "secs": 7.0}
+{"chip": 7, "policy": "ours", "met": 0.455, "got": 1.0, "met_first": 0.9, "met_last": 0.09, "time": 87.0275, "reads_per_job": 0.0, "flagged": 31, "true_pos": 20, "hidden_used": 39, "hidden": 45, "secs": 8.3}

@@ -21,6 +21,23 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 ## Key results at a glance
 
 > [!IMPORTANT]
+> **Where deep RL beats our planners (Experiments 19 and 20, December 2026).** For one droplet, the exact best
+> possible router beats health-aware A\* by at most 4 tasks in 300, so no learned router can win there
+> (Experiment 7b). Measuring this room everywhere (Experiment 19) showed the one place with real room: **choosing
+> the joint plan for several droplets**. A learned plan critic, a neural network trained on 265,000 simulated runs
+> to predict which candidate joint plan gets every droplet there on time, beats our best planner (Experiment 13) on
+> its own 300 three-droplet tasks, with all 3 training seeds:
+>
+> | 3 droplets, 30×30 chip, 100 tasks × 8 dice per level | Joint plan (Exp 13) | Simulation pick, 40 runs per plan | **Learned plan critic** |
+> |---|:---:|:---:|:---:|
+> | All droplets on time, 30% blocked | 53.9% | 62.3% | **62.5%** (+8.6 pts) |
+> | All droplets on time, all levels | 54.0% | 58.3% | **58.5%** (+4.5 pts, 95% CI +3.0 to +6.2) |
+> | Decision time per task | – | 388 ms | **0.1 ms** |
+>
+> The critic matches a planner that simulates every candidate plan 40 times, about 4,000× faster at decision time.
+> Plain end-to-end PPO did **not** beat the planner (reported as a negative result).
+
+> [!IMPORTANT]
 > **Against published MEDA routers (Experiments 10–14).** With a realistic droplet (same volume while it changes shape,
 > speed that depends on its shape) our health- and velocity-aware reshaping router beats two published routers, the exact
 > MEDA router of Keszocze et al. (ASP-DAC 2017) and the shape-dependent-speed router of Shiro et al. (IEEE Access 2022),
@@ -229,7 +246,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── multi.py                    several droplets: sequential and joint (CBS) planning, dependency-graph execution
 │   ├── rl.py                       imitation-agent building blocks: task wrapper, extra input channels,
 │   │                               reward shaping, curriculum, behaviour cloning + DAgger
-│   └── lifetime.py                 chip-lifetime benchmark: many tasks on one wearing chip
+│   ├── lifetime.py                 chip-lifetime benchmark: many tasks on one wearing chip
+│   └── rl_multi.py                 learned controller for several droplets: plan critic, PPO executor
 ├── experiments/
 │   ├── exp1_visualize.py           1: both routers' paths on one worn chip
 │   ├── exp2_degradation_levels.py  2: success rate / routing time vs degradation level
@@ -248,7 +266,9 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── exp13_joint_multi.py        13: joint planning of several droplets (conflict-based search)
 │   ├── exp14_bioassays.py          14: published bioassays (in-vitro, protein, PCR) on a degrading chip
 │   ├── exp15_imitation_agent.py    15: health-aware learned router by imitation + cautious PPO fine-tuning
-│   └── exp16_lifetime_benchmark.py 16: chip-lifetime benchmark: wear-aware A*, the fixed sites, learned agents
+│   ├── exp16_lifetime_benchmark.py 16: chip-lifetime benchmark: wear-aware A*, the fixed sites, learned agents
+│   ├── exp19_rl_headroom.py        19: how much room any learned router has over our planners (upper bounds)
+│   └── exp20_rl_multi.py           20: learned plan critic and PPO controller for 3 droplets
 ├── paper/draft.md                  short paper draft of Experiments 7–14
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
@@ -962,6 +982,59 @@ benchmark with 4 sites (10 chips × 1,000 tasks):
   10 points ahead of the same agent without it, and about 4 points behind health-aware A\*.
 
 ---
+
+### Experiment 19: where could a learned router win at all?
+
+A learned router can only beat a planner if the *best possible* router is clearly better than that planner. So
+before training more agents we measured that room with upper bounds
+([`exp19_rl_headroom.py`](experiments/exp19_rl_headroom.py), same tasks as the earlier experiments, common random numbers).
+
+| Setting | Our best planner | Upper bound | Room |
+|---|:---:|:---:|:---:|
+| One droplet, 40% blocked (Exp 7b, of 300) | 194 | 195 (exact optimum) | **+1** |
+| One droplet, 50% blocked | 121 | 125 | +4 |
+| 2 droplets, 30% blocked: who goes first while moving | 59.0% | 59.3% (best order in hindsight) | +0.3 pts |
+| 2 droplets, 40% blocked: who goes first | 26.7% | 28.0% | +1.3 pts |
+| 2 droplets, 30% / 40%: each droplet alone on the chip | 59.0% / 26.7% | 70.3% / 39.3% | +11 / +13 pts (mostly unavoidable) |
+| 3 droplets, all levels: which joint plan to run (Exp 20) | 54.0% | 61.8% (best candidate in hindsight) | **+7.9 pts** |
+
+- **One droplet:** nothing to win. Our best PPO (Experiment 7) is already within 2–4% of the proven optimum.
+- **Execution decisions** (which droplet goes first when plans meet) are worth at most 1.3 points, even for an
+  all-knowing chooser. **Re-planning after every failed move hurts**: −10.3 points at 30% blocked (the droplets have
+  to stop while the new plan is made).
+- **The real room is in choosing the joint plan** for 3 droplets: up to +7.9 points. Experiment 20 goes after it.
+
+### Experiment 20: a learned plan critic for several droplets
+
+The joint planner (Experiment 13) minimises the *sum of expected* routing times. The real goal is that *every*
+droplet arrives before the deadline while moves fail at random; solving that exactly is intractable. For each task
+we build 7 candidate joint plans (the CBS plan and prioritised plans in every droplet order) and let a learned critic
+pick one. The critic is a small neural network (2 hidden layers of 64) that reads 19 features of a plan (planned finish times against the
+deadline, planned waits, the worst and mean move-success chance on each droplet's route) and predicts the chance that every droplet
+arrives on time. It is trained by Monte-Carlo value learning on **264,704 simulated runs** (1,200 training tasks ×
+every candidate × 32 dice); none of the test tasks or dice are used in training
+([`medaroute/rl_multi.py`](medaroute/rl_multi.py), [`exp20_rl_multi.py`](experiments/exp20_rl_multi.py)).
+
+Test: all 300 three-droplet tasks of Experiment 13 (100 per blockage level), 8 dice each, paired with the planner:
+
+| Blocked | Joint plan (Exp 13) | Simulation pick (10 runs/plan) | Simulation pick (40 runs/plan) | **Learned critic** (3 seeds) | Best candidate in hindsight |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 20% | 85.0% | 87.9% | 88.2% | **87.9%** (+2.9 pts, CI +0.7 to +5.3) | 90.6% |
+| 30% | 53.9% | 61.9% | 62.3% | **62.5%** (+8.6 pts, CI +5.3 to +12.2) | 66.0% |
+| 40% | 23.0% | 24.0% | 24.5% | **25.1%** (+2.1 pts, CI −0.1 to +4.5) | 28.9% |
+| all | 54.0% | 57.9% | 58.3% | **58.5%** (+4.5 pts, CI +3.0 to +6.2) | 61.8% |
+| decision time | – | 97 ms | 388 ms | **0.1 ms** | – |
+
+<p align="center"><img src="results/rl_multi/rl_multi.png" width="85%" alt="Learned plan critic vs joint planner, 3 droplets"></p>
+
+- **The learned critic beats our best multi-droplet planner** with every seed (58.9%, 58.1%, 58.5%), and most at 30%
+  blocked (+8.6 points, +16% more tasks with every droplet on time). It closes 57% of the gap to the best candidate in hindsight.
+- It is as good as a planner that **simulates every candidate 40 times** before choosing, but decides in 0.1 ms instead of
+  388 ms. The candidate plans themselves still have to be built (about 1 s per task in Python) for both.
+- **Honest limits.** The win comes from a learned *value* (one decision per task), not from end-to-end deep RL.
+  A PPO controller that also steers the droplets step by step (wait, take the planned move, or detour), warm-started as an
+  exact copy of the planner, did **not** improve on it in training: those decisions are worth at most ~1–3 points
+  (Experiment 19) and the 0/1 reward was too noisy. Simulation only; more than 3 droplets were not tested.
 
 ## Simulator details
 

@@ -16,16 +16,46 @@
 
 \begin{document}
 
+%--------------------------------------------------------------------- title page
+\begin{titlepage}
+\onecolumn
+\centering
+\vspace*{2.5cm}
+{\large Netaji Subhas University of Technology (NSUT), New Delhi\\[2pt]
+Department of Computer Science and Engineering\par}
+\vspace{2.2cm}
+{\LARGE\bfseries Reliable Droplet Routing on Degrading MEDA Biochips:\\[6pt]
+Droplet Reshaping, Sensing Cost, Hidden-Defect Inference,\\[6pt] and a Test on a Published Benchmark\par}
+\vspace{2.2cm}
+{\large Project report\par}
+\vspace{1.6cm}
+{\large Submitted by\par}
+\vspace{0.6cm}
+{\large
+\begin{tabular}{ll}
+Gokul Kumar & 2023UCA1919\\[4pt]
+Mohammed Eshaan & 2023UCA1960\\[4pt]
+Kashika Puri & 2023UCA1885
+\end{tabular}\par}
+\vspace{1.6cm}
+{\large Under the supervision of\\[6pt] \textbf{Dr.~Ankur Gupta}\par}
+\vfill
+{\large December 2026\par}
+\vspace*{1cm}
+\end{titlepage}
+\twocolumn
+\setcounter{page}{1}
+
 \title{Reliable Droplet Routing on Degrading MEDA Biochips: Droplet Reshaping, Sensing Cost, and Hidden-Defect Inference}
 
-\author{Kashika~Puri,
-        Gokul~Kumar,
-        and~Mohammed~Eshaan%
+\author{Gokul~Kumar,
+        Mohammed~Eshaan,
+        and~Kashika~Puri%
 \thanks{The authors are with the Department of Computer Science and Engineering, Netaji Subhas University of
 Technology (NSUT), New Delhi, India.}%
 \thanks{Code, experiment scripts and result files: \url{https://github.com/nomad-gokul/AI-Based-Reliable-Droplet-Routing-for-MEDA-Biochips-Using-Deep-Reinforcement-Learning}.}}
 
-\markboth{Draft, December 2026}{Puri \MakeLowercase{\textit{et al.}}: Reliable Droplet Routing on Degrading MEDA Biochips}
+\markboth{December 2026}{Kumar \MakeLowercase{\textit{et al.}}: Reliable Droplet Routing on Degrading MEDA Biochips}
 
 \maketitle
 
@@ -49,7 +79,10 @@ reads health and predicts it from charge counts stays within 1.0 point of perfec
 array before every job loses 17.3 points of on-time jobs; selective reads pay off only where counts cannot predict health,
 such as electrodes dead from manufacture (+4.6 points). (iv)~Defects that health sensing cannot see can be located
 from move outcomes alone. With clustered defects a per-electrode Bayesian belief closes 72--88\% of the gap to perfect
-knowledge, against 15--40\% for a failure-count blacklist. All results come from simulation with published models, and
+knowledge, against 15--40\% for a failure-count blacklist. (v)~In the simulator that Liang et al.\ released with their
+multi-agent RL router (ICML 2021), run unchanged, an online health-aware planner raises the share of clean games (every droplet
+arrives and no two droplets come close enough to contaminate each other) from 24.5\% for their baseline router to 40.2\% with two
+droplets on wearing chips, and from 8.5\% to 48.2\% with four droplets on fresh chips. All results come from simulation with published models, and
 we report the negative results alongside the positive ones.
 \end{abstract}
 
@@ -108,6 +141,10 @@ keep a per-electrode belief over wear rates, and compare sensing policies over a
 \item \emph{Online inference of hidden defects} (Section~\ref{sec:res-hidden}). Elfar et al.\ report that inherent defects
 ``cannot be easily sensed'' and are not given to their routing agent~\cite{elfar2023drl}. We locate such defects from move
 outcomes alone with a per-electrode Bayesian belief, without any extra sensing.
+\item \emph{A test inside a published simulator} (Section~\ref{sec:res-liang}). We run our planner, unchanged in idea, inside
+the open-source simulator of Liang et al.~\cite{liang2021parallel,liang2021medaenv}, against their baseline router, and report the
+contamination and arrival rates their paper does not. Retraining their RL agents on a CPU did not reach a working policy within our
+budget, which we report as such.
 \item \emph{Negative results} (Section~\ref{sec:discussion}). Wear-anticipating costs did not extend chip life, step-by-step
 learned controllers (PPO) did not beat the planners, and defect inference did not help with scattered defects plus sudden faults.
 \end{enumerate}
@@ -397,6 +434,29 @@ an \emph{oracle} that knows every defect.
 \end{algorithmic}
 \end{algorithm}
 
+\subsection{Routing in a published simulator}
+\label{sec:meth-liang}
+Liang et al.\ released the simulator in which they trained their multi-agent RL router~\cite{liang2021medaenv}. Its model differs
+from ours. Droplets are 7$\times$7 electrodes and move 3 electrodes per step (2+2 diagonally). A move succeeds with probability equal to
+the mean health of the electrodes under the droplet, and an electrode's health is $\tau^{\lfloor n/50\rfloor}$ after $n$ actuations, with
+$\tau\sim U[0.6,1)$ drawn per electrode. Two droplets whose centres are closer than $1.5(r_i+r_j)$ count as a contamination risk, and a game
+ends after $w+l$ steps. Their agents observe images of the droplets and goals, but not the health map. Their paper compares the agents only
+with a static offline router, by total reward~\cite{liang2021parallel}.
+
+We download their \texttt{meda.py} at a fixed commit and import it unchanged; only the \texttt{gym} and PettingZoo base classes are mapped to
+current packages, and their time-based random seed is replaced by a fixed one. Our planner for this model is online and needs no
+learning. For each droplet it computes the expected number of steps to the goal from every droplet position,
+\begin{equation}
+V(s)=\frac{1}{p(s)}+\min_a V(s'_a),\qquad V=0 \text{ at the goal},
+\end{equation}
+where $p(s)$ is their move-success probability at $s$ and $s'_a$ the position after action $a$ (value iteration on the 30$\times$60 grid,
+a few milliseconds per game). Every step, droplets choose in order of remaining cost the move that minimises $V(s'_a)$ plus a penalty of 20
+expected steps for each other droplet whose current or already chosen next position would be within the contamination distance. The
+penalty keeps droplets apart whenever a detour exists without ever deadlocking them, since the simulator has no wait action. With $p\equiv1$
+the same planner is health-blind. We also run their own baseline router (\texttt{BaseLineRouter}), which plans an offline x/y route per
+droplet and retries a failed move. To retrain their agents we ported their concurrent PPO scheme to PyTorch with their network, reward,
+observation and stable-baselines PPO2 defaults (one learner per droplet, 8 chip copies in parallel).
+
 %=====================================================================
 \section{Experimental Setup}
 \label{sec:setup}
@@ -435,6 +495,7 @@ Exp. & Question & Sec. \\
 17 & Cost of health sensing; sensing policies & \ref{sec:res-sensing} \\
 18 & Defects that sensing cannot see & \ref{sec:res-hidden} \\
 19, 20 & Room for a learned router; learned plan critic & \ref{sec:res-rl} \\
+21 & All routers in Liang et al.'s published simulator & \ref{sec:res-liang} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1114,10 +1175,103 @@ None & 68.6\% & 41.1\% & 69.0\% & 68.9\% & 68.0\% \\
 \label{fig:hidden}
 \end{figure}
 
+\subsection{A test inside a published simulator}
+\label{sec:res-liang}
+Exp.~21 follows the degradation evaluation of Liang et al.: one fresh 30$\times$60 chip per run, on which games are played one after
+another, so the chip wears as it is used. We play 2{,}000 games per chip on 5 chips, with 2, 3 and 4 droplets, either without wear or with
+every electrode degradable. Every router gets the same chips and the same 2{,}000 task sets. Besides their score we report three rates per
+game: every droplet arrived within the step limit; two droplets came within the contamination distance at some step; and \emph{clean}, both
+every droplet arrived and none came too close. A clean game is the outcome a bioassay needs.
+
+\begin{table}[t]
+\centering
+\caption{Liang et al.'s simulator: share of games (\%), mean of 5 chips, 2{,}000 games per chip (95\% CI of clean in brackets)}
+\label{tab:liang}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Setting & Router & Arrived & Too close & Clean \\
+\midrule
+\multirow{3}{*}{2 drop., no wear} & Static~\cite{liang2021medaenv} & 100.0 & 32.0 & 68.0 (1.1) \\
+ & Planner, health-blind & 94.7 & 5.8 & \textbf{89.4} (0.7) \\
+ & Health-aware planner & 94.7 & 5.8 & \textbf{89.4} (0.7) \\
+\midrule
+\multirow{3}{*}{2 drop., wear} & Static~\cite{liang2021medaenv} & 35.6 & 28.1 & 24.5 (1.7) \\
+ & Planner, health-blind & 34.9 & 6.5 & 32.0 (1.4) \\
+ & Health-aware planner & 43.6 & 10.1 & \textbf{40.2} (1.4) \\
+\midrule
+\multirow{2}{*}{3 drop., no wear} & Static & 100.0 & 70.0 & 30.0 (0.5) \\
+ & Planner (either) & 82.8 & 16.4 & \textbf{70.2} (0.6) \\
+\multirow{3}{*}{3 drop., wear} & Static & 20.1 & 53.0 & 5.4 (0.5) \\
+ & Planner, health-blind & 14.5 & 11.9 & 11.2 (0.6) \\
+ & Health-aware planner & 19.1 & 23.7 & \textbf{14.7} (0.9) \\
+\midrule
+\multirow{2}{*}{4 drop., no wear} & Static & 100.0 & 91.5 & 8.5 (0.3) \\
+ & Planner (either) & 66.4 & 29.7 & \textbf{48.2} (1.1) \\
+\multirow{3}{*}{4 drop., wear} & Static & 14.5 & 65.9 & 0.7 (0.2) \\
+ & Planner, health-blind & 7.1 & 16.2 & 4.2 (0.6) \\
+ & Health-aware planner & 9.2 & 37.0 & \textbf{5.3} (0.3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_liang.pdf}
+\caption{Clean games (every droplet arrived, no contamination risk) in Liang et al.'s simulator, mean of 5 chips with 95\% CI.}
+\label{fig:liang}
+\end{figure}
+
+Table~\ref{tab:liang} and Fig.~\ref{fig:liang} give the results. On a fresh chip the planner keeps droplets apart far better than the
+static router: clean games rise from 68.0\% to 89.4\% with two droplets, from 30.0\% to 70.2\% with three and from 8.5\% to 48.2\% with four.
+The static router always delivers every droplet on a fresh chip, but with four droplets 91.5\% of its games include a contamination risk. The
+planner pays for spacing with arrivals: in 5--34\% of games a droplet that keeps detouring around another runs out of steps.
+
+With wear, health matters. The health-aware planner delivers every droplet in 43.6\% of two-droplet games against 34.9\% for the same
+planner without health and 35.6\% for the static router, and it has the most clean games at every droplet count (40.2\% vs 32.0\% and 24.5\%
+with two droplets; 14.7\% vs 11.2\% and 5.4\% with three). Because the chip wears out over 2{,}000 games, every router fails late in a chip's
+life (clean games in the last quarter: 3.5--5.6\% with two droplets), so the differences come from the first half of the chip's life. Their
+score ranks the health-blind planner first on worn chips, because the $-0.8$ penalty per close step outweighs the $+1$ for arriving; the
+score is therefore a poor proxy for whether a bioassay finishes.
+
+\emph{Their RL agents.} No trained models were released and their stable-baselines/TensorFlow~1 code no longer installs, so we retrained
+the agents with the port described in Section~\ref{sec:meth-liang}. On a 16-thread laptop CPU, three seeds ran at about 22 steps per
+second each. After 133k steps per seed every droplet arrived in only 3.5--7\% of training games, the level of random moves, and we stopped
+training. This agrees with their report that agents began avoiding collisions only after about 100k games and took shortest paths after
+about 200k~\cite{liang2021parallel}, a budget far beyond ours. We therefore make no claim about their trained agents. What the experiment
+does show is that their agents' observation lacks the one input that separates our two planners on worn chips: a policy that routes as well as
+the health-blind planner but cannot see health would give up 8.2 points of clean two-droplet games to the health-aware planner.
+
 %=====================================================================
 \section{Discussion}
 \label{sec:discussion}
 %=====================================================================
+Table~\ref{tab:summary} collects the main result of each part of the study, with the comparison it rests on.
+
+\begin{table}[t]
+\centering
+\caption{Main findings at a glance}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Question (Exp.) & Result \\
+\midrule
+Health awareness (1--6) & 49.2\% vs 22.8\% success on a heavily worn chip; deadline met on 62\% vs 31\% of tasks at 40\% blocked \\
+Deep RL, one droplet (4, 7, 7b, 15) & Best PPO 187 vs 194 tasks of 300 for health-aware \Astar; exact optimum at most 4 tasks above \Astar \\
+Reshaping (9, 10, 14) & 137 vs 90 tasks on time at 50\% blocked; 125 vs 79 (Shiro) vs 46 (Keszocze) at 40\% \\
+Lifetime (11, 16) & 49\% vs 38\% of 1{,}000 tasks on a wearing chip; wear anticipation gave no gain \\
+Several droplets (12, 13) & Joint planning +41--65\% on-time tasks with three droplets \\
+Learned plan critic (19, 20) & 58.5\% vs 54.0\% all on time with three droplets, at 0.1\,ms per decision \\
+Sensing cost (17) & 44.0\% on-time jobs with selective reads vs 26.0\% reading the full map per job (oracle 44.3\%) \\
+Hidden defects (18) & +6.5 points with clustered defects, 88\% of the gap to the oracle \\
+Published simulator (21) & Clean games 40.2\% vs 24.5\% (two droplets, wear) and 48.2\% vs 8.5\% (four droplets, fresh) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{What did not work}
 \begin{itemize}
 \item \emph{Step-by-step deep RL did not beat the planners.} Plain PPO stayed at about plain \Astar{} whatever we changed.
@@ -1131,6 +1285,11 @@ route can avoid it, and reacting to the sensed health already moves traffic off 
 \item \emph{Defect inference with scattered defects and sudden faults} gave no significant gain over a chip's whole life (+0.3 points).
 It helped early in life (94.0\% vs 91.5\% on-time jobs in the first quarter) and lost the gain later, when wear and new faults dominated and
 about 12 of 32 flags were false.
+\item \emph{Retraining a published RL router on a CPU} did not produce a working policy within 133k steps per seed (Exp.~21), so
+we could not compare with their trained agents, only with their baseline router and with planners.
+\item \emph{An idea we dropped: letting worn electrodes rest.} If trapped charge leaked away between uses, a router could schedule rests.
+Measurements on fluoropolymer coatings show negative trapped charge stable for 12 hours or more~\cite{wu2019charge}, far longer than a
+bioassay, so we did not pursue it.
 \item Late in a chip's life every method fails often, including the oracle (5--14\% on-time jobs in the last quarter of Exp.~18). Routing
 cannot fix a worn-out chip.
 \end{itemize}
@@ -1148,6 +1307,8 @@ droplet volume in the bioassay simulation.
 \item \emph{Baselines.} The published routers were re-solved exactly with \Astar{} for one droplet rather than with their own SMT or
 heuristic formulations, which gives each its best possible result for its own objective. We did not reproduce their original benchmark
 numbers, and the bioassay layout and schedule are ours.
+\item \emph{Published simulator.} In Exp.~21 our planner pays for spacing with fewer arrivals on a fresh chip (Table~\ref{tab:liang});
+a joint planner over all droplets would likely do better on both counts.
 \item \emph{Learned critic.} It was tested on up to four droplets, chips up to 40$\times$40, and 20--40\% blocked, and it chooses
 only among the candidate plans it is given.
 \item \emph{Statistics.} Several experiments use one task set or one seed; where we repeated them (three task sets in Exps.~9--10, three
@@ -1167,12 +1328,15 @@ and on a larger chip. Letting the planner also
 choose the droplet's shape gives the largest gain we found, and the gain holds against two published routers, under two reliability models,
 over a chip's life, for several droplets planned jointly, and on published bioassays. Health information is not free: in our model reading
 the full map wears the chip, and routing on known charge counts is close to perfect knowledge. Defects that sensing cannot see can still be
-located from move outcomes alone, most reliably when they come in clusters. Open questions are a physically validated reshape and wear model,
+located from move outcomes alone, most reliably when they come in clusters. In the simulator published with a multi-agent RL router,
+a health-aware planner gives the most clean games at every droplet count, and the health map, which those agents do not observe,
+decides the margin on wearing chips. Open questions are a physically validated reshape and wear model,
 faster joint planning, and moving module sites as the chip wears, which our lifetime results identify as the largest remaining lever.
 
 \section*{Acknowledgment}
 The authors thank Dr.~Ankur Gupta, NSUT, for supervising this project.
 
+\clearpage
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

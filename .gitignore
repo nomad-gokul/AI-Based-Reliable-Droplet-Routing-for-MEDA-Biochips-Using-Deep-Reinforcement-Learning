@@ -15,3 +15,7 @@ tb_logs/
 
 # downloaded benchmark bioassays (UCR MFSimStatic, academic licence; fetched by exp14)
 data/assays/
+
+# Liang et al. ICML 2021 simulator (Apache-2.0, fetched by exp21) and trained exp21 models
+data/liang_meda_env/
+results/liang_benchmark/models/

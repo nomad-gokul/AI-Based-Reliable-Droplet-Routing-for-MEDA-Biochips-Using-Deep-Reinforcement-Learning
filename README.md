@@ -1050,6 +1050,31 @@ Every seed in every set-up beats the joint planner. The critic matches the 40-ru
   exact copy of the planner, did **not** improve on it in training: those decisions are worth at most ~1–3 points
   (Experiment 19) and the 0/1 reward was too noisy. Simulation only; up to 4 droplets tested.
 
+### Experiment 21: a test inside Liang et al.'s published simulator
+
+Liang et al. (ICML 2021) released the MEDA simulator their multi-agent RL router was trained in
+([tcliang-tw/meda-env](https://github.com/tcliang-tw/meda-env), Apache-2.0). Their paper compares the RL agents only with a static
+router, by total reward. [`exp21_liang_benchmark.py`](experiments/exp21_liang_benchmark.py) downloads their `meda.py` (fixed commit) and
+runs every router in it unchanged ([`medaroute/liang_env.py`](medaroute/liang_env.py)): 30×60 chip, 7×7 droplets, their wear model
+(τ^⌊n/50⌋, τ ~ U[0.6, 1)), their contamination distance. One fresh chip per run, 2,000 games in a row on it (the chip wears as it is used),
+5 chips, the same tasks for every router. **Clean** = every droplet arrived within their step limit and no two droplets came too close.
+
+| Clean games (%), mean of 5 chips | Their baseline router | Our planner, health-blind | **Our planner, health-aware** |
+|---|:---:|:---:|:---:|
+| 2 droplets, fresh chip | 68.0 | 89.4 | **89.4** |
+| 3 droplets, fresh chip | 30.0 | 70.2 | **70.2** |
+| 4 droplets, fresh chip | 8.5 | 48.2 | **48.2** |
+| 2 droplets, every electrode wears | 24.5 | 32.0 | **40.2** |
+| 3 droplets, every electrode wears | 5.4 | 11.2 | **14.7** |
+| 4 droplets, every electrode wears | 0.7 | 4.2 | **5.3** |
+
+- Their baseline always delivers every droplet on a fresh chip, but with 4 droplets 91.5% of its games have a contamination risk.
+  Our planner pays for spacing with arrivals (66–95% of games with every droplet delivered on a fresh chip).
+- On wearing chips the health map decides the margin (+8.2 points clean with 2 droplets), and that is the input their RL agents do not observe.
+- **Negative result:** retraining their RL agents (PyTorch port of their concurrent PPO, [`medaroute/liang_marl.py`](medaroute/liang_marl.py))
+  on a 16-thread laptop CPU reached only random-level success after 133k steps per seed (3 seeds, logs in
+  [`results/liang_benchmark/`](results/liang_benchmark/)); their paper reports needing ~100k–200k games. We make no claim about their trained agents.
+
 ## Simulator details
 
 The chip model follows Liang et al. (ICML 2021, [`tcliang-tw/meda-env`](https://github.com/tcliang-tw/meda-env)).
@@ -1095,7 +1120,8 @@ and then better than health-aware A\*.** Today the agent that sees the health ma
 - [ ] Faster joint planning (3 droplets take 5–19 s per task in Python)
 - [ ] Wear anticipation that works: moving the sites, or a learned wear model (Experiment 11 was negative)
 - [x] Published degradation model (Elfar et al.) and published bioassays (in-vitro, protein, PCR) (Experiment 14)
-- [ ] Compare with Elfar et al.'s DRL router on their own benchmark
+- [ ] Compare with Elfar et al.'s DRL router on their own benchmark (their code is not public)
+- [x] Run our planner inside Liang et al.'s published simulator (Experiment 21); retraining their RL agents needs a GPU
 - [ ] Module placement that moves between bioassay runs to spread wear (Experiment 14's limit)
 
 Other work following the supervisor's feedback:

@@ -195,18 +195,19 @@ def _close(a, b):
 class PlannerAgent:
     """Online planner for several droplets (no learning).
 
-    Every step: each unfinished droplet's cost-to-go map (health-aware or not) gives the
-    value of its 8 moves; droplets choose in order of urgency (largest remaining cost
-    first) the best move whose target keeps a safe distance from every other droplet's
-    current and already-chosen next position. If no move is safe, the droplet takes the
-    move that keeps it farthest from the others. The cost-to-go maps are recomputed when
-    the sensed health changes (once per episode in their simulator, since health only
-    changes at reset) - planning time is a few ms per episode.
+    Every step each unfinished droplet scores its 8 moves by its cost-to-go map
+    (expected steps to the goal; health-aware or not) plus a large penalty for every
+    other droplet whose current or already-chosen next position the target would be
+    too close to (their contamination distance). Droplets choose in order of urgency
+    (largest remaining cost first). The penalty (`spacing`, in expected steps) makes the
+    droplets keep apart whenever a detour exists, without ever deadlocking. Cost-to-go
+    maps are recomputed when the sensed health changes (at each game in their
+    simulator, which updates health between games): a few ms per game.
     """
 
-    def __init__(self, health_aware=True, avoid=True):
+    def __init__(self, health_aware=True, spacing=20.0):
         self.health_aware = health_aware
-        self.avoid = avoid
+        self.spacing = spacing
         self.maps = None
 
     def reset(self, env):
@@ -221,7 +222,8 @@ class PlannerAgent:
         pos = [(d.y_center, d.x_center) for d in rm.droplets]
         status = rm.getTaskStatus()
         n = len(pos)
-        order = sorted(range(n), key=lambda i: -self.maps[i].V[pos[i]] if np.isfinite(self.maps[i].V[pos[i]]) else 0)
+        urg = [self.maps[i].V[pos[i]] if np.isfinite(self.maps[i].V[pos[i]]) else 1e9 for i in range(n)]
+        order = sorted(range(n), key=lambda i: -urg[i])
         chosen = {}
         actions = [0] * n
         for i in order:
@@ -229,22 +231,13 @@ class PlannerAgent:
                 continue
             y, x = pos[i]
             q = self.maps[i].q(y, x)
-            cand = sorted(range(8), key=lambda a: q[a])
-            if not self.avoid:
-                actions[i] = cand[0]
-                chosen[i] = _next(y, x, cand[0], w, l)
-                continue
             others = [pos[j] for j in range(n) if j != i] + [chosen[j] for j in chosen]
-            pick = None
-            for a in cand:
+            best, pick = np.inf, 0
+            for a in range(8):
                 t = _next(y, x, a, w, l)
-                if np.isfinite(q[a]) and not any(_close(t, o) for o in others):
-                    pick = a
-                    break
-            if pick is None:
-                pick = max(range(8), key=lambda a: min(
-                    [math.hypot(_next(y, x, a, w, l)[0] - o[0], _next(y, x, a, w, l)[1] - o[1])
-                     for o in others] or [0]))
+                c = (q[a] if np.isfinite(q[a]) else 1e6) + self.spacing * sum(_close(t, o) for o in others)
+                if c < best:
+                    best, pick = c, a
             actions[i] = pick
             chosen[i] = _next(y, x, pick, w, l)
         return actions
@@ -273,8 +266,8 @@ def run_episode(env, task, policy, collect=None):
         if all(dones.values()):
             break
     success = all(rm.getTaskStatus())
-    return dict(score=score, success=int(success), steps=steps, close_steps=close_steps,
-                arrived=int(sum(rm.getTaskStatus())))
+    return dict(score=score, success=int(success), clean=int(success and close_steps == 0), steps=steps,
+                close_steps=close_steps, arrived=int(sum(rm.getTaskStatus())))
 
 
 class StaticRouter:

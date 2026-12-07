@@ -168,16 +168,18 @@ class MARL:
                 N = len(A)
                 if N < 8:
                     continue
+                ADV = (ADV - ADV.mean()) / (ADV.std() + 1e-8)      # once per batch (as PPO2)
                 mb = max(1, N // minibatches)
                 for _ in range(epochs):
                     perm = torch.randperm(N, device=self.device)
                     for s in range(0, N, mb):
                         idx = perm[s:s + mb]
+                        if len(idx) < 2:
+                            continue
                         logits, v = self.nets[i](O[idx])
                         dist = torch.distributions.Categorical(logits=logits)
                         lp = dist.log_prob(A[idx])
                         adv_b = ADV[idx]
-                        adv_b = (adv_b - adv_b.mean()) / (adv_b.std() + 1e-8)
                         ratio = torch.exp(lp - LP[idx])
                         pl = -torch.min(ratio * adv_b, torch.clamp(ratio, 1 - clip, 1 + clip) * adv_b).mean()
                         vl = ((v - RET[idx]) ** 2).mean()

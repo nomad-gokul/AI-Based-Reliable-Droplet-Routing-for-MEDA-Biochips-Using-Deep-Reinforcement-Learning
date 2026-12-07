@@ -13,12 +13,14 @@ simulator, unchanged (medaroute/liang_env.py), on the same stored task sequences
   Planner            online cost-to-go planner, health-blind (expected steps with p = 1)
   Health planner     the same planner with their move-success model (1 / mean health)
 
-Protocol (their degradation evaluation): one fresh chip per run, 300 routing games in a
+Protocol (their degradation evaluation): one fresh chip per run, 2,000 routing games in a
 row on it, so the chip wears as it is used; 30 x 60 electrodes, 7 x 7 droplets,
 health tau^floor(n/50) with tau ~ U[0.6, 1) on a fraction `per_degrade` of electrodes.
-Every router gets the same chip (same decay factors) and the same 300 tasks.
+Every router gets the same chip (same decay factors) and the same 2,000 tasks.
 Reported: games where every droplet arrived within their step limit (w + l = 90),
-games with a contamination risk (two droplets closer than 1.5 (r_i + r_j)), their score.
+games with a contamination risk (two droplets closer than 1.5 (r_i + r_j)), clean games
+(every droplet arrived AND no contamination risk at any step), and their score.
+(An electrode loses health only every 50 actuations, so wear shows after hundreds of games.)
 
   python experiments/exp21_liang_benchmark.py --part plan                 # planners, all settings
   python experiments/exp21_liang_benchmark.py --part train --agents 2 --degrade 1.0 --seed 0 --steps 2000000
@@ -43,7 +45,7 @@ p.add_argument("--part", choices=["plan", "train", "marl", "summary"], default="
 p.add_argument("--agents", type=int, nargs="+", default=[2, 3, 4])
 p.add_argument("--degrade", type=float, nargs="+", default=[0.0, 0.5, 1.0])
 p.add_argument("--chips", type=int, nargs="+", default=[0, 1, 2, 3, 4])
-p.add_argument("--games", type=int, default=300)
+p.add_argument("--games", type=int, default=2000)
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--steps", type=int, default=2_000_000)
 p.add_argument("--envs", type=int, default=8)
@@ -51,7 +53,7 @@ p.add_argument("--health", action="store_true", help="MARL with the health map a
 args = p.parse_args()
 
 W, L = 30, 60
-FIELDS = ["method", "agents", "degrade", "chip", "game", "success", "arrived", "steps", "close_steps", "score"]
+FIELDS = ["method", "agents", "degrade", "chip", "game", "success", "clean", "arrived", "steps", "close_steps", "score"]
 
 
 def evaluate(method, policy, n, deg, chip):
@@ -98,7 +100,8 @@ if args.part == "plan":
                     s = np.mean([r["success"] for r in rows]) * 100
                     c = np.mean([r["close_steps"] > 0 for r in rows]) * 100
                     print(f"{n} droplets  degrade {deg:.1f}  chip {chip}  {name:32s} all arrived {s:5.1f}%  "
-                          f"too close {c:5.1f}%  ({time.time() - t0:.0f}s)", flush=True)
+                          f"too close {c:5.1f}%  clean {np.mean([r['clean'] for r in rows]) * 100:5.1f}%  "
+                          f"last quarter clean {np.mean([r['clean'] for r in rows[-len(rows) // 4:]]) * 100:5.1f}%  ({time.time() - t0:.0f}s)", flush=True)
 
 elif args.part == "train":
     from medaroute.liang_marl import MARL
@@ -142,7 +145,8 @@ elif args.part == "marl":
             write(rows, path)
             print(f"{n} droplets  degrade {deg:.1f}  chip {chip}  {name:40s} all arrived "
                   f"{np.mean([r['success'] for r in rows]) * 100:5.1f}%  too close "
-                  f"{np.mean([r['close_steps'] > 0 for r in rows]) * 100:5.1f}%  ({time.time() - t0:.0f}s)", flush=True)
+                  f"{np.mean([r['close_steps'] > 0 for r in rows]) * 100:5.1f}%  clean {np.mean([r['clean'] for r in rows]) * 100:5.1f}%  "
+                  f"last quarter clean {np.mean([r['clean'] for r in rows[-len(rows) // 4:]]) * 100:5.1f}%  ({time.time() - t0:.0f}s)", flush=True)
 
 else:   # summary
     import matplotlib
@@ -165,10 +169,13 @@ else:   # summary
         succ = np.array([np.mean([int(x["success"]) for x in v]) * 100 for v in runs.values()])
         close = np.array([np.mean([int(x["close_steps"]) > 0 for x in v]) * 100 for v in runs.values()])
         score = np.array([np.mean([float(x["score"]) for x in v]) for v in runs.values()])
+        clean = np.array([np.mean([int(x["clean"]) for x in v]) * 100 for v in runs.values()])
+        late = np.array([np.mean([int(x["clean"]) for x in v if int(x["game"]) >= args.games * 3 // 4]) * 100 for v in runs.values()])
         ci = lambda a: 1.96 * a.std(ddof=1) / np.sqrt(len(a)) if len(a) > 1 else 0.0
         out.append(dict(method=m, agents=n, degrade=d, runs=len(runs), all_arrived=round(succ.mean(), 1),
                         all_arrived_ci=round(ci(succ), 1), too_close=round(close.mean(), 1),
-                        too_close_ci=round(ci(close), 1), score=round(score.mean(), 2)))
+                        too_close_ci=round(ci(close), 1), clean=round(clean.mean(), 1), clean_ci=round(ci(clean), 1),
+                        clean_last_quarter=round(late.mean(), 1), score=round(score.mean(), 2)))
     with open(os.path.join(OUT, "summary.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, list(out[0].keys())); w.writeheader(); w.writerows(out)
     for o in out:
@@ -182,13 +189,13 @@ else:   # summary
             rs = [r for r in rows if fam(r["method"]) == m and int(r["agents"]) == n and float(r["degrade"]) == d]
             if not rs:
                 continue
-            g = np.array([int(r["game"]) for r in rs]); s = np.array([int(r["success"]) for r in rs])
-            bins = np.arange(0, args.games + 1, 30)
+            g = np.array([int(r["game"]) for r in rs]); s = np.array([int(r["clean"]) for r in rs])
+            bins = np.linspace(0, args.games, 11)
             y = [s[(g >= a) & (g < b)].mean() * 100 for a, b in zip(bins[:-1], bins[1:])]
             ax.plot((bins[:-1] + bins[1:]) / 2, y, marker="o", ms=3, label=m)
         ax.set_title(f"{n} droplets, {int(d * 100)}% degradable")
         ax.set_xlabel("game on the same chip"); ax.set_ylim(0, 102); ax.grid(alpha=.3)
-    axes[0][0].set_ylabel("all droplets arrived (%)")
+    axes[0][0].set_ylabel("clean games: all arrived, never too close (%)")
     axes[0][-1].legend(fontsize=7, loc="lower left")
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "liang_benchmark.png"), dpi=150)
     print("wrote", os.path.join(OUT, "summary.csv"))

@@ -23,7 +23,7 @@ games with a contamination risk (two droplets closer than 1.5 (r_i + r_j)), clea
 (An electrode loses health only every 50 actuations, so wear shows after hundreds of games.)
 
   python experiments/exp21_liang_benchmark.py --part plan                 # planners, all settings
-  python experiments/exp21_liang_benchmark.py --part train --agents 2 --degrade 1.0 --seed 0 --steps 2000000
+  python experiments/exp21_liang_benchmark.py --part train --agents 2 --degrade 1.0 --seed 0 --steps 500000 --threads 5
   python experiments/exp21_liang_benchmark.py --part marl                 # evaluate every trained model
   python experiments/exp21_liang_benchmark.py --part summary
 Outputs: results/liang_benchmark/
@@ -47,7 +47,8 @@ p.add_argument("--degrade", type=float, nargs="+", default=[0.0, 0.5, 1.0])
 p.add_argument("--chips", type=int, nargs="+", default=[0, 1, 2, 3, 4])
 p.add_argument("--games", type=int, default=2000)
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--steps", type=int, default=2_000_000)
+p.add_argument("--steps", type=int, default=500_000)
+p.add_argument("--threads", type=int, default=0, help="torch threads per run (0 = all but one core)")
 p.add_argument("--envs", type=int, default=8)
 p.add_argument("--health", action="store_true", help="MARL with the health map as input")
 args = p.parse_args()
@@ -104,6 +105,8 @@ if args.part == "plan":
                           f"last quarter clean {np.mean([r['clean'] for r in rows[-len(rows) // 4:]]) * 100:5.1f}%  ({time.time() - t0:.0f}s)", flush=True)
 
 elif args.part == "train":
+    if args.threads:
+        os.environ["MEDA_THREADS"] = str(args.threads)
     from medaroute.liang_marl import MARL
     for n in args.agents:
         for deg in args.degrade:

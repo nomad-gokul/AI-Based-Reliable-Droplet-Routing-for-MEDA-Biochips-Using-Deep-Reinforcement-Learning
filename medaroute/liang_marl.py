@@ -29,7 +29,7 @@ import torch.nn as nn
 
 from .liang_env import make_env, task_list, set_task, R
 
-torch.set_num_threads(max(1, (os.cpu_count() or 2) - 1))
+torch.set_num_threads(int(os.environ.get("MEDA_THREADS", max(1, (os.cpu_count() or 2) - 1))))
 
 
 class VggPolicy(nn.Module):
@@ -52,10 +52,20 @@ class VggPolicy(nn.Module):
 
 
 def observe(env, i, health=False):
-    o = env.getOneObs(i).transpose(2, 0, 1)
+    """Exactly their getOneObs(i) (layer 0 other droplets, 1 own goal, 2 own droplet),
+    built with array slices instead of Python loops, channels first."""
+    rm = env.routing_manager
+    o = np.zeros((4 if health else 3, env.width, env.length), dtype=np.float32)
+    def put(d, k):
+        o[k, max(d.y_min, 0):min(d.y_max, env.width - 1) + 1, max(d.x_min, 0):min(d.x_max, env.length - 1) + 1] = 1
+    for j, d in enumerate(rm.droplets):
+        if j != i:
+            put(d, 0)
+    put(rm.destinations[i], 1)
+    put(rm.droplets[i], 2)
     if health:
-        o = np.concatenate([o, env.m_health[None]], 0)
-    return o.astype(np.float32)
+        o[3] = env.m_health
+    return o
 
 
 class MARL:
@@ -97,7 +107,7 @@ class MARL:
     # ---------------------------------------------------------------- training
     def train(self, total_steps, per_degrade=0.0, n_envs=8, seed=0, log=None, n_steps=128,
               epochs=4, minibatches=4, gamma=0.99, lam=0.95, clip=0.2, ent=0.01, vf=0.5,
-              chip_life=300):
+              chip_life=2000):
         """total_steps = droplet moves per agent (as stable-baselines counts them).
         With degradation, each chip copy is replaced by a fresh chip (new random decay
         factors) after `chip_life` episodes, so training covers the whole range of wear

@@ -1,0 +1,19 @@
+2 droplets degrade 0.5 chip 1: done in 49s; last quarter p7 0.613 best 0.642 gain>0.05 on 21.3% of steps
+2 droplets degrade 0.5 chip 0: done in 50s; last quarter p7 0.578 best 0.611 gain>0.05 on 26.8% of steps
+2 droplets degrade 0.5 chip 3: done in 50s; last quarter p7 0.575 best 0.604 gain>0.05 on 21.8% of steps
+2 droplets degrade 0.5 chip 4: done in 50s; last quarter p7 0.564 best 0.593 gain>0.05 on 19.2% of steps
+2 droplets degrade 0.5 chip 2: done in 51s; last quarter p7 0.581 best 0.613 gain>0.05 on 24.7% of steps
+2 droplets degrade 1.0 chip 0: done in 85s; last quarter p7 0.048 best 0.058 gain>0.05 on 1.1% of steps
+2 droplets degrade 1.0 chip 1: done in 85s; last quarter p7 0.041 best 0.049 gain>0.05 on 0.6% of steps
+2 droplets degrade 1.0 chip 4: done in 85s; last quarter p7 0.038 best 0.046 gain>0.05 on 0.7% of steps
+2 droplets degrade 1.0 chip 3: done in 85s; last quarter p7 0.042 best 0.050 gain>0.05 on 0.5% of steps
+2 droplets degrade 1.0 chip 2: done in 85s; last quarter p7 0.043 best 0.054 gain>0.05 on 0.8% of steps
+degrade 0.5 quarter 1: arrived 96.5%  p7 0.833  best shape 0.849 (+0.016 +- 0.002)  gain>0.05 on 5.7% of steps  expected steps per move 1.22 -> 1.20
+degrade 0.5 quarter 2: arrived 95.9%  p7 0.655  best shape 0.682 (+0.027 +- 0.002)  gain>0.05 on 18.3% of steps  expected steps per move 1.55 -> 1.49
+degrade 0.5 quarter 3: arrived 95.5%  p7 0.601  best shape 0.631 (+0.030 +- 0.003)  gain>0.05 on 21.4% of steps  expected steps per move 1.69 -> 1.61
+degrade 0.5 quarter 4: arrived 95.7%  p7 0.582  best shape 0.613 (+0.030 +- 0.002)  gain>0.05 on 22.8% of steps  expected steps per move 1.75 -> 1.66
+degrade 1.0 quarter 1: arrived 94.3%  p7 0.525  best shape 0.544 (+0.019 +- 0.001)  gain>0.05 on 6.8% of steps  expected steps per move 2.53 -> 2.37
+degrade 1.0 quarter 2: arrived 57.5%  p7 0.141  best shape 0.156 (+0.015 +- 0.001)  gain>0.05 on 4.0% of steps  expected steps per move 11.55 -> 9.72
+degrade 1.0 quarter 3: arrived 16.8%  p7 0.067  best shape 0.079 (+0.012 +- 0.001)  gain>0.05 on 1.9% of steps  expected steps per move 29.83 -> 20.49
+degrade 1.0 quarter 4: arrived 5.8%  p7 0.042  best shape 0.052 (+0.009 +- 0.001)  gain>0.05 on 0.8% of steps  expected steps per move 57.49 -> 33.25
+total 87s

@@ -8,7 +8,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 Experiment 21 compared our planners with Liang et al. (ICML 2021) MARL inside their own
 `meda-env`, but without droplet reshaping, which is our main contribution (Experiment 9).
 
-- [ ] A1. Add shape-change moves to the Liang simulator wrapper (`medaroute/liang_env.py`):
+- [x] A1. (2026-12-08, log entry "A1, droplet reshaping", Experiment 22) Add shape-change moves to the Liang simulator wrapper (`medaroute/liang_env.py`):
       7x7 droplet (49 electrodes) to equal-area shapes (for example 5x10, 10x5, 6x8, 8x6),
       move success = mean health under the new footprint, same arrival and too-close rules.
       Unit tests: area is kept, footprint stays on the chip, no change when reshaping is off.

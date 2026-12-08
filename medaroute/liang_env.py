@@ -243,21 +243,27 @@ class PlannerAgent:
         return actions
 
 
-def run_episode(env, task, policy, collect=None):
+def run_episode(env, task, policy, collect=None, reshape=False):
     """One episode of their step() with a stored task. policy(env, obs) -> list of actions.
+    reshape=True lets the droplets change shape (enable_reshaping, actions 8 + k).
 
     Returns their score (sum over steps of the mean reward of the droplets, as in their
     evaluate.py), whether every droplet arrived, the steps used, and the number of steps
     on which any two droplets were too close (their contamination event).
     """
     obs = set_task(env, task)
+    if reshape:
+        enable_reshaping(env)
     if hasattr(policy, "reset"):
         policy.reset(env)
     score, close_steps, steps = 0.0, 0, 0
     rm = env.routing_manager
     while True:
         acts = policy.act(env) if hasattr(policy, "act") else policy(env, obs)
-        obs, rew, dones, _ = env.step({a: int(x) for a, x in zip(env.agents, acts)})
+        if reshape:
+            obs, rew, dones, _ = step_shaped(env, acts)
+        else:
+            obs, rew, dones, _ = env.step({a: int(x) for a, x in zip(env.agents, acts)})
         steps += 1
         score += float(np.mean(list(rew.values())))
         pos = [(d.y_center, d.x_center) for d in rm.droplets]
@@ -300,3 +306,110 @@ class StaticRouter:
                 dy, dx = g.y_center - p[0], g.x_center - p[1]
                 acts.append(min(range(8), key=lambda a: math.hypot(dy - MOVES[a][0], dx - MOVES[a][1])))
         return acts
+
+
+# ------------------------------------------------------------------ reshaping (Experiment 22)
+# Shapes a 7 x 7 droplet (49 electrodes) may take: rectangles (height, width) whose area is
+# within one electrode of 49 (an exact 49 needs 1 x 49) and aspect ratio at most 2.
+SHAPES = [(7, 7), (6, 8), (8, 6), (5, 10), (10, 5)]
+N_MOVES = len(MOVES)
+
+
+def footprint(yc, xc, h, w, width, length):
+    """(y_min, y_max, x_min, x_max) of an h x w rectangle around centre (yc, xc), shifted
+    onto the chip. Their centre rule int((min + max) / 2) gives back (yc, xc) off the edges."""
+    y0, x0 = yc - (h - 1) // 2, xc - (w - 1) // 2
+    y0 = min(max(y0, 0), width - h)
+    x0 = min(max(x0, 0), length - w)
+    return y0, y0 + h - 1, x0, x0 + w - 1
+
+
+def shaped_droplet_class():
+    """A subclass of their Droplet that may be a rectangle. Their class only allows squares;
+    everything else in their simulator (move, clamping, mean-health move probability, usage,
+    distances) already works on (x_min, x_max, y_min, y_max). The radius stays 3 for every
+    shape, so their arrival (centre distance < r_i + r_j) and too-close (< 1.5 (r_i + r_j))
+    rules are exactly the same as for the 7 x 7 droplet."""
+    mod = load()
+    if hasattr(mod, "_ShapedDroplet"):
+        return mod._ShapedDroplet
+
+    class ShapedDroplet(mod.Droplet):
+        def __init__(self, y_min, y_max, x_min, x_max, shape=0):
+            self.y_min, self.y_max, self.x_min, self.x_max = int(y_min), int(y_max), int(x_min), int(x_max)
+            self.x_center = int((self.x_min + self.x_max) / 2)
+            self.y_center = int((self.y_min + self.y_max) / 2)
+            self.radius = R
+            self.shape = shape
+            self.pending = None          # shape index of a reshape being attempted this step
+
+        @property
+        def size(self):
+            return self.y_max - self.y_min + 1, self.x_max - self.x_min + 1
+
+        def move(self, action, width, length):
+            if action < N_MOVES:
+                return super().move(action, width, length)
+            k = action - N_MOVES          # reshape to SHAPES[k] around the same centre
+            h, w = SHAPES[k]
+            self.y_min, self.y_max, self.x_min, self.x_max = footprint(
+                self.y_center, self.x_center, h, w, width, length)
+            self.x_center = int((self.x_min + self.x_max) / 2)
+            self.y_center = int((self.y_min + self.y_max) / 2)
+            self.shape = k
+
+    mod._ShapedDroplet = ShapedDroplet
+    return ShapedDroplet
+
+
+def enable_reshaping(env):
+    """Let the droplets of their env change shape. Actions 0-7 are their moves; action 8 + k
+    reshapes to SHAPES[k] keeping the centre. Their step() is used unchanged; only the
+    move-success probability of a reshape is taken under the NEW footprint (mean health of
+    the electrodes the droplet is moving onto), and the shape a droplet starts with is 7 x 7.
+    Call after set_task(); step with step_shaped(). A droplet that arrives becomes their
+    7 x 7 goal droplet (their own rule)."""
+    Shaped = shaped_droplet_class()
+    rm = env.routing_manager
+    rm.droplets = [Shaped(d.y_min, d.y_max, d.x_min, d.x_max) for d in rm.droplets]
+    if not getattr(rm, "_reshape_patched", False):
+        base = rm.getMoveProb
+
+        def get_move_prob(droplet, m_health):
+            k = getattr(droplet, "pending", None)
+            if k is None:
+                return base(droplet, m_health)
+            h, w = SHAPES[k]
+            y0, y1, x0, x1 = footprint(droplet.y_center, droplet.x_center, h, w, env.width, env.length)
+            return float(np.mean(m_health[y0:y1 + 1, x0:x1 + 1]))
+        rm.getMoveProb = get_move_prob
+        rm._reshape_patched = True
+    return env
+
+
+def step_shaped(env, actions):
+    """Their env.step() with actions in 0 .. 8 + len(SHAPES) - 1 (one per droplet)."""
+    rm = env.routing_manager
+    for d, a in zip(rm.droplets, actions):
+        if hasattr(d, "pending"):
+            d.pending = int(a) - N_MOVES if a >= N_MOVES else None
+    out = env.step({ag: int(a) for ag, a in zip(env.agents, actions)})
+    for d in rm.droplets:
+        if hasattr(d, "pending"):
+            d.pending = None
+    return out
+
+
+def shape_prob_maps(health):
+    """Move-success probability of every shape at every centre (y, x): mean health of the
+    footprint() rectangle. Array (len(SHAPES), w, l)."""
+    w, l = health.shape
+    c = np.pad(health, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+    out = np.zeros((len(SHAPES), w, l))
+    ys, xs = np.mgrid[0:w, 0:l]
+    for k, (h, ww) in enumerate(SHAPES):
+        y0 = np.clip(ys - (h - 1) // 2, 0, w - h)
+        x0 = np.clip(xs - (ww - 1) // 2, 0, l - ww)
+        s = c[y0 + h, x0 + ww] - c[y0, x0 + ww] - c[y0 + h, x0] + c[y0, x0]
+        out[k] = s / (h * ww)
+    return out

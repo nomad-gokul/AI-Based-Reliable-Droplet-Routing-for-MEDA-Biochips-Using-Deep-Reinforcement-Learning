@@ -1,51 +1,77 @@
 # Research backlog (ordered)
 
+**Main target (Gokul, 8 Dec 2026): a BENCHMARK paper.** A standard, open MEDA droplet-routing
+benchmark that other groups adopt: they download our task sets and conditions, run their own
+router, and compare it with all existing routing algorithms on one leaderboard.
+Target venues: IEEE TCAD, DATE or ICCAD, or the NeurIPS Datasets & Benchmarks track.
+
 Work top to bottom. Mark an item `[x]` when done, with the date and the log entry.
 Add new items where they belong; write down dead ends as negative results, do not delete them.
 
-## A. Reshaping in the published simulator (not yet shown there; only partly new, see novelty_check.md)
+## M. Is it new? (do first)
 
-Experiment 21 compared our planners with Liang et al. (ICML 2021) MARL inside their own
-`meda-env`, but without droplet reshaping (Experiment 9). Note: Elfar et al. DATE 2021 / TCAD 2022 already
-model morphing together with health (never evaluated), so reshaping + health alone is not a
-never-done claim.
+- [ ] M1. Prior-art check for benchmarks: does a MEDA (or DMFB) *routing* benchmark suite already
+      exist? Check at least: Liang et al. meda-env (ICML 2021, a simulator, not a benchmark suite),
+      Elfar DRL4MEDA code, UCR/Grissom-Brisk DMFB static-synthesis benchmarks, Su & Chakrabarty
+      bioassay benchmarks, MEDA papers 2023-2026 (see `novelty_check.md`). Write
+      `docs/research/benchmark_novelty.md`: what exists, what it lacks (wear, hidden defects, sensing
+      cost, multi-droplet, fixed metrics, baselines, leaderboard), and the safe novelty claim.
+      Add any paywalled paper to `papers_needed.md`.
+
+## P. Benchmark design (spec before code)
+
+- [ ] P1. Write `docs/research/benchmark_spec.md`: tracks (single droplet vs blockage 10-90%; chip
+      wear over a lifetime; hidden defects; sensing cost; multi-droplet 2/3/4+; bioassays; Liang
+      meda-env compatible track), difficulty tiers (easy / medium / hard), chip sizes, droplet model
+      (fixed shape and reshaping allowed as two settings), time budgets (deadline 1.5x, eventually 10x).
+- [ ] P2. Fixed metrics, defined once: on-time success, eventual success, routing time on tasks
+      solved by both routers (paired), dead electrodes / lifetime, number of health reads (sensing
+      cost), runtime per decision. Paired bootstrap 95% CIs. A scoring script that takes a results
+      file and prints the table.
+- [ ] P3. Realism: every simulator parameter traced to a published source (Elfar tau/c, Liang
+      health model, Shiro shape-dependent speed, hidden-defect rate ~5%), listed in a table.
+
+## Q. Frozen task sets and package
+
+- [ ] Q1. Generate frozen, versioned task sets (v1.0) with published seeds for every track and tier
+      (JSON or NPZ, small). A loader with a checksum test so results are reproducible.
+- [ ] Q2. Router interface: one small Python API (`plan(chip, droplets, goals, budget) -> actions`)
+      plus a Gymnasium environment for learning agents. Example: a 20-line random router.
+- [ ] Q3. Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line
+      runner `medabench run --router my_module --track blockage --tier medium`.
+- [ ] Q4. Liang meda-env compatibility track (uses `medaroute/liang_env.py`, with and without reshaping;
+      reshaping moves already added in A1).
+
+## R. Reference baselines and leaderboard
+
+- [ ] R1. Wrap all existing routers behind the API: A*, health-aware A*, Keszocze 2017, Shiro 2022,
+      Liang MARL (best available checkpoint, noted as under-trained), PPO agents, our joint planner,
+      learned plan critic, sensing-aware and hidden-defect routers, health-aware reshaping.
+- [ ] R2. Run every baseline on every track (laptop, overnight-sized chunks of about 1 hour per day).
+      Store raw results; one leaderboard table per track.
+- [ ] R3. Sanity checks: reproduce our earlier numbers (Exps 6, 9-14, 17, 18, 21) from the benchmark
+      runner within CI; explain any difference.
+
+## S. Our method on the benchmark (health-aware reshaping)
 
 - [x] A1. (2026-12-08, log entry "A1, droplet reshaping", Experiment 22) Add shape-change moves to the Liang simulator wrapper (`medaroute/liang_env.py`):
       7x7 droplet (49 electrodes) to equal-area shapes (for example 5x10, 10x5, 6x8, 8x6),
       move success = mean health under the new footprint, same arrival and too-close rules.
       Unit tests: area is kept, footprint stays on the chip, no change when reshaping is off.
-- [ ] A2. Health-aware reshaping planner in that simulator (reuse `medaroute/shapes.py` and the
-      Experiment 9 planner). Pilot: 2 droplets, worn chips, 500 games.
-- [ ] A3. Full run, 2/3/4 droplets, fresh and worn chips, 5 chips x 2000 games: reshaping vs
-      Experiment 21 planner (no reshaping) vs blind planner vs static router. Same games for all.
-      Bootstrap 95% confidence intervals.
-- [ ] A4. Ablation: which shapes matter, and how the gain depends on the share of degradable electrodes.
+- [ ] S2. Health-aware reshaping planner in the Liang simulator (position + shape), pilot 2 droplets,
+      worn chips, 500 games, against the Exp 21 planner on the same games. If the gain is under about
+      1 point, log it as negative and try chips with worn corridors.
+- [ ] S3. Full run (2/3/4 droplets, fresh and worn, 5 chips x 2000 games) as part of R2.
+- [ ] S4. Diagnose the 4-droplet collapse (failure causes table); shape-aware conflict-based search.
 
-## B. Joint multi-droplet planning with reshaping (success collapses at 4 droplets)
+## T. Release and paper
 
-- [ ] B1. Diagnose the 4-droplet collapse (Exps 13, 20, 21): log why games fail (deadlock,
-      too-close events, timeout, worn cells). One table of failure causes.
-- [ ] B2. Shape-aware conflict-based search: shape changes as a way to let droplets pass each other.
-- [ ] B3. Scale test: 4, 6, 8 droplets on 60x30 and larger chips; runtime per plan.
+- [ ] T1. Documentation: README for the benchmark, how to submit a result, leaderboard format.
+- [ ] T2. Zenodo release with DOI for task sets v1.0 (Gokul creates the Zenodo account/upload).
+- [ ] T3. Statistics pass and one script that rebuilds every table and figure.
+- [ ] T4. Benchmark paper draft (Gokul edits the wording).
 
-## C. Published benchmarks and bioassays
+## Parked (from the first backlog, still useful)
 
-- [ ] C1. List the MEDA bioassay benchmarks used in published MEDA routing papers (Elfar DATE 2021/2022,
-      TCAD 2023; Liang TCAD 2020; Zhong et al.) with chip size, droplet sizes, operations. Note which have
-      public files. Experiment 14 already used in-vitro, protein and PCR; check they match the published ones.
-- [ ] C2. Run the best methods from A and B on those bioassays end to end (whole assay completion
-      time and success under wear), against the published routers we reimplemented (Keszocze 2017, Shiro 2022).
-
-## D. A real deep-RL contribution
-
-- [ ] D1. Experiment 20's learned plan critic inside the Liang simulator (choose among candidate
-      joint plans with and without reshaping).
-- [ ] D2. Learned shape-choice policy (small network picks the shape; planner does the path).
-      Compare with the planner's own shape choice. Report honestly if it does not win.
-
-## E. Paper readiness
-
-- [ ] E1. One script that rebuilds every new table and figure from the result files.
-- [ ] E2. Statistics pass: seeds, confidence intervals, paired tests on the same games.
-- [ ] E3. Related-work refresh (2025-2026 MEDA routing papers) to check novelty is still true.
-- [ ] E4. Journal paper draft of the new results (target IEEE TCAD or TBioCAS).
+- Learned shape-choice policy and plan critic inside the Liang simulator (deep-RL contribution).
+- Published bioassay end-to-end runs (now part of the bioassay track in P1/Q1).

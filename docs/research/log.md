@@ -3,6 +3,12 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-08 (evening): new main target, benchmark paper
+
+- Gokul set the main target: a benchmark paper that others use to compare their routers with all
+  existing MEDA routing algorithms. Backlog reordered (M, P, Q, R, S, T). A1 is kept as done (S1).
+- Next step: M1, check that no MEDA routing benchmark suite exists yet, then P1 (spec).
+
 ## 2026-12-08: A1, droplet reshaping in Liang et al.'s simulator (Experiment 22)
 
 Backlog item: A1 (done).

@@ -7,8 +7,10 @@ Gokul's laptop. Each day finishes the step it started, then stops.
 - [`backlog.md`](backlog.md): the ordered list of research steps still to do.
 - [`log.md`](log.md): one entry per day: what was done, the numbers, negative results, and the next step.
 
-Goal: findings strong enough for a journal paper (IEEE TCAD, IEEE TBioCAS or similar), i.e. a new
-method, a fair comparison with published MEDA routers on published benchmarks, and honest statistics.
+Goal (updated 8 Dec 2026): a **benchmark paper**: an open MEDA routing benchmark (frozen task sets,
+fixed metrics, a pip-installable package, all existing routers as baselines, a leaderboard) that
+other groups use to test their own routers. Target: IEEE TCAD / DATE / ICCAD or NeurIPS Datasets &
+Benchmarks. Our health-aware reshaping continues as one method on that benchmark.
 
 ## Standing rules from Gokul (8 Dec 2026)
 

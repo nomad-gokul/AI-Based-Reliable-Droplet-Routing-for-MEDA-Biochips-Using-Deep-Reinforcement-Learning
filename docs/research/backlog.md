@@ -3,10 +3,12 @@
 Work top to bottom. Mark an item `[x]` when done, with the date and the log entry.
 Add new items where they belong; write down dead ends as negative results, do not delete them.
 
-## A. Reshaping in the published simulator (main novelty, not yet shown there)
+## A. Reshaping in the published simulator (not yet shown there; only partly new, see novelty_check.md)
 
 Experiment 21 compared our planners with Liang et al. (ICML 2021) MARL inside their own
-`meda-env`, but without droplet reshaping, which is our main contribution (Experiment 9).
+`meda-env`, but without droplet reshaping (Experiment 9). Note: Elfar et al. DATE 2021 / TCAD 2022 already
+model morphing together with health (never evaluated), so reshaping + health alone is not a
+never-done claim.
 
 - [x] A1. (2026-12-08, log entry "A1, droplet reshaping", Experiment 22) Add shape-change moves to the Liang simulator wrapper (`medaroute/liang_env.py`):
       7x7 droplet (49 electrodes) to equal-area shapes (for example 5x10, 10x5, 6x8, 8x6),

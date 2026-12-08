@@ -10,6 +10,20 @@ Gokul's laptop. Each day finishes the step it started, then stops.
 Goal: findings strong enough for a journal paper (IEEE TCAD, IEEE TBioCAS or similar), i.e. a new
 method, a fair comparison with published MEDA routers on published benchmarks, and honest statistics.
 
+## Standing rules from Gokul (8 Dec 2026)
+
+- **Aim for something genuinely novel, never done before in MEDA / DMFB research**, not incremental
+  tuning. Before calling anything new, check it against [`novelty_check.md`](novelty_check.md) and
+  search for newer papers. Health-aware reshaping is only *partly* new: Elfar et al. (DATE 2021,
+  TCAD 2022) already have morphing actions with health-dependent success (never evaluated). Use the
+  "safe to claim" wording there. When a direction turns out to be already published, log it and
+  move the backlog towards something that is not.
+- **Papers we cannot read.** When a paper's full text is behind a paywall or cannot be opened, add
+  it to [`papers_needed.md`](papers_needed.md) (title, authors, year, DOI, why it matters) and name it
+  in the day's log entry. Gokul downloads them on college Wi-Fi and puts the PDFs in
+  `docs/research/papers/` on the laptop (not committed).
+- **Do not edit** the paper, the report or the slides (`paper/`, `report/`); Gokul edits those.
+
 ## How a day runs
 
 1. Read `log.md` (last entry) and `backlog.md` (first open item).

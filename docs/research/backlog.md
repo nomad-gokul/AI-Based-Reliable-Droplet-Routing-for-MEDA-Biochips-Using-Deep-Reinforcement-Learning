@@ -10,7 +10,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 
 ## M. Is it new? (do first)
 
-- [ ] M1. Prior-art check for benchmarks: does a MEDA (or DMFB) *routing* benchmark suite already
+- [x] M1. (2026-12-09, log entry "M1, prior-art check", `benchmark_novelty.md`: none found) Prior-art check for benchmarks: does a MEDA (or DMFB) *routing* benchmark suite already
       exist? Check at least: Liang et al. meda-env (ICML 2021, a simulator, not a benchmark suite),
       Elfar DRL4MEDA code, UCR/Grissom-Brisk DMFB static-synthesis benchmarks, Su & Chakrabarty
       bioassay benchmarks, MEDA papers 2023-2026 (see `novelty_check.md`). Write
@@ -58,6 +58,8 @@ Add new items where they belong; write down dead ends as negative results, do no
       7x7 droplet (49 electrodes) to equal-area shapes (for example 5x10, 10x5, 6x8, 8x6),
       move success = mean health under the new footprint, same arrival and too-close rules.
       Unit tests: area is kept, footprint stays on the chip, no change when reshaping is off.
+- [ ] S0. Read Kundu et al. TIST 2025 (open access, link in `papers_needed.md`): does its RL
+      morph droplets because of electrode health? Update `novelty_check.md` before any S work.
 - [ ] S2. Health-aware reshaping planner in the Liang simulator (position + shape), pilot 2 droplets,
       worn chips, 500 games, against the Exp 21 planner on the same games. If the gain is under about
       1 point, log it as negative and try chips with worn corridors.

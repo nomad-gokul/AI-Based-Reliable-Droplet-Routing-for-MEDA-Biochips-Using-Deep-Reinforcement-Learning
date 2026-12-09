@@ -3,6 +3,48 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-09: M1, prior-art check for a MEDA routing benchmark
+
+Backlog item: M1 (done).
+
+What was done
+- Literature and code search (web, OpenAlex, GitHub, DataCite and the Mendeley API) for any existing
+  MEDA or DMFB *routing* benchmark suite. Written up in `docs/research/benchmark_novelty.md`.
+- No compute run was needed today.
+
+Findings
+- **No MEDA routing benchmark suite found** (about 75% confidence; IEEE Xplore, ACM DL and Scholar
+  could not be searched from here).
+  - Liang `meda-env`: a PettingZoo simulator, last commit June 2021, no frozen tasks.
+  - Elfar `melfar87/MEDA`: reference code with a test-case generator, no suite.
+  - Classic DMFB Suites I-III (2006-2009): no wear model and no public download found.
+  - 2025-2026 MEDA routing papers (about 10 screened: Tokyo Tech, Shiro / Hamachiyo, VLSID 2026,
+    VGAE 2026): each uses its own instances and metrics.
+- Closest things to a benchmark:
+  - FlockRoute dataset (Mendeley, Oct 2026, active-matrix DMF). It is only a 14 KB `figdata.xlsx`.
+  - The Utah MFDA suite and CIDARLAB benchmarks: flow-based microfluidics, a different technology,
+    but a precedent that this kind of paper gets published.
+- Overlap to cite, not claim: `codebreaker32/meda` (another BTP, Sept-Nov 2026) already has a
+  Gymnasium MEDA env (`MEDA-Routing-v0`) reimplementing Elfar TCAD 2023 with 3 routers. So we
+  must not claim "first Gymnasium MEDA env".
+- Safe claim (in `benchmark_novelty.md`): first open MEDA routing benchmark with frozen, versioned
+  task sets including wear, graded health, hidden defects and sensing cost; fixed metrics; one
+  router API; reference results from several router families.
+
+What did not work / new risk
+- Kundu et al. TIST 2025 is open access on the TUM repository (link in `papers_needed.md`). Its
+  body text could not be extracted: glyph-encoded fonts, and no poppler or pypdf on the laptop. The
+  readable figure labels include "Shape changing information: Morphing, Splitting" next to
+  "Routing cost". This raises the novelty risk for track S (health-aware reshaping). Gokul to read
+  Sections 3-5.
+
+Files: `docs/research/benchmark_novelty.md` (new), `docs/research/papers_needed.md` (Kundu
+open-access link; FlockRoute, Utah suite, Suites I/II added), `docs/research/backlog.md`.
+
+Next step: P1, write `docs/research/benchmark_spec.md` (tracks, tiers, chip sizes, droplet model,
+time budgets), reusing the protocols of Experiments 6, 11, 17, 18, 20 and 21 so that the
+reference numbers already exist.
+
 ## 2026-12-08 (evening): new main target, benchmark paper
 
 - Gokul set the main target: a benchmark paper that others use to compare their routers with all

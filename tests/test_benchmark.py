@@ -101,3 +101,78 @@ def test_online_router_interface():
 def test_wilson_interval():
     lo, hi = wilson(150, 300)
     assert lo < 0.5 < hi and hi - lo < 0.12
+
+
+# ------------------------------------------------------------------ several droplets
+from medabench import MultiRouter, run_multi  # noqa: E402
+from medabench.tracks import make_multi  # noqa: E402
+from medaroute.multi import cbs, execute_joint  # noqa: E402
+
+
+def test_multi_routers_registered_by_kind():
+    multi = available_routers("multi")
+    assert {"seq-health-astar", "seq-shiro2022", "seq-hv-reshaping", "joint-hv-reshaping"} <= set(multi)
+    assert not set(multi) & set(available_routers("single"))
+
+
+def test_multi_tasks_match_frozen_fingerprints():
+    t = get_track("multi-droplet")
+    man = load_manifest(t)
+    for k in t.droplets:
+        for li in (0, len(t.levels) - 1):
+            for i in (0, t.n - 1):
+                assert make_multi(t, k, li, i)[-1] == man["fingerprints"][f"{k}/{li}"][i]
+
+
+def test_joint_router_reproduces_experiment_13_executor():
+    """The joint router on the common executor equals medaroute.multi.execute_joint."""
+    t = get_track("multi-droplet")
+    router = get_router("joint-hv-reshaping")
+    for i in range(3):
+        chip, S, G, (b_dl, _), seed, _ = make_multi(t, 2, 0, i)
+        paths = cbs(chip, S, G, "health_time", True)[0]
+        ref = execute_joint(chip, S, G, paths, b_dl, np.random.default_rng(seed + 1),
+                            replan=lambda st: cbs(chip, st, G, "health_time", True)[0])
+        router.reset(t.name, i)
+        ok, time_, _, merged = run_multi(router, chip, S, G, b_dl, np.random.default_rng(seed + 1))
+        assert (ok, time_) == ref[:2] and not merged
+
+
+def test_merging_two_droplets_fails_the_task():
+    shapes, base = shapes_and_base()
+    chip = ShapeChip(np.ones((20, 20)), shapes)
+
+    class Reckless(MultiRouter):
+        name = "reckless"
+
+        def begin(self, chip, starts, goals, budget):
+            pass
+
+        def step(self, chip, act, t):
+            y, x, s = act.pos[0]
+            act.start(0, (y, x + 1, s))            # drives droplet 0 into droplet 1
+
+    S = [(5, 2, base), (5, 8, base)]               # 3x4 droplets two electrodes apart
+    ok, _, _, merged = run_multi(Reckless(), chip, S, [(5, 0, base), (5, 14, base)], 50,
+                                 np.random.default_rng(0))
+    assert merged and not ok
+
+
+# ------------------------------------------------------------------ bioassays
+def test_bioassay_pcr_matches_experiment_14_start():
+    """The first PCR runs of hv-reshaping on chip 0 equal Experiment 14's success curve."""
+    import os
+    from medabench.bioassay import run_router_assay, ASSAYS, ROOT
+    if not os.path.exists(os.path.join(ROOT, "data", "assays", os.path.basename(ASSAYS["pcr"]))):
+        pytest.skip("bioassay files not downloaded (python -m medabench.score --track bioassay-pcr ...)")
+    from medabench.tracks import make_bioassay
+    t = get_track("bioassay-pcr")
+    E, rng, dag, base, ideal, limit, fp = make_bioassay(t, 0)
+    assert fp == load_manifest(t)["fingerprints"]["chips"][0]
+    assert (ideal, limit) == (507, 761)
+    router = get_router("hv-reshaping")
+    curve = ""
+    for _ in range(16):
+        fin, tt = run_router_assay(router, E, rng, dag, E.chip.shapes, base)
+        curve += "1" if fin and tt <= limit else "0"
+    assert curve == "1111111111111100"

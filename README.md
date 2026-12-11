@@ -251,7 +251,9 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 ├── medabench/                      routing benchmark: router interface and registry, frozen tracks, scorer
 │   ├── api.py                      Router base class, ChipView (what a router sees), Actuator (fair executor)
 │   ├── routers.py                  the built-in routers registered for the benchmark
-│   ├── tracks.py                   blockage and lifetime tracks, generated from fixed seeds
+│   ├── multi.py                    multi-droplet executor (MultiActuator) and multi-droplet routers
+│   ├── bioassay.py                 bioassay tracks: UCR MFSimStatic assays run on a wearing chip
+│   ├── tracks.py                   blockage, lifetime, multi-droplet and bioassay tracks, from fixed seeds
 │   ├── score.py                    score a router on a track; build docs/benchmark_results.md
 │   └── tasks/                      fingerprints of every frozen task
 ├── experiments/

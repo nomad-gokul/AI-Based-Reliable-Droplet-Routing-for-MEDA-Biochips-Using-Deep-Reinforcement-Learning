@@ -21,5 +21,6 @@ def get_router(name: str):
         raise KeyError(f"unknown router {name!r}; available: {', '.join(sorted(_REGISTRY))}") from None
 
 
-def available_routers():
-    return sorted(_REGISTRY)
+def available_routers(kind=None):
+    """Registered router names; kind "single" or "multi" keeps only routers of that kind."""
+    return sorted(n for n, c in _REGISTRY.items() if kind is None or getattr(c, "kind", "single") == kind)

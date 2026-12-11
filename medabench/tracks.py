@@ -3,8 +3,10 @@
 The generators reproduce the repository's experiments exactly, so the built-in
 routers' benchmark scores equal the published experiment results:
 
-  blockage-*  Experiment 10 (single droplet, blockage sweep, seed offset 0)
-  lifetime-*  Experiment 11 (one chip wears out over 1,000 back-to-back tasks)
+  blockage-*      Experiment 10 (single droplet, blockage sweep, seed offset 0)
+  lifetime-*      Experiment 11 (one chip wears out over 1,000 back-to-back tasks)
+  multi-droplet   Experiments 12 and 13 (2 or 3 droplets at once on a blockage chip)
+  bioassay-*      Experiment 14 (published bioassays run again and again on one chip)
 
 Every generated task is fingerprinted in medabench/tasks/<track>.json, and the
 scorer refuses to run if a generator no longer reproduces those fingerprints.
@@ -33,7 +35,7 @@ def shapes_and_base():
 @dataclass(frozen=True)
 class Track:
     name: str
-    kind: str                     # "single" or "lifetime"
+    kind: str                     # "single", "lifetime", "multi" or "bioassay"
     description: str
     mode: str = "soft"            # single: soft (blocked electrodes have health 0) / hard (walls)
     model: str = "mean"           # move success: "mean" health under droplet / "elfar" frontier set
@@ -41,12 +43,22 @@ class Track:
     n: int = 300                  # single: tasks per level
     chips: tuple = ()             # lifetime: chip ids
     tasks: int = 1000             # lifetime: tasks per chip
+    droplets: tuple = ()          # multi: droplets per task
+    assay: str = ""               # bioassay: which bioassay
+    runs: int = 0                 # bioassay: runs per chip
     quick: dict = field(default_factory=dict)
+
+    @property
+    def router_kind(self):
+        """Which routers a track scores: multi-droplet tracks need multi-droplet routers."""
+        return "multi" if self.kind == "multi" else "single"
 
 
 _SOFT = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 _HARD = (0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2)
 _CHIPS = tuple(range(2, 12))
+_MULTI = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
+_ASSAY_CHIPS = (0, 1, 2, 3, 4)
 
 TRACKS = {t.name: t for t in [
     Track("blockage-soft", "single", "Single droplet, blocked electrodes have health 0 but may be covered; "
@@ -64,6 +76,18 @@ TRACKS = {t.name: t for t in [
     Track("lifetime-elfar", "lifetime", "As lifetime, with Elfar et al.'s degradation D = tau^(n/c), "
           "frontier-set moves and a 3-bit health sensor.", model="elfar", chips=_CHIPS, tasks=1000,
           quick={"chips": (2, 3), "tasks": 200}),
+    Track("multi-droplet", "multi", "2 or 3 droplets at once on a blockage chip (blocked electrodes have "
+          "health 0); droplets must keep one free electrode between them. A task succeeds when every droplet "
+          "is delivered.", "soft", "mean", _MULTI, n=200, droplets=(2, 3), quick={"n": 10}),
+    Track("bioassay-invitro", "bioassay", "Multiplexed in-vitro diagnostics (4 samples x 4 reagents, UCR "
+          "MFSimStatic) run 60 times on one 24x24 chip that wears with use (Elfar et al. model).",
+          model="elfar", chips=_ASSAY_CHIPS, assay="invitro", runs=60, quick={"chips": (0,), "runs": 5}),
+    Track("bioassay-protein", "bioassay", "Protein (Bradford) assay with serial dilution (UCR MFSimStatic) "
+          "run 60 times on one 24x24 chip that wears with use (Elfar et al. model).",
+          model="elfar", chips=_ASSAY_CHIPS, assay="protein", runs=60, quick={"chips": (0,), "runs": 3}),
+    Track("bioassay-pcr", "bioassay", "PCR mixing tree (UCR MFSimStatic) run 150 times on one 24x24 chip "
+          "that wears with use (Elfar et al. model).",
+          model="elfar", chips=_ASSAY_CHIPS, assay="pcr", runs=150, quick={"chips": (0,), "runs": 20}),
 ]}
 
 
@@ -188,3 +212,42 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     exec_rng = np.random.default_rng(30_000 + chip_id)
     fp = _digest(W.fingerprint(), ports, order)
     return W, ports, order[:tasks], base, exec_rng, fp
+
+
+# ------------------------------------------------------------------ several droplets
+def multi_seed(k, b, i):
+    return 7_000_000 + 100_000 * k + 1000 * int(round(100 * b)) + i
+
+
+def make_multi(track: Track, k: int, level_index: int, i: int):
+    """One task of the multi-droplet track: (chip, starts, goals, deadline budget,
+    delivery budget, seed, fingerprint). Same tasks as Experiments 12 and 13."""
+    from medaroute.multi import sample_task
+    shapes, base = shapes_and_base()
+    b = track.levels[level_index]
+    seed = multi_seed(k, b, i)
+    rng = np.random.default_rng(seed)
+    health = np.where(rng.random((SIZE, SIZE)) < b, 0.0, 1.0)
+    chip = ShapeChip(health, shapes)
+    S, G = sample_task(rng, k, SIZE, chip, base)
+    T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True)) for j in range(k))
+    budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
+    fp = _digest(health, S, G, budgets)
+    return chip, S, G, budgets, seed, fp
+
+
+# ------------------------------------------------------------------ bioassays
+def make_bioassay(track: Track, chip_id: int):
+    """A fresh wearing chip for a bioassay track, the executor's random numbers,
+    the assay graph, the time limit of a run and the fingerprint."""
+    from .bioassay import ASSAY_SIZE, ElfarChip, assay_file, ideal_time, load_dag
+    shapes, base = shapes_and_base()
+    dag = load_dag(track.assay)
+    ideal = ideal_time(dag, shapes, base)
+    limit = math.ceil(SLACK * ideal)
+    E = ElfarChip(50_000 + chip_id, ASSAY_SIZE, shapes)
+    rng = np.random.default_rng(60_000 + chip_id)
+    with open(assay_file(track.assay), "rb") as f:
+        graph = f.read()
+    fp = _digest(E.tau, E.c, graph, ideal)
+    return E, rng, dag, base, ideal, limit, fp

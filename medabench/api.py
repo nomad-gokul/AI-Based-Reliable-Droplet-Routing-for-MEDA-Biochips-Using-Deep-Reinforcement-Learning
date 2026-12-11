@@ -134,6 +134,7 @@ class Router:
     citation: str = ""          # who proposed it; "" for textbook methods
     uses_health: bool = False
     reshapes: bool = False
+    kind = "single"             # moves one droplet; see medabench.multi for several
 
     def reset(self, track: str, chip_id: int) -> None:
         """Called once per chip (lifetime tracks: before its task sequence)."""

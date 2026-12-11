@@ -49,6 +49,10 @@ and are never put in the table.
 | `blockage-soft-elfar`, `blockage-hard-elfar` | as above with Elfar et al.'s move model and 3-bit sensor | same | same | same |
 | `lifetime` | one chip runs 1,000 tasks between 6 fixed sites and wears with use | 10 chips | 1,000 per chip | share of tasks on time, tasks before first failure |
 | `lifetime-elfar` | as above with degradation D = tau^(n/c) and Elfar et al.'s parameters | 10 chips | 1,000 per chip | same |
+| `multi-droplet` | 2 or 3 droplets at once on a blockage chip; droplets must keep one free electrode between them | 10% to 80% blocked | 200 per level and droplet count | tasks with every droplet on time (1.5x the slowest droplet's least time) |
+| `bioassay-pcr` | PCR mixing tree, run 150 times on one 24x24 chip that wears with use | 5 chips | 150 runs per chip | successful runs per chip (within 1.5x the ideal time) |
+| `bioassay-invitro` | multiplexed in-vitro diagnostics (4 samples x 4 reagents), 60 runs per chip | 5 chips | 60 runs per chip | same |
+| `bioassay-protein` | protein (Bradford) assay with serial dilution, 60 runs per chip | 5 chips | 60 runs per chip | same |
 
 The least possible time is computed on the chip with health ignored; the same
 deadline applies to every router. Each blockage task is also run with a 10x
@@ -57,12 +61,31 @@ budget to count deliveries.
 **Frozen tasks.** Every task is generated from a fixed seed and fingerprinted in
 `medabench/tasks/<track>.json`. The scorer stops if a generator no longer
 reproduces a fingerprint, so scores stay comparable across versions. The
-generators reproduce Experiments 10 and 11 of this repository exactly.
+generators reproduce Experiments 10, 11, 12/13 and 14 of this repository exactly.
+
+**Bioassays.** The bioassay tracks use the sequencing graphs distributed with
+the UCR DMFB static synthesis simulator (MFSimStatic, github.com/UCRMicrofluidics),
+the standard benchmarks of DMFB and MEDA synthesis papers. They are downloaded
+into `data/assays/` on first use (academic non-commercial licence, so they are
+not redistributed here). Synthesis is fixed and the same for every router:
+reservoirs on the chip edge, 4 mixers and 2 detectors inside, one output port,
+one transport at a time in graph order; mixing and detecting take 5 time steps
+and wear the module electrodes. Every transport is one routing task for the
+router under test on Elfar et al.'s degradation model, so these tracks score
+single-droplet routers. A transport that cannot finish within 10x its least
+time aborts the run.
 
 **Fair execution.** All routers are executed by the same `Actuator`, which
 checks every step is legal, charges its duration, applies wear and draws the
 random outcome from the same random-number stream (common random numbers), so
 differences between routers are not noise from the executor.
+
+On `multi-droplet` the droplets share a clock (`MultiActuator`). Each time step
+it first finishes the attempts that are due, in droplet order, one random
+number each from the task's stream; then the router starts any idle droplets.
+A step that would bring two droplets closer than one free electrode (to the
+other droplet's footprint or to the footprint it is moving into) merges them
+and fails the task.
 
 ## Adding a router
 
@@ -96,8 +119,37 @@ overrides `route` and drives the droplet itself:
 ```
 
 `reset(track, chip_id)` is called before each chip, so a router can keep state
-across the tasks of a lifetime chip. Import your module (or add it to
-`medabench/routers.py`) and score it with `--router my-router`.
+across the tasks of a lifetime chip or the runs of a bioassay. Import your
+module (or add it to `medabench/routers.py`) and score it with
+`--router my-router`.
+
+A multi-droplet router subclasses `MultiRouter`. `begin` gets every droplet's
+start and goal; `step` is called every time step and starts idle droplets:
+
+```python
+from medabench import MultiRouter, register
+
+@register
+class MyMultiRouter(MultiRouter):
+    name = "my-multi-router"
+    uses_health, reshapes = True, True
+
+    def begin(self, chip, starts, goals, budget):
+        self.goals = goals
+        ...                                    # plan all droplets
+
+    def step(self, chip, act, t):
+        for i in range(act.k):
+            if not act.busy(i) and act.pos[i] != self.goals[i]:
+                v = self.next_state(i, act.pos[i])
+                if act.safe(i, v):             # keeps one free electrode to the others
+                    act.start(i, v)
+```
+
+Score it with `--router my-multi-router --track multi-droplet --jobs 4`
+(`--jobs` runs levels in parallel). `--router all` scores every router that fits
+the track: single-droplet routers on the blockage, lifetime and bioassay
+tracks, multi-droplet routers on `multi-droplet`.
 
 ## Routers included
 
@@ -109,10 +161,23 @@ across the tasks of a lifetime chip. Import your module (or add it to
 | `shiro2022` | Shiro et al., IEEE Access 2022: least time with shape-dependent speed | no | yes |
 | `hv-reshaping` | this repository: least expected time, health- and velocity-aware reshaping | yes | yes |
 
+Multi-droplet routers:
+
+| Name | Source | Health | Reshaping |
+|---|---|:---:|:---:|
+| `seq-health-astar` | prioritised planning (longest route first, later droplets avoid earlier routes, wait and re-plan), health-aware A* | yes | no |
+| `seq-shiro2022` | the same coordination with Shiro et al.'s least-time routes | no | yes |
+| `seq-hv-reshaping` | the same coordination with health- and velocity-aware reshaping | yes | yes |
+| `joint-hv-reshaping` | this repository: Conflict-Based Search over space and time for all droplets (Sharon et al., AIJ 2015), executed with an action dependency graph (Hoenig et al., RA-L 2019) and re-planned jointly when stuck | yes | yes |
+
+`joint-hv-reshaping` reproduces Experiment 13 exactly. The three `seq-*`
+routers use Experiment 12's planning and waiting rules on the common executor.
+Experiment 12 ran its own loop that, within one time step, let a droplet decide
+before the others' finished attempts were settled and drew their random numbers
+in planning order, so the `seq-*` scores differ slightly from Experiment 12's.
 **Not yet included.** Elfar et al. (TCAD 2023, deep RL) and Liang et al.
 (ICML 2021, multi-agent RL) publish no code, so both need a reimplementation
 and training. Hamachiyo et al. (Biosensors 2025) speed up the solving of
 Shiro et al.'s model and report the same solution quality, so on these tracks
 their routes match `shiro2022`'s optimum; it can be added for the planning-time
-comparison. Multi-droplet and bioassay tracks (Experiments 13, 14 and 20) are
-planned next.
+comparison. The learned multi-droplet router of Experiment 20 is not wrapped yet.

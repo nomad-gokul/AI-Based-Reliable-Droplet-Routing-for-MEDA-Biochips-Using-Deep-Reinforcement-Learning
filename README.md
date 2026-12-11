@@ -248,6 +248,12 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   │                               reward shaping, curriculum, behaviour cloning + DAgger
 │   ├── lifetime.py                 chip-lifetime benchmark: many tasks on one wearing chip
 │   └── rl_multi.py                 learned controller for several droplets: plan critic, PPO executor
+├── medabench/                      routing benchmark: router interface and registry, frozen tracks, scorer
+│   ├── api.py                      Router base class, ChipView (what a router sees), Actuator (fair executor)
+│   ├── routers.py                  the built-in routers registered for the benchmark
+│   ├── tracks.py                   blockage and lifetime tracks, generated from fixed seeds
+│   ├── score.py                    score a router on a track; build docs/benchmark_results.md
+│   └── tasks/                      fingerprints of every frozen task
 ├── experiments/
 │   ├── exp1_visualize.py           1: both routers' paths on one worn chip
 │   ├── exp2_degradation_levels.py  2: success rate / routing time vs degradation level
@@ -293,7 +299,7 @@ pip install -r requirements.txt
 ### Check that everything works
 
 ```bash
-python -m pytest        # 38 tests, a few seconds
+python -m pytest        # a few seconds
 ```
 
 ### Reproduce the results
@@ -350,6 +356,18 @@ env = MEDARoutingEnv(30, 30, frac_degradable=0.5, pre_age_max=15)
 obs, info = env.reset(seed=0)          # obs: 4 x 30 x 30 (droplet, goal, blocked, health)
 result = run_router(env, ROUTERS["Health-aware A*"])
 print(result)                          # success, steps taken, planned path length
+```
+
+### Benchmark your own router
+
+The [`medabench`](medabench/) package compares any MEDA router with the ones in this repository on frozen
+tasks, with one command. See [docs/benchmark.md](docs/benchmark.md) for the tracks and how to add a router,
+and [docs/benchmark_results.md](docs/benchmark_results.md) for the current table.
+
+```bash
+python -m medabench.score --list
+python -m medabench.score --router hv-reshaping --track blockage-soft
+python -m medabench.score --table
 ```
 
 ---

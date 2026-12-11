@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "keszocze2017",
+  "citation": "Keszocze et al., Exact routing for MEDA biochips, ASP-DAC 2017",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "bioassay-pcr",
+  "quick": false,
+  "seconds": 22.5,
+  "commit": "ae9bb58",
+  "date": "2026-12-11"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 6,
+   "runs_before_first_failure": 6,
+   "mean_time_finished": 853.0666666666667,
+   "success_curve": "111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 8,
+   "runs_before_first_failure": 8,
+   "mean_time_finished": 869.2,
+   "success_curve": "111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 7,
+   "runs_before_first_failure": 7,
+   "mean_time_finished": 876.1428571428571,
+   "success_curve": "111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 8,
+   "runs_before_first_failure": 8,
+   "mean_time_finished": 902.5,
+   "success_curve": "111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 7,
+   "runs_before_first_failure": 7,
+   "mean_time_finished": 924.4375,
+   "success_curve": "111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 7.2,
+   "min": 6.0,
+   "max": 8.0
+  },
+  "runs_before_first_failure": {
+   "mean": 7.2
+  },
+  "ideal_time": 507,
+  "limit": 761
+ }
+}

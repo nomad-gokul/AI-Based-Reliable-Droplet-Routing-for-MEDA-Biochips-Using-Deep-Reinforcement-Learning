@@ -136,28 +136,35 @@ def _pool_map(fn, jobs, n_jobs):
         return pool.map(fn, jobs, chunksize=1)
 
 
-def _multi_level(job):
-    router_name, track_name, k, li, n = job
+CHUNK = 25                                     # multi-droplet tasks per worker job
+
+
+def _multi_chunk(job):
+    router_name, track_name, k, li, i0, i1 = job
     router, track = get_router(router_name), get_track(track_name)
     man = load_manifest(track)
-    out = np.zeros((5, n), np.int64)          # on_time, delivered, time, reshapes, merged
-    for i in range(n):
+    out = np.zeros((5, i1 - i0), np.int64)     # on_time, delivered, time, reshapes, merged
+    for i in range(i0, i1):
         chip, S, G, (b_dl, b_nd), seed, fp = make_multi(track, k, li, i)
         check(man, f"{k}/{li}", i, fp)
         router.reset(track.name, k * 1_000_000 + li * 10_000 + i)
         ok_dl, _, _, m_dl = run_multi(router, chip, S, G, b_dl, np.random.default_rng(seed + 1))
         ok_nd, t_nd, rs, m_nd = run_multi(router, chip, S, G, b_nd, np.random.default_rng(seed + 1))
-        out[:, i] = ok_dl, ok_nd, t_nd, rs, m_dl or m_nd
-    k_, kd = int(out[0].sum()), int(out[1].sum())
-    print(f"  {k} droplets {track.levels[li]:>5.0%}  on time {k_:>4}/{n}  delivered {kd:>4}/{n}", flush=True)
+        out[:, i - i0] = ok_dl, ok_nd, t_nd, rs, m_dl or m_nd
     return out
 
 
 def score_multi(router_name, track, n, n_jobs=1):
-    jobs = [(router_name, track.name, k, li, n) for k in track.droplets for li in range(len(track.levels))]
-    outs = _pool_map(_multi_level, jobs, n_jobs)
+    jobs = [(router_name, track.name, k, li, i0, min(i0 + CHUNK, n))
+            for k in track.droplets for li in range(len(track.levels)) for i0 in range(0, n, CHUNK)]
+    outs = _pool_map(_multi_chunk, jobs, n_jobs)
+    by_level = {}
+    for job, o in zip(jobs, outs):
+        by_level.setdefault((job[2], job[3]), []).append(o)
     shape = (len(track.droplets), len(track.levels), n)
-    raw = {name: np.stack([o[r] for o in outs]).reshape(shape).astype(dtype) for r, (name, dtype) in
+    full = np.stack([np.concatenate(by_level[(k, li)], axis=1) for k in track.droplets
+                     for li in range(len(track.levels))])          # (levels, 5, n)
+    raw = {name: full[:, r].reshape(shape).astype(dtype) for r, (name, dtype) in
            enumerate((("on_time", bool), ("delivered", bool), ("time", np.int64), ("reshapes", np.int64),
                       ("merged", bool)))}
     levels = []
@@ -166,6 +173,7 @@ def score_multi(router_name, track, n, n_jobs=1):
             on, dl = raw["on_time"][ki, li], raw["delivered"][ki, li]
             kk, kd = int(on.sum()), int(dl.sum())
             t = raw["time"][ki, li][dl]
+            print(f"  {k} droplets {b:>5.0%}  on time {kk:>4}/{n}  delivered {kd:>4}/{n}", flush=True)
             levels.append({"droplets": k, "blockage": b, "n": n, "on_time": kk, "on_time_ci95": wilson(kk, n),
                            "delivered": kd, "delivered_ci95": wilson(kd, n),
                            "mean_time_delivered": float(t.mean()) if len(t) else None,

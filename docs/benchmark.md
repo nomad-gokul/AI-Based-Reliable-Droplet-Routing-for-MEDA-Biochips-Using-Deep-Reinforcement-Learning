@@ -147,7 +147,7 @@ class MyMultiRouter(MultiRouter):
 ```
 
 Score it with `--router my-multi-router --track multi-droplet --jobs 4`
-(`--jobs` runs levels in parallel). `--router all` scores every router that fits
+(`--jobs` spreads the tasks over worker processes; the scores do not depend on it). `--router all` scores every router that fits
 the track: single-droplet routers on the blockage, lifetime and bioassay
 tracks, multi-droplet routers on `multi-droplet`.
 
@@ -174,7 +174,10 @@ Multi-droplet routers:
 routers use Experiment 12's planning and waiting rules on the common executor.
 Experiment 12 ran its own loop that, within one time step, let a droplet decide
 before the others' finished attempts were settled and drew their random numbers
-in planning order, so the `seq-*` scores differ slightly from Experiment 12's.
+in planning order, so the `seq-*` scores differ slightly from Experiment 12's:
+deliveries within a few tasks per level, on-time counts mostly within 6 of 200
+(the largest gap is 17, for `seq-hv-reshaping` with 3 droplets at 30%). The
+bioassay tracks reproduce Experiment 14 run by run for all five routers.
 **Not yet included.** Elfar et al. (TCAD 2023, deep RL) and Liang et al.
 (ICML 2021, multi-agent RL) publish no code, so both need a reimplementation
 and training. Hamachiyo et al. (Biosensors 2025) speed up the solving of

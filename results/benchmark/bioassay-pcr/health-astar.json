@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "health-astar",
+  "citation": "health-aware A*: step cost 1/p, as in Elfar et al. (TCAD 2023) baselines",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "bioassay-pcr",
+  "quick": false,
+  "seconds": 32.4,
+  "commit": "ae9bb58",
+  "date": "2026-12-11"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 11,
+   "runs_before_first_failure": 10,
+   "mean_time_finished": 968.3928571428571,
+   "success_curve": "111111111101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 12,
+   "runs_before_first_failure": 12,
+   "mean_time_finished": 1032.0689655172414,
+   "success_curve": "111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 11,
+   "runs_before_first_failure": 10,
+   "mean_time_finished": 992.6896551724138,
+   "success_curve": "111111111101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 12,
+   "runs_before_first_failure": 12,
+   "mean_time_finished": 948.1851851851852,
+   "success_curve": "111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 13,
+   "runs_before_first_failure": 13,
+   "mean_time_finished": 1003.3870967741935,
+   "success_curve": "111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 11.8,
+   "min": 11.0,
+   "max": 13.0
+  },
+  "runs_before_first_failure": {
+   "mean": 11.4
+  },
+  "ideal_time": 507,
+  "limit": 761
+ }
+}

@@ -122,12 +122,99 @@ As lifetime, with Elfar et al.'s degradation D = tau^(n/c), frontier-set moves a
 | shiro2022 | 0.224 (0.214-0.234) | 85 | 0.005 |
 | hv-reshaping | 0.297 (0.285-0.308) | 105 | 0.011 |
 
+## multi-droplet
+
+2 or 3 droplets at once on a blockage chip (blocked electrodes have health 0); droplets must keep one free electrode between them. A task succeeds when every droplet is delivered.
+
+2 droplets, tasks with every droplet delivered within the deadline (1.5x), out of 200 per level:
+
+| Router | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| seq-health-astar | 153 | 111 | 62 | 22 | 8 | 1 | 0 | 0 |
+| seq-shiro2022 | 161 | 137 | 70 | 27 | 4 | 0 | 0 | 0 |
+| seq-hv-reshaping | 172 | 156 | 100 | 48 | 8 | 2 | 0 | 0 |
+| joint-hv-reshaping | 197 | 176 | 122 | 52 | 11 | 2 | 0 | 0 |
+
+2 droplets, tasks with every droplet delivered eventually (10x), out of 200 per level:
+
+| Router | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| seq-health-astar | 200 | 200 | 200 | 200 | 200 | 197 | 193 | 166 |
+| seq-shiro2022 | 200 | 200 | 200 | 200 | 198 | 185 | 149 | 35 |
+| seq-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 200 | 188 |
+| joint-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 200 | 197 |
+
+3 droplets, tasks with every droplet delivered within the deadline (1.5x), out of 200 per level:
+
+| Router | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| seq-health-astar | 113 | 63 | 54 | 16 | 1 | 0 | 0 | 0 |
+| seq-shiro2022 | 126 | 82 | 46 | 16 | 3 | 0 | 0 | 0 |
+| seq-hv-reshaping | 137 | 99 | 83 | 24 | 7 | 0 | 0 | 0 |
+| joint-hv-reshaping | 189 | 162 | 103 | 35 | 7 | 0 | 0 | 0 |
+
+3 droplets, tasks with every droplet delivered eventually (10x), out of 200 per level:
+
+| Router | 10% | 20% | 30% | 40% | 50% | 60% | 70% | 80% |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| seq-health-astar | 200 | 200 | 200 | 200 | 198 | 195 | 192 | 135 |
+| seq-shiro2022 | 200 | 200 | 200 | 200 | 198 | 176 | 104 | 17 |
+| seq-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 198 | 175 |
+| joint-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 200 | 197 |
+
+
+## bioassay-invitro
+
+Multiplexed in-vitro diagnostics (4 samples x 4 reagents, UCR MFSimStatic) run 60 times on one 24x24 chip that wears with use (Elfar et al. model).
+
+5 chips, 60 runs each; a run succeeds within 3357 time steps (1.5x the ideal 2238).
+
+| Router | Successful runs per chip, mean (min-max) | Runs before first failure |
+|---|:---:|:---:|
+| astar | 2.0 (2-2) | 2.0 |
+| health-astar | 2.8 (2-3) | 2.8 |
+| keszocze2017 | 2.0 (2-2) | 2.0 |
+| shiro2022 | 2.8 (2-3) | 2.8 |
+| hv-reshaping | 3.6 (3-4) | 3.6 |
+
+## bioassay-protein
+
+Protein (Bradford) assay with serial dilution (UCR MFSimStatic) run 60 times on one 24x24 chip that wears with use (Elfar et al. model).
+
+5 chips, 60 runs each; a run succeeds within 5376 time steps (1.5x the ideal 3584).
+
+| Router | Successful runs per chip, mean (min-max) | Runs before first failure |
+|---|:---:|:---:|
+| astar | 1.0 (1-1) | 1.0 |
+| health-astar | 2.0 (2-2) | 2.0 |
+| keszocze2017 | 1.0 (1-1) | 1.0 |
+| shiro2022 | 1.0 (1-1) | 1.0 |
+| hv-reshaping | 2.0 (2-2) | 2.0 |
+
+## bioassay-pcr
+
+PCR mixing tree (UCR MFSimStatic) run 150 times on one 24x24 chip that wears with use (Elfar et al. model).
+
+5 chips, 150 runs each; a run succeeds within 761 time steps (1.5x the ideal 507).
+
+| Router | Successful runs per chip, mean (min-max) | Runs before first failure |
+|---|:---:|:---:|
+| astar | 7.2 (6-8) | 7.2 |
+| health-astar | 11.8 (11-13) | 11.4 |
+| keszocze2017 | 7.2 (6-8) | 7.2 |
+| shiro2022 | 11.0 (10-13) | 10.8 |
+| hv-reshaping | 14.8 (14-16) | 14.4 |
+
 ## Routers
 
-| Name | Uses health | Reshapes | Source |
-|---|:---:|:---:|---|
-| astar | no | no | textbook |
-| health-astar | yes | no | health-aware A*: step cost 1/p, as in Elfar et al. (TCAD 2023) baselines |
-| hv-reshaping | yes | yes | health- and velocity-aware reshaping (this repository, paper/draft.md) |
-| keszocze2017 | no | yes | Keszocze et al., Exact routing for MEDA biochips, ASP-DAC 2017 |
-| shiro2022 | no | yes | Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022 |
+| Name | Droplets | Uses health | Reshapes | Source |
+|---|:---:|:---:|:---:|---|
+| astar | one | no | no | textbook |
+| health-astar | one | yes | no | health-aware A*: step cost 1/p, as in Elfar et al. (TCAD 2023) baselines |
+| hv-reshaping | one | yes | yes | health- and velocity-aware reshaping (this repository, paper/draft.md) |
+| joint-hv-reshaping | several | yes | yes | joint CBS + action dependency graph with health- and velocity-aware reshaping (this repository, Experiment 13) |
+| keszocze2017 | one | no | yes | Keszocze et al., Exact routing for MEDA biochips, ASP-DAC 2017 |
+| seq-health-astar | several | yes | no | health-aware A* (fixed shape), prioritised planning as in Experiment 12 |
+| seq-hv-reshaping | several | yes | yes | health- and velocity-aware reshaping (this repository), prioritised planning (Experiment 12) |
+| seq-shiro2022 | several | no | yes | Shiro et al., IEEE Access 2022 (velocity-aware), prioritised planning as in Experiment 12 |
+| shiro2022 | one | no | yes | Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022 |

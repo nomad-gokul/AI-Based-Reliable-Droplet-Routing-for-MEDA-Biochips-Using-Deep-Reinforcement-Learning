@@ -1,0 +1,277 @@
+"""Several droplets on one chip: the common executor and the multi-droplet routers.
+
+Droplets move on a common clock. Each time step the executor first finishes the
+attempts that are due (in droplet order, drawing one random number each from the
+task's stream), then asks the router which droplets start a step. A step takes
+its shape-dependent duration and succeeds with the true success probability.
+
+Two droplets must keep at least one free electrode between them (the fluidic
+constraint of Keszocze et al., ASP-DAC 2017), or they merge. The executor checks
+every step a router starts against the other droplets' footprints and the
+footprints they are moving into; a step that would merge two droplets fails the
+task on the spot. Waiting, re-planning and the order between droplets are the
+router's job.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from medaroute import multi as _m
+from medaroute.shapes import plan
+
+from .api import ChipView, step_duration, legal_step
+from .registry import register
+
+
+def _rects_close(shapes, a, b, gap=1):
+    (ay, ax, sa), (by, bx, sb) = a, b
+    ah, aw = shapes[sa]
+    bh, bw = shapes[sb]
+    return not (ay + ah + gap <= by or by + bh + gap <= ay or ax + aw + gap <= bx or bx + bw + gap <= ax)
+
+
+class MultiActuator:
+    """Runs the droplets' steps on the real chip, the same for every router."""
+
+    def __init__(self, true_chip, starts, budget, rng):
+        self._chip, self._rng = true_chip, rng
+        self.k, self.budget, self.time = len(starts), budget, 0
+        self.pos = list(starts)
+        self._active = [None] * self.k          # (target, finish time, true probability)
+        self.reshapes, self.attempts, self.merged = 0, 0, False
+
+    def target(self, i):
+        """The state droplet i is moving into, or None if it is idle."""
+        return self._active[i][0] if self._active[i] else None
+
+    def busy(self, i):
+        return self._active[i] is not None
+
+    def others(self, i):
+        """Footprints droplet i must keep clear of: the other droplets' current
+        states and the states they are moving into."""
+        out = []
+        for j in range(self.k):
+            if j != i:
+                out.append(self.pos[j])
+                if self._active[j]:
+                    out.append(self._active[j][0])
+        return out
+
+    def safe(self, i, v):
+        return not any(_rects_close(self._chip.shapes, v, o) for o in self.others(i))
+
+    def start(self, i, v):
+        """Start droplet i's step to v now. Returns False if the droplet is busy.
+        A step that would merge two droplets fails the task."""
+        if self._active[i] is not None or self.merged:
+            return False
+        u, chip = self.pos[i], self._chip
+        if not (legal_step(chip.shapes, u, v) and chip.valid(v)):
+            raise ValueError(f"illegal step {u} -> {v} for droplet {i}")
+        if not self.safe(i, v):
+            self.merged = True
+            return False
+        self._active[i] = (v, self.time + step_duration(chip.shapes, u, v), chip.step_prob(u, v))
+        self.attempts += 1
+        return True
+
+    def _finish_due(self):
+        for i in range(self.k):
+            a = self._active[i]
+            if a is not None and a[1] <= self.time:
+                self._active[i] = None
+                if self._rng.random() < a[2]:
+                    self.reshapes += a[0][2] != self.pos[i][2]
+                    self.pos[i] = a[0]
+
+
+class MultiRouter:
+    """Base class for a router that moves several droplets at once.
+
+    `begin` is called once per run with the start and goal states; `step` is
+    called every time step and starts droplets with `act.start(i, next_state)`.
+    The router reads where the droplets are from `act.pos`, `act.busy(i)` and
+    `act.target(i)`, and may check `act.safe(i, v)` before starting a step.
+    """
+
+    name: str = ""
+    citation: str = ""
+    uses_health: bool = False
+    reshapes: bool = False
+    kind = "multi"
+
+    def reset(self, track: str, task_id: int) -> None:
+        """Called once per task, before its runs (deadline and delivery budgets)."""
+
+    def begin(self, chip: ChipView, starts, goals, budget: int) -> None:
+        raise NotImplementedError
+
+    def step(self, chip: ChipView, act: MultiActuator, t: int) -> None:
+        raise NotImplementedError
+
+
+def run_multi(router, true_chip, starts, goals, budget, rng):
+    """Score one multi-droplet task. Returns (every droplet delivered, time,
+    reshapes, merged)."""
+    act = MultiActuator(true_chip, starts, budget, rng)
+    view = ChipView(true_chip)
+    router.begin(view, list(starts), list(goals), budget)
+    goals = list(goals)
+    for t in range(budget):
+        act.time = t
+        act._finish_due()
+        router.step(view, act, t)
+        if act.merged:
+            return False, t, act.reshapes, True
+        if act.pos == goals:
+            return True, t, act.reshapes, False
+    return False, budget, act.reshapes, False
+
+
+# ------------------------------------------------------------------ built-in routers
+class _Sequential(MultiRouter):
+    """Prioritised planning (Experiment 12): routes are planned one droplet after
+    another, longest first; later droplets pay extra near earlier routes. A
+    droplet whose next step would come too close waits, and after 6 time steps of
+    waiting re-plans with the other droplets as obstacles."""
+
+    cost, wait_replan, near = "unit", _m.WAIT_REPLAN, _m.NEAR
+
+    def begin(self, chip, starts, goals, budget):
+        k = len(starts)
+        self.S, self.G = starts, goals
+        self.order = sorted(range(k), key=lambda i: -max(abs(starts[i][0] - goals[i][0]),
+                                                         abs(starts[i][1] - goals[i][1])))
+        self.paths, reserved = [None] * k, np.zeros((chip.H, chip.W), bool)
+        for i in self.order:
+            tab = _m.overlap_table(chip, reserved)
+            self.paths[i] = plan(chip, starts[i], goals[i], self.cost, self.reshapes,
+                                 extra=lambda v, tab=tab: 1.0 + self.near * tab[v[2]][v[0], v[1]]) or []
+            reserved |= _m.zone_mask(chip, [starts[i]] + [v for v, _, _ in self.paths[i]])
+        self.idx, self.waited, self.at = [0] * k, [0] * k, list(starts)
+
+    def _avoid(self, chip, i, others):
+        tab = _m.overlap_table(chip, _m.zone_mask(chip, others))
+        return plan(chip, self.at[i], self.G[i], self.cost, self.reshapes,
+                    extra=lambda v, tab=tab: 1e6 if tab[v[2]][v[0], v[1]] else 1.0)
+
+    def step(self, chip, act, t):
+        for i in self.order:
+            if act.busy(i):
+                continue
+            if act.pos[i] != self.at[i]:            # the last step succeeded
+                self.at[i] = act.pos[i]
+                self.idx[i] += 1
+            if self.at[i] == self.G[i]:
+                continue
+            others = act.others(i)
+            if self.idx[i] >= len(self.paths[i]):
+                self.paths[i], self.idx[i] = self._avoid(chip, i, others) or [], 0
+                continue
+            v = self.paths[i][self.idx[i]][0]
+            if not act.safe(i, v):
+                self.waited[i] += 1
+                if self.waited[i] >= self.wait_replan:
+                    self.waited[i] = 0
+                    new = self._avoid(chip, i, others)
+                    if new:
+                        self.paths[i], self.idx[i] = new, 0
+                continue
+            self.waited[i] = 0
+            act.start(i, v)
+
+
+@register
+class SeqHealthAStar(_Sequential):
+    name = "seq-health-astar"
+    citation = "health-aware A* (fixed shape), prioritised planning as in Experiment 12"
+    cost, uses_health, reshapes = "health", True, False
+
+
+@register
+class SeqShiro2022(_Sequential):
+    name = "seq-shiro2022"
+    citation = "Shiro et al., IEEE Access 2022 (velocity-aware), prioritised planning as in Experiment 12"
+    cost, uses_health, reshapes = "time", False, True
+
+
+@register
+class SeqHVReshaping(_Sequential):
+    name = "seq-hv-reshaping"
+    citation = "health- and velocity-aware reshaping (this repository), prioritised planning (Experiment 12)"
+    cost, uses_health, reshapes = "health_time", True, True
+
+
+@register
+class JointHVReshaping(MultiRouter):
+    """Joint planning (Experiment 13): Conflict-Based Search in space and time
+    (Sharon et al., AIJ 2015) for all droplets with the health- and velocity-aware
+    step cost, executed with an action dependency graph (Hoenig et al., RA-L 2019)
+    so the planned order survives failed moves. All droplets are re-planned
+    jointly from where they are when none could start a step for 12 time steps.
+    If no joint plan is found, the droplets are routed sequentially."""
+
+    name = "joint-hv-reshaping"
+    citation = "joint CBS + action dependency graph with health- and velocity-aware reshaping (this repository, Experiment 13)"
+    cost, uses_health, reshapes = "health_time", True, True
+    stall, max_replans = 12, 8
+
+    def reset(self, track, task_id):
+        self._cache = None
+
+    def _cbs(self, chip, S, G):
+        return _m.cbs(chip, S, G, self.cost, self.reshapes)[0]
+
+    def begin(self, chip, starts, goals, budget):
+        key = (tuple(starts), tuple(goals))
+        if getattr(self, "_cache", None) is None or self._cache[0] != key:
+            self._cache = (key, self._cbs(chip, starts, goals))     # same plan for both budgets of a task
+        paths = self._cache[1]
+        self.G, self.fallback = goals, None
+        if paths is None:
+            self.fallback = SeqHVReshaping()
+            self.fallback.begin(chip, starts, goals, budget)
+            return
+        self.moves, self.deps = _m._build(chip, starts, paths)
+        k = len(starts)
+        self.done, self.cur, self.at = [0] * k, [None] * k, list(starts)
+        self.idle, self.replans = 0, 0
+
+    def _over(self, i, sid):
+        kind, a = sid
+        if kind == "m":
+            return self.done[i] > a
+        return self.done[i] > a + 1 or (self.cur[i] is not None and self.cur[i] == a + 1)
+
+    def step(self, chip, act, t):
+        if self.fallback is not None:
+            return self.fallback.step(chip, act, t)
+        k = len(self.G)
+        for i in range(k):                            # attempts that just finished
+            if self.cur[i] is not None and not act.busy(i):
+                if act.pos[i] != self.at[i]:
+                    self.at[i] = act.pos[i]
+                    self.done[i] += 1
+                self.cur[i] = None
+        if (self.idle >= self.stall and self.replans < self.max_replans
+                and not any(act.busy(i) for i in range(k))):
+            new = self._cbs(chip, list(act.pos), self.G)
+            self.replans += 1
+            if new is not None:
+                self.moves, self.deps = _m._build(chip, list(act.pos), new)
+                self.done, self.idle, self.at = [0] * k, 0, list(act.pos)
+        started = False
+        for i in range(k):
+            if act.busy(i) or self.done[i] >= len(self.moves[i]):
+                continue
+            b = self.done[i]
+            v = self.moves[i][b][1]
+            if not act.safe(i, v):
+                continue
+            release = self.idle >= 30 + self.stall
+            if release or all(self._over(i2, sid) for i2, sid in self.deps[i][b]):
+                if act.start(i, v):
+                    self.cur[i] = b
+                    started = True
+        self.idle = 0 if (started or any(act.busy(i) for i in range(k))) else self.idle + 1

@@ -248,6 +248,16 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   │                               reward shaping, curriculum, behaviour cloning + DAgger
 │   ├── lifetime.py                 chip-lifetime benchmark: many tasks on one wearing chip
 │   └── rl_multi.py                 learned controller for several droplets: plan critic, PPO executor
+├── medabench/                      routing benchmark: router interface and registry, frozen tracks, scorer
+│   ├── api.py                      Router base class, ChipView (what a router sees), Actuator (fair executor)
+│   ├── routers.py                  the built-in routers registered for the benchmark
+│   ├── multi.py                    multi-droplet executor (MultiActuator) and multi-droplet routers
+│   ├── bioassay.py                 bioassay tracks: UCR MFSimStatic assays run on a wearing chip
+│   ├── learned.py                  Elfar et al. 2023 and Liang et al. 2021 rebuilt as learned routers
+│   ├── models/                     their trained weights (experiments/train_rl_baselines.py)
+│   ├── tracks.py                   blockage, lifetime, multi-droplet and bioassay tracks, from fixed seeds
+│   ├── score.py                    score a router on a track; build docs/benchmark_results.md
+│   └── tasks/                      fingerprints of every frozen task
 ├── experiments/
 │   ├── exp1_visualize.py           1: both routers' paths on one worn chip
 │   ├── exp2_degradation_levels.py  2: success rate / routing time vs degradation level
@@ -268,7 +278,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── exp15_imitation_agent.py    15: health-aware learned router by imitation + cautious PPO fine-tuning
 │   ├── exp16_lifetime_benchmark.py 16: chip-lifetime benchmark: wear-aware A*, the fixed sites, learned agents
 │   ├── exp19_rl_headroom.py        19: how much room any learned router has over our planners (upper bounds)
-│   └── exp20_rl_multi.py           20: learned plan critic and PPO controller for 3 droplets
+│   ├── exp20_rl_multi.py           20: learned plan critic and PPO controller for 3 droplets
+│   └── train_rl_baselines.py       retrains the benchmark's learned routers (Elfar 2023, Liang 2021)
 ├── paper/draft.md                  short paper draft of Experiments 7–14
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers
@@ -293,7 +304,7 @@ pip install -r requirements.txt
 ### Check that everything works
 
 ```bash
-python -m pytest        # 38 tests, a few seconds
+python -m pytest        # a few seconds
 ```
 
 ### Reproduce the results
@@ -350,6 +361,18 @@ env = MEDARoutingEnv(30, 30, frac_degradable=0.5, pre_age_max=15)
 obs, info = env.reset(seed=0)          # obs: 4 x 30 x 30 (droplet, goal, blocked, health)
 result = run_router(env, ROUTERS["Health-aware A*"])
 print(result)                          # success, steps taken, planned path length
+```
+
+### Benchmark your own router
+
+The [`medabench`](medabench/) package compares any MEDA router with the ones in this repository on frozen
+tasks, with one command. See [docs/benchmark.md](docs/benchmark.md) for the tracks and how to add a router,
+and [docs/benchmark_results.md](docs/benchmark_results.md) for the current table.
+
+```bash
+python -m medabench.score --list
+python -m medabench.score --router hv-reshaping --track blockage-soft
+python -m medabench.score --table
 ```
 
 ---

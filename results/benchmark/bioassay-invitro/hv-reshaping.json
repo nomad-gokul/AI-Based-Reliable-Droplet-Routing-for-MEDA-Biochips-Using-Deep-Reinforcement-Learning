@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "hv-reshaping",
+  "citation": "health- and velocity-aware reshaping (this repository, paper/draft.md)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "bioassay-invitro",
+  "quick": false,
+  "seconds": 114.8,
+  "commit": "ae9bb58",
+  "date": "2026-12-11"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 4664.454545454545,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 4337.9,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 4049.8888888888887,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 4358.9,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 4279.9,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 3.6,
+   "min": 3.0,
+   "max": 4.0
+  },
+  "runs_before_first_failure": {
+   "mean": 3.6
+  },
+  "ideal_time": 2238,
+  "limit": 3357
+ }
+}

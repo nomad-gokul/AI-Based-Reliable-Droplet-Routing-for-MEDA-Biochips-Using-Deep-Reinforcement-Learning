@@ -36,8 +36,8 @@ from medabench.bioassay import run_router_assay  # noqa: E402
 from medabench.tracks import SLACK, make_single, make_lifetime, make_multi, make_bioassay  # noqa: E402
 
 RESULTS = os.path.join(ROOT, "results", "benchmark")
-BUILTIN_ORDER = ["astar", "health-astar", "keszocze2017", "shiro2022", "hv-reshaping",
-                 "seq-health-astar", "seq-shiro2022", "seq-hv-reshaping", "joint-hv-reshaping"]
+BUILTIN_ORDER = ["astar", "health-astar", "keszocze2017", "shiro2022", "elfar2023", "hv-reshaping",
+                 "seq-health-astar", "seq-shiro2022", "liang2021", "seq-hv-reshaping", "joint-hv-reshaping"]
 MANIFESTS = os.path.join(HERE, "tasks")
 
 
@@ -70,20 +70,28 @@ def check(manifest, key, idx, fp):
 
 
 # ------------------------------------------------------------------ tracks
-def score_single(router, track, n):
+def _single_level(job):
+    router_name, track_name, li, n = job
+    router, track = get_router(router_name), get_track(track_name)
     man = load_manifest(track)
-    raw = {k: np.zeros((len(track.levels), n), dtype) for k, dtype in
-           (("on_time", bool), ("delivered", bool), ("time", np.int64), ("reshapes", np.int64))}
+    out = np.zeros((4, n), np.int64)           # on_time, delivered, time, reshapes
+    for i in range(n):
+        chip, s, g, (b_dl, b_nd), seed, fp = make_single(track, li, i)
+        check(man, str(li), i, fp)
+        router.reset(track.name, li * 10_000 + i)
+        r_dl = run_task(router, chip, s, g, b_dl, np.random.default_rng(seed + 1))
+        r_nd = run_task(router, chip, s, g, b_nd, np.random.default_rng(seed + 1))
+        out[:, i] = r_dl.success, r_nd.success, r_nd.time, r_nd.reshapes
+    return out
+
+
+def score_single(router_name, track, n, n_jobs=1):
+    outs = _pool_map(_single_level, [(router_name, track.name, li, n) for li in range(len(track.levels))], n_jobs)
+    full = np.stack(outs)                      # (levels, 4, n)
+    raw = {name: full[:, r].astype(dtype) for r, (name, dtype) in
+           enumerate((("on_time", bool), ("delivered", bool), ("time", np.int64), ("reshapes", np.int64)))}
     levels = []
     for li, b in enumerate(track.levels):
-        for i in range(n):
-            chip, s, g, (b_dl, b_nd), seed, fp = make_single(track, li, i)
-            check(man, str(li), i, fp)
-            router.reset(track.name, li * 10_000 + i)
-            r_dl = run_task(router, chip, s, g, b_dl, np.random.default_rng(seed + 1))
-            r_nd = run_task(router, chip, s, g, b_nd, np.random.default_rng(seed + 1))
-            raw["on_time"][li, i], raw["delivered"][li, i] = r_dl.success, r_nd.success
-            raw["time"][li, i], raw["reshapes"][li, i] = r_nd.time, r_nd.reshapes
         k, kd = int(raw["on_time"][li].sum()), int(raw["delivered"][li].sum())
         t = raw["time"][li][raw["delivered"][li]]
         levels.append({"blockage": b, "n": n, "on_time": k, "on_time_ci95": wilson(k, n),
@@ -94,32 +102,36 @@ def score_single(router, track, n):
     return {"levels": levels}, raw
 
 
-def score_lifetime(router, track, chips, tasks):
+def _lifetime_chip(job):
+    router_name, track_name, c, tasks = job
+    router, track = get_router(router_name), get_track(track_name)
     man = load_manifest(track)
-    per_chip, curves = [], []
-    for c in chips:
-        W, ports, order, base, exec_rng, fp = make_lifetime(track, c, tasks)
-        check(man, "chips", track.chips.index(c), fp)
-        router.reset(track.name, c)
-        succ, times = [], []
-        for i, j in order:
-            s, g = (*ports[i], base), (*ports[j], base)
-            ref = plan(W.chip, s, g, "time", True)
-            T = sum(d for _, d, _ in ref) if ref else 1
-            r = run_task(router, W.chip, s, g, math.ceil(SLACK * T), exec_rng, wear=W.wear)
-            succ.append(r.success)
-            times.append(r.time)
-            W.refresh()
-        succ = np.array(succ)
-        first = int(np.argmin(succ)) if (~succ).any() else len(succ)
-        per_chip.append({"chip": c, "tasks": len(succ), "success": float(succ.mean()),
-                         "tasks_before_first_failure": first,
-                         "success_last_500": float(succ[-500:].mean()),
-                         "dead_electrodes": int((W.health < 0.1).sum()),
-                         "electrodes_used": int(W.used().sum()),
-                         "total_time": int(np.sum(times))})
-        curves.append(succ)
-        print(f"  chip {c:>2}  success {succ.mean():.3f}  first failure at task {first}", flush=True)
+    W, ports, order, base, exec_rng, fp = make_lifetime(track, c, tasks)
+    check(man, "chips", track.chips.index(c), fp)
+    router.reset(track.name, c)
+    succ, times = [], []
+    for i, j in order:
+        s, g = (*ports[i], base), (*ports[j], base)
+        ref = plan(W.chip, s, g, "time", True)
+        T = sum(d for _, d, _ in ref) if ref else 1
+        r = run_task(router, W.chip, s, g, math.ceil(SLACK * T), exec_rng, wear=W.wear)
+        succ.append(r.success)
+        times.append(r.time)
+        W.refresh()
+    succ = np.array(succ)
+    first = int(np.argmin(succ)) if (~succ).any() else len(succ)
+    print(f"  chip {c:>2}  success {succ.mean():.3f}  first failure at task {first}", flush=True)
+    return {"chip": c, "tasks": len(succ), "success": float(succ.mean()),
+            "tasks_before_first_failure": first,
+            "success_last_500": float(succ[-500:].mean()),
+            "dead_electrodes": int((W.health < 0.1).sum()),
+            "electrodes_used": int(W.used().sum()),
+            "total_time": int(np.sum(times))}, succ
+
+
+def score_lifetime(router_name, track, chips, tasks, n_jobs=1):
+    outs = _pool_map(_lifetime_chip, [(router_name, track.name, c, tasks) for c in chips], n_jobs)
+    per_chip, curves = [o[0] for o in outs], [o[1] for o in outs]
     agg = {}
     for k in ("success", "tasks_before_first_failure", "success_last_500", "dead_electrodes"):
         v = np.array([r[k] for r in per_chip], float)
@@ -233,7 +245,7 @@ def score(router_name, track_name, quick=False, out=RESULTS, jobs=1):
     t0 = time.time()
     if track.kind == "single":
         n = track.quick.get("n", track.n) if quick else track.n
-        res, raw = score_single(router, track, n)
+        res, raw = score_single(router_name, track, n, jobs)
     elif track.kind == "multi":
         n = track.quick.get("n", track.n) if quick else track.n
         res, raw = score_multi(router_name, track, n, jobs)
@@ -244,7 +256,7 @@ def score(router_name, track_name, quick=False, out=RESULTS, jobs=1):
     else:
         chips = track.quick.get("chips", track.chips) if quick else track.chips
         tasks = track.quick.get("tasks", track.tasks) if quick else track.tasks
-        res, raw = score_lifetime(router, track, chips, tasks)
+        res, raw = score_lifetime(router_name, track, chips, tasks, jobs)
     meta = {"router": router_name, "citation": router.citation, "uses_health": router.uses_health,
             "reshapes": router.reshapes, "track": track_name, "quick": quick,
             "seconds": round(time.time() - t0, 1), "commit": git_commit(),
@@ -361,7 +373,7 @@ def main(argv=None):
     ap.add_argument("--table", action="store_true")
     ap.add_argument("--freeze", default=None, help="maintainers: write task fingerprints for a track, or 'all'")
     ap.add_argument("--list", action="store_true")
-    ap.add_argument("--jobs", type=int, default=1, help="worker processes (multi-droplet and bioassay tracks)")
+    ap.add_argument("--jobs", type=int, default=1, help="worker processes")
     a = ap.parse_args(argv)
     if a.list:
         print("single-droplet routers:", ", ".join(available_routers("single")))

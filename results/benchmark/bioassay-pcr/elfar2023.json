@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "elfar2023",
+  "citation": "Elfar et al., Adaptive droplet routing for MEDA biochips via deep RL, IEEE TCAD 2023 (retrained here)",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "bioassay-pcr",
+  "quick": false,
+  "seconds": 83.3,
+  "commit": "bb64688",
+  "date": "2026-12-11"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 1049.9444444444443,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 1045.0,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 5,
+   "runs_before_first_failure": 5,
+   "mean_time_finished": 1000.4705882352941,
+   "success_curve": "111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 5,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 938.3125,
+   "success_curve": "111101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 150,
+   "ideal_time": 507,
+   "limit": 761,
+   "successful_runs": 5,
+   "runs_before_first_failure": 5,
+   "mean_time_finished": 1069.6842105263158,
+   "success_curve": "111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 4.6,
+   "min": 4.0,
+   "max": 5.0
+  },
+  "runs_before_first_failure": {
+   "mean": 4.4
+  },
+  "ideal_time": 507,
+  "limit": 761
+ }
+}

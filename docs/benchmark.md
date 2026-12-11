@@ -178,9 +178,59 @@ in planning order, so the `seq-*` scores differ slightly from Experiment 12's:
 deliveries within a few tasks per level, on-time counts mostly within 6 of 200
 (the largest gap is 17, for `seq-hv-reshaping` with 3 droplets at 30%). The
 bioassay tracks reproduce Experiment 14 run by run for all five routers.
-**Not yet included.** Elfar et al. (TCAD 2023, deep RL) and Liang et al.
-(ICML 2021, multi-agent RL) publish no code, so both need a reimplementation
-and training. Hamachiyo et al. (Biosensors 2025) speed up the solving of
+Learned routers from the literature (rebuilt from their papers and retrained here; see below):
+
+| Name | Droplets | Source | Health | Reshaping |
+|---|:---:|---|:---:|:---:|
+| `elfar2023` | one | Elfar et al., IEEE TCAD 2023: deep RL (PPO) with multi-step moves | yes | no |
+| `liang2021` | several | Liang et al., ICML 2021: multi-agent RL (PPO, one shared policy) | no | no |
+
+**Not yet included.** Hamachiyo et al. (Biosensors 2025) speed up the solving of
 Shiro et al.'s model and report the same solution quality, so on these tracks
 their routes match `shiro2022`'s optimum; it can be added for the planning-time
 comparison. The learned multi-droplet router of Experiment 20 is not wrapped yet.
+
+## Learned routers
+
+Neither Elfar et al. (TCAD 2023) nor Liang et al. (ICML 2021) released code or
+trained models, so both are rebuilt from their papers (`medabench/learned.py`)
+and retrained with `experiments/train_rl_baselines.py`. The trained weights are
+in `medabench/models/`, so scoring them needs PyTorch and Stable-Baselines3 but
+no training. Two rules keep the comparison fair:
+
+* each is trained on **its own paper's chip distribution**, never on the
+  benchmark's tracks, and sees only the `ChipView` at test time, like every router;
+* both are trained only at the benchmark's 30 x 30 scale, on CPU (PPO, 8 parallel
+  environments). The papers trained on GPUs and larger chips, so these are
+  faithful but smaller-scale versions, not the papers' own models.
+
+What each paper specifies, and what is filled in here because the paper leaves it out:
+
+| | `elfar2023` (Elfar et al., TCAD 2023) | `liang2021` (Liang et al., ICML 2021) |
+|---|---|---|
+| Observation | from the paper: sensed health masked to the chip, droplet, goal (3 x 30 x 30); smaller chips are padded | from the paper: the droplet, its goal, the other droplets (no health map); outside the chip is marked occupied |
+| Actions | from the paper: 8 directions, each a multi-step move of up to the droplet's reliable distance (half its extent along the axis) and never past the goal; here each electrode of the move is one attempt, and a failed attempt ends the action | from the paper: 8 one-electrode moves |
+| Reward | from the paper: progress + goal bonus + invalid-action penalty; **filled in:** weights 0.1 per electrode of Manhattan progress, +1 at the goal, -0.2 for an invalid action | from the paper: +1 goal, -0.05 closer, -0.1 otherwise, -0.8 for coming too close to another droplet |
+| Episode | from the paper: k_max = 2 (W + H) actions | **filled in:** 2 (W + H) moves per droplet |
+| Training chips | from the paper: Elfar degradation (tau 0.5-0.7, c 500-800), 3-bit health sensor, frontier-set moves, 2 x 2 fault clusters on 10 or 20 % of the chip; **filled in:** chips 24-30 wide (the paper: 30-180, resampled to 30 x 30), random prior use, also fault-free chips, droplet fixed at 3 x 4 (the benchmark droplet; the paper: several sizes) | from the paper: decay factor tau 0.6-1 per electrode, health tau^floor(n/50), mean health under the droplet, 2 or 3 droplets; **filled in:** random prior use, 30 x 30 chip (the paper: 30 x 60), 3 x 4 droplets |
+| Network | **filled in:** the paper's layer table is not in the available copy; a small CNN (16, 32, 64 channels, 3 x 3, the last two stride 2), 256 features, 64-unit policy and value heads | **filled in:** the CNN is in the paper's supplement, which is not available; the same CNN |
+| Training | from the paper: PPO with 8 workers, learning rate 3.5e-4, times 0.7 whenever the success rate passes 0.99 (minimum 1e-6); **filled in:** SB3 PPO defaults otherwise (256 steps per worker, batch 512, 4 epochs, entropy 0.01), 2 million steps on CPU (38 minutes) | the paper compares several schemes; its decentralised PPO with parameter sharing is used. **Filled in:** droplets act in turn during training (the benchmark runs them at the same time), the same PPO settings, 2 million steps on CPU (47 minutes) |
+
+At test time a learned policy may pick a move the chip does not allow (a wall or
+the chip edge); it then takes its most likely legal move. `liang2021` waits instead
+of starting a move that would merge two droplets (the executor would fail the task),
+the usual safety shield for a learned multi-agent policy. Neither reshapes the
+droplet: neither paper does.
+
+**How strong these rebuilds are.** At this scale both stay well below the
+planners (docs/benchmark_results.md). `elfar2023` reaches the goal in about 95% of
+its training episodes, but even on an undamaged chip it takes a median 1.2 times
+the fewest possible actions, and its multi-step moves favour sideways moves over
+diagonal ones, which the shape-dependent speed model makes slower: on
+`blockage-soft` at 10% its median routing time is 1.56 times the least possible
+(health-aware A*: 1.2), so most of its tasks miss the 1.5x deadline although
+nearly all are delivered. `liang2021` was still improving when training stopped
+(all droplets home in 38% of its training games; a simple move-towards-the-goal
+rule reaches 79% on the same games), and without a health map it cannot see
+blocked electrodes. The training logs are in `results/benchmark/training/`.
+Both scores should be read as lower bounds for the published methods.

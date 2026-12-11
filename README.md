@@ -253,6 +253,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── routers.py                  the built-in routers registered for the benchmark
 │   ├── multi.py                    multi-droplet executor (MultiActuator) and multi-droplet routers
 │   ├── bioassay.py                 bioassay tracks: UCR MFSimStatic assays run on a wearing chip
+│   ├── learned.py                  Elfar et al. 2023 and Liang et al. 2021 rebuilt as learned routers
+│   ├── models/                     their trained weights (experiments/train_rl_baselines.py)
 │   ├── tracks.py                   blockage, lifetime, multi-droplet and bioassay tracks, from fixed seeds
 │   ├── score.py                    score a router on a track; build docs/benchmark_results.md
 │   └── tasks/                      fingerprints of every frozen task
@@ -276,7 +278,8 @@ A task **succeeds** if the droplet reaches its goal within a deadline of **1.5 �
 │   ├── exp15_imitation_agent.py    15: health-aware learned router by imitation + cautious PPO fine-tuning
 │   ├── exp16_lifetime_benchmark.py 16: chip-lifetime benchmark: wear-aware A*, the fixed sites, learned agents
 │   ├── exp19_rl_headroom.py        19: how much room any learned router has over our planners (upper bounds)
-│   └── exp20_rl_multi.py           20: learned plan critic and PPO controller for 3 droplets
+│   ├── exp20_rl_multi.py           20: learned plan critic and PPO controller for 3 droplets
+│   └── train_rl_baselines.py       retrains the benchmark's learned routers (Elfar 2023, Liang 2021)
 ├── paper/draft.md                  short paper draft of Experiments 7–14
 ├── results/                        figures and CSV files produced by the experiments
 ├── tests/                          pytest checks for the chip, its dynamics and the routers

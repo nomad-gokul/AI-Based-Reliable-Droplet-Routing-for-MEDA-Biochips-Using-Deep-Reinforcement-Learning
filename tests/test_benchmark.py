@@ -176,3 +176,66 @@ def test_bioassay_pcr_matches_experiment_14_start():
         fin, tt = run_router_assay(router, E, rng, dag, E.chip.shapes, base)
         curve += "1" if fin and tt <= limit else "0"
     assert curve == "1111111111111100"
+
+
+# ------------------------------------------------------------------ learned routers
+def test_learned_routers_registered():
+    assert "elfar2023" in available_routers("single")
+    assert "liang2021" in available_routers("multi")
+
+
+def test_elfar_multi_step_reach():
+    from medabench.learned import elfar_reach, BASE
+    st = (10, 10, BASE)                                    # 3x4 droplet: reliable distance 1 down, 2 across
+    assert elfar_reach(st, (20, 20, BASE), (0, 1)) == 2
+    assert elfar_reach(st, (20, 11, BASE), (0, 1)) == 1   # never past the goal
+    assert elfar_reach(st, (20, 20, BASE), (1, 0)) == 1
+    assert elfar_reach(st, (20, 20, BASE), (1, 1)) == 1
+    assert elfar_reach(st, (0, 0, BASE), (0, 1)) == 1     # moving away: one electrode
+
+
+def test_training_envs_are_seeded():
+    from medabench.learned import ElfarEnv, LiangEnv
+    for Env in (ElfarEnv, LiangEnv):
+        runs = []
+        for _ in range(2):
+            e = Env()
+            obs, _ = e.reset(seed=3)
+            total = 0.0
+            for a in [0, 1, 2, 3, 4, 5, 6, 7] * 5:
+                obs, r, done, trunc, _ = e.step(a)
+                total += r
+                if done or trunc:
+                    break
+            runs.append((obs.sum(), total))
+        assert obs.shape == (3, 30, 30)
+        assert runs[0] == runs[1]
+
+
+def _have_models():
+    import os
+    from medabench.learned import MODEL_DIR
+    try:
+        import torch  # noqa: F401
+        import stable_baselines3  # noqa: F401
+    except ImportError:
+        return False
+    return all(os.path.exists(os.path.join(MODEL_DIR, f"{n}.pt")) for n in ("elfar2023", "liang2021"))
+
+
+def test_learned_routers_run_on_tracks():
+    """Both trained policies load and run on frozen tasks; liang2021 never merges droplets."""
+    if not _have_models():
+        pytest.skip("PyTorch, Stable-Baselines3 or the trained models are missing")
+    from medabench.tracks import make_single, make_multi
+    router = get_router("elfar2023")
+    for name in ("blockage-soft", "blockage-hard-elfar"):
+        chip, s, g, (b_dl, _), seed, _ = make_single(get_track(name), 0, 0)
+        r = run_task(router, chip, s, g, b_dl, np.random.default_rng(seed + 1))
+        assert 0 < r.time <= b_dl and r.reshapes == 0
+    router = get_router("liang2021")
+    for i in range(3):
+        chip, S, G, (_, b_nd), seed, _ = make_multi(get_track("multi-droplet"), 3, 0, i)
+        router.reset("multi-droplet", i)
+        ok, t, rs, merged = run_multi(router, chip, S, G, b_nd, np.random.default_rng(seed + 1))
+        assert not merged and rs == 0

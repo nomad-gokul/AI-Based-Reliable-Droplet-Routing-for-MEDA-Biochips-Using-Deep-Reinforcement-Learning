@@ -95,6 +95,28 @@ class Policy:
             return self.net.get_distribution(x).distribution.probs[0].numpy()
 
 
+class _Sampler:
+    """Draws moves from the policy (the stochastic policy PPO trains), with a random
+    stream seeded by the task and the run, so scores do not depend on run order.
+    On held-out chips of each paper's own distribution, sampling beats always taking
+    the most likely move (Elfar: 97% vs 85% of episodes reach the goal; Liang: 27%
+    vs 4%), because a deterministic policy can loop."""
+
+    def reset(self, track, task_id):
+        self._key, self._run = (str(track), int(task_id)), 0
+
+    def _new_run(self):
+        key = getattr(self, "_key", ("", 0))
+        run = getattr(self, "_run", 0)
+        self._run = run + 1
+        seed = [sum(map(ord, key[0])), key[1], run]
+        self.rng = np.random.default_rng(seed)
+
+    def pick(self, p, ok):
+        q = p[ok] / p[ok].sum() if p[ok].sum() > 0 else np.full(len(ok), 1 / len(ok))
+        return ok[int(self.rng.choice(len(ok), p=q))]
+
+
 def _paint(img, st, value=1.0):
     y, x, s = st
     h, w = SHAPES[s]
@@ -209,7 +231,7 @@ def _valid_mask(chip):
 
 
 @register
-class Elfar2023(Router):
+class Elfar2023(_Sampler, Router):
     name = "elfar2023"
     citation = "Elfar et al., Adaptive droplet routing for MEDA biochips via deep RL, IEEE TCAD 2023 (retrained here)"
     uses_health, reshapes = True, False
@@ -224,6 +246,7 @@ class Elfar2023(Router):
 
     def route(self, chip, start, goal, act):
         pol = self.policy()
+        self._new_run()
         health, mask = chip.health, _valid_mask(chip)
         if start[2] != BASE or goal[2] != start[2] or max(chip.H, chip.W) > CANVAS:
             raise ValueError("elfar2023 routes the 3x4 droplet on chips up to 30 x 30")
@@ -233,8 +256,7 @@ class Elfar2023(Router):
             ok = [a for a, d in enumerate(DIRS) if chip.valid((st[0] + d[0], st[1] + d[1], st[2]))]
             if not ok:
                 return
-            a = max(ok, key=lambda a: p[a])          # the policy's best legal direction
-            d = DIRS[a]
+            d = DIRS[self.pick(p, ok)]               # a legal direction drawn from the policy
             for _ in range(elfar_reach(st, goal, d)):
                 v = (act.state[0] + d[0], act.state[1] + d[1], st[2])
                 if not chip.valid(v):
@@ -271,7 +293,11 @@ class LiangEnv:
     time in turn, with that droplet's own view and reward (parameter sharing).
     A move that would come within one electrode of another droplet is refused and
     costs -0.8. An episode ends when every droplet is home or after 2 (W + H)
-    moves per droplet."""
+    moves per droplet. Prior use is drawn up to `max_use` actuations per electrode:
+    Liang et al.'s chips start healthy and wear during training, so the default
+    keeps them mostly healthy (at most 6 decay steps)."""
+
+    max_use = 300
 
     def __init__(self, seed=0):
         import gymnasium as gym
@@ -285,7 +311,7 @@ class LiangEnv:
             self.rng = np.random.default_rng(seed)
         rng, n = self.rng, CANVAS
         tau = rng.uniform(0.6, 1.0, (n, n))
-        use = rng.integers(0, int(rng.integers(1, 800)), (n, n))
+        use = rng.integers(0, int(rng.integers(1, self.max_use + 1)), (n, n))
         self.chip = ShapeChip(tau ** (use // 50), SHAPES)
         self.k = int(rng.integers(2, 4))
         S, G = sample_task(rng, self.k, n, self.chip, BASE)
@@ -327,7 +353,7 @@ class LiangEnv:
 
 
 @register
-class Liang2021(MultiRouter):
+class Liang2021(_Sampler, MultiRouter):
     name = "liang2021"
     citation = "Liang et al., Parallel droplet control in MEDA biochips using multi-agent RL, ICML 2021 (retrained here)"
     uses_health, reshapes = False, False
@@ -345,6 +371,7 @@ class Liang2021(MultiRouter):
             raise ValueError("liang2021 routes 3x4 droplets on chips up to 30 x 30")
         self.goals = list(goals)
         self.pol = self.policy()
+        self._new_run()
 
     def step(self, chip, act, t):
         k = act.k
@@ -357,7 +384,7 @@ class Liang2021(MultiRouter):
             ok = [a for a, d in enumerate(DIRS) if chip.valid((u[0] + d[0], u[1] + d[1], u[2]))]
             if not ok:
                 continue
-            a = max(ok, key=lambda a: p[a])          # the policy's best legal move
+            a = self.pick(p, ok)                     # a legal move drawn from the policy
             v = (u[0] + DIRS[a][0], u[1] + DIRS[a][1], u[2])
             if act.safe(i, v):                       # a move that would merge droplets waits instead
                 act.start(i, v)

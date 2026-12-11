@@ -14,7 +14,7 @@ Tasks that arrive within the deadline (1.5x least possible time), out of 300 per
 | health-astar | 287 | 240 | 155 | 89 | 40 | 7 | 1 | 0 | 0 |
 | keszocze2017 | 256 | 208 | 100 | 51 | 18 | 1 | 0 | 0 | 0 |
 | shiro2022 | 296 | 274 | 177 | 82 | 31 | 2 | 0 | 0 | 0 |
-| elfar2023 | 137 | 68 | 26 | 11 | 5 | 0 | 0 | 0 | 0 |
+| elfar2023 | 128 | 65 | 24 | 12 | 2 | 0 | 0 | 0 | 0 |
 | hv-reshaping | 298 | 288 | 227 | 132 | 47 | 8 | 1 | 0 | 0 |
 
 Tasks delivered eventually (budget 10x), out of 300:
@@ -25,7 +25,7 @@ Tasks delivered eventually (budget 10x), out of 300:
 | health-astar | 300 | 300 | 300 | 300 | 300 | 299 | 292 | 275 | 105 |
 | keszocze2017 | 300 | 300 | 300 | 300 | 297 | 291 | 241 | 122 | 19 |
 | shiro2022 | 300 | 300 | 300 | 300 | 300 | 292 | 250 | 122 | 18 |
-| elfar2023 | 294 | 296 | 288 | 281 | 283 | 255 | 198 | 79 | 8 |
+| elfar2023 | 300 | 300 | 300 | 298 | 298 | 279 | 212 | 82 | 10 |
 | hv-reshaping | 300 | 300 | 300 | 300 | 300 | 300 | 299 | 291 | 157 |
 
 ## blockage-hard
@@ -40,7 +40,7 @@ Tasks that arrive within the deadline (1.5x least possible time), out of 300 per
 | health-astar | 191 | 166 | 124 | 80 | 50 | 34 | 16 | 4 |
 | keszocze2017 | 144 | 146 | 145 | 126 | 121 | 80 | 44 | 15 |
 | shiro2022 | 209 | 210 | 203 | 185 | 154 | 103 | 62 | 20 |
-| elfar2023 | 29 | 30 | 30 | 20 | 17 | 11 | 7 | 3 |
+| elfar2023 | 29 | 28 | 28 | 20 | 14 | 10 | 7 | 3 |
 | hv-reshaping | 229 | 235 | 216 | 192 | 168 | 108 | 64 | 21 |
 
 Tasks delivered eventually (budget 10x), out of 300:
@@ -51,7 +51,7 @@ Tasks delivered eventually (budget 10x), out of 300:
 | health-astar | 299 | 279 | 223 | 132 | 79 | 43 | 26 | 4 |
 | keszocze2017 | 300 | 299 | 299 | 272 | 234 | 152 | 86 | 25 |
 | shiro2022 | 300 | 299 | 299 | 272 | 234 | 152 | 86 | 25 |
-| elfar2023 | 232 | 167 | 114 | 62 | 55 | 23 | 16 | 4 |
+| elfar2023 | 261 | 199 | 143 | 81 | 67 | 30 | 21 | 4 |
 | hv-reshaping | 300 | 299 | 299 | 272 | 234 | 152 | 86 | 25 |
 
 ## blockage-soft-elfar
@@ -66,7 +66,7 @@ Tasks that arrive within the deadline (1.5x least possible time), out of 300 per
 | health-astar | 264 | 169 | 77 | 29 | 7 | 0 | 0 | 0 | 0 |
 | keszocze2017 | 152 | 40 | 8 | 2 | 1 | 0 | 0 | 0 | 0 |
 | shiro2022 | 259 | 153 | 59 | 22 | 7 | 0 | 0 | 0 | 0 |
-| elfar2023 | 100 | 32 | 9 | 4 | 2 | 0 | 0 | 0 | 0 |
+| elfar2023 | 89 | 29 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
 | hv-reshaping | 292 | 245 | 138 | 46 | 8 | 0 | 1 | 0 | 0 |
 
 Tasks delivered eventually (budget 10x), out of 300:
@@ -77,7 +77,7 @@ Tasks delivered eventually (budget 10x), out of 300:
 | health-astar | 300 | 300 | 300 | 300 | 297 | 274 | 170 | 11 | 0 |
 | keszocze2017 | 297 | 268 | 182 | 100 | 41 | 9 | 3 | 0 | 0 |
 | shiro2022 | 298 | 282 | 230 | 162 | 94 | 36 | 8 | 0 | 0 |
-| elfar2023 | 288 | 276 | 203 | 123 | 54 | 20 | 4 | 0 | 0 |
+| elfar2023 | 300 | 297 | 276 | 232 | 132 | 46 | 7 | 0 | 0 |
 | hv-reshaping | 300 | 300 | 300 | 300 | 299 | 299 | 272 | 111 | 2 |
 
 ## blockage-hard-elfar
@@ -92,7 +92,7 @@ Tasks that arrive within the deadline (1.5x least possible time), out of 300 per
 | health-astar | 104 | 74 | 62 | 42 | 26 | 19 | 9 | 4 |
 | keszocze2017 | 27 | 27 | 31 | 28 | 42 | 28 | 18 | 5 |
 | shiro2022 | 82 | 67 | 71 | 61 | 51 | 35 | 28 | 7 |
-| elfar2023 | 16 | 14 | 12 | 13 | 7 | 8 | 5 | 3 |
+| elfar2023 | 16 | 10 | 8 | 12 | 7 | 7 | 5 | 1 |
 | hv-reshaping | 144 | 117 | 113 | 89 | 77 | 49 | 35 | 9 |
 
 Tasks delivered eventually (budget 10x), out of 300:
@@ -103,7 +103,7 @@ Tasks delivered eventually (budget 10x), out of 300:
 | health-astar | 299 | 279 | 223 | 132 | 79 | 43 | 26 | 4 |
 | keszocze2017 | 295 | 294 | 291 | 268 | 229 | 151 | 85 | 25 |
 | shiro2022 | 299 | 296 | 295 | 269 | 232 | 152 | 84 | 25 |
-| elfar2023 | 235 | 164 | 113 | 63 | 53 | 23 | 16 | 4 |
+| elfar2023 | 259 | 197 | 138 | 77 | 61 | 30 | 20 | 4 |
 | hv-reshaping | 300 | 299 | 299 | 272 | 233 | 152 | 85 | 25 |
 
 ## lifetime
@@ -116,7 +116,7 @@ One chip runs 1,000 back-to-back tasks between 6 fixed sites and wears with use 
 | health-astar | 0.332 (0.291-0.372) | 26 | 0.175 |
 | keszocze2017 | 0.185 (0.156-0.215) | 16 | 0.075 |
 | shiro2022 | 0.380 (0.344-0.415) | 71 | 0.200 |
-| elfar2023 | 0.072 (0.058-0.086) | 2 | 0.019 |
+| elfar2023 | 0.063 (0.055-0.071) | 1 | 0.012 |
 | hv-reshaping | 0.489 (0.451-0.526) | 92 | 0.293 |
 
 ## lifetime-elfar
@@ -129,7 +129,7 @@ As lifetime, with Elfar et al.'s degradation D = tau^(n/c), frontier-set moves a
 | health-astar | 0.210 (0.204-0.215) | 38 | 0.003 |
 | keszocze2017 | 0.097 (0.090-0.104) | 12 | 0.000 |
 | shiro2022 | 0.224 (0.214-0.234) | 85 | 0.005 |
-| elfar2023 | 0.080 (0.071-0.089) | 2 | 0.003 |
+| elfar2023 | 0.066 (0.059-0.073) | 2 | 0.001 |
 | hv-reshaping | 0.297 (0.285-0.308) | 105 | 0.011 |
 
 ## multi-droplet
@@ -142,7 +142,7 @@ As lifetime, with Elfar et al.'s degradation D = tau^(n/c), frontier-set moves a
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | seq-health-astar | 153 | 111 | 62 | 22 | 8 | 1 | 0 | 0 |
 | seq-shiro2022 | 161 | 137 | 70 | 27 | 4 | 0 | 0 | 0 |
-| liang2021 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| liang2021 | 62 | 28 | 8 | 4 | 0 | 0 | 0 | 0 |
 | seq-hv-reshaping | 172 | 156 | 100 | 48 | 8 | 2 | 0 | 0 |
 | joint-hv-reshaping | 197 | 176 | 122 | 52 | 11 | 2 | 0 | 0 |
 
@@ -152,7 +152,7 @@ As lifetime, with Elfar et al.'s degradation D = tau^(n/c), frontier-set moves a
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | seq-health-astar | 200 | 200 | 200 | 200 | 200 | 197 | 193 | 166 |
 | seq-shiro2022 | 200 | 200 | 200 | 200 | 198 | 185 | 149 | 35 |
-| liang2021 | 21 | 23 | 19 | 15 | 19 | 21 | 8 | 2 |
+| liang2021 | 196 | 196 | 198 | 195 | 194 | 178 | 124 | 25 |
 | seq-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 200 | 188 |
 | joint-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 200 | 197 |
 
@@ -162,7 +162,7 @@ As lifetime, with Elfar et al.'s degradation D = tau^(n/c), frontier-set moves a
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | seq-health-astar | 113 | 63 | 54 | 16 | 1 | 0 | 0 | 0 |
 | seq-shiro2022 | 126 | 82 | 46 | 16 | 3 | 0 | 0 | 0 |
-| liang2021 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| liang2021 | 30 | 9 | 2 | 0 | 0 | 0 | 0 | 0 |
 | seq-hv-reshaping | 137 | 99 | 83 | 24 | 7 | 0 | 0 | 0 |
 | joint-hv-reshaping | 189 | 162 | 103 | 35 | 7 | 0 | 0 | 0 |
 
@@ -172,7 +172,7 @@ As lifetime, with Elfar et al.'s degradation D = tau^(n/c), frontier-set moves a
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | seq-health-astar | 200 | 200 | 200 | 200 | 198 | 195 | 192 | 135 |
 | seq-shiro2022 | 200 | 200 | 200 | 200 | 198 | 176 | 104 | 17 |
-| liang2021 | 11 | 6 | 3 | 5 | 3 | 3 | 0 | 0 |
+| liang2021 | 186 | 190 | 185 | 185 | 183 | 157 | 91 | 9 |
 | seq-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 198 | 175 |
 | joint-hv-reshaping | 200 | 200 | 200 | 200 | 200 | 200 | 200 | 197 |
 
@@ -189,7 +189,7 @@ Multiplexed in-vitro diagnostics (4 samples x 4 reagents, UCR MFSimStatic) run 6
 | health-astar | 2.8 (2-3) | 2.8 |
 | keszocze2017 | 2.0 (2-2) | 2.0 |
 | shiro2022 | 2.8 (2-3) | 2.8 |
-| elfar2023 | 1.0 (1-1) | 1.0 |
+| elfar2023 | 0.8 (0-1) | 0.8 |
 | hv-reshaping | 3.6 (3-4) | 3.6 |
 
 ## bioassay-protein
@@ -204,7 +204,7 @@ Protein (Bradford) assay with serial dilution (UCR MFSimStatic) run 60 times on 
 | health-astar | 2.0 (2-2) | 2.0 |
 | keszocze2017 | 1.0 (1-1) | 1.0 |
 | shiro2022 | 1.0 (1-1) | 1.0 |
-| elfar2023 | 0.8 (0-1) | 0.8 |
+| elfar2023 | 0.2 (0-1) | 0.2 |
 | hv-reshaping | 2.0 (2-2) | 2.0 |
 
 ## bioassay-pcr
@@ -219,7 +219,7 @@ PCR mixing tree (UCR MFSimStatic) run 150 times on one 24x24 chip that wears wit
 | health-astar | 11.8 (11-13) | 11.4 |
 | keszocze2017 | 7.2 (6-8) | 7.2 |
 | shiro2022 | 11.0 (10-13) | 10.8 |
-| elfar2023 | 4.6 (4-5) | 4.4 |
+| elfar2023 | 3.8 (2-5) | 3.6 |
 | hv-reshaping | 14.8 (14-16) | 14.4 |
 
 ## Routers

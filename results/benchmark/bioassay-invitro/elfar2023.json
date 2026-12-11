@@ -6,8 +6,8 @@
   "reshapes": false,
   "track": "bioassay-invitro",
   "quick": false,
-  "seconds": 54.7,
-  "commit": "bb64688",
+  "seconds": 67.4,
+  "commit": "1db601f",
   "date": "2026-12-11"
  },
  "chips": [
@@ -18,7 +18,7 @@
    "limit": 3357,
    "successful_runs": 1,
    "runs_before_first_failure": 1,
-   "mean_time_finished": 4471.25,
+   "mean_time_finished": 4362.5,
    "success_curve": "100000000000000000000000000000000000000000000000000000000000"
   },
   {
@@ -28,7 +28,7 @@
    "limit": 3357,
    "successful_runs": 1,
    "runs_before_first_failure": 1,
-   "mean_time_finished": 4315.75,
+   "mean_time_finished": 4395.0,
    "success_curve": "100000000000000000000000000000000000000000000000000000000000"
   },
   {
@@ -36,10 +36,10 @@
    "runs": 60,
    "ideal_time": 2238,
    "limit": 3357,
-   "successful_runs": 1,
-   "runs_before_first_failure": 1,
-   "mean_time_finished": 4007.0,
-   "success_curve": "100000000000000000000000000000000000000000000000000000000000"
+   "successful_runs": 0,
+   "runs_before_first_failure": 0,
+   "mean_time_finished": 4657.25,
+   "success_curve": "000000000000000000000000000000000000000000000000000000000000"
   },
   {
    "chip": 3,
@@ -48,7 +48,7 @@
    "limit": 3357,
    "successful_runs": 1,
    "runs_before_first_failure": 1,
-   "mean_time_finished": 4233.75,
+   "mean_time_finished": 4306.75,
    "success_curve": "100000000000000000000000000000000000000000000000000000000000"
   },
   {
@@ -58,18 +58,18 @@
    "limit": 3357,
    "successful_runs": 1,
    "runs_before_first_failure": 1,
-   "mean_time_finished": 4231.5,
+   "mean_time_finished": 4276.25,
    "success_curve": "100000000000000000000000000000000000000000000000000000000000"
   }
  ],
  "summary": {
   "successful_runs": {
-   "mean": 1.0,
-   "min": 1.0,
+   "mean": 0.8,
+   "min": 0.0,
    "max": 1.0
   },
   "runs_before_first_failure": {
-   "mean": 1.0
+   "mean": 0.8
   },
   "ideal_time": 2238,
   "limit": 3357

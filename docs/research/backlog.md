@@ -20,10 +20,13 @@ Add new items where they belong; write down dead ends as negative results, do no
 
 ## P. Benchmark design (spec before code)
 
-- [ ] P1. Write `docs/research/benchmark_spec.md`: tracks (single droplet vs blockage 10-90%; chip
+- [x] P1. (2026-12-17, log entry "P1, benchmark spec", Experiment 23 tiers) Write `docs/research/benchmark_spec.md`: tracks (single droplet vs blockage 10-90%; chip
       wear over a lifetime; hidden defects; sensing cost; multi-droplet 2/3/4+; bioassays; Liang
       meda-env compatible track), difficulty tiers (easy / medium / hard), chip sizes, droplet model
       (fixed shape and reshaping allowed as two settings), time budgets (deadline 1.5x, eventually 10x).
+- [ ] P1b. Decide the multi-droplet deadline: with 1.5x, 8 of 16 Exp 13 levels are stress tier
+      (on-time <= 0.055 for every router). Re-run the Exp 13 reference routers on the 50-80 % levels
+      with a 2x deadline (results only change the scoring, tasks stay the same) and pick 1.5x or 2x.
 - [ ] P2. Fixed metrics, defined once: on-time success, eventual success, routing time on tasks
       solved by both routers (paired), dead electrodes / lifetime, number of health reads (sensing
       cost), runtime per decision. Paired bootstrap 95% CIs. A scoring script that takes a results

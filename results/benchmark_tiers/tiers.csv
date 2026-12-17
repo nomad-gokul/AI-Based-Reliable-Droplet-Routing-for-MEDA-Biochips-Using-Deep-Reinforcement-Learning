@@ -1,0 +1,44 @@
+track,droplets,blockage,n,best_router,best_on_time,best_eventual,reachable,tier
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.1,300,Health-aware A*,0.997,1.0,1.0,easy
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.2,300,Health-aware A*,0.97,1.0,1.0,easy
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.3,300,Health-aware A*,0.86,1.0,1.0,easy
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.4,300,Health-aware A*,0.617,1.0,1.0,medium
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.5,300,Health-aware A*,0.277,0.997,1.0,hard
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.6,300,Health-aware A*,0.103,0.99,1.0,hard
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.7,300,Health-aware A*,0.023,0.95,1.0,stress
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.8,300,Health-aware A*,0.003,0.817,1.0,stress
+"blockage soft (Exp 6, 30x30, 3x3 droplet)",1,0.9,300,Health-aware A*,0.0,0.273,1.0,excluded
+blockage soft + worn (Exp 6),1,0.1,300,Health-aware A*,0.647,1.0,1.0,medium
+blockage soft + worn (Exp 6),1,0.2,300,Health-aware A*,0.547,1.0,1.0,medium
+blockage soft + worn (Exp 6),1,0.3,300,Health-aware A*,0.253,1.0,1.0,hard
+blockage soft + worn (Exp 6),1,0.4,300,Health-aware A*,0.13,0.997,1.0,hard
+blockage soft + worn (Exp 6),1,0.5,300,Health-aware A*,0.047,0.997,1.0,stress
+blockage soft + worn (Exp 6),1,0.6,300,Health-aware A*,0.01,0.977,1.0,stress
+blockage soft + worn (Exp 6),1,0.7,300,Health-aware A*,0.003,0.927,1.0,stress
+blockage soft + worn (Exp 6),1,0.8,300,Health-aware A*,0.0,0.7,1.0,stress
+blockage soft + worn (Exp 6),1,0.9,300,Health-aware A*,0.0,0.127,1.0,excluded
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.1,300,Health-aware A*,0.837,0.967,0.997,medium
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.2,300,Health-aware A*,0.787,0.957,0.997,medium
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.3,300,Health-aware A*,0.66,0.947,1.0,medium
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.4,300,Health-aware A*,0.42,0.93,0.973,medium
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.5,300,Health-aware A*,0.167,0.773,0.887,hard
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.6,300,Health-aware A*,0.043,0.177,0.253,excluded
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.7,300,Health-aware A*,0.007,0.017,0.023,excluded
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.8,300,A*,0.003,0.003,0.007,excluded
+"blockage hard walls + worn (Exp 6, 1x1 droplet)",1,0.9,300,A*,0.0,0.0,0.0,excluded
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.1,200,"Joint planning, no re-planning",0.985,1.0,,easy
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.2,200,"Joint planning, no re-planning",0.88,1.0,,easy
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.3,200,"Joint planning, no re-planning",0.61,1.0,,medium
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.4,200,"Joint planning, no re-planning",0.26,1.0,,hard
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.5,200,"Joint planning, no re-planning",0.055,1.0,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.6,200,Sequential reshaping (Experiment 12),0.015,1.0,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.7,200,Sequential reshaping (Experiment 12),0.0,1.0,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",2,0.8,200,"Joint planning, no re-planning",0.0,0.985,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.1,200,"Joint planning, no re-planning",0.945,1.0,,easy
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.2,200,"Joint planning, no re-planning",0.81,1.0,,medium
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.3,200,"Joint planning, no re-planning",0.515,1.0,,medium
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.4,200,"Joint planning, no re-planning",0.175,1.0,,hard
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.5,200,"Joint planning, no re-planning",0.035,1.0,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.6,200,Health-aware A* (fixed shape) (sequential),0.005,1.0,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.7,200,Sequential reshaping (Experiment 12),0.0,1.0,,stress
+"multi-droplet (Exp 13, 30x30, 12-electrode reshaping droplets)",3,0.8,200,"Joint planning, no re-planning",0.0,0.985,,stress

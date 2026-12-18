@@ -1,0 +1,11 @@
+deadline 2.0x, reference: Joint planning + joint re-planning (new); tiers: easy 6, medium 3, hard 3, stress 4
+
+router                                                medium+hard on-time     vs ref (pts, 95% CI)  stress eventual      time / ref (95% CI)
+Joint planning + joint re-planning (new)                            43.2%        +0.0 [+0.0, +0.0]            99.2%     1.000 [1.000, 1.000]
+Sequential reshaping (Experiment 12)                                32.5%      -10.7 [-12.9, -8.3]            96.2%     1.104 [1.093, 1.115]
+Health-aware A* (fixed shape) (sequential)                          24.1%     -19.1 [-21.8, -16.5]            86.9%     1.189 [1.176, 1.202]
+Velocity-aware routing [Shiro 2022] (sequential)                    20.6%     -22.6 [-25.2, -19.9]            38.8%     1.287 [1.265, 1.309]
+
+real	0m2.323s
+user	0m0.015s
+sys	0m0.015s

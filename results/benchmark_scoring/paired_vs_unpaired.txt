@@ -1,0 +1,5 @@
+deadline 2.0x, medium+hard settings: ['k2_b0.4', 'k2_b0.5', 'k2_b0.6', 'k3_b0.4', 'k3_b0.5', 'k3_b0.6']; reference Joint planning + joint re-planning (new)
+router                                              paired CI width  unpaired CI width  ratio
+Health-aware A* (fixed shape) (sequential)                    5.3pt              6.5pt   1.24
+Velocity-aware routing [Shiro 2022] (sequential)              5.2pt              6.4pt   1.22
+Sequential reshaping (Experiment 12)                          4.6pt              6.7pt   1.47

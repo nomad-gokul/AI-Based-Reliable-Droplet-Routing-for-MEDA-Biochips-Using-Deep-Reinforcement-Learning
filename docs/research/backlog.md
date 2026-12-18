@@ -27,10 +27,14 @@ Add new items where they belong; write down dead ends as negative results, do no
 - [x] P1b. (2026-12-18, log entry "P1b, multi-droplet deadline", Experiment 24: 2x chosen) Decide the multi-droplet deadline: with 1.5x, 8 of 16 Exp 13 levels are stress tier
       (on-time <= 0.055 for every router). Re-run the Exp 13 reference routers on the 50-80 % levels
       with a 2x deadline (results only change the scoring, tasks stay the same) and pick 1.5x or 2x.
-- [ ] P2. Fixed metrics, defined once: on-time success, eventual success, routing time on tasks
+- [x] P2. (2026-12-18, log entry "P2, metrics and scoring script"; on-time, eventual, paired time, paired
+      bootstrap CIs, leaderboard done; sequence-track metrics split to P2b) Fixed metrics, defined once: on-time success, eventual success, routing time on tasks
       solved by both routers (paired), dead electrodes / lifetime, number of health reads (sensing
       cost), runtime per decision. Paired bootstrap 95% CIs. A scoring script that takes a results
       file and prints the table.
+- [ ] P2b. Scoring for the sequence tracks (L, S, D, A) and the extra columns: jobs until first
+      failure, dead electrodes at the end, health reads / charge cycles, contamination violations,
+      decision time; bootstrap over chips instead of tasks. Test on stored Exp 17/18 runs.jsonl.
 - [ ] P3. Realism: every simulator parameter traced to a published source (Elfar tau/c, Liang
       health model, Shiro shape-dependent speed, hidden-defect rate ~5%), listed in a table.
 

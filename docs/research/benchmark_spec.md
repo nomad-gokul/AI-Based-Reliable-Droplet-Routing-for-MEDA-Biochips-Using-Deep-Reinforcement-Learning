@@ -2,8 +2,8 @@
 
 Backlog item P1. This fixes *what* the benchmark contains before any package code is written
 (Q1-Q4). Every track reuses a protocol we have already run, so reference numbers exist for it on
-day one; the source experiment is named in each track. Metric definitions are only listed here;
-their exact formulas and the scoring script are P2. Parameter sources are P3.
+day one; the source experiment is named in each track. Metric formulas and the scoring script:
+`benchmark_metrics.md` (P2). Parameter sources are P3.
 
 Working name: **MEDABench** (package `medabench`, task sets `v1.0`).
 

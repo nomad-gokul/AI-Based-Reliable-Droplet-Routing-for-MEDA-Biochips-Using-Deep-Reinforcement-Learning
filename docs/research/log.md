@@ -3,6 +3,59 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-18 (evening): P2, metrics and scoring script
+
+Backlog item: P2 (done for the per-task tracks; sequence-track metrics split off as P2b). Extra
+session on Gokul's request after P1b.
+
+What was done
+- `docs/research/benchmark_metrics.md`: the results-file format (long: track, setting, task,
+  router, ok, t, T), per-task metrics (on time = ok and t < ceil(s*T), the Exp 6-24 rule; eventual;
+  paired time ratio on tasks both routers solved, geometric mean), leaderboard scores (headline =
+  mean on-time over medium + hard settings, easy on-time as sanity, stress eventual, time vs
+  reference) and 95 % paired stratified bootstrap CIs (10,000 resamples).
+- `medaroute/scoring.py`: loader (refuses files where routers were not run on the same tasks),
+  the metrics, the bootstrap, tiers by the spec rule, the leaderboard, a command line
+  (`python -m medaroute.scoring results.csv --ref ... --slack ...`), and a converter from Exp 24's
+  wide `per_task.csv`.
+- `tests/test_scoring.py`, 7 tests: ceil deadline rule, paired ratio only on jointly solved
+  tasks, bootstrap is exactly 0 for identical routers and finds a clear gap, unpaired files are
+  rejected, a hand-made example, and **the scorer reproduces Experiment 24's stored on-time and
+  eventual counts on all 64 router x setting rows at all 5 deadlines (320 checks)**. Full suite: 60 passed.
+- Scored Experiment 24 (3,200 tasks, 4 routers); about 2.5 s per scoring, so no long window run.
+
+Numbers (reference = joint planning + joint re-planning; `results/benchmark_scoring/`)
+
+| Router | headline on-time, 2x (medium+hard, 6 settings) | vs joint, pts (95 % CI) | stress eventual, 2x | time / joint on solved tasks (95 % CI) |
+|---|---|---|---|---|
+| Joint planning + re-planning | 43.2 % | - | 99.2 % | 1 |
+| Sequential reshaping (Exp 12) | 32.5 % | -10.7 [-12.9, -8.3] | 96.2 % | 1.104 [1.093, 1.115] |
+| Health-aware A* (fixed shape) | 24.1 % | -19.1 [-21.8, -16.5] | 86.9 % | 1.189 [1.176, 1.202] |
+| Shiro 2022 (velocity-aware) | 20.6 % | -22.6 [-25.2, -19.9] | 38.8 % | 1.287 [1.265, 1.309] |
+
+- At 1.5x (5 headline settings) the order of the last two flips: health-aware A* 21.4 % vs Shiro
+  23.7 % (vs joint -26.0 and -23.7 pts). The ranking of the two weakest routers therefore depends
+  on the deadline; the top two do not.
+- Common random numbers pay off: paired CIs on the headline difference are 4.6-5.3 pts wide,
+  unpaired ones 6.4-6.7 pts (1.22-1.47x wider; `paired_vs_unpaired.txt`).
+
+What did not work / caveats
+- The headline number is only comparable under one frozen tier map: joint planning scores 47.4 % at
+  1.5x and 43.2 % at 2x because a longer deadline moves different settings into medium + hard.
+  Hence the rule (in the metrics doc) that tiers are stored with the task set, not recomputed.
+- Shiro 2022 delivers every droplet on only 38.8 % of stress tasks at 2x (66.9 % at 1.5x is a
+  different set of stress settings): in its sequential form it fails on the 50-80 % levels, which
+  matches Exp 13 (e.g. 15 of 200 at 80 %, 3 droplets).
+- Sequence-track metrics (lifetime, reads, violations, decision time) are not implemented yet
+  (P2b).
+
+Files: `medaroute/scoring.py`, `tests/test_scoring.py`, `docs/research/benchmark_metrics.md` (new);
+`results/benchmark_scoring/` (leaderboards and per-setting tables at 1.5x and 2x, printed tables,
+`paired_vs_unpaired.txt`). The 840 KB long-format copy `exp24_long.csv` stays on the laptop
+(rebuilt with `scoring.wide_to_long` from `results/multi_deadline/per_task.csv`).
+
+Next step: P2b (sequence-track scoring on the stored Exp 17/18 runs), then P3 (parameter sources).
+
 ## 2026-12-18: P1b, multi-droplet deadline (Experiment 24)
 
 Backlog item: P1b (done). Decision: the multi-droplet (M) track uses a **2x** deadline.

@@ -1,0 +1,65 @@
+setting,tier,router,n,on_time,eventual,paired_time_ratio,n_paired
+k2_b0.1,easy,Health-aware A* (fixed shape) (sequential),200,0.76,1.0,1.1930119219320645,200
+k2_b0.1,easy,Velocity-aware routing [Shiro 2022] (sequential),200,0.815,1.0,1.1331423600080486,200
+k2_b0.1,easy,Sequential reshaping (Experiment 12),200,0.855,1.0,1.08638354878393,200
+k2_b0.1,easy,Joint planning + joint re-planning (new),200,0.985,1.0,1.0,200
+k2_b0.2,easy,Health-aware A* (fixed shape) (sequential),200,0.575,1.0,1.1819800433545886,200
+k2_b0.2,easy,Velocity-aware routing [Shiro 2022] (sequential),200,0.705,1.0,1.107633677252929,200
+k2_b0.2,easy,Sequential reshaping (Experiment 12),200,0.78,1.0,1.0505264051304208,200
+k2_b0.2,easy,Joint planning + joint re-planning (new),200,0.88,1.0,1.0,200
+k2_b0.3,medium,Health-aware A* (fixed shape) (sequential),200,0.29,1.0,1.1689978455121353,200
+k2_b0.3,medium,Velocity-aware routing [Shiro 2022] (sequential),200,0.335,1.0,1.160282610149807,200
+k2_b0.3,medium,Sequential reshaping (Experiment 12),200,0.51,1.0,1.0733904909910401,200
+k2_b0.3,medium,Joint planning + joint re-planning (new),200,0.61,1.0,1.0,200
+k2_b0.4,hard,Health-aware A* (fixed shape) (sequential),200,0.12,1.0,1.1730690149391507,200
+k2_b0.4,hard,Velocity-aware routing [Shiro 2022] (sequential),200,0.135,1.0,1.1606044094789756,200
+k2_b0.4,hard,Sequential reshaping (Experiment 12),200,0.24,1.0,1.0536939646070582,200
+k2_b0.4,hard,Joint planning + joint re-planning (new),200,0.26,1.0,1.0,200
+k2_b0.5,stress,Health-aware A* (fixed shape) (sequential),200,0.04,1.0,1.1384643813300006,200
+k2_b0.5,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.03,0.995,1.1867840701796104,199
+k2_b0.5,stress,Sequential reshaping (Experiment 12),200,0.045,1.0,1.058450475405908,200
+k2_b0.5,stress,Joint planning + joint re-planning (new),200,0.055,1.0,1.0,200
+k2_b0.6,stress,Health-aware A* (fixed shape) (sequential),200,0.005,0.985,1.1439225099998191,197
+k2_b0.6,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.005,0.93,1.25884560560905,186
+k2_b0.6,stress,Sequential reshaping (Experiment 12),200,0.015,1.0,1.0487865833517387,200
+k2_b0.6,stress,Joint planning + joint re-planning (new),200,0.01,1.0,1.0,200
+k2_b0.7,stress,Health-aware A* (fixed shape) (sequential),200,0.0,0.965,1.0999437037236233,193
+k2_b0.7,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.0,0.755,1.3240103076813245,151
+k2_b0.7,stress,Sequential reshaping (Experiment 12),200,0.0,1.0,1.034308861950447,200
+k2_b0.7,stress,Joint planning + joint re-planning (new),200,0.0,1.0,1.0,200
+k2_b0.8,stress,Health-aware A* (fixed shape) (sequential),200,0.0,0.835,1.1710561516322244,167
+k2_b0.8,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.0,0.195,1.314752933107124,39
+k2_b0.8,stress,Sequential reshaping (Experiment 12),200,0.0,0.955,1.0688177094156677,191
+k2_b0.8,stress,Joint planning + joint re-planning (new),200,0.0,0.985,1.0,197
+k3_b0.1,easy,Health-aware A* (fixed shape) (sequential),200,0.545,1.0,1.296842366593912,200
+k3_b0.1,easy,Velocity-aware routing [Shiro 2022] (sequential),200,0.65,1.0,1.2037767235905192,200
+k3_b0.1,easy,Sequential reshaping (Experiment 12),200,0.67,1.0,1.156775466046405,200
+k3_b0.1,easy,Joint planning + joint re-planning (new),200,0.945,1.0,1.0,200
+k3_b0.2,medium,Health-aware A* (fixed shape) (sequential),200,0.345,1.0,1.2827689772474709,200
+k3_b0.2,medium,Velocity-aware routing [Shiro 2022] (sequential),200,0.415,1.0,1.244067837860456,200
+k3_b0.2,medium,Sequential reshaping (Experiment 12),200,0.49,1.0,1.1930583911356891,200
+k3_b0.2,medium,Joint planning + joint re-planning (new),200,0.81,1.0,1.0,200
+k3_b0.3,medium,Health-aware A* (fixed shape) (sequential),200,0.24,1.0,1.2637030326924685,200
+k3_b0.3,medium,Velocity-aware routing [Shiro 2022] (sequential),200,0.26,1.0,1.2337119668806331,200
+k3_b0.3,medium,Sequential reshaping (Experiment 12),200,0.33,1.0,1.1779333012727844,200
+k3_b0.3,medium,Joint planning + joint re-planning (new),200,0.515,1.0,1.0,200
+k3_b0.4,hard,Health-aware A* (fixed shape) (sequential),200,0.075,1.0,1.2272637105649353,200
+k3_b0.4,hard,Velocity-aware routing [Shiro 2022] (sequential),200,0.04,1.0,1.2559516424273431,200
+k3_b0.4,hard,Sequential reshaping (Experiment 12),200,0.135,1.0,1.1640382184604443,200
+k3_b0.4,hard,Joint planning + joint re-planning (new),200,0.175,1.0,1.0,200
+k3_b0.5,stress,Health-aware A* (fixed shape) (sequential),200,0.005,0.99,1.2905382866295838,198
+k3_b0.5,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.01,0.99,1.3282211946186382,198
+k3_b0.5,stress,Sequential reshaping (Experiment 12),200,0.02,1.0,1.1746419356357534,200
+k3_b0.5,stress,Joint planning + joint re-planning (new),200,0.035,1.0,1.0,200
+k3_b0.6,stress,Health-aware A* (fixed shape) (sequential),200,0.005,0.975,1.19471750580197,195
+k3_b0.6,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.0,0.885,1.3985615073530056,177
+k3_b0.6,stress,Sequential reshaping (Experiment 12),200,0.0,1.0,1.1396833404663418,200
+k3_b0.6,stress,Joint planning + joint re-planning (new),200,0.0,1.0,1.0,200
+k3_b0.7,stress,Health-aware A* (fixed shape) (sequential),200,0.0,0.965,1.269835248148382,193
+k3_b0.7,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.0,0.525,1.4971259351814876,105
+k3_b0.7,stress,Sequential reshaping (Experiment 12),200,0.0,1.0,1.1928984950303818,200
+k3_b0.7,stress,Joint planning + joint re-planning (new),200,0.0,1.0,1.0,200
+k3_b0.8,stress,Health-aware A* (fixed shape) (sequential),200,0.0,0.71,1.1961017386218427,142
+k3_b0.8,stress,Velocity-aware routing [Shiro 2022] (sequential),200,0.0,0.075,1.1794464654564498,15
+k3_b0.8,stress,Sequential reshaping (Experiment 12),200,0.0,0.895,1.1203993508914354,178
+k3_b0.8,stress,Joint planning + joint re-planning (new),200,0.0,0.985,1.0,197

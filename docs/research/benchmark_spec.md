@@ -91,7 +91,10 @@ Consequences for the benchmark
   is the mean over **medium + hard**.
 - Half of the multi-droplet levels (8 of 16) are **stress** (on-time <= 0.055 for every router, but every
   droplet is eventually delivered on >= 98.5 % of tasks). With a 1.5x deadline these settings only
-  separate routers on time and eventual success.
+  separate routers on time and eventual success. **Settled by Experiment 24 (P1b): the M track uses a
+  2x deadline**, which leaves 4 of 16 levels stress (70-80 %); the M tiers at 2x are: 2 droplets easy
+  10-30 %, medium 40-50 %, hard 60 %, stress 70-80 %; 3 droplets easy 10-30 %, medium 40 %, hard
+  50-60 %, stress 70-80 % (`results/multi_deadline/tiers_by_deadline.csv`).
 - Tiers for L, S, D, A and LG need per-job or per-chip reference rows that are not in the stored
   summaries; they are computed in R2 when the baselines are re-run through the benchmark runner.
 
@@ -99,7 +102,9 @@ Consequences for the benchmark
 
 - **Deadline** T = 1.5 x the least possible time of the task on a fresh (all-healthy) chip, with the
   droplet model of the track (reshaping tracks: least time of a reshaping droplet), the bioassay
-  deadline of Exp 6-20. Multi-droplet: 1.5 x the longest single-droplet least time.
+  deadline of Exp 6-20. Multi-droplet (M): **2 x** the longest single-droplet least time (Experiment 24;
+  1.5x left 8 of 16 M levels in the stress tier). M results also report the 1.5x number for comparison
+  with Experiments 12/13.
 - **Eventual** budget 10 x the least time; a run that exceeds it is a failure.
 - **LG**: Liang et al.'s own step limit (w + l = 90 for 30x60).
 - **Decision time** is reported, not limited, in v1.0 (Python routers on one CPU core). A
@@ -144,9 +149,8 @@ time per step. 95 % CIs by paired bootstrap over tasks (or over chips for sequen
 
 ## 9. Open questions (to settle in P2 / Q1)
 
-- Whether the 1.5x deadline is too tight for multi-droplet tracks: with it, 8 of 16 multi-droplet
-  levels are stress. A per-track deadline (for example 2x for 3+ droplets) would move them into
-  hard; this would need new reference runs.
+- ~~Whether the 1.5x deadline is too tight for multi-droplet tracks.~~ Settled (Experiment 24,
+  2026-12-18): 2x for the M track.
 - Whether to keep the 12x12 PPO setting of Exp 6 as a "small chip" sub-track for learning routers.
 - Licence of the UCR assay graphs (academic non-commercial): the benchmark can only ship the
   download script, not the graphs.

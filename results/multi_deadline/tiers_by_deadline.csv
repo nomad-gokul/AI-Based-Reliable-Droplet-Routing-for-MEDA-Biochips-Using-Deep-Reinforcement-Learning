@@ -1,0 +1,17 @@
+droplets,blockage,best_1.5x,tier_1.5x,router_1.5x,best_1.75x,tier_1.75x,router_1.75x,best_2.0x,tier_2.0x,router_2.0x,best_2.5x,tier_2.5x,router_2.5x,best_3.0x,tier_3.0x,router_3.0x,best_eventual
+2,0.1,0.985,easy,joint,1.0,easy,joint,1.0,easy,joint,1.0,easy,joint,1.0,easy,Velocity-aware routing,1.0
+2,0.2,0.88,easy,joint,0.975,easy,joint,1.0,easy,joint,1.0,easy,joint,1.0,easy,Sequential reshaping,1.0
+2,0.3,0.61,medium,joint,0.88,easy,joint,0.95,easy,joint,0.995,easy,joint,1.0,easy,joint,1.0
+2,0.4,0.26,hard,joint,0.6,medium,joint,0.78,medium,joint,0.96,easy,joint,1.0,easy,joint,1.0
+2,0.5,0.055,stress,joint,0.185,hard,joint,0.41,medium,joint,0.84,medium,joint,0.965,easy,joint,1.0
+2,0.6,0.015,stress,Sequential reshaping,0.06,stress,joint,0.17,hard,joint,0.53,medium,joint,0.805,medium,joint,1.0
+2,0.7,0.0,stress,Sequential reshaping,0.01,stress,Sequential reshaping,0.035,stress,Sequential reshaping,0.13,hard,Sequential reshaping,0.335,hard,joint,1.0
+2,0.8,0.0,stress,joint,0.0,stress,joint,0.0,stress,joint,0.01,stress,Sequential reshaping,0.045,stress,joint,0.985
+3,0.1,0.945,easy,joint,0.99,easy,joint,0.995,easy,joint,1.0,easy,joint,1.0,easy,Velocity-aware routing,1.0
+3,0.2,0.81,medium,joint,0.97,easy,joint,0.995,easy,joint,1.0,easy,joint,1.0,easy,joint,1.0
+3,0.3,0.515,medium,joint,0.835,medium,joint,0.94,easy,joint,0.985,easy,joint,1.0,easy,joint,1.0
+3,0.4,0.175,hard,joint,0.445,medium,joint,0.74,medium,joint,0.96,easy,joint,0.995,easy,joint,1.0
+3,0.5,0.035,stress,joint,0.14,hard,joint,0.36,hard,joint,0.73,medium,joint,0.93,easy,joint,1.0
+3,0.6,0.005,stress,Health-aware A*,0.02,stress,Sequential reshaping,0.13,hard,joint,0.385,hard,joint,0.68,medium,joint,1.0
+3,0.7,0.0,stress,Sequential reshaping,0.005,stress,joint,0.005,stress,Sequential reshaping,0.04,stress,joint,0.225,hard,joint,1.0
+3,0.8,0.0,stress,joint,0.0,stress,joint,0.0,stress,joint,0.0,stress,joint,0.01,stress,joint,0.985

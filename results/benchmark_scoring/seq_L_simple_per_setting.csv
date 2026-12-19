@@ -1,0 +1,5 @@
+setting,router,chips,on_time,eventual,first_fail,life,late_on_time,reads_per_job,dead
+lifetime_wear,+ wear anticipation (new),10,0.47429999999999994,nan,94.6,357.2,0.25808383233532933,0.0,187.6
+lifetime_wear,Health- and velocity-aware reshaping,10,0.48860000000000003,nan,92.4,379.9,0.27365269461077846,0.0,191.2
+lifetime_wear,Health-aware A* (fixed shape),10,0.3316,nan,26.2,209.3,0.16497005988023952,0.0,183.0
+lifetime_wear,Velocity-aware routing [Shiro 2022],10,0.3797,nan,71.3,247.8,0.18892215568862275,0.0,191.3

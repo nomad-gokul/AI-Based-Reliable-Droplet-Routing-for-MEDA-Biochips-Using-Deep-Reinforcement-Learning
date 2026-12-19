@@ -1,0 +1,5 @@
+setting,router,chips,on_time,eventual,first_fail,life,late_on_time,reads_per_job,dead
+lifetime_wear_elfar,+ wear anticipation (new),10,0.2679,nan,82.1,258.1,0.0041916167664670665,0.0,25.9
+lifetime_wear_elfar,Health- and velocity-aware reshaping,10,0.2967,nan,105.4,303.9,0.0029940119760479044,0.0,21.1
+lifetime_wear_elfar,Health-aware A* (fixed shape),10,0.2096,nan,37.6,218.4,0.0005988023952095808,0.0,6.9
+lifetime_wear_elfar,Velocity-aware routing [Shiro 2022],10,0.22410000000000002,nan,84.6,225.8,0.0002994011976047904,0.0,82.6

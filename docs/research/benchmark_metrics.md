@@ -53,3 +53,42 @@ the time ratio. For sequence tracks (L, S, D, A) the resampling unit will be the
     python -m medaroute.scoring results.csv --ref "Joint planning" --slack 2.0 [--tiers tiers.csv] [--out prefix]
 
 `scoring.wide_to_long()` converts Experiment 24's `per_task.csv` into the long format.
+
+## Sequence tracks (L, S, D, A): added 19 Dec 2026 (P2b)
+
+One chip runs a whole job list and wears as it goes, so jobs on one chip are **not** independent:
+the unit of replication is the **chip**. Implemented in `medaroute/seq_scoring.py`.
+
+Job file (long format), one row per (setting, chip, router, job):
+
+    track, setting, chip, router, job, ok, got, t, reads
+
+`ok` is the stored on-time flag of the job (the harness decides it; it is not recomputed, because the
+sequence harnesses count a job finished **at** the deadline as on time, `t <= ceil(1.5 T)`, while the
+per-task tracks use `t < ceil(s T)`; see the note below). `got` = delivered within the eventual budget,
+`reads` = electrode health reads spent during the job. A chip-end file
+(`track, setting, chip, router, dead`) holds the dead electrodes (health < 0.1) at the end.
+
+| Metric (per chip, then mean over chips) | Definition |
+|---|---|
+| on-time | share of jobs with `ok = 1` |
+| eventual | share of jobs with `got = 1` |
+| first failure | jobs before the first `ok = 0` job |
+| usable life | jobs until the rolling on-time share over **50** jobs first drops below **0.5** (whole sequence if never); the Exp 17 definition |
+| late on-time | on-time share over the last third of the sequence |
+| reads per job | health reads / jobs (one read = one electrode) |
+| dead at end | electrodes with health < 0.1 after the last job |
+
+CIs: 95 % paired bootstrap **over chips** (10,000 resamples, seed 0) on router - reference, chips
+resampled within each setting, settings pooled with equal weight. Two routers are compared only on
+chips both ran with the same job count (the loader refuses a mismatch).
+
+Open points
+- **Deadline rule differs between track families** (`<=` in Exp 11/17, `<` in Exp 6-24). For v1.0
+  one rule must be chosen for all tracks; the stored results stay valid only under their own rule.
+- Exp 11 used a usable-life window of 100 jobs and levels 0.9 / 0.7 / 0.5; the benchmark fixes 50 / 0.5.
+- **Pooled absolute columns are only comparable between routers run on the same settings.** The
+  differences vs the reference are paired per setting and are always comparable. In the benchmark
+  every router runs every setting of a track, so this only matters for the old stored runs.
+
+    python -m medaroute.seq_scoring jobs.csv --ref ours --end end.csv [--settings ...] [--out prefix]

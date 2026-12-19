@@ -32,9 +32,12 @@ Add new items where they belong; write down dead ends as negative results, do no
       solved by both routers (paired), dead electrodes / lifetime, number of health reads (sensing
       cost), runtime per decision. Paired bootstrap 95% CIs. A scoring script that takes a results
       file and prints the table.
-- [ ] P2b. Scoring for the sequence tracks (L, S, D, A) and the extra columns: jobs until first
+- [x] P2b. (2026-12-19, log entry "P2b, sequence-track scoring"; tracks L and S done, D split to P2c) Scoring for the sequence tracks (L, S, D, A) and the extra columns: jobs until first
       failure, dead electrodes at the end, health reads / charge cycles, contamination violations,
       decision time; bootstrap over chips instead of tasks. Test on stored Exp 17/18 runs.jsonl.
+- [ ] P2c. Track D scoring: re-run Exp 18 (hidden defects) with per-job ok/got/reads saved, via a new
+      script that imports the Exp 18 code unchanged; score with `seq_scoring`; check against the stored
+      Exp 18 runs.jsonl aggregates. Also decide the one deadline rule (`<` or `<=`) for v1.0.
 - [ ] P3. Realism: every simulator parameter traced to a published source (Elfar tau/c, Liang
       health model, Shiro shape-dependent speed, hidden-defect rate ~5%), listed in a table.
 

@@ -3,6 +3,85 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-19: P2b, sequence-track scoring (tracks L and S)
+
+Backlog item: P2b (done for tracks L and S). Track D is split off as P2c, because Exp 18 stored no
+per-job data. Track A comes with the bioassay task set in Q1.
+
+What was done
+- `medaroute/seq_scoring.py`: long job format (track, setting, chip, router, job, ok, got, t, reads)
+  plus a chip-end file (dead electrodes). Per-chip metrics: on-time, eventual, jobs before the
+  first failure, usable life (rolling 50 jobs, level 0.5, the Exp 17 rule), late on-time (last third),
+  reads per job, and dead electrodes at the end. **Paired bootstrap over chips** (stratified by setting).
+  The loader refuses routers that ran on different chips or job counts. Also a command line, and
+  converters from the stored Exp 17 `.npz` folders and the Exp 11 `lifetime_wear*` folders.
+- `tests/test_seq_scoring.py`, 5 tests: the first-failure and life definitions, identical routers
+  give 0, a clear gap is found, mismatched job counts are refused, and **exact reproduction of the
+  stored numbers through the long format**: per-chip on-time, delivered and total reads of every
+  Exp 17 run in 3 regimes (base, omega0, defects5) against `runs.jsonl`; the on-time and usable-life
+  columns of the stored Exp 17 `SUMMARY.md` (base); and success, jobs before first failure, last-500
+  success and dead electrodes of all 80 Exp 11 chip x method rows (simple and Elfar wear).
+  Full suite: 65 passed.
+- `experiments/score_sequence_tracks.py`: converts all 818 Exp 17 chip runs (20 regimes) and 80 Exp 11
+  chip runs and scores them; visible window, 110 s.
+- `benchmark_metrics.md`: new section with the sequence-track definitions and open points.
+
+Numbers (`results/benchmark_scoring/seq_*`; router - reference, 95 % CI over chips)
+
+Track S, Exp 17 `base` (10 chips x 600 jobs, reference = ours):
+
+| Router | on-time | vs ours, pts | usable life (jobs) | vs ours, jobs | reads/job | dead at end |
+|---|---|---|---|---|---|---|
+| ours | 44.0 % | - | 283 | - | 21.1 | 56.8 |
+| oracle (true health) | 44.3 % | +0.3 [-0.8, +1.4] | 282 | -1.5 [-8.2, +4.8] | 0 | 53.8 |
+| none (no reads) | 44.4 % | +0.3 [-0.4, +1.0] | 292 | +8.8 [-4.5, +25.5] | 0 | 54.7 |
+| periodic | 43.4 % | -0.7 [-1.8, +0.4] | 278 | -5.5 [-11.0, +0.2] | 36.0 | 57.6 |
+| route_all | 39.4 % | -4.6 [-6.0, -3.2] | 261 | -22.2 [-31.7, -13.0] | 108.9 | 69.9 |
+| ours, no reshaping | 30.4 % | -13.6 [-15.6, -11.9] | 202 | -80.8 [-96.7, -66.0] | 24.9 | 78.6 |
+| full_job | 26.0 % | -18.0 [-19.9, -16.3] | 176 | -106.8 [-117.6, -97.1] | 900 | 179.3 |
+| blind | 20.8 % | -23.2 [-25.1, -21.4] | 143 | -140.3 [-155.5, -127.1] | 0 | 226.5 |
+
+The chip bootstrap gives exactly the CIs in the stored Exp 17 SUMMARY.md (same construction, seed 0),
+with the sign flipped (there it is ours - method).
+
+Track L, Exp 11 (10 chips x 1,000 jobs, reference = health- and velocity-aware reshaping):
+
+| Router | simple wear: on-time | vs ref, pts | life | Elfar wear: on-time | vs ref, pts | life | dead (Elfar) |
+|---|---|---|---|---|---|---|---|
+| Reshaping (ref) | 48.9 % | - | 380 | 29.7 % | - | 304 | 21.1 |
+| + wear anticipation | 47.4 % | -1.4 [-2.6, -0.1] | 357 | 26.8 % | -2.9 [-3.6, -2.2] | 258 | 25.9 |
+| Shiro 2022 | 38.0 % | -10.9 [-12.1, -9.5] | 248 | 22.4 % | -7.3 [-8.2, -6.4] | 226 | 82.6 |
+| Health-aware A* | 33.2 % | -15.7 [-17.1, -14.3] | 209 | 21.0 % | -8.7 [-9.6, -7.8] | 218 | 6.9 |
+
+What did not work / caveats
+- **Negative result for our own add-on:** "wear anticipation" is worse than plain reshaping under both
+  wear models, and significantly so (-1.4 and -2.9 pts, the CIs exclude 0). Exp 11 called it new; on
+  this scoring it must not be listed as an improvement.
+- **Sensing does not pay off in the base regime:** reading health ("ours", 21 reads/job) is no better
+  than never reading ("none") or than the oracle; all three CIs include 0. As in Exp 17, "ours" only
+  wins against wasteful sensing (route_all, full_job) and blind routing.
+- **Dead electrodes do not rank routers the way success does:** under Elfar wear, health-aware A*
+  leaves the fewest dead electrodes (6.9) but has the lowest on-time share (21.0 %). The column must
+  stay a side metric, not a score.
+- **The deadline rule differs:** the sequence harnesses (Exp 11, 17) count a job that finishes exactly
+  at the deadline as on time (`t <= ceil(1.5 T)`); the per-task tracks (Exp 6-24, P2) do not (`<`).
+  The P2 note "the Exp 6-24 rule" holds for those tracks only. v1.0 must pick one rule (P2c / Q1).
+- Usable life here uses window 50 (Exp 17). Exp 11 reported window 100, so its stored life numbers
+  differ from the ones above.
+- Pooled over all 20 Exp 17 regimes (`seq_S_all_table.txt`), the absolute columns cannot be compared
+  between routers, because the old runs did not run every policy in every regime (ours on 153 chips,
+  random on 10). Only the paired vs-ref columns can.
+- Track D cannot be scored yet: Exp 18's `runs.jsonl` holds only chip aggregates, no per-job flags.
+
+Files: `medaroute/seq_scoring.py`, `tests/test_seq_scoring.py`, `experiments/score_sequence_tracks.py`
+(new); `docs/research/benchmark_metrics.md` (section added); `results/benchmark_scoring/seq_*`
+(tables, per-setting and pooled CSVs, chip-end files, run log). The long job files
+`seq_S_jobs.csv` (18 MB) and `seq_L_jobs.csv` (5 MB) stay on the laptop in
+`C:\Users\Gokul\meda-research\results\benchmark_scoring\` (the script rebuilds them in about 2 min).
+
+Next step: P2c. Re-run Exp 18 (hidden defects) with per-job flags saved, through a new script that
+imports the Exp 18 code without editing it (about 5 s per chip run), then score track D. After that, P3.
+
 ## 2026-12-18 (evening): P2, metrics and scoring script
 
 Backlog item: P2 (done for the per-task tracks; sequence-track metrics split off as P2b). Extra

@@ -1,0 +1,6 @@
+reference: Health- and velocity-aware reshaping; settings: 1
+router                                   chips  on-time         vs ref (pts)   life          vs ref (jobs) 1st fail reads/job   dead
+Health- and velocity-aware reshaping        10    48.9%    +0.0 [+0.0, +0.0]    380      +0.0 [+0.0, +0.0]     92.4       0.0  191.2
++ wear anticipation (new)                   10    47.4%    -1.4 [-2.6, -0.1]    357   -22.7 [-64.8, +13.2]     94.6       0.0  187.6
+Velocity-aware routing [Shiro 2022]         10    38.0%  -10.9 [-12.1, -9.5]    248 -132.1 [-166.9, -99.3]     71.3       0.0  191.3
+Health-aware A* (fixed shape)               10    33.2% -15.7 [-17.1, -14.3]    209 -170.6 [-204.7, -138.1]     26.2       0.0  183.0

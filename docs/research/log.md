@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (11): v1.0 leaderboard page (draft)
+
+Backlog item: R2 (first leaderboard; ML, A and the learned routers are still missing).
+
+What was done
+- `experiments/build_leaderboard_v1.py` writes `benchmark/LEADERBOARD.md` from the stored scored
+  files of Exps 27-30. Nothing is re-run or estimated. Seven tracks: B, R, M (per task) and D, S,
+  L, LG (sequence). Each has a reference router, paired 95 % CIs, usable life, reads per job and
+  dead electrodes.
+
+What the board shows (headline numbers, v1.0 rules)
+- Health awareness pays everywhere it is tested: B +31.6 pts (health-aware A* over A*), LG +1.1 pts.
+- Shape change pays: R +29.1 pts (health-aware reshaping over health-aware A*), L +6.7 pts pooled
+  over both wear models (+10.1 simple, +3.2 Elfar), M: joint planning +10.9 over sequential reshaping.
+- Health sensing does not pay (S): `ours` is level with `none` and `counts`; wasteful sensing and
+  blind routing lose 2-14 pts.
+- Defect localisation pays a little (D): +2.3 [+1.2, +3.4] pts over counts, pooled.
+- Wear anticipation loses on L (-4.9 [-5.7, -4.1] pooled) and is dropped.
+
+Files: `experiments/build_leaderboard_v1.py`, `benchmark/LEADERBOARD.md`.
+
+Next step: ML runner (Exp 20 joint plan with 8 dice), then R1 (wrap the learned routers: PPO,
+Liang MARL, plan critic), then Q3 (pip package and command line).
+
 ## 2026-12-23 (10): Experiment 30, track R through the runner (reproduces Exp 9)
 
 Backlog item: Q2b (R done; only ML remains) and R2 / R3 for track R.

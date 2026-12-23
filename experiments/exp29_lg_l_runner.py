@@ -8,8 +8,8 @@ Part 1, reproduction:
       (clean success and steps).
 Part 2, benchmark v1.0:
   LG  the new degrade 0.5 settings (n = 2, 3, 4), 5 chips x 3 routers x 2,000 games
-  L   simple and elfar wear, chips 2-11, the 4 Exp 11 routers, 1,500 jobs, 2:1 shapes, deadline
-      T_r2, eventual budget 10 T
+  L   simple and elfar wear, chips 2-11, the 4 Exp 11 routers, the first 1,000 jobs (Exp 11's
+      length), 2:1 shapes, deadline T_r2, eventual budget 10 T
   scored with medaroute.seq_scoring (bootstrap over chips).
 Every chip run is cached in results/runner_seq/cache/ (laptop only).
 
@@ -72,8 +72,8 @@ def part2(workers):
                                        ("L", ["simple", "elfar"], lw.METHODS, "Health- and velocity-aware reshaping")):
         t0 = time.time()
         jobs, end = os.path.join(OUT, f"{track}_v1_jobs.csv"), os.path.join(OUT, f"{track}_v1_end.csv")
-        runner.run_sequence(track, settings, pols, max_aspect=2.0, out=jobs, end=end, workers=workers,
-                            cache=CACHE, log=log)
+        runner.run_sequence(track, settings, pols, n_jobs=1000 if track == "L" else None, max_aspect=2.0,
+                            out=jobs, end=end, workers=workers, cache=CACHE, log=log)
         lines.append(f"{track} v1.0 run: {time.time() - t0:.0f} s")
         log(lines[-1])
         for s in settings + [None]:

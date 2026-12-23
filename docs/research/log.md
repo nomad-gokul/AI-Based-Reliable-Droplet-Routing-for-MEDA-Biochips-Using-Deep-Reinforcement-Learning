@@ -3,6 +3,55 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (8): Experiment 28 part 2, tracks D and S scored under the v1.0 rules
+
+Backlog item: Q2b / R2 (tracks D and S run and scored with the v1.0 settings).
+
+What was done
+- Exp 28 part 2 through the runner: routers on Elfar's 2:1 shape library (3x4, 4x3), deadline
+  ceil(1.5 T_r2), eventual budget 10 T, `t <= D`. D: 2 settings x 10 chips x 5 controllers x 400
+  jobs (142 s). S: pcb and sim x 10 chips (0-9) x 8 policies x 600 jobs (884 s). Scored with
+  `seq_scoring` (bootstrap over chips).
+- **v1.0 sequence lengths decided:** a first try with D's full 1,000-job lists was stopped. In the
+  18 chip runs it finished, jobs 401-1,000 were on time 0.1 % of the time (jobs 1-400: 43.1 %)
+  but took 86 % of all routing time: past its usable life (~200 jobs) the chip is worn out and
+  every job runs to its 10 T budget. v1.0 scores the first 400 (D), 600 (S) and 1,000 (L) jobs,
+  the lengths of Exps 18, 17 and 11 (`benchmark_spec.md` section 6). The frozen lists stay longer.
+
+Numbers (`results/runner_seq/*_v1_*_table.txt`; router - reference, pts, 95 % CI over chips)
+
+Track D (reference `counts`):
+
+| Router | h0.05_c1 on-time | vs counts | h0.05_c2 on-time | vs counts | life, pooled (jobs) |
+|---|---|---|---|---|---|
+| oracle | 49.2 % | +5.0 [+3.7, +6.2] | 48.4 % | +5.9 [+3.7, +8.3] | 214 |
+| ours (defect belief) | 45.9 % | **+1.6 [+0.6, +2.6]** | 45.5 % | +3.0 [+1.0, +5.0] | 200 |
+| counts | 44.3 % | - | 42.5 % | - | 191 |
+| blacklist | 43.2 % | -1.1 [-2.4, +0.0] | 43.1 % | +0.6 [-1.1, +2.7] | 193 |
+| elfar (full read per job) | 26.9 % | -17.3 [-19.3, -15.4] | 26.5 % | -16.1 [-17.0, -15.1] | 131 |
+
+Track S (reference `ours`; pooled over pcb and sim, 20 chips): oracle 35.9 % (+0.8 [+0.4, +1.3]),
+ours 35.0 % (32 reads/job), none 34.9 % (-0.1 [-0.6, +0.3]), counts 34.9 % (-0.1 [-0.8, +0.4]),
+periodic 34.6 % (-0.5 [-1.0, +0.1]), route_all 32.8 % (-2.3 [-2.8, -1.7]), full_job 21.3 %
+(-13.8 [-14.4, -13.2]), blind 20.6 % (-14.4 [-15.6, -13.1]). Per setting: pcb ours 40.0 %, sim 30.0 %.
+
+What this means
+- **Track D:** under the v1.0 rules our defect-localising controller beats plain counting by +1.6 pts
+  with single-electrode defects, where the legacy settings gave a non-significant +0.3
+  [-0.6, +1.2] (P2c). The chips differ (v1.0 chips 0-9 against Exp 18's 0-15) as well as the shape
+  library, so this is not a clean before/after; both numbers should be reported. Blacklisting gains
+  nothing.
+- **Track S (negative for our method, as in P2b):** reading health costs charge and does not pay:
+  `ours` is level with `none` and `counts`, and only the oracle is (slightly) better. Wasteful
+  sensing (route_all, full_job) and blind routing lose clearly. On the benchmark, sensing policies
+  are separated mainly by what they lose, not by what they win.
+
+Files: `experiments/exp28_seq_runner.py`; `results/runner_seq/` (D_v1_* and S_v1_* job, chip-end and
+scored files, run_log_part2.txt). Chip-run cache (laptop only): `C:\Users\Gokul\meda-research\results\runner_seq\cache\`.
+
+Next step: Exp 29 (running): LG reproduction of all Exp 21 planner games, then v1.0 LG (degrade 0.5)
+and L (1,000 jobs).
+
 ## 2026-12-23 (7): Q2b (part), sequence-track runner; Experiment 28 part 1 reproduces Exps 17 and 25
 
 Backlog item: Q2b (in progress: D and S done in the runner; R, L, ML, LG still to add).

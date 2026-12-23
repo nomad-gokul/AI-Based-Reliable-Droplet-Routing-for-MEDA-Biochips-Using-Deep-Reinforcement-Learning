@@ -117,11 +117,17 @@ Consequences for the benchmark
 | B | 3 sub-tracks x 9 levels | 300 | 1 | Exp 6 generator |
 | R | 2 modes x 9 levels | 300 | 1 | Exp 9 generator |
 | M | (2, 3, 4 droplets) x levels, 30x30; 3 droplets 40x40 | 200 (Exp 13 levels) / 300 test (Exp 20) | 8 dice on Exp 20 tasks | Exp 12/13, Exp 20 task folders |
-| L | 2 wear models | 1 chip x 1,500 jobs | 10 chips | Exp 11/16 |
-| S | 2 parameter sets (pcb, sim) | 1 chip x 1,500 jobs | 20 chips | Exp 17 |
-| D | hidden 5 %, cluster 1 / 2 | 1 chip x 1,000 jobs | 10 chips | Exp 18 |
+| L | 2 wear models | 1 chip x 1,500 jobs (frozen); scored on the first 1,000 (Exp 11) | 10 chips (2-11) | Exp 11/16 |
+| S | 2 parameter sets (pcb, sim) | 1 chip x 1,500 jobs (frozen); scored on the first 600 (Exp 17) | 20 chips (10 run so far) | Exp 17 |
+| D | hidden 5 %, cluster 1 / 2 | 1 chip x 1,000 jobs (frozen); scored on the first 400 (Exp 18) | 10 chips | Exp 18 |
 | A | 3 assays | runs back to back until the chip fails | 5 chips | Exp 14 |
 | LG | (2, 3, 4) x degrade (0, 0.5, 1.0) x shape (fixed, reshaping) | 2,000 games | 5 chips | Exp 21 `task_list` |
+
+**Sequence length (decided 23 Dec 2026, Exp 28):** the frozen job lists are longer than what is
+scored. On track D with 1,000 jobs, jobs 401-1,000 were on time 0.1 % of the time (jobs 1-400:
+43.1 %, 18 chip runs) but took 86 % of the routing time: the chip is past its usable life (~200
+jobs) and every late job runs to its 10 T budget. v1.0 scores the first 400 (D), 600 (S) and
+1,000 (L) jobs, the lengths of Exps 18, 17 and 11; all are well past end of life.
 
 A **train / validation / test** split is fixed for learning routers: test seeds are the ones above
 (they reproduce our published numbers); training and validation seeds come from disjoint seed

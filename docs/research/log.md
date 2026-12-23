@@ -18,8 +18,8 @@ What was done
 - Checked outside the repository: built the wheel (111 files, 81 task sets inside), installed it into
   a scratch folder, and from another folder ran a user router module (the example greedy router) on
   hard_worn 30 % with the references, scored it (Greedy 18.0 %, -48.0 [-53.7, -42.0] pts against
-  health-aware A* 66.0 %), and verified all 81 task sets from the installed data. Full suite: see
-  the commit.
+  health-aware A* 66.0 %), and verified all 81 task sets from the installed data. Full suite: 105
+  passed.
 
 What is not done
 - Not published to PyPI (needs an account and Gokul's decision; also the licence of bundling task

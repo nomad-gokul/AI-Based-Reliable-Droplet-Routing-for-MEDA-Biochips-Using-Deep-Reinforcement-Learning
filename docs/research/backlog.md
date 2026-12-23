@@ -70,7 +70,7 @@ Add new items where they belong; write down dead ends as negative results, do no
       Unit tests: area is kept, footprint stays on the chip, no change when reshaping is off.
 - [ ] S0. Read Kundu et al. TIST 2025 (open access, link in `papers_needed.md`): does its RL
       morph droplets because of electrode health? Update `novelty_check.md` before any S work.
-- [ ] S1b. (from P3) Elfar TCAD 2022 limits droplet aspect ratio to 2:1 (splitting); our library allows 3:1.
+- [x] S1b. (2026-12-23, log entry "S1b", Experiment 26: gain +15.7 -> +8.3 pts simple, +8.7 -> +2.9 Elfar) (from P3) Elfar TCAD 2022 limits droplet aspect ratio to 2:1 (splitting); our library allows 3:1.
       Re-run the reshaping comparisons (Exp 9 blockage, Exp 11 lifetime) with max ratio 2 (3x4 and 4x3
       only) against 3; report how much of the reshaping gain is left.
 - [ ] S2. Health-aware reshaping planner in the Liang simulator (position + shape), pilot 2 droplets,

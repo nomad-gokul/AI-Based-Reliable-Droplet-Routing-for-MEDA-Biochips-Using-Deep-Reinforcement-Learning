@@ -3,6 +3,68 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (3): S1b, reshaping under Elfar's 2:1 aspect-ratio limit (Experiment 26)
+
+Backlog item: S1b (done).
+
+What was done
+- `experiments/exp26_aspect_ratio.py`: the Experiment 11 lifetime set-up (chips 2-11, 1,000 jobs,
+  6 fixed sites, both wear models, all four Exp 11 routers), imported unchanged, with the shape
+  library limited to max aspect ratio 3 (Exp 11: 3x4, 4x3, 2x6, 6x2) or 2 (Elfar TCAD 2022: 3x4,
+  4x3 only). 240 chip runs, 14 processes, visible window, 922 s.
+- **The deadline depends on the shape library.** Exp 11 sets the deadline from the least time of a
+  reshaping droplet with the router's own library, so dropping 2x6 / 6x2 also loosens every
+  deadline: even fixed-shape A*, which never reshapes, scored 0.81 against 0.98 on a 100-job test.
+  `run_chip` is therefore Exp 11's, with the least time computed on a second chip (same health) with
+  a separate deadline library. Settings: r3_dl3 (= Exp 11), r2_dl3 (ratio 2, same deadlines: the
+  fair comparison), r2_dl2 (ratio 2, own deadlines). Checked: the copy gives Exp 11's per-job flags
+  exactly, and fixed-shape A* is identical in r3_dl3 and r2_dl3 on all 20 chip runs.
+- `experiments/exp26_summary.py`: means, paired bootstrap CIs over chips, and a check of r3_dl3
+  against the stored Exp 11 chip files.
+
+Numbers (`results/aspect_ratio/SUMMARY.md`; on-time share, 10 chips, 95 % CI over chips)
+
+| | simple wear | Elfar wear |
+|---|---|---|
+| reshaping gain (health- and velocity-aware reshaping - fixed-shape health-aware A*), ratio 3 | +15.7 [+14.3, +17.1] | +8.7 [+7.8, +9.6] |
+| same, **ratio 2, same deadlines** | **+8.3 [+7.2, +9.5]** | **+2.9 [+1.9, +3.7]** |
+| same, ratio 2, own deadlines | +9.8 [+8.9, +10.8] | +3.7 [+2.9, +4.5] |
+| our reshaping router, ratio 2 - ratio 3 (same deadlines) | -7.4 [-8.2, -6.5] | -5.8 [-6.8, -4.8] |
+| Shiro 2022, ratio 2 - ratio 3 | -6.8 [-8.2, -5.3] | -2.7 [-3.4, -2.1] |
+| deadline from ratio 2 - from ratio 3 (our router, both ratio 2) | +7.2 [+6.3, +8.4] | +3.2 [+2.5, +4.0] |
+
+Absolute on-time, ratio 3 -> ratio 2 (same deadlines): our reshaping 48.9 -> 41.5 % (simple), 29.7 ->
+23.9 % (Elfar); fixed-shape health-aware A* 33.2 % and 21.0 % in both.
+
+What this means
+- **About half (simple wear) to two thirds (Elfar wear) of our reshaping gain comes from the thin
+  2x6 / 6x2 shapes**, which Elfar's 2:1 rule forbids. Under 2:1 the gain is smaller but still
+  significant in both wear models (CIs exclude 0). The paper must report the ratio-2 number as the
+  realistic one, or argue why 3:1 is safe on a real MEDA chip.
+- Our router keeps its lead over Shiro 2022 under ratio 2 (41.5 vs 31.2 %, simple; 23.9 vs 19.7 %,
+  Elfar).
+- **Benchmark consequence:** a deadline computed from a reshaping droplet's least time changes when
+  the shape library changes (+5 to +7 pts for every router, simple wear). v1.0 must fix ONE shape
+  library for the deadline of each track (decided per track in Q1b), independent of the router's
+  library.
+
+What did not work
+- **The stored Exp 11 "wear anticipation" results do not reproduce with today's code.** In r3_dl3,
+  30 of 40 chip x router rows per wear model match the stored Exp 11 files exactly; all 20 that do
+  not are the wear-anticipation router (simple wear: within -1.4 / +2.7 pts per chip; Elfar wear:
+  every chip lower, 0.245-0.301 stored, 0.191-0.237 now, mean 26.8 -> 21.5 %). Running
+  `exp11_lifetime_wear.py`'s own `run_chip`, unchanged, gives the new value (chip 3: 0.215), so it is
+  not the copy. Most likely the code changed after the Exp 11 Elfar runs (git history only shows the
+  30 Nov commits; not resolved). With today's code, wear anticipation under Elfar wear is **no better
+  than fixed-shape A*** (21.5 vs 21.0 %). Together with P2b (-1.4 / -2.9 pts vs reshaping), wear
+  anticipation should be dropped as a contribution.
+
+Files: `experiments/exp26_aspect_ratio.py`, `experiments/exp26_summary.py`;
+`results/aspect_ratio/` (runs.jsonl, SUMMARY.md, summary.csv, run_log.txt, per-job curves, 0.3 MB).
+
+Next step: Q1 (build and commit the frozen task sets: `medaroute/tasksets.py` and
+`experiments/build_tasksets_v1.py` are ready, tests in `tests/test_tasksets.py`).
+
 ## 2026-12-23 (2): P3, simulator realism table
 
 Backlog item: P3 (done; two papers still to read, in `papers_needed.md`). New item S1b.

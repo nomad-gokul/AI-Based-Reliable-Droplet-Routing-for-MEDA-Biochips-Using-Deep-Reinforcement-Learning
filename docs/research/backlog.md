@@ -45,10 +45,13 @@ Add new items where they belong; write down dead ends as negative results, do no
 
 - [x] Q1. (2026-12-23, log entry "Q1, frozen task sets v1.0"; B, R, M 2-3 droplets, D done) Generate frozen, versioned task sets (v1.0) with published seeds for every track and tier
       (JSON or NPZ, small). A loader with a checksum test so results are reproducible.
-- [ ] Q1b. Freeze the remaining tracks: L (Exp 11 sites and job lists), S (Exp 17), A (Exp 14 assays),
+- [x] Q1b. (2026-12-23, log entry "Q1b"; S, L, ML, LG, R least times, T_r3 and T_r2 done; A and seeds split to Q1c) Freeze the remaining tracks: L (Exp 11 sites and job lists), S (Exp 17), A (Exp 14 assays),
       LG (Exp 21 task_list), M 4 droplets and 40x40 (Exp 20 task folders); add R least times; fix one
       deadline shape library per reshaping track (Exp 26: the deadline moves 2-7 pts with the library);
       train / validation seed ranges.
+- [ ] Q1c. Track A task set (needs the UCR MFSimStatic assay files on the laptop: Gokul fetches them
+      or approves the download), train / validation seed ranges, and the final v1.0 deadline
+      (T_r2 proposed) once the runner can re-score the stored sequence tracks.
 - [ ] Q2. Router interface: one small Python API (`plan(chip, droplets, goals, budget) -> actions`)
       plus a Gymnasium environment for learning agents. Example: a 20-line random router.
 - [ ] Q3. Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line

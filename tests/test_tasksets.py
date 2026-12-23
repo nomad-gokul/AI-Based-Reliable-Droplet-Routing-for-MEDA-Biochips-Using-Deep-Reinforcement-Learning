@@ -37,8 +37,10 @@ def test_a_changed_file_is_refused(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("track,name", [("D", "h0.05_c1"), ("D", "h0.05_c2"), ("M", "k2_b0.30"),
-                                        ("M", "k3_b0.70"), ("R", "hard_b0.40"), ("R", "soft_b0.10"),
-                                        ("B", "hard_worn_b0.50")])
+                                        ("M", "k3_b0.70"), ("R", "hard_b0.15"), ("R", "soft_b0.10"),
+                                        ("B", "hard_worn_b0.50"), ("S", "pcb"), ("S", "sim"),
+                                        ("L", "simple"), ("L", "elfar"), ("ML", "k3_s40_b0.30"),
+                                        ("LG", "n2_d1.0")])
 def test_regenerated_chips_match_the_fingerprint(track, name):
     d = ts.load(track, name, chips=True)
     assert "chips" in d
@@ -84,3 +86,78 @@ def test_m_least_time_matches_exp24():
                 assert d["least_time"][int(r["task"])] == int(r["T"]), (k, b, r["task"])
                 seen += 1
     assert seen > 0
+
+
+@pytest.mark.skipif(not os.path.isdir(os.path.join(RES, "sensing", "base")), reason="Exp 17 results not present")
+def test_s_deadlines_reproduce_exp17_flags():
+    """With T_r3 (the ratio-3 least time on a fresh chip), every stored Exp 17 base job satisfies
+    met == delivered and t <= ceil(1.5 T): the frozen S jobs and deadlines are Exp 17's."""
+    import glob
+    d = ts.load("S", "pcb")
+    files = sorted(glob.glob(os.path.join(RES, "sensing", "base", "chip*_*.npz")))
+    assert files
+    for f in files:
+        c = int(os.path.basename(f)[4:6])
+        z = np.load(f)
+        n = len(z["met"])
+        D = np.ceil(1.5 * d["T_r3"][list(d["chip"]).index(c)][:n])
+        assert np.array_equal(z["met"], z["got"] & (z["time"] <= D)), f
+
+
+def test_l_sites_and_chips_are_exp11s():
+    """Track L uses Experiment 11's own sites, job order and chip (imported unchanged)."""
+    import importlib.util
+    import sys
+    here = os.path.join(os.path.dirname(__file__), "..", "experiments")
+    argv = sys.argv
+    sys.argv = ["exp11", "--model", "elfar", "--out", os.path.join(os.path.dirname(__file__), "..",
+                                                                   "results", "aspect_ratio", "_exp11_unused")]
+    spec = importlib.util.spec_from_file_location("exp11_t", os.path.join(here, "exp11_lifetime_wear.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    sys.argv = argv
+    from medaroute.shapes import shape_library
+    shapes = shape_library(12)
+    d = ts.load("L", "elfar")
+    for k, c in enumerate(d["chip"][:3]):
+        c = int(c)
+        rng = np.random.default_rng(10_000 + c)
+        W = m.WearingChip(20_000 + c, 30, shapes)
+        ports = m.make_ports(rng, 30, 3, 4)
+        order = [tuple(rng.choice(len(ports), 2, replace=False)) for _ in range(1500)]
+        assert np.array_equal(d["sites"][k], np.array(ports))
+        assert np.array_equal(d["jobs"][k], np.array(order))
+        assert np.array_equal(ts._l_chip("elfar", c), np.stack([W.decay, W.tau, W.c]))
+
+
+@pytest.mark.parametrize("k,size", [(4, 30), (3, 40)])
+def test_ml_tasks_are_the_exp20_test_tasks(k, size):
+    """The frozen large multi-droplet tasks are exactly the Exp 20 test tasks that were run."""
+    import json
+    f = os.path.join(RES, "rl_multi", f"k{k}_s{size}", "test_results.jsonl")
+    if not os.path.isfile(f):
+        pytest.skip("Exp 20 results not present")
+    ran = {json.loads(l)["task"] for l in open(f)}
+    frozen = set()
+    for b in (0.2, 0.3, 0.4):
+        d = ts.load("ML", f"k{k}_s{size}_b{b:.2f}")
+        frozen |= {f"k{k}_b{b:g}_s{i}.pkl" for i in d["task"]}
+    assert frozen == ran
+
+
+@pytest.mark.parametrize("mode", ["soft", "hard"])
+def test_r_reachable_count_matches_exp9(mode):
+    """The number of tasks with a reachable goal equals Exp 9's stored `reachable` on every level."""
+    f = os.path.join(RES, "reshaping", f"reshaping_results_{mode}.csv")
+    if not os.path.isfile(f):
+        pytest.skip("Exp 9 results not present")
+    rows = list(csv.DictReader(open(f)))
+    checked = 0
+    for b in ts.LEVELS_R[mode]:
+        stored = next((int(r["reachable"]) for r in rows if abs(float(r["blockage"]) - b) < 1e-9), None)
+        if stored is None:                       # level not run in Exp 9
+            continue
+        d = ts.load("R", f"{mode}_b{b:.2f}")
+        assert int((d["least_steps"] >= 0).sum()) == stored, (mode, b)
+        checked += 1
+    assert checked >= 8

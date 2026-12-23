@@ -3,6 +3,50 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (5): Q1b, task sets for tracks S, L, ML, LG; least times for R; two deadline libraries
+
+Backlog item: Q1b (done except track A and the train / validation seeds, split off as Q1c).
+
+What was done
+- `medaroute/tasksets.py` extended: **S** (Exp 17: `pcb` and `sim` wear parameters, 20 chips x 1,500
+  jobs; same sites and job lists as D), **L** (Exp 11: its own site generator, chips 2-11 x 1,500
+  jobs, `simple` and `elfar` wear), **ML** (Exp 20 test tasks: 4 droplets on 30x30 and 3 on 40x40,
+  b = 0.2-0.4, 100 each), **LG** (Exp 21: Liang meda-env 30x60, n = 2, 3, 4 x per_degrade 0, 0.5, 1.0,
+  5 chips x 2,000 games), and **R least steps** (Exp 9's planner, copied).
+- **Sequence tracks (D, S, L) now store the least time of every job twice**: `T_r3` (volume-12
+  library up to aspect ratio 3, the deadline of Exps 11, 17, 18) and `T_r2` (3x4 and 4x3 only,
+  Elfar's 2:1 rule), the proposed v1.0 deadline. With `T_r2` the least time is 4.3-4.9 % longer on
+  average (43-47 % of jobs longer, at most 1.30x).
+- **Fixed on the way:** Exp 9's stored hard-mode results use blockage 0.02-0.20 (worn chips with
+  hard walls), not 0.1-0.9, and the seed depends on the level index. The first R-hard build used the
+  wrong levels; the Exp 9 reachability test caught it. R-hard now uses Exp 9's 8 levels.
+- 81 task sets, 1.81 MB, built in 22 s (visible window). Tests (`tests/test_tasksets.py`, 26):
+  every stored Exp 17 base job flag (113 chip x policy files) equals `got and t <= ceil(1.5 T_r3)`; L
+  sites, job order and chip parameters equal Exp 11's own code (imported unchanged); ML task lists
+  equal the 300 + 300 Exp 20 test tasks that were run; R reachable counts equal Exp 9's stored
+  `reachable` on all 17 levels; chips regenerate to their fingerprints for every track, LG
+  included. Full suite: 92 passed.
+
+Numbers: tasks B 8,100, R 5,100, M 3,200, ML 600 (single tasks); D 2 x 10 x 1,000, S 2 x 20 x 1,500,
+L 2 x 10 x 1,500 jobs; LG 9 x 5 x 2,000 games.
+
+What is not done
+- **Track A (bioassays)** is not frozen: its assay graphs are UCR MFSimStatic files (academic
+  licence, not redistributed) that `exp14_bioassays.py` downloads; they are not on the laptop, and
+  the daily run does not download files on its own. Q1c: Gokul fetches them once (or approves the
+  download), then A is frozen as assay name + file SHA-256 + chip seeds.
+- Train / validation seed ranges (spec section 6) are not written yet (Q1c).
+- The choice between `T_r3` and `T_r2` for v1.0 is proposed (`T_r2`), not final: it changes every
+  stored sequence-track number by a few points. To decide with the runner (Q2 / R3).
+
+Files: `medaroute/tasksets.py`, `tests/test_tasksets.py`, `experiments/build_tasksets_v1.py`,
+`benchmark/tasks/README.md`, `benchmark/tasks/v1.0/` (81 files + manifest),
+`results/tasksets_v1/build_log.txt`.
+
+Next step: Q2 (router API `plan(chip, droplets, goals, budget) -> actions` and a runner that scores a
+router on any frozen task set with `scoring.py` / `seq_scoring.py`; first check: reproduce the
+stored Exp 6 and Exp 13 numbers through the runner).
+
 ## 2026-12-23 (4): Q1, frozen task sets v1.0 (tracks B, R, M, D)
 
 Backlog item: Q1 (done for B, R, M 2-3 droplets, D; the rest split off as Q1b).

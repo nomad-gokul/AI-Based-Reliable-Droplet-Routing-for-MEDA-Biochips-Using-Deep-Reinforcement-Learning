@@ -3,7 +3,7 @@ Build the frozen benchmark task sets v1.0 (backlog Q1) and their manifest.
 
   python experiments/build_tasksets_v1.py [--workers 14]
 Writes benchmark/tasks/v1.0/<track>/<setting>.npz and benchmark/tasks/v1.0/manifest.json.
-Tracks in v1.0 so far: B (Exp 6), R (Exp 9), M 2-3 droplets on 30x30 (Exp 12/13), D (Exp 18 sites,
+Tracks in v1.0 so far: B (Exp 6), R (Exp 9), M 2-3 droplets on 30x30 (Exp 12/13), S (Exp 17), L (Exp 11), D (Exp 18 sites,
 1,000 jobs, 10 chips). See medaroute/tasksets.py for the generators and seeds.
 """
 import argparse

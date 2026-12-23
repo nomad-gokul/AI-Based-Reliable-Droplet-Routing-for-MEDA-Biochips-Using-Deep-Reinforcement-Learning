@@ -38,7 +38,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 - [x] P2c. (2026-12-23, log entry "P2c, track D scoring", Experiment 25; rule `<=` chosen) Track D scoring: re-run Exp 18 (hidden defects) with per-job ok/got/reads saved, via a new
       script that imports the Exp 18 code unchanged; score with `seq_scoring`; check against the stored
       Exp 18 runs.jsonl aggregates. Also decide the one deadline rule (`<` or `<=`) for v1.0.
-- [ ] P3. Realism: every simulator parameter traced to a published source (Elfar tau/c, Liang
+- [x] P3. (2026-12-23, log entry "P3, simulator realism table", `realism.md`; Liang TCAD 2020 and Keszocze 2017 still to read) Realism: every simulator parameter traced to a published source (Elfar tau/c, Liang
       health model, Shiro shape-dependent speed, hidden-defect rate ~5%), listed in a table.
 
 ## Q. Frozen task sets and package
@@ -70,6 +70,9 @@ Add new items where they belong; write down dead ends as negative results, do no
       Unit tests: area is kept, footprint stays on the chip, no change when reshaping is off.
 - [ ] S0. Read Kundu et al. TIST 2025 (open access, link in `papers_needed.md`): does its RL
       morph droplets because of electrode health? Update `novelty_check.md` before any S work.
+- [ ] S1b. (from P3) Elfar TCAD 2022 limits droplet aspect ratio to 2:1 (splitting); our library allows 3:1.
+      Re-run the reshaping comparisons (Exp 9 blockage, Exp 11 lifetime) with max ratio 2 (3x4 and 4x3
+      only) against 3; report how much of the reshaping gain is left.
 - [ ] S2. Health-aware reshaping planner in the Liang simulator (position + shape), pilot 2 droplets,
       worn chips, 500 games, against the Exp 21 planner on the same games. If the gain is under about
       1 point, log it as negative and try chips with worn corridors.

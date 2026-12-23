@@ -3,6 +3,54 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (2): P3, simulator realism table
+
+Backlog item: P3 (done; two papers still to read, in `papers_needed.md`). New item S1b.
+
+What was done
+- `docs/research/realism.md`: one row per simulator parameter (wear, hidden defects, move model,
+  shape and speed, chip and deadlines): value, code location, source, and how it was checked
+  (verified in the paper's text with section number / verified in Liang's released `meda.py` /
+  cited, not re-read / ours).
+- Read in full text today: Elfar TCAD 2023 and DATE 2022 (DRL routing), Elfar DATE 2021 and its
+  TCAD 2022 journal version (formal synthesis), all open author copies (NSF PAR, Duke CPSL); Shiro
+  Biosensors 2025 (MDPI); Liang `meda.py` (our pinned commit).
+
+Findings (all with section numbers in `realism.md`)
+- **Confirmed:** tau ~ U(0.5, 0.7), c ~ U(500, 800) (TCAD 2023 Sec. V.A); the three fitted
+  (tau, c) of real electrodes, (0.556, 822.7), (0.543, 805.5), (0.530, 788.4), lie inside that box
+  (TCAD 2022 Sec. IV.A); "around 5%" hidden inherent defects, not sensed, not given to the router
+  (TCAD 2023 Sec. VI.C); 2-bit health sensor (TCAD 2022 Sec. IV.B), as in our tracks S and D; move
+  success = mean frontier-set health, diagonal = product of the two sets (TCAD 2022 Sec. V.B worked
+  example, 0.532); uniform and 2x2-clustered faults (TCAD 2022 Sec. VII); Liang's decay U(0.6, 1.0),
+  mean-health move model and rewards (code).
+- **Realism gap 1, aspect ratio:** Elfar TCAD 2022 Sec. V.B limits a droplet's aspect ratio to 2:1
+  "to avoid unintentional splitting". Our volume-12 library allows 3:1 (2x6, 6x2), which Elfar's
+  limit forbids. Under 2:1 only 3x4 and 4x3 remain. Whether the reshaping gain survives is unknown:
+  new backlog item S1b.
+- **Realism gap 2, the wear data are from mm-scale PCB DMFB electrodes**, not MEDA microelectrodes
+  (TCAD 2023 Sec. V.A says the DMFBs use "the same EWOD principle"). To state in the paper.
+- **The published parameter ranges are not one set:** TCAD 2022 Sec. VII.B simulates c ~ U(200, 500),
+  tau ~ U(0.5, 0.9). We use the TCAD 2023 (measured) box.
+- **Shiro's speed model is not calibrated on a chip** and its own text is inconsistent (diagonal:
+  A+B in Sec. 3.1, max(w, h) in formula (10); morph: one unit, A or B steps, or abs(w - h + 1)). Our
+  move durations follow formula (10); our reshape cost max(w', h') is ours.
+- **Small code difference to Liang:** our `env.py` wears an electrode at `usage >= 50`, Liang's
+  `meda.py` at `> 50`. Old results stay as they are; v1.0 decides.
+- **Ours (to be named as such):** the sudden-fault hazard 5e-5 on every electrode (Elfar: a faulty
+  subset fails suddenly), the read cost omega = 1, hidden defects = dead when actuated, 3-bit sensing
+  in some Exp 10-16 settings, the reshape duration, the deadlines.
+
+What did not work
+- Liang et al. TCAD 2020 (selective sensing; the 94 % sensing-charge figure behind omega) and
+  Keszocze et al. ASP-DAC 2017 (aspect ratio) have no open copy found; added to `papers_needed.md`.
+
+Files: `docs/research/realism.md` (new), `docs/research/papers_needed.md`, backlog (P3 ticked, S1b).
+PDF texts were read from temporary downloads, not committed.
+
+Next step: S1b (reshaping gain under max aspect ratio 2, from the Exp 9 / Exp 11 set-ups; small
+laptop run), then Q1 (frozen task sets; `medaroute/tasksets.py` drafted, not committed yet).
+
 ## 2026-12-23: P2c, track D scoring (Experiment 25) and the v1.0 deadline rule
 
 Backlog item: P2c (done).

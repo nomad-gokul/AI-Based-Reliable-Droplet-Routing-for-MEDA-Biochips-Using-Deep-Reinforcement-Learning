@@ -27,6 +27,7 @@ import copy
 import csv
 import math
 import os
+import re
 from multiprocessing import Pool
 
 import numpy as np
@@ -200,7 +201,8 @@ def run_seq(track, setting, policy, chip, n_jobs=None, max_aspect=2.0, slack=1.5
 
 def _cache_path(cache, a):
     track, setting, policy, chip, n_jobs, max_aspect = a
-    return os.path.join(cache, f"{track}_{setting}_r{max_aspect:g}_n{n_jobs or 'all'}", f"chip{chip:02d}_{policy}.npz")
+    safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", policy)    # router names may hold * [ ] + (not allowed on Windows)
+    return os.path.join(cache, f"{track}_{setting}_r{max_aspect:g}_n{n_jobs or 'all'}", f"chip{chip:02d}_{safe}.npz")
 
 
 def _seq_job(a, cache=None):

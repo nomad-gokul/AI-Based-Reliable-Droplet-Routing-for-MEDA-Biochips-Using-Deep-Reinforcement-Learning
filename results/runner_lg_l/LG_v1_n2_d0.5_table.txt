@@ -1,0 +1,5 @@
+reference: Health-aware planner; settings: 1
+router                                   chips  on-time         vs ref (pts)   life          vs ref (jobs) 1st fail reads/job   dead
+Health-aware planner                         5    89.4%    +0.0 [+0.0, +0.0]   2000      +0.0 [+0.0, +0.0]      7.8       0.0  470.6
+Planner (health-blind)                       5    88.7%    -0.7 [-1.0, -0.4]   2000      +0.0 [+0.0, +0.0]      7.8       0.0  445.0
+Static router (Liang baseline)               5    64.7% -24.7 [-25.8, -23.8]    879 -1121.0 [-1587.8, -536.2]      1.8       0.0  473.8

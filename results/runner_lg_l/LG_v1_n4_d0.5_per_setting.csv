@@ -1,0 +1,4 @@
+setting,router,chips,on_time,eventual,first_fail,life,late_on_time,reads_per_job,dead
+n4_d0.5,Health-aware planner,5,0.45640000000000003,0.7188999999999999,1.0,60.0,0.4506746626686657,0.0,656.6
+n4_d0.5,Planner (health-blind),5,0.44350000000000006,0.7034999999999999,1.0,51.4,0.43058470764617685,0.0,649.8
+n4_d0.5,Static router (Liang baseline),5,0.0618,1.0,0.2,50.0,0.06206896551724138,0.0,632.4

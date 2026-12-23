@@ -1,0 +1,130 @@
+﻿LG n2_d0.0: 15 of 15 chip runs identical game by game (31 s)
+LG n2_d1.0: 15 of 15 chip runs identical game by game (91 s)
+LG n3_d0.0: 15 of 15 chip runs identical game by game (60 s)
+LG n3_d1.0: 15 of 15 chip runs identical game by game (171 s)
+LG n4_d0.0: 15 of 15 chip runs identical game by game (110 s)
+LG n4_d1.0: 15 of 15 chip runs identical game by game (271 s)
+  [1/45] n2_d0.5 Static router (Liang baseline) chip 1: on-time 0.658
+  [2/45] n2_d0.5 Static router (Liang baseline) chip 0: on-time 0.655
+  [3/45] n2_d0.5 Static router (Liang baseline) chip 3: on-time 0.646
+  [4/45] n2_d0.5 Static router (Liang baseline) chip 4: on-time 0.644
+  [5/45] n2_d0.5 Static router (Liang baseline) chip 2: on-time 0.631
+  [6/45] n2_d0.5 Planner (health-blind) chip 1: on-time 0.892
+  [7/45] n2_d0.5 Health-aware planner chip 1: on-time 0.896
+  [8/45] n2_d0.5 Planner (health-blind) chip 3: on-time 0.888
+  [9/45] n2_d0.5 Planner (health-blind) chip 4: on-time 0.884
+  [10/45] n2_d0.5 Health-aware planner chip 0: on-time 0.890
+  [11/45] n2_d0.5 Planner (health-blind) chip 0: on-time 0.880
+  [12/45] n2_d0.5 Health-aware planner chip 3: on-time 0.890
+  [13/45] n2_d0.5 Health-aware planner chip 2: on-time 0.898
+  [14/45] n2_d0.5 Planner (health-blind) chip 2: on-time 0.890
+  [15/45] n3_d0.5 Static router (Liang baseline) chip 1: on-time 0.252
+  [16/45] n3_d0.5 Static router (Liang baseline) chip 0: on-time 0.246
+  [17/45] n3_d0.5 Static router (Liang baseline) chip 3: on-time 0.248
+  [18/45] n3_d0.5 Static router (Liang baseline) chip 2: on-time 0.248
+  [19/45] n2_d0.5 Health-aware planner chip 4: on-time 0.895
+  [20/45] n3_d0.5 Static router (Liang baseline) chip 4: on-time 0.267
+  [21/45] n4_d0.5 Static router (Liang baseline) chip 1: on-time 0.063
+  [22/45] n4_d0.5 Static router (Liang baseline) chip 0: on-time 0.065
+  [23/45] n4_d0.5 Static router (Liang baseline) chip 2: on-time 0.054
+  [24/45] n3_d0.5 Health-aware planner chip 1: on-time 0.707
+  [25/45] n3_d0.5 Planner (health-blind) chip 1: on-time 0.679
+  [26/45] n3_d0.5 Health-aware planner chip 0: on-time 0.680
+  [27/45] n3_d0.5 Planner (health-blind) chip 0: on-time 0.678
+  [28/45] n3_d0.5 Planner (health-blind) chip 4: on-time 0.679
+  [29/45] n3_d0.5 Planner (health-blind) chip 2: on-time 0.665
+  [30/45] n3_d0.5 Health-aware planner chip 2: on-time 0.692
+  [31/45] n3_d0.5 Planner (health-blind) chip 3: on-time 0.668
+  [32/45] n3_d0.5 Health-aware planner chip 4: on-time 0.678
+  [33/45] n3_d0.5 Health-aware planner chip 3: on-time 0.672
+  [34/45] n4_d0.5 Static router (Liang baseline) chip 3: on-time 0.067
+  [35/45] n4_d0.5 Static router (Liang baseline) chip 4: on-time 0.059
+  [36/45] n4_d0.5 Planner (health-blind) chip 0: on-time 0.429
+  [37/45] n4_d0.5 Planner (health-blind) chip 1: on-time 0.458
+  [38/45] n4_d0.5 Health-aware planner chip 1: on-time 0.464
+  [39/45] n4_d0.5 Health-aware planner chip 4: on-time 0.467
+  [40/45] n4_d0.5 Planner (health-blind) chip 3: on-time 0.433
+  [41/45] n4_d0.5 Health-aware planner chip 3: on-time 0.465
+  [42/45] n4_d0.5 Health-aware planner chip 0: on-time 0.445
+  [43/45] n4_d0.5 Planner (health-blind) chip 4: on-time 0.464
+  [44/45] n4_d0.5 Planner (health-blind) chip 2: on-time 0.434
+  [45/45] n4_d0.5 Health-aware planner chip 2: on-time 0.442
+LG v1.0 run: 196 s
+reference: Health-aware planner; settings: 1
+router                                   chips  on-time         vs ref (pts)   life          vs ref (jobs) 1st fail reads/job   dead
+Health-aware planner                         5    89.4%    +0.0 [+0.0, +0.0]   2000      +0.0 [+0.0, +0.0]      7.8       0.0  470.6
+Planner (health-blind)                       5    88.7%    -0.7 [-1.0, -0.4]   2000      +0.0 [+0.0, +0.0]      7.8       0.0  445.0
+Static router (Liang baseline)               5    64.7% -24.7 [-25.8, -23.8]    879 -1121.0 [-1587.8, -536.2]      1.8       0.0  473.8
+
+reference: Health-aware planner; settings: 1
+router                                   chips  on-time         vs ref (pts)   life          vs ref (jobs) 1st fail reads/job   dead
+Health-aware planner                         5    68.6%    +0.0 [+0.0, +0.0]   1497      +0.0 [+0.0, +0.0]      2.8       0.0  584.8
+Planner (health-blind)                       5    67.4%    -1.2 [-2.2, -0.1]   1205 -292.4 [-982.2, +325.0]      2.8       0.0  571.0
+Static router (Liang baseline)               5    25.2% -43.4 [-44.6, -42.0]     50 -1447.0 [-1844.8, -1049.2]      0.2       0.0  565.2
+
+reference: Health-aware planner; settings: 1
+router                                   chips  on-time         vs ref (pts)   life          vs ref (jobs) 1st fail reads/job   dead
+Health-aware planner                         5    45.6%    +0.0 [+0.0, +0.0]     60      +0.0 [+0.0, +0.0]      1.0       0.0  656.6
+Planner (health-blind)                       5    44.4%    -1.3 [-2.3, -0.5]     51     -8.6 [-27.0, +2.8]      1.0       0.0  649.8
+Static router (Liang baseline)               5     6.2% -39.5 [-40.3, -38.6]     50    -10.0 [-28.0, +0.0]      0.2       0.0  632.4
+
+reference: Health-aware planner; settings: 3
+router                                   chips  on-time         vs ref (pts)   life          vs ref (jobs) 1st fail reads/job   dead
+Health-aware planner                        15    67.9%    +0.0 [+0.0, +0.0]   1186      +0.0 [+0.0, +0.0]      3.9       0.0  570.7
+Planner (health-blind)                      15    66.8%    -1.1 [-1.6, -0.6]   1085 -100.3 [-333.9, +106.0]      3.9       0.0  555.3
+Static router (Liang baseline)              15    32.0% -35.8 [-36.4, -35.2]    326 -859.3 [-1066.6, -627.3]      0.7       0.0  557.1
+
+python.exe : multiprocessing.pool.RemoteTraceback: 
+At line:1 char:78
++ ... a-research; & 'C:\Users\Gokul\AI-Based-Reliable-Droplet-Routing-for-M ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (multiprocessing.pool.RemoteTraceback: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+"""
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gokul\meda-research\experiments\..\medaroute\runner.py", line 221, in _seq_job_c
+    return _seq_job(*x)
+           ^^^^^^^^^^^^
+  File "C:\Users\Gokul\meda-research\experiments\..\medaroute\runner.py", line 215, in _seq_job
+    np.savez_compressed(f + ".tmp.npz", **r)
+  File "C:\Users\Gokul\AI-Based-Reliable-Droplet-Routing-for-MEDA-Biochips-Using-Deep-Reinforcement-Learning\.venv\Lib\
+site-packages\numpy\lib\_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+  File "C:\Users\Gokul\AI-Based-Reliable-Droplet-Routing-for-MEDA-Biochips-Using-Deep-Reinforcement-Learning\.venv\Lib\
+site-packages\numpy\lib\_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Gokul\AI-Based-Reliable-Droplet-Routing-for-MEDA-Biochips-Using-Deep-Reinforcement-Learning\.venv\Lib\
+site-packages\numpy\lib\_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\zipfile\__init__.py", line 1331, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 
+'C:\\Users\\Gokul\\meda-research\\experiments\\..\\results\\runner_seq\\cache\\L_simple_r2_n1000\\chip09_Health-aware 
+A* (fixed shape).npz.tmp.npz'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Gokul\meda-research\experiments\exp29_lg_l_runner.py", line 110, in <module>
+    main()
+  File "C:\Users\Gokul\meda-research\experiments\exp29_lg_l_runner.py", line 104, in main
+    rep += ["## Part 2: benchmark v1.0", ""] + part2(a.workers)
+                                               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Gokul\meda-research\experiments\exp29_lg_l_runner.py", line 75, in part2
+    runner.run_sequence(track, settings, pols, n_jobs=1000 if track == "L" else None, max_aspect=2.0,
+  File "C:\Users\Gokul\meda-research\experiments\..\medaroute\runner.py", line 236, in run_sequence
+    for k, (a, r) in enumerate(pool.imap_unordered(_seq_job_c, [(j, cache) for j in jobs]), 1):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+OSError: [Errno 22] Invalid argument: 
+'C:\\Users\\Gokul\\meda-research\\experiments\\..\\results\\runner_seq\\cache\\L_simple_r2_n1000\\chip09_Health-aware 
+A* (fixed shape).npz.tmp.npz'

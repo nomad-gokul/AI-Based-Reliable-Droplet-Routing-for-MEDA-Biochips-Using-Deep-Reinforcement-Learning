@@ -1,0 +1,46 @@
+track,setting,chip,router,dead
+LG,n2_d0.5,0,Health-aware planner,463
+LG,n2_d0.5,1,Health-aware planner,437
+LG,n2_d0.5,2,Health-aware planner,488
+LG,n2_d0.5,3,Health-aware planner,466
+LG,n2_d0.5,4,Health-aware planner,499
+LG,n2_d0.5,0,Planner (health-blind),432
+LG,n2_d0.5,1,Planner (health-blind),426
+LG,n2_d0.5,2,Planner (health-blind),452
+LG,n2_d0.5,3,Planner (health-blind),434
+LG,n2_d0.5,4,Planner (health-blind),481
+LG,n2_d0.5,0,Static router (Liang baseline),466
+LG,n2_d0.5,1,Static router (Liang baseline),456
+LG,n2_d0.5,2,Static router (Liang baseline),482
+LG,n2_d0.5,3,Static router (Liang baseline),461
+LG,n2_d0.5,4,Static router (Liang baseline),504
+LG,n3_d0.5,0,Health-aware planner,585
+LG,n3_d0.5,1,Health-aware planner,546
+LG,n3_d0.5,2,Health-aware planner,586
+LG,n3_d0.5,3,Health-aware planner,593
+LG,n3_d0.5,4,Health-aware planner,614
+LG,n3_d0.5,0,Planner (health-blind),563
+LG,n3_d0.5,1,Planner (health-blind),548
+LG,n3_d0.5,2,Planner (health-blind),567
+LG,n3_d0.5,3,Planner (health-blind),580
+LG,n3_d0.5,4,Planner (health-blind),597
+LG,n3_d0.5,0,Static router (Liang baseline),567
+LG,n3_d0.5,1,Static router (Liang baseline),538
+LG,n3_d0.5,2,Static router (Liang baseline),567
+LG,n3_d0.5,3,Static router (Liang baseline),560
+LG,n3_d0.5,4,Static router (Liang baseline),594
+LG,n4_d0.5,0,Health-aware planner,661
+LG,n4_d0.5,1,Health-aware planner,627
+LG,n4_d0.5,2,Health-aware planner,645
+LG,n4_d0.5,3,Health-aware planner,657
+LG,n4_d0.5,4,Health-aware planner,693
+LG,n4_d0.5,0,Planner (health-blind),651
+LG,n4_d0.5,1,Planner (health-blind),624
+LG,n4_d0.5,2,Planner (health-blind),638
+LG,n4_d0.5,3,Planner (health-blind),656
+LG,n4_d0.5,4,Planner (health-blind),680
+LG,n4_d0.5,0,Static router (Liang baseline),635
+LG,n4_d0.5,1,Static router (Liang baseline),608
+LG,n4_d0.5,2,Static router (Liang baseline),625
+LG,n4_d0.5,3,Static router (Liang baseline),632
+LG,n4_d0.5,4,Static router (Liang baseline),662

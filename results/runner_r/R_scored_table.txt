@@ -1,0 +1,7 @@
+deadline 1.5x, reference: Health-aware A*; tiers: easy 8, medium 4, hard 2, stress 3
+
+router                                                medium+hard on-time     vs ref (pts, 95% CI)  stress eventual      time / ref (95% CI)
+Health-aware reshaping A*                                           49.5%     +29.1 [+27.1, +31.1]            90.2%     0.863 [0.852, 0.873]
+Reshaping A*                                                        27.6%        +7.2 [+5.2, +9.1]            31.3%     1.168 [1.140, 1.204]
+Health-aware A*                                                     20.4%        +0.0 [+0.0, +0.0]            68.6%     1.000 [1.000, 1.000]
+A*                                                                  11.2%       -9.2 [-10.5, -7.9]            31.3%     1.184 [1.159, 1.219]

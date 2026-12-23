@@ -81,6 +81,29 @@ def run_B(setting, routers=None):
     return rows
 
 
+# ------------------------------------------------------------------ track R
+def run_R(setting, routers=None):
+    """Exp 9's four routers (medaroute.reshape9) on a frozen R task set; one run per task with the
+    eventual budget 10 T (T = least steps of a reshaping droplet), same dice seed as Exp 9."""
+    from . import reshape9 as r9
+    routers = routers or list(r9.METHODS)
+    kw = next(kw for t, n, kw in ts.settings() if t == "R" and n == setting)
+    d = ts.load("R", setting)
+    rows = []
+    for i, seed in enumerate(d["seed"]):
+        health, blocked, s, g = ts._r_chip(kw["mode"], ts.LEVELS_R[kw["mode"]][kw["li"]], int(seed))
+        chip = r9.Chip(health, blocked, kw["mode"] == "hard")
+        L = int(d["least_steps"][i])
+        for name in routers:
+            if L < 0:
+                rows.append(["R", setting, i, name, 0, 0, L])
+                continue
+            path = r9.plan(chip, (*s, 0), (*g, 0), *r9.METHODS[name])
+            ok, t = r9.execute(chip, (*s, 0), path, math.ceil(EVENTUAL * L), np.random.default_rng(int(seed) + 1))
+            rows.append(["R", setting, i, name, int(ok), int(t), L])
+    return rows
+
+
 # ------------------------------------------------------------------ track M
 def _seq(cost, reshape):
     from .multi import route_sequential
@@ -255,7 +278,7 @@ def run_sequence(track, settings, policies, chips=None, n_jobs=None, max_aspect=
     return res
 
 
-RUN = {"B": run_B, "M": run_M}
+RUN = {"B": run_B, "M": run_M, "R": run_R}
 
 
 def _job(a):

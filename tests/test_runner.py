@@ -100,3 +100,17 @@ def test_track_lg_reproduces_exp21_games():
         r = runner.run_LG("n2_d1.0", m, 3, n_games=25)
         assert np.array_equal(r["ok"], np.array([int(x["clean"]) for x in st], bool)), m
         assert np.array_equal(r["t"], np.array([int(x["steps"]) for x in st], float)), m
+
+
+@pytest.mark.skipif(not os.path.isfile(os.path.join(RES, "reshaping", "reshaping_results_hard.csv")),
+                    reason="Exp 9 results not present")
+def test_track_r_reproduces_exp9():
+    rows = runner.run_R("hard_b0.15")
+    st = list(csv.DictReader(open(os.path.join(RES, "reshaping", "reshaping_results_hard.csv"))))
+    for name in ("A*", "Reshaping A*", "Health-aware reshaping A*"):
+        rr = [x for x in rows if x[3] == name]
+        d = {"ok": np.array([x[4] for x in rr]), "t": np.array([x[5] for x in rr], float),
+             "T": np.array([max(x[6], 1) for x in rr], float)}
+        s = next(x for x in st if x["method"] == name and abs(float(x["blockage"]) - 0.15) < 1e-9)
+        assert int(scoring.on_time(d, 1.5, "<=").sum()) == int(s["success_deadline"])
+        assert int(d["ok"].sum()) == int(s["success_no_deadline"])

@@ -10,6 +10,7 @@ return them if the fingerprint differs, so any change in the generator code is c
 
 Generators are the ones of the experiments whose numbers the benchmark reproduces:
   B  (blockage sweep)       Exp 6:  BlockageEnv(b, mode, worn), reset(seed = 100000 * li + j),
+                                    30x30, plus soft12 = Exp 6's 12x12 soft setting (Exp 7's PPO tasks)
                                     tasks without a start (pos None) are skipped, as in Exp 6
   R  (reshaping, blockage)  Exp 9:  make_chip(b, seed = 900000 + 10000 * li + i), and the least
                                     steps of a reshaping droplet from Exp 9's planner (both copied
@@ -65,7 +66,9 @@ ROOT = _root()
 LEVELS_B = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 LEVELS_M = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
 LEVELS_R = {"soft": LEVELS_B, "hard": (0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2)}   # Exp 9's levels
-B_SUB = {"soft": ("soft", False), "soft_worn": ("soft", True), "hard_worn": ("hard", True)}
+B_SUB = {"soft": ("soft", False), "soft_worn": ("soft", True), "hard_worn": ("hard", True),
+         "soft12": ("soft", False)}
+B_SIZE = {"soft12": 12}        # Exp 6's 12x12 setting, the chip size the PPO agents of Exp 7 learned on
 
 
 def _sha(*arrays):
@@ -83,15 +86,19 @@ def _file_sha(path):
 
 
 # ------------------------------------------------------------------ track B (Exp 6)
-def _b_env(b, sub, size=30):
+def _b_env(b, sub, size=None, cls=None, **kw):
     from .blockage import BlockageEnv
+    size = size or B_SIZE.get(sub, 30)
     mode, worn = B_SUB[sub]
     r = 1 if mode == "soft" else 0
+    if cls is not None:                        # e.g. HealthPPOEnv for learned agents (same chip and task)
+        return cls(b, mode=mode, worn=worn, height=size, width=size, droplet_radius=r,
+                   min_task_distance=max(3, size // 6), **kw)
     return BlockageEnv(b, mode, worn, height=size, width=size, droplet_radius=r,
                        observe_health=False, min_task_distance=max(3, size // 6))
 
 
-def gen_B(sub, li, n=300, size=30):
+def gen_B(sub, li, n=300, size=None):
     """Exp 6 tasks of level index li: yields (seed, env) for the first n chips with a task."""
     b = LEVELS_B[li]
     seed, k = 0, 0

@@ -75,6 +75,78 @@
    "sha256": "ded0276f3e2cbc9ee3666a7ec1d086f7f850c4a5c52d0c8e7fdcb350a1f37eba",
    "bytes": 3202
   },
+  "B/soft12_b0.10": {
+   "track": "B",
+   "setting": "soft12_b0.10",
+   "tasks": 300,
+   "chip_sha256": "6e4d87c4209b8907efa11a73671a3ca2c4eeb05fdc114276d5f91614bb45e883",
+   "sha256": "fe08210987496a41ccef03a8423a163c80ccd901876fda4fe0f55a403d059e1c",
+   "bytes": 3015
+  },
+  "B/soft12_b0.20": {
+   "track": "B",
+   "setting": "soft12_b0.20",
+   "tasks": 300,
+   "chip_sha256": "04b990de856ee48d778d2079fabacec2d41ed1f1a7b51caaa9024f748cb9f1f1",
+   "sha256": "c24210de4a41de214bce2c7cf8043e929817ae3e816c6b2e9a5aa9a9e985f623",
+   "bytes": 2994
+  },
+  "B/soft12_b0.30": {
+   "track": "B",
+   "setting": "soft12_b0.30",
+   "tasks": 300,
+   "chip_sha256": "587e5f4b8d9b0773bbe3fb05ace207ad9bc8d0a98894cccc7e6624b225f537d7",
+   "sha256": "b20c45f4cad6ae4d8625ac7c2132f34bf6c41afc37422efa317d2fe7e0361756",
+   "bytes": 3001
+  },
+  "B/soft12_b0.40": {
+   "track": "B",
+   "setting": "soft12_b0.40",
+   "tasks": 300,
+   "chip_sha256": "4dbecabed86fa85879c76725cce2349055fe563ece62345fc83c7b7b6950f671",
+   "sha256": "7539d876cd4617c4381d4ceb903f99e240c8bb448dc7a1ee334633a3cc37fe14",
+   "bytes": 3011
+  },
+  "B/soft12_b0.50": {
+   "track": "B",
+   "setting": "soft12_b0.50",
+   "tasks": 300,
+   "chip_sha256": "4ddd34ae899515b55a5a60370ee02b4ba4ed067ae3268d9865d397abda9c6461",
+   "sha256": "989dcdc67c6c375b47c304b69c03bd7090d2920331f133dc1be62c3701470f20",
+   "bytes": 3010
+  },
+  "B/soft12_b0.60": {
+   "track": "B",
+   "setting": "soft12_b0.60",
+   "tasks": 300,
+   "chip_sha256": "01c3ada7ebb3b14da6adb242706a757e55be9afe4075880d058699cfb47f373d",
+   "sha256": "46c97766fe5d1b9c8c5d797b91a0f67e9668caf7bf4b5e9de11b7ad1fa89c6fa",
+   "bytes": 3022
+  },
+  "B/soft12_b0.70": {
+   "track": "B",
+   "setting": "soft12_b0.70",
+   "tasks": 300,
+   "chip_sha256": "d0537a628ea343b29be65359794ad296b98299d21eb1443d7fe57f9c43de0e76",
+   "sha256": "439cd6550e71b85bbe43b16b6472fef72dece5f60c7d237a8bca663e30889e20",
+   "bytes": 2995
+  },
+  "B/soft12_b0.80": {
+   "track": "B",
+   "setting": "soft12_b0.80",
+   "tasks": 300,
+   "chip_sha256": "78d3022cca45a400f15ba7279b192f6fcd2608b56011f83db705afec8154d57e",
+   "sha256": "d283bfa092d42a9cfa55ff96f75244f0c0bcbaea808a7dab609e3757c93c1928",
+   "bytes": 3016
+  },
+  "B/soft12_b0.90": {
+   "track": "B",
+   "setting": "soft12_b0.90",
+   "tasks": 300,
+   "chip_sha256": "5751be461071a52fa2e9b9d32d2579cf1dba20e7dd1c68068a967ed71fa69ff9",
+   "sha256": "9770aa747ef7996439777e47e3627561f285065ffdc6385863d92dd960b1eeee",
+   "bytes": 3006
+  },
   "B/soft_b0.10": {
    "track": "B",
    "setting": "soft_b0.10",

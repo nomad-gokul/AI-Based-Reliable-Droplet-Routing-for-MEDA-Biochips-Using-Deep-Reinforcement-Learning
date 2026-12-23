@@ -66,7 +66,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 
 ## R. Reference baselines and leaderboard
 
-- [ ] R1. Wrap all existing routers behind the API: A*, health-aware A*, Keszocze 2017, Shiro 2022,
+- [ ] R1. (2026-12-23 partial: Exp 7 PPO agents on B soft12, Experiment 33; MARL and plan critic open) Wrap all existing routers behind the API: A*, health-aware A*, Keszocze 2017, Shiro 2022,
       Liang MARL (best available checkpoint, noted as under-trained), PPO agents, our joint planner,
       learned plan critic, sensing-aware and hidden-defect routers, health-aware reshaping.
 - [ ] R2. Run every baseline on every track (laptop, overnight-sized chunks of about 1 hour per day).
@@ -93,7 +93,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 
 ## T. Release and paper
 
-- [ ] T1. Documentation: README for the benchmark, how to submit a result, leaderboard format.
+- [ ] T1. (2026-12-23 draft: benchmark/README.md, SUBMITTING.md, LEADERBOARD.md) Documentation: README for the benchmark, how to submit a result, leaderboard format.
 - [ ] T2. Zenodo release with DOI for task sets v1.0 (Gokul creates the Zenodo account/upload).
 - [ ] T3. Statistics pass and one script that rebuilds every table and figure.
 - [ ] T4. Benchmark paper draft (Gokul edits the wording).

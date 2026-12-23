@@ -13,9 +13,9 @@ EXAMPLES = os.path.join(os.path.dirname(__file__), "..", "benchmark", "examples"
 
 def test_list_and_verify(capsys):
     assert cli.main(["list"]) == 0
-    assert "81 task sets" in capsys.readouterr().out
+    assert "90 task sets" in capsys.readouterr().out
     assert cli.main(["verify"]) == 0
-    assert "81 of 81 task sets OK" in capsys.readouterr().out
+    assert "90 of 90 task sets OK" in capsys.readouterr().out
 
 
 def test_run_user_router_and_score(tmp_path, monkeypatch, capsys):

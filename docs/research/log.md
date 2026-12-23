@@ -3,6 +3,48 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (15): R1 (part), Exp 7's PPO agents on the benchmark (Experiment 33); T1 submission guide
+
+Backlog item: R1 (PPO agents done; Liang MARL and the Exp 20 plan critic still to wrap) and T1 (draft).
+
+What was done
+- Track B sub-track `soft12`: Exp 6's 12x12 soft-blockage tasks (b = 0.1-0.9, 300 each), the chip
+  size Exp 7's PPO agents were trained on. Its 9 task-set files were built alone and added to the
+  manifest (81 -> 90 files); the other 81 files and their checksums are unchanged.
+- `runner.run_B_agents`: Stable-Baselines3 PPO agents on frozen B tasks (the chip is rebuilt as a
+  HealthPPOEnv with the same seed). **Fixed during the work:** the warm-started "ego" agent sees the
+  steps left before the deadline, so one run with the 10 T budget changed its behaviour (on-time 110
+  instead of Exp 7's 117 on one setting). Agents with such observations are now also run with the
+  real deadline; on time = that run succeeded.
+- `experiments/exp33_ppo_board.py`: A*, health-aware A* and the 9 final Exp 7 agents (3 kinds x 3
+  seeds) on all 9 soft12 settings (475 s, 9 processes, visible window). Models read in place from
+  the main checkout's `results/health_ppo/models/` (not changed).
+- `benchmark/SUBMITTING.md`: how an outside group runs, scores and reports a result (draft).
+
+Numbers (`results/runner_ppo/SUMMARY.md`)
+- **99 of 99** setting x router rows equal Exp 7's stored on-time and eventual counts.
+- v1.0 score (1.5x, medium + hard tiers, vs health-aware A* 42.7 %): health-aware PPO with warm
+  start 40.2-40.6 % (-2.1 to -2.5 pts, CIs exclude 0), PPO with the health map 29.9-34.2 %
+  (-8.5 to -12.8), PPO without health 32.3-33.1 % (-9.6 to -10.3), A* 34.0 % (-8.7 [-10.1, -7.3]).
+  Seed spread of the warm-started agent is small (b = 0.5: 36.3-39.0 % on time).
+
+What this means
+- The best learned router still loses to the planner it imitates (by about 2 pts), and plain PPO with
+  the health map is no better than PPO without it. That matches Exp 7, now on the frozen benchmark.
+
+Not done (stopped for the day on Gokul's instruction)
+- The updated tests (`tests/test_cli.py` for 90 task sets, the soft12 reachability case,
+  `test_ppo_agents_reproduce_exp7_on_soft12`) are committed but were not run today. Run
+  `python -m pytest -q` first next time.
+- `benchmark/LEADERBOARD.md` does not yet include soft12 / the PPO agents.
+
+Files: `medaroute/tasksets.py`, `medaroute/runner.py`, `experiments/exp33_ppo_board.py`,
+`benchmark/tasks/v1.0/B/soft12_*.npz` and `manifest.json`, `benchmark/SUBMITTING.md`,
+`tests/test_cli.py`, `tests/test_tasksets.py`, `tests/test_runner.py`; `results/runner_ppo/`.
+
+Next step: run the test suite; add soft12 and the PPO agents to the leaderboard; then the rest of R1
+(Liang MARL on LG, the plan critic on ML under one executor) and the tier-rule decision (Q2c).
+
 ## 2026-12-23 (14): Q2c, tier rule: best router vs median router (Experiment 32)
 
 Backlog item: Q2c (analysis done; a proposal for v1.0, not yet applied to the leaderboard).

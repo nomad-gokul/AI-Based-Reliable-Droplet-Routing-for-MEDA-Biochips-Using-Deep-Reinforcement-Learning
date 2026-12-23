@@ -126,3 +126,22 @@ def test_track_ml_reproduces_exp20_joint_baseline():
         assert v == pytest.approx(stored[f"k4_b0.3_s{j}.pkl"]["Joint plan (Exp 13)"], abs=1e-12)
     rows = runner.run_ML("k4_s30_b0.30", idx=[0])
     assert len(rows) == 4 and all(r[6] > 0 for r in rows)
+
+
+@pytest.mark.skipif(not os.path.isdir(runner.PPO_MODELS), reason="Exp 7 PPO models not present")
+@pytest.mark.skipif(not os.path.isfile(os.path.join(RES, "health_ppo", "runs_final.csv")), reason="Exp 7 results not present")
+def test_ppo_agents_reproduce_exp7_on_soft12():
+    """Includes the deadline-aware ego agent, which must also be run with the real deadline."""
+    ag = {k: v for k, v in runner.PPO_AGENTS.items() if k.endswith("seed 0")}
+    rows = runner.run_B_agents("soft12_b0.90", agents=ag)
+    lab = {"nohealth": "PPO (no health)", "health": "PPO (health map)", "ego_bc": "Health-aware PPO (warm start)"}
+    st = [r for r in csv.DictReader(open(os.path.join(RES, "health_ppo", "runs_final.csv")))
+          if abs(float(r["blockage"]) - 0.9) < 1e-9 and r["seed"] == "0"]
+    assert len(st) == 3
+    for r in st:
+        name = f"{lab[r['variant']]}, seed 0"
+        rr = [x for x in rows if x[3] == name]
+        d = {"ok": np.array([x[4] for x in rr]), "t": np.array([x[5] for x in rr], float),
+             "T": np.array([x[6] for x in rr], float)}
+        assert int(scoring.on_time(d, 1.5, "<=").sum()) == int(r["success_deadline"]), name
+        assert int(d["ok"].sum()) == int(r["success_no_deadline"]), name

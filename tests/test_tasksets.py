@@ -58,7 +58,7 @@ def test_d_jobs_are_the_exp18_jobs_as_a_prefix():
 
 @pytest.mark.skipif(not os.path.isdir(os.path.join(RES, "blockage_sweep")), reason="Exp 6 results not present")
 @pytest.mark.parametrize("sub,csvname", [("soft", "soft_30"), ("soft_worn", "soft_30_worn"),
-                                         ("hard_worn", "hard_30_worn")])
+                                         ("hard_worn", "hard_30_worn"), ("soft12", "soft_12_ppo")])
 def test_b_reachable_share_matches_exp6(sub, csvname):
     """The share of tasks whose goal can be reached equals Exp 6's stored `reachable_tasks`."""
     rows = list(csv.DictReader(open(os.path.join(RES, "blockage_sweep", f"blockage_results_{csvname}.csv"))))

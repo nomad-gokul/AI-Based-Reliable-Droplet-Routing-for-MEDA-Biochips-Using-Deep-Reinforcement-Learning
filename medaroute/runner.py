@@ -81,6 +81,65 @@ def run_B(setting, routers=None):
     return rows
 
 
+PPO_MODELS = os.environ.get("MEDA_PPO_MODELS", os.path.join(
+    os.path.expanduser("~"), "AI-Based-Reliable-Droplet-Routing-for-MEDA-Biochips-Using-Deep-Reinforcement-Learning",
+    "results", "health_ppo", "models"))
+# Exp 7's final PPO agents: label -> (model file stem, observation mode)
+PPO_AGENTS = {f"PPO (no health), seed {s}": (f"nohealth_s{s}", "none") for s in range(3)}
+PPO_AGENTS.update({f"PPO (health map), seed {s}": (f"health_s{s}", "map") for s in range(3)})
+PPO_AGENTS.update({f"Health-aware PPO (warm start), seed {s}": (f"ego_bc_s{s}", "ego") for s in range(3)})
+
+
+DEADLINE_OBS = ("ego", "rich_time")                  # observations that include the steps left
+
+
+def _agent_episode(base, model, obs, max_steps):
+    e = copy.deepcopy(base)                            # same chip, task and random stream
+    e.obs_mode, e.shaping = obs, 0.0
+    e.max_steps = max_steps
+    o = e._obs()
+    while True:
+        act, _ = model.predict(o, deterministic=True)
+        o, _, term, trunc, _ = e.step(int(act))
+        if term or trunc:
+            return int(term), int(e.steps)
+
+
+def run_B_agents(setting, agents=None, models_dir=None, slack=1.5):
+    """Learned step-by-step agents (Stable-Baselines3 PPO, Exp 7) on a frozen track-B setting: the
+    task's chip is rebuilt as a HealthPPOEnv (same seed, same chip and task), the agent acts
+    deterministically for up to 10 T steps. Agents whose observation holds the steps left before
+    the deadline (ego, rich_time) behave differently with another step limit, so they are also run
+    with the real deadline ceil(slack T): on time = that run succeeded. Rows as run_B."""
+    from stable_baselines3 import PPO
+    from .blockage import HealthPPOEnv
+    agents = agents or PPO_AGENTS
+    models_dir = models_dir or PPO_MODELS
+    models = {n: (PPO.load(os.path.join(models_dir, stem), device="cpu"), obs) for n, (stem, obs) in agents.items()}
+    kw = next(kw for t, n, kw in ts.settings() if t == "B" and n == setting)
+    d = ts.load("B", setting)
+    rows = []
+    for k, seed in enumerate(d["seed"]):
+        L = int(d["least_steps"][k])
+        base = ts._b_env(ts.LEVELS_B[kw["li"]], kw["sub"], cls=HealthPPOEnv, obs="map", shaping=0.0)
+        base.reset(seed=int(seed), options={"new_chip": True})
+        assert tuple(base.pos) == tuple(d["start"][k]) and tuple(base.goal) == tuple(d["goal"][k])
+        for name, (model, obs) in models.items():
+            if L < 0:
+                rows.append(["B", setting, k, name, 0, 0, L])
+                continue
+            ok, t = _agent_episode(base, model, obs, math.ceil(EVENTUAL * L))
+            if obs in DEADLINE_OBS:                    # the agent sees the steps left: run at the deadline too
+                D = math.ceil(slack * L)
+                ok_d, t_d = _agent_episode(base, model, obs, D)
+                if ok_d:
+                    ok, t = 1, t_d
+                elif ok and t <= D:                    # late at the real deadline: never count it on time
+                    t = D + 1
+            rows.append(["B", setting, k, name, int(ok), int(t), L])
+    return rows
+
+
 # ------------------------------------------------------------------ track R
 def run_R(setting, routers=None):
     """Exp 9's four routers (medaroute.reshape9) on a frozen R task set; one run per task with the

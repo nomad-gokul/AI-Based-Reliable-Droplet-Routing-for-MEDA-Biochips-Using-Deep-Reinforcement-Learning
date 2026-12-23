@@ -103,3 +103,37 @@ def test_reproduces_exp11_chip_tables(tmp_path):
                 assert x["dead"] == int(r["dead_electrodes"])
                 checked += 1
     assert checked == n and n >= 40
+
+
+D_ROOT = os.path.join(ROOT, "hidden_defects_jobs")
+# Exp 25 re-ran all 396 Exp 18 chip runs with the same code and seeds; these 7 came out slightly
+# different from the stored Exp 18 aggregates (mean time, and in 3 runs on-time by up to 2.25 pts)
+EXP18_DIFF = {("h0.00", 0, "oracle"), ("h0.05_c2", 6, "oracle"), ("h0.05_c2", 5, "blacklist"),
+              ("h0.05_c2_f5e-5", 0, "counts"), ("h0.05_c2_f5e-5", 10, "blacklist"),
+              ("h0.10_c2", 6, "counts"), ("h0.10_c2", 7, "blacklist")}
+
+
+@pytest.mark.skipif(not os.path.isfile(os.path.join(D_ROOT, "rerun.jsonl")) or
+                    not os.path.isdir(os.path.join(D_ROOT, "h0.05_c1")), reason="Exp 25 per-job runs not present")
+def test_track_d_long_format_matches_runs(tmp_path):
+    """Through the long format, every chip run gives back the aggregates the Exp 25 run printed
+    (on-time, delivered, first/last quarter, time, reads per job); and against the stored Exp 18
+    runs.jsonl, exactly the 7 known runs differ."""
+    jobs, end = str(tmp_path / "j.csv"), str(tmp_path / "e.csv")
+    n = sq.exp17_to_long(D_ROOT, jobs, end, track="D")
+    data = sq.load(jobs, end)
+    diff = set()
+    for r in map(json.loads, open(os.path.join(D_ROOT, "rerun.jsonl"))):
+        d = data[r["tag"]][r["policy"]][r["chip"]]
+        q = len(d["ok"]) // 4
+        assert len(d["ok"]) == 400
+        assert d["ok"].mean() == pytest.approx(r["met"], abs=1e-12)
+        assert d["got"].mean() == pytest.approx(r["got"], abs=1e-12)
+        assert d["ok"][:q].mean() == pytest.approx(r["met_first"], abs=1e-12)
+        assert d["ok"][-q:].mean() == pytest.approx(r["met_last"], abs=1e-12)
+        assert np.nanmean(d["t"]) == pytest.approx(r["time"], rel=1e-4)  # t stored with 6 digits
+        assert d["reads"].sum() / 400 == pytest.approx(r["reads_per_job"], abs=1e-12)
+        if not r["matches_exp18"]:
+            diff.add((r["tag"], r["chip"], r["policy"]))
+    assert n == 396
+    assert diff == EXP18_DIFF

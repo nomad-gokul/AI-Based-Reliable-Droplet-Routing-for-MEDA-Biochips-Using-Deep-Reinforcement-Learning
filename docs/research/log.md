@@ -3,6 +3,72 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23: P2c, track D scoring (Experiment 25) and the v1.0 deadline rule
+
+Backlog item: P2c (done).
+
+What was done
+- `experiments/exp25_hidden_defects_jobs.py`: re-runs **all 396 stored Exp 18 chip runs** (10 settings,
+  8-16 chips, 5 controllers, 400 jobs each) with the same code path and seeds, now saving per job
+  on-time, delivered, time and cumulative reads, plus the final health map (Exp 17 `.npz` format).
+  `exp18_hidden_defects.py` is not edited (its `run_one` is copied, because the script parses argv
+  at import). 14 worker processes on the laptop, visible window, 1,536 s.
+- Each re-run is checked against the stored Exp 18 aggregates. **389 of 396 match exactly; 7 differ**
+  (listed in `tests/test_seq_scoring.py`, `EXP18_DIFF`): 4 only in mean time (by at most 0.015 time steps
+  per job), 3 also in on-time: h0.05_c2_f5e-5 chip 0 counts (last quarter 5.0 -> 3.0 %, mean time 73.02 -> 73.33),
+  h0.10_c2 chip 6 counts (34.00 -> 33.75 %), h0.10_c2 chip 7 blacklist (33.25 -> 31.00 %, 96 -> 102
+  flagged). Same seeds and code, so the cause is a late divergence somewhere in a 400-job sequence
+  (probably a tie in the planner broken differently); not found today. The effect on the Exp 18
+  summaries is within their CIs.
+- `experiments/score_track_d.py`: scores track D with `seq_scoring` (bootstrap over chips), with
+  `counts` and with `ours` as reference, and measures the deadline rule (recomputes every job's
+  deadline from the seeds; asserts the stored flags equal `got and t <= D` for all 158,400 jobs).
+- Test `test_track_d_long_format_matches_runs`: long format gives back every Exp 25 aggregate, and the
+  set of runs that differ from Exp 18 is exactly the 7 above. Full suite: 66 passed.
+- **Deadline rule for v1.0 decided: `t <= ceil(s T)` on every track** (`benchmark_metrics.md`).
+
+Numbers (`results/benchmark_scoring/seq_D_*`; router - counts, 95 % CI over chips)
+
+All 10 settings pooled (76 paired chips, settings weighted equally):
+
+| Router | on-time | vs counts, pts | usable life (jobs) | vs counts, jobs | jobs to 1st failure | reads/job | dead at end |
+|---|---|---|---|---|---|---|---|
+| oracle (true defects) | 54.5 % | +5.2 [+4.7, +5.6] | 237 | +18.9 [+13.4, +24.6] | 51.3 | 0 | 52.4 |
+| ours (Bayesian defect belief) | 52.4 % | +3.0 [+2.6, +3.5] | 230 | +12.2 [+7.5, +17.1] | 29.0 | 0 | 52.6 |
+| blacklist | 50.2 % | +0.9 [+0.4, +1.4] | 225 | +7.0 [+3.2, +11.0] | 32.9 | 0 | 53.1 |
+| counts | 49.3 % | - | 218 | - | 28.4 | 0 | 53.7 |
+| elfar (full read per job) | 29.9 % | -19.4 [-20.1, -18.8] | 142 | -76.1 [-81.3, -70.7] | 20.4 | 900 | 73.9 |
+
+The realistic main setting h0.05_c1 with sudden faults (f5e-5, 16 chips): ours +0.3 [-0.6, +1.2] pts,
+life -7.9 [-16.7, +0.8] jobs, i.e. **no significant gain**; oracle +3.8 [+2.7, +4.9]. With 2x2
+defect clusters (h0.05_c2_f5e-5, 12 chips) ours gains (Exp 18 SUMMARY: +5.1 [+3.8, +6.3]).
+
+Deadline rule (all 396 chip runs): 7.7 of 400 jobs per chip end exactly at the deadline; on-time
+47.2 % with `<=`, 45.2 % with `<` (-1.9 pts), about the same for every router; of all router pairs in
+the 10 settings only one changes order: h0.02_c1, counts vs ours, 61.88 / 61.97 % with `<=` and
+59.91 / 59.88 % with `<`, a tie either way (`seq_D_deadline_rule.csv`).
+
+What did not work / caveats
+- **Not bit-for-bit reproducible:** 7 of 396 Exp 18 chip runs differ (above). Exp 25's files are now
+  the track D reference; the cause of the divergence is still open.
+- **Our defect-localising controller only helps clearly with clustered defects or without sudden
+  faults.** In the single-electrode defects + sudden faults setting it is level with plain `counts`.
+  The pooled +3.0 is driven by c2 and fault-free settings; the paper must not quote it alone.
+- **Exp 18 does not match the spec's track D size:** 400 jobs (spec: 1,000) and 8 or 16 chips
+  (spec: 10). Q1 freezes the spec size; the first 400 jobs of each chip's 1,000-job list are the
+  Exp 18 jobs (same random stream), so these numbers are a prefix of the v1.0 track.
+- Dead electrodes at the end count hidden defects too (D() is 0 on them); `final_D_wear` (wear only)
+  is saved in the `.npz` files for a wear-only column later.
+
+Files: `experiments/exp25_hidden_defects_jobs.py`, `experiments/score_track_d.py` (new);
+`tests/test_seq_scoring.py` (test added); `docs/research/benchmark_metrics.md` (deadline rule);
+`results/hidden_defects_jobs/rerun.jsonl` and `run_log.txt`; `results/benchmark_scoring/seq_D_*`.
+On the laptop only (gitignored, 6.6 MB + 5.8 MB, rebuilt by the two scripts in about 27 min):
+`C:\Users\Gokul\meda-research\results\hidden_defects_jobs\h*\chipNN_<policy>.npz` and
+`results\benchmark_scoring\seq_D_jobs.csv`.
+
+Next step: P3 (realism table, started today in `realism.md`), then Q1 (frozen task sets).
+
 ## 2026-12-19: P2b, sequence-track scoring (tracks L and S)
 
 Backlog item: P2b (done for tracks L and S). Track D is split off as P2c, because Exp 18 stored no

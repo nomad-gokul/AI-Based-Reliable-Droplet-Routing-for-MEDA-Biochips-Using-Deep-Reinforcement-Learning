@@ -19,3 +19,7 @@ data/assays/
 # Liang et al. ICML 2021 simulator (Apache-2.0, fetched by exp21) and trained exp21 models
 data/liang_meda_env/
 results/liang_benchmark/models/
+
+# rebuildable per-job files of the benchmark scoring (kept on the laptop)
+results/benchmark_scoring/seq_*_jobs.csv
+results/hidden_defects_jobs/h*/

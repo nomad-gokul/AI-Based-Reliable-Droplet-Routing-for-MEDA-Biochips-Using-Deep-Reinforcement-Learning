@@ -1,0 +1,398 @@
+﻿396 stored chip runs, 396 to run, 14 workers
+[  1/396] h0.00            chip  0 oracle    on-time  67.5% reads/job    0.0 MISMATCH time    30s
+[  2/396] h0.00            chip  0 counts    on-time  69.5% reads/job    0.0 OK    30s
+[  3/396] h0.00            chip  0 blacklist on-time  69.5% reads/job    0.0 OK    31s
+[  4/396] h0.00            chip  3 oracle    on-time  69.0% reads/job    0.0 OK    31s
+[  5/396] h0.00            chip  3 counts    on-time  67.0% reads/job    0.0 OK    31s
+[  6/396] h0.00            chip  1 oracle    on-time  71.0% reads/job    0.0 OK    31s
+[  7/396] h0.00            chip  1 counts    on-time  69.8% reads/job    0.0 OK    32s
+[  8/396] h0.00            chip  2 oracle    on-time  67.2% reads/job    0.0 OK    32s
+[  9/396] h0.00            chip  2 counts    on-time  67.0% reads/job    0.0 OK    33s
+[ 10/396] h0.00            chip  0 ours      on-time  67.5% reads/job    0.0 OK    47s
+[ 11/396] h0.00            chip  0 elfar     on-time  40.5% reads/job  900.0 OK    54s
+[ 12/396] h0.00            chip  3 elfar     on-time  43.2% reads/job  900.0 OK    56s
+[ 13/396] h0.00            chip  1 blacklist on-time  69.8% reads/job    0.0 OK    57s
+[ 14/396] h0.00            chip  4 oracle    on-time  72.2% reads/job    0.0 OK    57s
+[ 15/396] h0.00            chip  5 oracle    on-time  63.7% reads/job    0.0 OK    58s
+[ 16/396] h0.00            chip  3 blacklist on-time  67.0% reads/job    0.0 OK    58s
+[ 17/396] h0.00            chip  1 elfar     on-time  39.0% reads/job  900.0 OK    58s
+[ 18/396] h0.00            chip  6 oracle    on-time  71.8% reads/job    0.0 OK    58s
+[ 19/396] h0.00            chip  2 blacklist on-time  67.0% reads/job    0.0 OK    59s
+[ 20/396] h0.00            chip  2 elfar     on-time  41.2% reads/job  900.0 OK    61s
+[ 21/396] h0.00            chip  1 ours      on-time  66.8% reads/job    0.0 OK    71s
+[ 22/396] h0.00            chip  3 ours      on-time  67.8% reads/job    0.0 OK    73s
+[ 23/396] h0.00            chip  7 oracle    on-time  66.5% reads/job    0.0 OK    74s
+[ 24/396] h0.00            chip  2 ours      on-time  67.0% reads/job    0.0 OK    74s
+[ 25/396] h0.00            chip  5 counts    on-time  67.5% reads/job    0.0 OK    84s
+[ 26/396] h0.00            chip  4 counts    on-time  73.2% reads/job    0.0 OK    84s
+[ 27/396] h0.00            chip  6 counts    on-time  74.2% reads/job    0.0 OK    84s
+[ 28/396] h0.00            chip  4 blacklist on-time  73.2% reads/job    0.0 OK    87s
+[ 29/396] h0.00            chip  7 counts    on-time  64.0% reads/job    0.0 OK    88s
+[ 30/396] h0.00            chip  5 blacklist on-time  67.5% reads/job    0.0 OK    98s
+[ 31/396] h0.00            chip  4 ours      on-time  75.0% reads/job    0.0 OK   101s
+[ 32/396] h0.00            chip  6 blacklist on-time  73.5% reads/job    0.0 OK   102s
+[ 33/396] h0.00            chip  7 blacklist on-time  64.0% reads/job    0.0 OK   104s
+[ 34/396] h0.00            chip  5 elfar     on-time  39.8% reads/job  900.0 OK   109s
+[ 35/396] h0.00            chip  6 elfar     on-time  42.8% reads/job  900.0 OK   110s
+[ 36/396] h0.00            chip  4 elfar     on-time  44.5% reads/job  900.0 OK   111s
+[ 37/396] h0.02_c1         chip  0 oracle    on-time  62.7% reads/job    0.0 OK   112s
+[ 38/396] h0.00            chip  5 ours      on-time  63.2% reads/job    0.0 OK   118s
+[ 39/396] h0.02_c1         chip  2 oracle    on-time  64.2% reads/job    0.0 OK   119s
+[ 40/396] h0.00            chip  7 elfar     on-time  38.0% reads/job  900.0 OK   119s
+[ 41/396] h0.02_c1         chip  3 oracle    on-time  61.3% reads/job    0.0 OK   120s
+[ 42/396] h0.00            chip  6 ours      on-time  70.2% reads/job    0.0 OK   128s
+[ 43/396] h0.02_c1         chip  1 oracle    on-time  62.5% reads/job    0.0 OK   129s
+[ 44/396] h0.00            chip  7 ours      on-time  66.2% reads/job    0.0 OK   132s
+[ 45/396] h0.02_c1         chip  0 counts    on-time  64.5% reads/job    0.0 OK   142s
+[ 46/396] h0.02_c1         chip  1 counts    on-time  60.0% reads/job    0.0 OK   145s
+[ 47/396] h0.02_c1         chip  2 counts    on-time  61.5% reads/job    0.0 OK   146s
+[ 48/396] h0.02_c1         chip  0 blacklist on-time  64.8% reads/job    0.0 OK   149s
+[ 49/396] h0.02_c1         chip  3 counts    on-time  60.2% reads/job    0.0 OK   152s
+[ 50/396] h0.02_c1         chip  1 blacklist on-time  60.5% reads/job    0.0 OK   152s
+[ 51/396] h0.02_c1         chip  2 blacklist on-time  61.0% reads/job    0.0 OK   153s
+[ 52/396] h0.02_c1         chip  0 elfar     on-time  39.0% reads/job  900.0 OK   156s
+[ 53/396] h0.02_c1         chip  3 blacklist on-time  60.2% reads/job    0.0 OK   160s
+[ 54/396] h0.02_c1         chip  3 elfar     on-time  36.5% reads/job  900.0 OK   165s
+[ 55/396] h0.02_c1         chip  2 elfar     on-time  36.5% reads/job  900.0 OK   168s
+[ 56/396] h0.02_c1         chip  1 elfar     on-time  35.5% reads/job  900.0 OK   170s
+[ 57/396] h0.02_c1         chip  0 ours      on-time  63.0% reads/job    0.0 OK   171s
+[ 58/396] h0.02_c1         chip  4 oracle    on-time  68.5% reads/job    0.0 OK   174s
+[ 59/396] h0.02_c1         chip  6 oracle    on-time  65.5% reads/job    0.0 OK   177s
+[ 60/396] h0.02_c1         chip  1 ours      on-time  61.0% reads/job    0.0 OK   179s
+[ 61/396] h0.02_c1         chip  5 oracle    on-time  60.5% reads/job    0.0 OK   180s
+[ 62/396] h0.02_c1         chip  7 oracle    on-time  60.5% reads/job    0.0 OK   184s
+[ 63/396] h0.02_c1         chip  3 ours      on-time  61.3% reads/job    0.0 OK   189s
+[ 64/396] h0.02_c1         chip  2 ours      on-time  61.5% reads/job    0.0 OK   194s
+[ 65/396] h0.02_c1         chip  4 counts    on-time  68.8% reads/job    0.0 OK   200s
+[ 66/396] h0.02_c1         chip  6 counts    on-time  65.2% reads/job    0.0 OK   201s
+[ 67/396] h0.02_c1         chip  5 counts    on-time  58.8% reads/job    0.0 OK   203s
+[ 68/396] h0.02_c1         chip  4 blacklist on-time  65.5% reads/job    0.0 OK   206s
+[ 69/396] h0.02_c1         chip  7 counts    on-time  56.0% reads/job    0.0 OK   211s
+[ 70/396] h0.02_c1         chip  5 blacklist on-time  60.5% reads/job    0.0 OK   213s
+[ 71/396] h0.02_c1         chip  6 blacklist on-time  62.0% reads/job    0.0 OK   214s
+[ 72/396] h0.02_c1         chip  6 elfar     on-time  39.0% reads/job  900.0 OK   216s
+[ 73/396] h0.02_c1         chip  4 elfar     on-time  38.0% reads/job  900.0 OK   217s
+[ 74/396] h0.02_c1         chip  5 elfar     on-time  37.0% reads/job  900.0 OK   217s
+[ 75/396] h0.02_c1         chip  7 blacklist on-time  58.8% reads/job    0.0 OK   220s
+[ 76/396] h0.02_c1         chip  7 elfar     on-time  33.5% reads/job  900.0 OK   230s
+[ 77/396] h0.05_c1         chip  0 oracle    on-time  54.5% reads/job    0.0 OK   238s
+[ 78/396] h0.02_c1         chip  4 ours      on-time  67.8% reads/job    0.0 OK   239s
+[ 79/396] h0.02_c1         chip  6 ours      on-time  64.5% reads/job    0.0 OK   242s
+[ 80/396] h0.05_c1         chip  1 oracle    on-time  51.7% reads/job    0.0 OK   244s
+[ 81/396] h0.05_c1         chip  2 oracle    on-time  60.0% reads/job    0.0 OK   247s
+[ 82/396] h0.02_c1         chip  5 ours      on-time  61.0% reads/job    0.0 OK   247s
+[ 83/396] h0.05_c1         chip  3 oracle    on-time  56.2% reads/job    0.0 OK   248s
+[ 84/396] h0.02_c1         chip  7 ours      on-time  55.8% reads/job    0.0 OK   254s
+[ 85/396] h0.05_c1         chip  0 counts    on-time  50.0% reads/job    0.0 OK   255s
+[ 86/396] h0.05_c1         chip  1 counts    on-time  49.5% reads/job    0.0 OK   269s
+[ 87/396] h0.05_c1         chip  0 blacklist on-time  52.5% reads/job    0.0 OK   278s
+[ 88/396] h0.05_c1         chip  2 counts    on-time  52.0% reads/job    0.0 OK   279s
+[ 89/396] h0.05_c1         chip  3 counts    on-time  53.8% reads/job    0.0 OK   280s
+[ 90/396] h0.05_c1         chip  0 elfar     on-time  32.0% reads/job  900.0 OK   283s
+[ 91/396] h0.05_c1         chip  2 blacklist on-time  52.8% reads/job    0.0 OK   286s
+[ 92/396] h0.05_c1         chip  3 blacklist on-time  51.7% reads/job    0.0 OK   288s
+[ 93/396] h0.05_c1         chip  1 blacklist on-time  49.2% reads/job    0.0 OK   290s
+[ 94/396] h0.05_c1         chip  4 oracle    on-time  58.8% reads/job    0.0 OK   290s
+[ 95/396] h0.05_c1         chip  2 elfar     on-time  32.8% reads/job  900.0 OK   294s
+[ 96/396] h0.05_c1         chip  1 elfar     on-time  28.0% reads/job  900.0 OK   296s
+[ 97/396] h0.05_c1         chip  3 elfar     on-time  34.8% reads/job  900.0 OK   300s
+[ 98/396] h0.05_c1         chip  0 ours      on-time  52.2% reads/job    0.0 OK   302s
+[ 99/396] h0.05_c1         chip  2 ours      on-time  55.2% reads/job    0.0 OK   311s
+[100/396] h0.05_c1         chip  5 oracle    on-time  53.5% reads/job    0.0 OK   313s
+[101/396] h0.05_c1         chip  6 oracle    on-time  58.5% reads/job    0.0 OK   314s
+[102/396] h0.05_c1         chip  7 oracle    on-time  47.8% reads/job    0.0 OK   323s
+[103/396] h0.05_c1         chip  1 ours      on-time  51.5% reads/job    0.0 OK   325s
+[104/396] h0.05_c1         chip  4 counts    on-time  54.2% reads/job    0.0 OK   332s
+[105/396] h0.05_c1         chip  3 ours      on-time  53.8% reads/job    0.0 OK   333s
+[106/396] h0.05_c1         chip  6 counts    on-time  54.0% reads/job    0.0 OK   335s
+[107/396] h0.05_c1         chip  4 blacklist on-time  56.0% reads/job    0.0 OK   343s
+[108/396] h0.05_c1         chip  5 counts    on-time  49.2% reads/job    0.0 OK   345s
+[109/396] h0.05_c1         chip  6 blacklist on-time  57.0% reads/job    0.0 OK   348s
+[110/396] h0.05_c1         chip  7 counts    on-time  46.2% reads/job    0.0 OK   351s
+[111/396] h0.05_c1         chip  5 blacklist on-time  47.8% reads/job    0.0 OK   352s
+[112/396] h0.05_c1         chip  6 elfar     on-time  31.5% reads/job  900.0 OK   354s
+[113/396] h0.05_c1         chip  5 elfar     on-time  28.7% reads/job  900.0 OK   359s
+[114/396] h0.05_c1         chip  4 elfar     on-time  30.5% reads/job  900.0 OK   364s
+[115/396] h0.05_c1         chip  7 blacklist on-time  43.0% reads/job    0.0 OK   368s
+[116/396] h0.05_c1         chip  7 elfar     on-time  28.7% reads/job  900.0 OK   376s
+[117/396] h0.05_c1_f5e-5   chip  0 oracle    on-time  52.2% reads/job    0.0 OK   379s
+[118/396] h0.05_c1         chip  4 ours      on-time  56.8% reads/job    0.0 OK   381s
+[119/396] h0.05_c1         chip  5 ours      on-time  49.5% reads/job    0.0 OK   381s
+[120/396] h0.05_c1_f5e-5   chip  3 oracle    on-time  57.5% reads/job    0.0 OK   383s
+[121/396] h0.05_c1         chip  6 ours      on-time  59.0% reads/job    0.0 OK   383s
+[122/396] h0.05_c1         chip  7 ours      on-time  49.8% reads/job    0.0 OK   384s
+[123/396] h0.05_c1_f5e-5   chip  1 oracle    on-time  46.5% reads/job    0.0 OK   385s
+[124/396] h0.05_c1_f5e-5   chip  2 oracle    on-time  48.8% reads/job    0.0 OK   388s
+[125/396] h0.05_c1_f5e-5   chip  0 counts    on-time  48.2% reads/job    0.0 OK   393s
+[126/396] h0.05_c1_f5e-5   chip  3 counts    on-time  55.5% reads/job    0.0 OK   415s
+[127/396] h0.05_c1_f5e-5   chip  0 blacklist on-time  47.8% reads/job    0.0 OK   417s
+[128/396] h0.05_c1_f5e-5   chip  3 blacklist on-time  57.2% reads/job    0.0 OK   419s
+[129/396] h0.05_c1_f5e-5   chip  4 oracle    on-time  54.2% reads/job    0.0 OK   424s
+[130/396] h0.05_c1_f5e-5   chip  0 elfar     on-time  29.2% reads/job  900.0 OK   425s
+[131/396] h0.05_c1_f5e-5   chip  1 counts    on-time  46.8% reads/job    0.0 OK   427s
+[132/396] h0.05_c1_f5e-5   chip  3 elfar     on-time  35.2% reads/job  900.0 OK   427s
+[133/396] h0.05_c1_f5e-5   chip  2 counts    on-time  46.0% reads/job    0.0 OK   430s
+[134/396] h0.05_c1_f5e-5   chip  1 blacklist on-time  43.8% reads/job    0.0 OK   433s
+[135/396] h0.05_c1_f5e-5   chip  2 blacklist on-time  47.0% reads/job    0.0 OK   436s
+[136/396] h0.05_c1_f5e-5   chip  0 ours      on-time  48.5% reads/job    0.0 OK   439s
+[137/396] h0.05_c1_f5e-5   chip  3 ours      on-time  52.8% reads/job    0.0 OK   446s
+[138/396] h0.05_c1_f5e-5   chip  1 elfar     on-time  26.5% reads/job  900.0 OK   454s
+[139/396] h0.05_c1_f5e-5   chip  5 oracle    on-time  54.2% reads/job    0.0 OK   454s
+[140/396] h0.05_c1_f5e-5   chip  2 elfar     on-time  28.7% reads/job  900.0 OK   457s
+[141/396] h0.05_c1_f5e-5   chip  6 oracle    on-time  54.8% reads/job    0.0 OK   462s
+[142/396] h0.05_c1_f5e-5   chip  7 oracle    on-time  49.2% reads/job    0.0 OK   476s
+[143/396] h0.05_c1_f5e-5   chip  4 counts    on-time  51.7% reads/job    0.0 OK   477s
+[144/396] h0.05_c1_f5e-5   chip  1 ours      on-time  47.0% reads/job    0.0 OK   479s
+[145/396] h0.05_c1_f5e-5   chip  5 counts    on-time  47.2% reads/job    0.0 OK   481s
+[146/396] h0.05_c1_f5e-5   chip  2 ours      on-time  45.0% reads/job    0.0 OK   481s
+[147/396] h0.05_c1_f5e-5   chip  6 counts    on-time  54.0% reads/job    0.0 OK   486s
+[148/396] h0.05_c1_f5e-5   chip  4 blacklist on-time  53.0% reads/job    0.0 OK   488s
+[149/396] h0.05_c1_f5e-5   chip  5 blacklist on-time  47.0% reads/job    0.0 OK   496s
+[150/396] h0.05_c1_f5e-5   chip  6 blacklist on-time  49.8% reads/job    0.0 OK   501s
+[151/396] h0.05_c1_f5e-5   chip  5 elfar     on-time  29.0% reads/job  900.0 OK   504s
+[152/396] h0.05_c1_f5e-5   chip  4 elfar     on-time  29.8% reads/job  900.0 OK   514s
+[153/396] h0.05_c1_f5e-5   chip  6 elfar     on-time  28.5% reads/job  900.0 OK   516s
+[154/396] h0.05_c1_f5e-5   chip  4 ours      on-time  51.0% reads/job    0.0 OK   522s
+[155/396] h0.05_c1_f5e-5   chip 10 oracle    on-time  55.5% reads/job    0.0 OK   523s
+[156/396] h0.05_c1_f5e-5   chip  8 oracle    on-time  59.8% reads/job    0.0 OK   524s
+[157/396] h0.05_c1_f5e-5   chip 11 oracle    on-time  52.0% reads/job    0.0 OK   531s
+[158/396] h0.05_c1_f5e-5   chip  7 counts    on-time  42.8% reads/job    0.0 OK   533s
+[159/396] h0.05_c1_f5e-5   chip  5 ours      on-time  48.0% reads/job    0.0 OK   535s
+[160/396] h0.05_c1_f5e-5   chip  6 ours      on-time  53.5% reads/job    0.0 OK   537s
+[161/396] h0.05_c1_f5e-5   chip  7 blacklist on-time  42.5% reads/job    0.0 OK   539s
+[162/396] h0.05_c1_f5e-5   chip  9 oracle    on-time  49.8% reads/job    0.0 OK   539s
+[163/396] h0.05_c1_f5e-5   chip  7 ours      on-time  44.8% reads/job    0.0 OK   550s
+[164/396] h0.05_c1_f5e-5   chip  7 elfar     on-time  26.2% reads/job  900.0 OK   557s
+[165/396] h0.05_c1_f5e-5   chip  8 counts    on-time  56.0% reads/job    0.0 OK   562s
+[166/396] h0.05_c1_f5e-5   chip 11 counts    on-time  47.0% reads/job    0.0 OK   571s
+[167/396] h0.05_c1_f5e-5   chip 10 counts    on-time  54.0% reads/job    0.0 OK   574s
+[168/396] h0.05_c1_f5e-5   chip  8 blacklist on-time  52.5% reads/job    0.0 OK   574s
+[169/396] h0.05_c1_f5e-5   chip  9 blacklist on-time  46.2% reads/job    0.0 OK   581s
+[170/396] h0.05_c1_f5e-5   chip  9 counts    on-time  42.5% reads/job    0.0 OK   582s
+[171/396] h0.05_c1_f5e-5   chip 11 blacklist on-time  45.0% reads/job    0.0 OK   583s
+[172/396] h0.05_c1_f5e-5   chip 10 blacklist on-time  50.7% reads/job    0.0 OK   586s
+[173/396] h0.05_c1_f5e-5   chip 11 elfar     on-time  31.2% reads/job  900.0 OK   588s
+[174/396] h0.05_c1_f5e-5   chip 10 elfar     on-time  31.0% reads/job  900.0 OK   588s
+[175/396] h0.05_c1_f5e-5   chip  8 elfar     on-time  30.0% reads/job  900.0 OK   593s
+[176/396] h0.05_c1_f5e-5   chip  8 ours      on-time  54.0% reads/job    0.0 OK   604s
+[177/396] h0.05_c1_f5e-5   chip  9 elfar     on-time  24.8% reads/job  900.0 OK   604s
+[178/396] h0.05_c1_f5e-5   chip 13 oracle    on-time  50.0% reads/job    0.0 OK   612s
+[179/396] h0.05_c1_f5e-5   chip 12 oracle    on-time  52.2% reads/job    0.0 OK   613s
+[180/396] h0.05_c1_f5e-5   chip 11 ours      on-time  49.0% reads/job    0.0 OK   614s
+[181/396] h0.05_c1_f5e-5   chip 14 oracle    on-time  51.7% reads/job    0.0 OK   616s
+[182/396] h0.05_c1_f5e-5   chip  9 ours      on-time  44.2% reads/job    0.0 OK   621s
+[183/396] h0.05_c1_f5e-5   chip 15 oracle    on-time  53.2% reads/job    0.0 OK   624s
+[184/396] h0.05_c1_f5e-5   chip 10 ours      on-time  50.5% reads/job    0.0 OK   634s
+[185/396] h0.05_c1_f5e-5   chip 12 counts    on-time  46.2% reads/job    0.0 OK   641s
+[186/396] h0.05_c1_f5e-5   chip 14 counts    on-time  48.5% reads/job    0.0 OK   642s
+[187/396] h0.05_c1_f5e-5   chip 13 counts    on-time  47.0% reads/job    0.0 OK   647s
+[188/396] h0.05_c1_f5e-5   chip 12 blacklist on-time  51.7% reads/job    0.0 OK   656s
+[189/396] h0.05_c1_f5e-5   chip 14 blacklist on-time  49.5% reads/job    0.0 OK   656s
+[190/396] h0.05_c1_f5e-5   chip 15 counts    on-time  47.2% reads/job    0.0 OK   657s
+[191/396] h0.05_c1_f5e-5   chip 13 blacklist on-time  45.0% reads/job    0.0 OK   661s
+[192/396] h0.05_c1_f5e-5   chip 14 elfar     on-time  27.5% reads/job  900.0 OK   661s
+[193/396] h0.05_c1_f5e-5   chip 13 elfar     on-time  26.8% reads/job  900.0 OK   665s
+[194/396] h0.05_c1_f5e-5   chip 15 blacklist on-time  50.2% reads/job    0.0 OK   666s
+[195/396] h0.05_c1_f5e-5   chip 12 elfar     on-time  28.7% reads/job  900.0 OK   668s
+[196/396] h0.05_c1_f5e-5   chip 15 elfar     on-time  29.2% reads/job  900.0 OK   673s
+[197/396] h0.05_c1_f5e-5   chip 14 ours      on-time  50.7% reads/job    0.0 OK   675s
+[198/396] h0.05_c1_prior0.01 chip  0 ours      on-time  53.8% reads/job    0.0 OK   692s
+[199/396] h0.05_c1_f5e-5   chip 13 ours      on-time  49.8% reads/job    0.0 OK   694s
+[200/396] h0.05_c1_f5e-5   chip 12 ours      on-time  46.8% reads/job    0.0 OK   695s
+[201/396] h0.05_c1_f5e-5   chip 15 ours      on-time  50.2% reads/job    0.0 OK   696s
+[202/396] h0.05_c1_prior0.01 chip  1 ours      on-time  51.7% reads/job    0.0 OK   704s
+[203/396] h0.05_c1_prior0.01 chip  2 ours      on-time  58.0% reads/job    0.0 OK   706s
+[204/396] h0.05_c1_prior0.01 chip  3 ours      on-time  54.0% reads/job    0.0 OK   706s
+[205/396] h0.05_c1_prior0.01 chip  5 ours      on-time  49.5% reads/job    0.0 OK   711s
+[206/396] h0.05_c1_prior0.01 chip  6 ours      on-time  58.2% reads/job    0.0 OK   715s
+[207/396] h0.05_c1_prior0.01 chip  4 ours      on-time  57.5% reads/job    0.0 OK   715s
+[208/396] h0.05_c1_prior0.01 chip  7 ours      on-time  47.5% reads/job    0.0 OK   724s
+[209/396] h0.05_c1_prior0.20 chip  0 ours      on-time  50.2% reads/job    0.0 OK   725s
+[210/396] h0.05_c1_prior0.20 chip  1 ours      on-time  51.7% reads/job    0.0 OK   727s
+[211/396] h0.05_c1_prior0.20 chip  3 ours      on-time  50.0% reads/job    0.0 OK   735s
+[212/396] h0.05_c2         chip  1 oracle    on-time  54.8% reads/job    0.0 OK   746s
+[213/396] h0.05_c2         chip  0 oracle    on-time  53.8% reads/job    0.0 OK   747s
+[214/396] h0.05_c1_prior0.20 chip  6 ours      on-time  57.0% reads/job    0.0 OK   750s
+[215/396] h0.05_c1_prior0.20 chip  2 ours      on-time  52.5% reads/job    0.0 OK   750s
+[216/396] h0.05_c2         chip  3 oracle    on-time  53.2% reads/job    0.0 OK   755s
+[217/396] h0.05_c2         chip  2 oracle    on-time  53.8% reads/job    0.0 OK   755s
+[218/396] h0.05_c1_prior0.20 chip  4 ours      on-time  52.5% reads/job    0.0 OK   758s
+[219/396] h0.05_c1_prior0.20 chip  5 ours      on-time  47.2% reads/job    0.0 OK   759s
+[220/396] h0.05_c2         chip  0 counts    on-time  47.2% reads/job    0.0 OK   772s
+[221/396] h0.05_c1_prior0.20 chip  7 ours      on-time  45.5% reads/job    0.0 OK   773s
+[222/396] h0.05_c2         chip  0 blacklist on-time  51.0% reads/job    0.0 OK   792s
+[223/396] h0.05_c2         chip  0 elfar     on-time  31.5% reads/job  900.0 OK   800s
+[224/396] h0.05_c2         chip  3 counts    on-time  42.0% reads/job    0.0 OK   800s
+[225/396] h0.05_c2         chip  2 counts    on-time  48.5% reads/job    0.0 OK   801s
+[226/396] h0.05_c2         chip  1 counts    on-time  47.5% reads/job    0.0 OK   801s
+[227/396] h0.05_c2         chip  1 blacklist on-time  50.7% reads/job    0.0 OK   802s
+[228/396] h0.05_c2         chip  2 blacklist on-time  52.2% reads/job    0.0 OK   806s
+[229/396] h0.05_c2         chip  0 ours      on-time  50.2% reads/job    0.0 OK   811s
+[230/396] h0.05_c2         chip  3 blacklist on-time  46.0% reads/job    0.0 OK   811s
+[231/396] h0.05_c2         chip  1 elfar     on-time  28.2% reads/job  900.0 OK   812s
+[232/396] h0.05_c2         chip  4 oracle    on-time  62.7% reads/job    0.0 OK   813s
+[233/396] h0.05_c2         chip  2 elfar     on-time  31.8% reads/job  900.0 OK   820s
+[234/396] h0.05_c2         chip  3 elfar     on-time  30.5% reads/job  900.0 OK   827s
+[235/396] h0.05_c2         chip  1 ours      on-time  53.8% reads/job    0.0 OK   834s
+[236/396] h0.05_c2         chip  6 oracle    on-time  63.0% reads/job    0.0 MISMATCH time   837s
+[237/396] h0.05_c2         chip  5 oracle    on-time  51.7% reads/job    0.0 OK   838s
+[238/396] h0.05_c2         chip  7 oracle    on-time  50.5% reads/job    0.0 OK   848s
+[239/396] h0.05_c2         chip  2 ours      on-time  55.0% reads/job    0.0 OK   857s
+[240/396] h0.05_c2         chip  4 blacklist on-time  56.0% reads/job    0.0 OK   857s
+[241/396] h0.05_c2         chip  5 counts    on-time  47.0% reads/job    0.0 OK   858s
+[242/396] h0.05_c2         chip  4 counts    on-time  52.5% reads/job    0.0 OK   859s
+[243/396] h0.05_c2         chip  3 ours      on-time  51.2% reads/job    0.0 OK   862s
+[244/396] h0.05_c2         chip  6 counts    on-time  57.0% reads/job    0.0 OK   870s
+[245/396] h0.05_c2         chip  5 blacklist on-time  48.8% reads/job    0.0 MISMATCH time   875s
+[246/396] h0.05_c2         chip  6 blacklist on-time  58.5% reads/job    0.0 OK   878s
+[247/396] h0.05_c2         chip  5 elfar     on-time  27.0% reads/job  900.0 OK   884s
+[248/396] h0.05_c2         chip  6 elfar     on-time  33.5% reads/job  900.0 OK   891s
+[249/396] h0.05_c2         chip  4 ours      on-time  61.5% reads/job    0.0 OK   892s
+[250/396] h0.05_c2         chip  4 elfar     on-time  31.8% reads/job  900.0 OK   893s
+[251/396] h0.05_c2_f5e-5   chip  0 oracle    on-time  55.8% reads/job    0.0 OK   895s
+[252/396] h0.05_c2         chip  7 blacklist on-time  44.5% reads/job    0.0 OK   899s
+[253/396] h0.05_c2         chip  7 counts    on-time  42.8% reads/job    0.0 OK   899s
+[254/396] h0.05_c2         chip  6 ours      on-time  61.3% reads/job    0.0 OK   908s
+[255/396] h0.05_c2         chip  7 elfar     on-time  24.2% reads/job  900.0 OK   912s
+[256/396] h0.05_c2         chip  5 ours      on-time  52.8% reads/job    0.0 OK   913s
+[257/396] h0.05_c2_f5e-5   chip  3 oracle    on-time  57.0% reads/job    0.0 OK   913s
+[258/396] h0.05_c2_f5e-5   chip  1 oracle    on-time  52.2% reads/job    0.0 OK   914s
+[259/396] h0.05_c2         chip  7 ours      on-time  50.5% reads/job    0.0 OK   916s
+[260/396] h0.05_c2_f5e-5   chip  2 oracle    on-time  47.0% reads/job    0.0 OK   918s
+[261/396] h0.05_c2_f5e-5   chip  0 counts    on-time  49.2% reads/job    0.0 MISMATCH met_last,time   939s
+[262/396] h0.05_c2_f5e-5   chip  3 counts    on-time  51.7% reads/job    0.0 OK   944s
+[263/396] h0.05_c2_f5e-5   chip  0 blacklist on-time  52.0% reads/job    0.0 OK   945s
+[264/396] h0.05_c2_f5e-5   chip  1 counts    on-time  46.2% reads/job    0.0 OK   947s
+[265/396] h0.05_c2_f5e-5   chip  3 blacklist on-time  53.5% reads/job    0.0 OK   952s
+[266/396] h0.05_c2_f5e-5   chip  1 blacklist on-time  48.2% reads/job    0.0 OK   960s
+[267/396] h0.05_c2_f5e-5   chip  2 blacklist on-time  43.0% reads/job    0.0 OK   965s
+[268/396] h0.05_c2_f5e-5   chip  2 counts    on-time  40.8% reads/job    0.0 OK   966s
+[269/396] h0.05_c2_f5e-5   chip  0 ours      on-time  51.7% reads/job    0.0 OK   969s
+[270/396] h0.05_c2_f5e-5   chip  3 elfar     on-time  32.8% reads/job  900.0 OK   970s
+[271/396] h0.05_c2_f5e-5   chip  3 ours      on-time  56.5% reads/job    0.0 OK   971s
+[272/396] h0.05_c2_f5e-5   chip  0 elfar     on-time  30.5% reads/job  900.0 OK   972s
+[273/396] h0.05_c2_f5e-5   chip  5 oracle    on-time  49.2% reads/job    0.0 OK   985s
+[274/396] h0.05_c2_f5e-5   chip  1 elfar     on-time  28.5% reads/job  900.0 OK   988s
+[275/396] h0.05_c2_f5e-5   chip  4 oracle    on-time  53.5% reads/job    0.0 OK   990s
+[276/396] h0.05_c2_f5e-5   chip  6 oracle    on-time  55.8% reads/job    0.0 OK   991s
+[277/396] h0.05_c2_f5e-5   chip  1 ours      on-time  51.7% reads/job    0.0 OK  1000s
+[278/396] h0.05_c2_f5e-5   chip  2 elfar     on-time  28.0% reads/job  900.0 OK  1001s
+[279/396] h0.05_c2_f5e-5   chip  7 oracle    on-time  51.2% reads/job    0.0 OK  1004s
+[280/396] h0.05_c2_f5e-5   chip  2 ours      on-time  45.0% reads/job    0.0 OK  1013s
+[281/396] h0.05_c2_f5e-5   chip  5 counts    on-time  43.0% reads/job    0.0 OK  1016s
+[282/396] h0.05_c2_f5e-5   chip  6 counts    on-time  48.8% reads/job    0.0 OK  1019s
+[283/396] h0.05_c2_f5e-5   chip  5 blacklist on-time  45.2% reads/job    0.0 OK  1036s
+[284/396] h0.05_c2_f5e-5   chip  6 blacklist on-time  47.8% reads/job    0.0 OK  1040s
+[285/396] h0.05_c2_f5e-5   chip  5 elfar     on-time  24.5% reads/job  900.0 OK  1049s
+[286/396] h0.05_c2_f5e-5   chip  8 oracle    on-time  56.8% reads/job    0.0 OK  1051s
+[287/396] h0.05_c2_f5e-5   chip  7 counts    on-time  42.8% reads/job    0.0 OK  1053s
+[288/396] h0.05_c2_f5e-5   chip  4 counts    on-time  44.0% reads/job    0.0 OK  1054s
+[289/396] h0.05_c2_f5e-5   chip  4 blacklist on-time  45.0% reads/job    0.0 OK  1054s
+[290/396] h0.05_c2_f5e-5   chip  7 blacklist on-time  41.8% reads/job    0.0 OK  1056s
+[291/396] h0.05_c2_f5e-5   chip  5 ours      on-time  49.8% reads/job    0.0 OK  1058s
+[292/396] h0.05_c2_f5e-5   chip  6 elfar     on-time  27.0% reads/job  900.0 OK  1063s
+[293/396] h0.05_c2_f5e-5   chip  7 elfar     on-time  25.8% reads/job  900.0 OK  1067s
+[294/396] h0.05_c2_f5e-5   chip  6 ours      on-time  55.0% reads/job    0.0 OK  1070s
+[295/396] h0.05_c2_f5e-5   chip  9 oracle    on-time  52.0% reads/job    0.0 OK  1074s
+[296/396] h0.05_c2_f5e-5   chip  4 elfar     on-time  26.8% reads/job  900.0 OK  1089s
+[297/396] h0.05_c2_f5e-5   chip  4 ours      on-time  48.0% reads/job    0.0 OK  1089s
+[298/396] h0.05_c2_f5e-5   chip 11 oracle    on-time  48.5% reads/job    0.0 OK  1089s
+[299/396] h0.05_c2_f5e-5   chip 10 oracle    on-time  53.5% reads/job    0.0 OK  1090s
+[300/396] h0.05_c2_f5e-5   chip  9 counts    on-time  45.5% reads/job    0.0 OK  1097s
+[301/396] h0.05_c2_f5e-5   chip  7 ours      on-time  48.8% reads/job    0.0 OK  1106s
+[302/396] h0.05_c2_f5e-5   chip  8 counts    on-time  45.8% reads/job    0.0 OK  1109s
+[303/396] h0.05_c2_f5e-5   chip  9 blacklist on-time  49.0% reads/job    0.0 OK  1109s
+[304/396] h0.05_c2_f5e-5   chip  8 blacklist on-time  47.5% reads/job    0.0 OK  1113s
+[305/396] h0.05_c2_f5e-5   chip 11 counts    on-time  47.0% reads/job    0.0 OK  1122s
+[306/396] h0.05_c2_f5e-5   chip  9 elfar     on-time  31.2% reads/job  900.0 OK  1131s
+[307/396] h0.05_c2_f5e-5   chip 11 blacklist on-time  42.5% reads/job    0.0 OK  1136s
+[308/396] h0.05_c2_f5e-5   chip  9 ours      on-time  48.5% reads/job    0.0 OK  1143s
+[309/396] h0.05_c2_f5e-5   chip  8 ours      on-time  54.2% reads/job    0.0 OK  1143s
+[310/396] h0.05_c2_f5e-5   chip 10 counts    on-time  43.0% reads/job    0.0 OK  1145s
+[311/396] h0.05_c2_f5e-5   chip 10 blacklist on-time  46.2% reads/job    0.0 MISMATCH time  1148s
+[312/396] h0.10_c1         chip  0 oracle    on-time  46.2% reads/job    0.0 OK  1149s
+[313/396] h0.05_c2_f5e-5   chip  8 elfar     on-time  26.0% reads/job  900.0 OK  1149s
+[314/396] h0.05_c2_f5e-5   chip 11 elfar     on-time  28.2% reads/job  900.0 OK  1156s
+[315/396] h0.10_c1         chip  1 oracle    on-time  41.5% reads/job    0.0 OK  1160s
+[316/396] h0.05_c2_f5e-5   chip 11 ours      on-time  47.8% reads/job    0.0 OK  1165s
+[317/396] h0.05_c2_f5e-5   chip 10 elfar     on-time  27.5% reads/job  900.0 OK  1166s
+[318/396] h0.05_c2_f5e-5   chip 10 ours      on-time  51.5% reads/job    0.0 OK  1174s
+[319/396] h0.10_c1         chip  3 oracle    on-time  45.5% reads/job    0.0 OK  1174s
+[320/396] h0.10_c1         chip  2 oracle    on-time  48.5% reads/job    0.0 OK  1174s
+[321/396] h0.10_c1         chip  0 counts    on-time  38.8% reads/job    0.0 OK  1196s
+[322/396] h0.10_c1         chip  0 blacklist on-time  40.0% reads/job    0.0 OK  1206s
+[323/396] h0.10_c1         chip  1 counts    on-time  30.2% reads/job    0.0 OK  1207s
+[324/396] h0.10_c1         chip  2 counts    on-time  39.5% reads/job    0.0 OK  1207s
+[325/396] h0.10_c1         chip  3 counts    on-time  35.2% reads/job    0.0 OK  1219s
+[326/396] h0.10_c1         chip  2 blacklist on-time  37.8% reads/job    0.0 OK  1222s
+[327/396] h0.10_c1         chip  0 elfar     on-time  25.2% reads/job  900.0 OK  1224s
+[328/396] h0.10_c1         chip  1 blacklist on-time  33.8% reads/job    0.0 OK  1224s
+[329/396] h0.10_c1         chip  4 oracle    on-time  45.5% reads/job    0.0 OK  1225s
+[330/396] h0.10_c1         chip  3 blacklist on-time  40.8% reads/job    0.0 OK  1228s
+[331/396] h0.10_c1         chip  0 ours      on-time  40.0% reads/job    0.0 OK  1239s
+[332/396] h0.10_c1         chip  1 elfar     on-time  21.5% reads/job  900.0 OK  1243s
+[333/396] h0.10_c1         chip  3 elfar     on-time  25.2% reads/job  900.0 OK  1245s
+[334/396] h0.10_c1         chip  2 elfar     on-time  25.5% reads/job  900.0 OK  1250s
+[335/396] h0.10_c1         chip  5 oracle    on-time  38.8% reads/job    0.0 OK  1256s
+[336/396] h0.10_c1         chip  6 oracle    on-time  46.8% reads/job    0.0 OK  1265s
+[337/396] h0.10_c1         chip  2 ours      on-time  42.5% reads/job    0.0 OK  1272s
+[338/396] h0.10_c1         chip  7 oracle    on-time  38.5% reads/job    0.0 OK  1278s
+[339/396] h0.10_c1         chip  3 ours      on-time  41.8% reads/job    0.0 OK  1279s
+[340/396] h0.10_c1         chip  1 ours      on-time  36.0% reads/job    0.0 OK  1290s
+[341/396] h0.10_c1         chip  4 counts    on-time  35.5% reads/job    0.0 OK  1292s
+[342/396] h0.10_c1         chip  6 counts    on-time  42.8% reads/job    0.0 OK  1296s
+[343/396] h0.10_c1         chip  5 counts    on-time  30.2% reads/job    0.0 OK  1306s
+[344/396] h0.10_c1         chip  4 blacklist on-time  33.2% reads/job    0.0 OK  1310s
+[345/396] h0.10_c1         chip  6 blacklist on-time  35.5% reads/job    0.0 OK  1320s
+[346/396] h0.10_c1         chip  7 counts    on-time  29.5% reads/job    0.0 OK  1321s
+[347/396] h0.10_c1         chip  5 blacklist on-time  30.8% reads/job    0.0 OK  1327s
+[348/396] h0.10_c1         chip  5 elfar     on-time  19.2% reads/job  900.0 OK  1328s
+[349/396] h0.10_c1         chip  6 elfar     on-time  25.2% reads/job  900.0 OK  1330s
+[350/396] h0.10_c1         chip  7 blacklist on-time  30.5% reads/job    0.0 OK  1337s
+[351/396] h0.10_c1         chip  4 elfar     on-time  19.0% reads/job  900.0 OK  1339s
+[352/396] h0.10_c1         chip  7 elfar     on-time  18.5% reads/job  900.0 OK  1342s
+[353/396] h0.10_c2         chip  0 oracle    on-time  44.5% reads/job    0.0 OK  1348s
+[354/396] h0.10_c2         chip  1 oracle    on-time  47.5% reads/job    0.0 OK  1355s
+[355/396] h0.10_c1         chip  4 ours      on-time  41.8% reads/job    0.0 OK  1357s
+[356/396] h0.10_c1         chip  6 ours      on-time  42.2% reads/job    0.0 OK  1360s
+[357/396] h0.10_c1         chip  5 ours      on-time  34.0% reads/job    0.0 OK  1363s
+[358/396] h0.10_c2         chip  2 oracle    on-time  45.8% reads/job    0.0 OK  1366s
+[359/396] h0.10_c1         chip  7 ours      on-time  32.8% reads/job    0.0 OK  1371s
+[360/396] h0.10_c2         chip  3 oracle    on-time  42.8% reads/job    0.0 OK  1372s
+[361/396] h0.10_c2         chip  0 counts    on-time  39.5% reads/job    0.0 OK  1381s
+[362/396] h0.10_c2         chip  0 blacklist on-time  42.2% reads/job    0.0 OK  1388s
+[363/396] h0.10_c2         chip  1 counts    on-time  40.8% reads/job    0.0 OK  1406s
+[364/396] h0.10_c2         chip  0 elfar     on-time  25.2% reads/job  900.0 OK  1411s
+[365/396] h0.10_c2         chip  1 blacklist on-time  42.8% reads/job    0.0 OK  1412s
+[366/396] h0.10_c2         chip  4 oracle    on-time  45.8% reads/job    0.0 OK  1412s
+[367/396] h0.10_c2         chip  0 ours      on-time  46.2% reads/job    0.0 OK  1417s
+[368/396] h0.10_c2         chip  2 counts    on-time  37.0% reads/job    0.0 OK  1418s
+[369/396] h0.10_c2         chip  2 blacklist on-time  42.5% reads/job    0.0 OK  1420s
+[370/396] h0.10_c2         chip  5 oracle    on-time  42.5% reads/job    0.0 OK  1428s
+[371/396] h0.10_c2         chip  1 ours      on-time  43.5% reads/job    0.0 OK  1442s
+[372/396] h0.10_c2         chip  2 ours      on-time  45.5% reads/job    0.0 OK  1443s
+[373/396] h0.10_c2         chip  2 elfar     on-time  23.2% reads/job  900.0 OK  1451s
+[374/396] h0.10_c2         chip  1 elfar     on-time  21.2% reads/job  900.0 OK  1453s
+[375/396] h0.10_c2         chip  6 oracle    on-time  45.5% reads/job    0.0 OK  1456s
+[376/396] h0.10_c2         chip  4 counts    on-time  33.0% reads/job    0.0 OK  1472s
+[377/396] h0.10_c2         chip  4 blacklist on-time  39.5% reads/job    0.0 OK  1472s
+[378/396] h0.10_c2         chip  3 blacklist on-time  39.2% reads/job    0.0 OK  1478s
+[379/396] h0.10_c2         chip  4 elfar     on-time  20.8% reads/job  900.0 OK  1495s
+[380/396] h0.10_c2         chip  7 oracle    on-time  39.5% reads/job    0.0 OK  1495s
+[381/396] h0.10_c2         chip  3 ours      on-time  39.0% reads/job    0.0 OK  1499s
+[382/396] h0.10_c2         chip  5 counts    on-time  32.5% reads/job    0.0 OK  1505s
+[383/396] h0.10_c2         chip  5 blacklist on-time  34.5% reads/job    0.0 OK  1507s
+[384/396] h0.10_c2         chip  4 ours      on-time  43.2% reads/job    0.0 OK  1510s
+[385/396] h0.10_c2         chip  3 elfar     on-time  19.2% reads/job  900.0 OK  1521s
+[386/396] h0.10_c2         chip  6 counts    on-time  33.8% reads/job    0.0 MISMATCH met,time  1522s
+[387/396] h0.10_c2         chip  6 blacklist on-time  33.5% reads/job    0.0 OK  1524s
+[388/396] h0.10_c2         chip  6 elfar     on-time  19.8% reads/job  900.0 OK  1525s
+[389/396] h0.10_c2         chip  5 ours      on-time  38.0% reads/job    0.0 OK  1527s
+[390/396] h0.10_c2         chip  5 elfar     on-time  19.0% reads/job  900.0 OK  1527s
+[391/396] h0.10_c2         chip  3 counts    on-time  32.0% reads/job    0.0 OK  1528s
+[392/396] h0.10_c2         chip  7 blacklist on-time  31.0% reads/job    0.0 MISMATCH met,met_last,time,flagged,true_pos,hidden_used  1531s
+[393/396] h0.10_c2         chip  7 counts    on-time  30.2% reads/job    0.0 OK  1532s
+[394/396] h0.10_c2         chip  6 ours      on-time  42.0% reads/job    0.0 OK  1533s
+[395/396] h0.10_c2         chip  7 ours      on-time  40.0% reads/job    0.0 OK  1535s
+[396/396] h0.10_c2         chip  7 elfar     on-time  19.8% reads/job  900.0 OK  1536s
+done: 396 runs in 1536 s, 7 mismatches with Exp 18

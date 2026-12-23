@@ -84,8 +84,14 @@ resampled within each setting, settings pooled with equal weight. Two routers ar
 chips both ran with the same job count (the loader refuses a mismatch).
 
 Open points
-- **Deadline rule differs between track families** (`<=` in Exp 11/17, `<` in Exp 6-24). For v1.0
-  one rule must be chosen for all tracks; the stored results stay valid only under their own rule.
+- **Deadline rule: decided for v1.0 (23 Dec 2026, P2c): on time = delivered and `t <= ceil(s T)`**
+  ("delivered within s times the least time", deadline inclusive) on every track. Measured on track D
+  (Exp 25, 396 chip runs x 400 jobs): 7.7 jobs per chip (1.9 %) finish exactly at the deadline, so
+  `<` instead of `<=` lowers on-time by 1.9 pts on average (47.2 % -> 45.2 %), about evenly for all
+  routers; of all router pairs only one changed order (h0.02_c1, counts vs ours, 0.1 pt apart, a tie
+  either way). The per-task harness of Exp 6-24
+  uses `<`; the benchmark runner gets a `strict` flag that reproduces those stored numbers (R3), and
+  the per-task tiers are recomputed under `<=` in R2. Sequence tracks (Exp 11, 17, 18) already use `<=`.
 - Exp 11 used a usable-life window of 100 jobs and levels 0.9 / 0.7 / 0.5; the benchmark fixes 50 / 0.5.
 - **Pooled absolute columns are only comparable between routers run on the same settings.** The
   differences vs the reference are paired per setting and are always comparable. In the benchmark

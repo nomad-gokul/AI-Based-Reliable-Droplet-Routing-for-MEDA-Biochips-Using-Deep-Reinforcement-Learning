@@ -1,0 +1,5 @@
+router,headline_on_time,headline_on_time_vs_ref,easy_on_time,easy_on_time_vs_ref,stress_eventual,stress_eventual_vs_ref,time_ratio_vs_ref
+Joint planning + joint re-planning (new),0.74,0.0000;0.0000;0.0000,0.946,0.0000;0.0000;0.0000,,,1.0000;1.0000;1.0000
+Sequential reshaping (Experiment 12),0.36,-0.3800;-0.4900;-0.2700,0.6900000000000001,-0.2560;-0.2960;-0.2160,,,1.2829;1.2143;1.3565
+Health-aware A* (fixed shape) (sequential),0.27,-0.4700;-0.5800;-0.3600,0.616,-0.3300;-0.3700;-0.2880,,,1.3708;1.2955;1.4506
+Velocity-aware routing [Shiro 2022] (sequential),0.25,-0.4900;-0.5900;-0.3800,0.654,-0.2920;-0.3340;-0.2500,,,1.3716;1.3011;1.4463

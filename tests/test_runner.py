@@ -114,3 +114,15 @@ def test_track_r_reproduces_exp9():
         s = next(x for x in st if x["method"] == name and abs(float(x["blockage"]) - 0.15) < 1e-9)
         assert int(scoring.on_time(d, 1.5, "<=").sum()) == int(s["success_deadline"])
         assert int(d["ok"].sum()) == int(s["success_no_deadline"])
+
+
+@pytest.mark.skipif(not os.path.isfile(os.path.join(RES, "rl_multi", "k4_s30", "test_results.jsonl")),
+                    reason="Exp 20 results not present")
+def test_track_ml_reproduces_exp20_joint_baseline():
+    import json
+    stored = {json.loads(l)["task"]: json.loads(l) for l in open(os.path.join(RES, "rl_multi", "k4_s30", "test_results.jsonl"))}
+    for j in (0, 2):
+        v = runner.exp20_joint_baseline("k4_s30_b0.30", j)
+        assert v == pytest.approx(stored[f"k4_b0.3_s{j}.pkl"]["Joint plan (Exp 13)"], abs=1e-12)
+    rows = runner.run_ML("k4_s30_b0.30", idx=[0])
+    assert len(rows) == 4 and all(r[6] > 0 for r in rows)

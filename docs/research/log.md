@@ -3,6 +3,46 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (12): Experiment 31, track ML through the runner (reproduces Exp 20's joint-plan baseline)
+
+Backlog item: Q2b (done: every frozen per-task and sequence track except A now runs through the
+runner) and R2 / R3 for ML.
+
+What was done
+- `runner.run_ML` (the four Exp 24 reference routers on the large multi-droplet tasks) and
+  `runner.exp20_joint_baseline` (Exp 20's "Joint plan (Exp 13)" test value: 8 test dice,
+  `rl_multi` executor, 1.5x budget). `experiments/exp31_ml_runner.py`, 702 s on 14 processes.
+  The leaderboard now has track ML. Test added.
+
+Numbers (`results/runner_ml/SUMMARY.md`)
+- **600 of 600** frozen ML tasks give Exp 20's stored joint-plan test value exactly.
+- v1.0 (2x, `t <= D`) on-time per setting (4 droplets on 30x30 / 3 droplets on 40x40):
+
+| Router | k4 b0.2 | k4 b0.3 | k4 b0.4 | k3/40 b0.2 | k3/40 b0.3 | k3/40 b0.4 |
+|---|---|---|---|---|---|---|
+| Joint planning + joint re-planning | 98 % | 91 % | 74 % | 100 % | 98 % | 86 % |
+| Sequential reshaping (Exp 12) | 61 % | 49 % | 36 % | 91 % | 85 % | 59 % |
+| Health-aware A* (fixed shape), sequential | 61 % | 40 % | 27 % | 89 % | 71 % | 47 % |
+| Shiro 2022, sequential | 67 % | 48 % | 25 % | 88 % | 75 % | 49 % |
+
+  Headline (the only medium setting, k4 b0.4): joint planning 74.0 %, sequential reshaping 36.0 %
+  (-38.0 [-49.0, -27.0] pts), health-aware A* 27.0 %, Shiro 2022 25.0 % (-49.0 [-59.0, -38.0]).
+  Every router delivers every droplet eventually on >= 98 % of tasks.
+
+What this means / caveats
+- With 4 droplets, joint planning's lead over the sequential routers grows to 25-38 pts (30x30),
+  against 10.9 pts on track M (2-3 droplets): coordination matters more as the chip gets crowded.
+- **Tier rule weakness:** the tier is set by the BEST router, so 5 of the 6 ML settings are "easy"
+  (joint planning >= 85 %) although the sequential routers are at 25-67 % there. The headline then
+  rests on one setting of 100 tasks (wide CIs). For v1.1: add denser ML levels (0.5-0.7), or tier
+  by the median reference router. Not changed for v1.0 here.
+
+Files: `medaroute/runner.py`, `tests/test_runner.py`, `experiments/exp31_ml_runner.py`,
+`experiments/build_leaderboard_v1.py`, `benchmark/LEADERBOARD.md`; `results/runner_ml/`.
+
+Next step: R1 (wrap the learned routers: PPO agents, Liang MARL, the Exp 20 plan critic) or Q3 (pip
+package and command-line runner `medabench run`), and the tier-rule question above.
+
 ## 2026-12-23 (11): v1.0 leaderboard page (draft)
 
 Backlog item: R2 (first leaderboard; ML, A and the learned routers are still missing).

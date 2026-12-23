@@ -1,0 +1,25 @@
+setting,tier,router,n,on_time,eventual,paired_time_ratio,n_paired
+k3_s40_b0.20,easy,Health-aware A* (fixed shape) (sequential),100,0.89,1.0,1.227145476864684,100
+k3_s40_b0.20,easy,Joint planning + joint re-planning (new),100,1.0,1.0,1.0,100
+k3_s40_b0.20,easy,Sequential reshaping (Experiment 12),100,0.91,1.0,1.1230485064673195,100
+k3_s40_b0.20,easy,Velocity-aware routing [Shiro 2022] (sequential),100,0.88,1.0,1.170107360068845,100
+k3_s40_b0.30,easy,Health-aware A* (fixed shape) (sequential),100,0.71,1.0,1.241500784730356,100
+k3_s40_b0.30,easy,Joint planning + joint re-planning (new),100,0.98,1.0,1.0,100
+k3_s40_b0.30,easy,Sequential reshaping (Experiment 12),100,0.85,1.0,1.1037001034910459,100
+k3_s40_b0.30,easy,Velocity-aware routing [Shiro 2022] (sequential),100,0.75,1.0,1.1720340679029329,100
+k3_s40_b0.40,easy,Health-aware A* (fixed shape) (sequential),100,0.47,1.0,1.2117784294477458,100
+k3_s40_b0.40,easy,Joint planning + joint re-planning (new),100,0.86,1.0,1.0,100
+k3_s40_b0.40,easy,Sequential reshaping (Experiment 12),100,0.59,1.0,1.1096543629133688,100
+k3_s40_b0.40,easy,Velocity-aware routing [Shiro 2022] (sequential),100,0.49,1.0,1.2045716067660064,100
+k4_s30_b0.20,easy,Health-aware A* (fixed shape) (sequential),100,0.61,0.99,1.3894082515987738,99
+k4_s30_b0.20,easy,Joint planning + joint re-planning (new),100,0.98,1.0,1.0,100
+k4_s30_b0.20,easy,Sequential reshaping (Experiment 12),100,0.61,1.0,1.2959039433896435,100
+k4_s30_b0.20,easy,Velocity-aware routing [Shiro 2022] (sequential),100,0.67,1.0,1.2956219651173606,100
+k4_s30_b0.30,easy,Health-aware A* (fixed shape) (sequential),100,0.4,0.98,1.4374305539406556,98
+k4_s30_b0.30,easy,Joint planning + joint re-planning (new),100,0.91,1.0,1.0,100
+k4_s30_b0.30,easy,Sequential reshaping (Experiment 12),100,0.49,1.0,1.2733130062063376,100
+k4_s30_b0.30,easy,Velocity-aware routing [Shiro 2022] (sequential),100,0.48,1.0,1.3307800333913633,100
+k4_s30_b0.40,medium,Health-aware A* (fixed shape) (sequential),100,0.27,1.0,1.3708456012257781,100
+k4_s30_b0.40,medium,Joint planning + joint re-planning (new),100,0.74,1.0,1.0,100
+k4_s30_b0.40,medium,Sequential reshaping (Experiment 12),100,0.36,1.0,1.2828728026056222,100
+k4_s30_b0.40,medium,Velocity-aware routing [Shiro 2022] (sequential),100,0.25,1.0,1.3716414570719497,100

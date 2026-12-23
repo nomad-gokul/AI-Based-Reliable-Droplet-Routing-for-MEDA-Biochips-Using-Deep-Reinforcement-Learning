@@ -1,6 +1,6 @@
 # MEDA routing benchmark v1.0: leaderboard (draft)
 
-Every number is read from the scored files of Experiments 27-30 (`results/runner_*`); nothing is estimated. v1.0 rules: on time = delivered and t <= ceil(s T); eventual = within 10 T; sequence tracks use Elfar's 2:1 shape library and T_r2. Differences are against the track's reference router, with 95 % paired bootstrap CIs over tasks (per-task tracks) or chips (sequence tracks). Rebuild: `python experiments/build_leaderboard_v1.py`.
+Every number is read from the scored files of Experiments 27-31 (`results/runner_*`); nothing is estimated. v1.0 rules: on time = delivered and t <= ceil(s T); eventual = within 10 T; sequence tracks use Elfar's 2:1 shape library and T_r2. Differences are against the track's reference router, with 95 % paired bootstrap CIs over tasks (per-task tracks) or chips (sequence tracks). Rebuild: `python experiments/build_leaderboard_v1.py`.
 
 ## Track B: Single droplet under blockage (Exp 6 tasks)
 
@@ -32,6 +32,17 @@ Deadline 2x; headline = on-time over the medium + hard tiers; reference: Joint p
 | Sequential reshaping (Experiment 12) | 34.2 % | -10.9 [-13.3, -8.5] | 96.2 % | 1.104 [1.093, 1.115] |
 | Health-aware A* (fixed shape) (sequential) | 25.9 % | -19.2 [-21.8, -16.5] | 86.9 % | 1.189 [1.176, 1.202] |
 | Velocity-aware routing [Shiro 2022] (sequential) | 22.4 % | -22.7 [-25.3, -20.0] | 38.8 % | 1.287 [1.265, 1.309] |
+
+## Track ML: Multi-droplet, large (Exp 20 test tasks: 4 droplets on 30x30, 3 on 40x40)
+
+Deadline 2x; reference: joint planning. At 2x the tier rule labels 5 of the 6 settings easy (the best router is on time >= 85 %), so the headline (medium + hard) is the single setting k4_s30_b0.40; the per-setting on-time is shown too.
+
+| Router | headline on-time | vs ref (pts) | k3_s40_b0.20 | k3_s40_b0.30 | k3_s40_b0.40 | k4_s30_b0.20 | k4_s30_b0.30 | k4_s30_b0.40 |
+|---|---|---|---|---|---|---|---|---|
+| Joint planning + joint re-planning (new) | 74.0 % | +0.0 [+0.0, +0.0] | 100 % | 98 % | 86 % | 98 % | 91 % | 74 % |
+| Sequential reshaping (Experiment 12) | 36.0 % | -38.0 [-49.0, -27.0] | 91 % | 85 % | 59 % | 61 % | 49 % | 36 % |
+| Health-aware A* (fixed shape) (sequential) | 27.0 % | -47.0 [-58.0, -36.0] | 89 % | 71 % | 47 % | 61 % | 40 % | 27 % |
+| Velocity-aware routing [Shiro 2022] (sequential) | 25.0 % | -49.0 [-59.0, -38.0] | 88 % | 75 % | 49 % | 67 % | 48 % | 25 % |
 
 ## Track D: Hidden defects (Exp 18 sites; 2 settings x 10 chips x 400 jobs)
 
@@ -83,6 +94,5 @@ Reference: Health-aware planner. Usable life = jobs until the rolling on-time sh
 
 ## Not on the board yet
 
-- ML (4 droplets on 30x30, 3 on 40x40; Exp 20 tasks frozen, runner not written).
 - A (bioassays; task set not frozen, needs the UCR assay files).
 - Learned routers (PPO, Liang's MARL, the plan critic) are not wrapped yet (backlog R1).

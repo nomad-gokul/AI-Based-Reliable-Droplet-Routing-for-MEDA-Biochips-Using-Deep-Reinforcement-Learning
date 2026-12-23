@@ -278,24 +278,62 @@ def run_sequence(track, settings, policies, chips=None, n_jobs=None, max_aspect=
     return res
 
 
-RUN = {"B": run_B, "M": run_M, "R": run_R}
+# ------------------------------------------------------------------ track ML (Exp 20 tasks)
+def _ml_chip(k, size, b, seed):
+    from .shapes import ShapeChip, shape_library
+    from .multi import sample_task
+    shapes = shape_library(12)
+    rng = np.random.default_rng(int(seed))
+    chip = ShapeChip(np.where(rng.random((size, size)) < b, 0.0, 1.0), shapes)
+    S, G = sample_task(rng, k, size, chip, shapes.index((3, 4)))
+    return chip, S, G
+
+
+def run_ML(setting, routers=None, idx=None):
+    """The Exp 24 reference routers on the large multi-droplet tasks (4 droplets on 30x30, 3 on
+    40x40), one run per task with the eventual budget, dice seed = task seed + 1 as in track M."""
+    routers = routers or m_routers()
+    d = ts.load("ML", setting)
+    k, size, b = int(d["droplets"]), int(d["size"]), float(d["blockage"])
+    rows = []
+    for j in (idx if idx is not None else range(len(d["seed"]))):
+        seed = int(d["seed"][j])
+        chip, S, G = _ml_chip(k, size, b, seed)
+        T = int(d["least_time"][j])
+        for name, route in routers.items():
+            ok, t = route(chip, S, G, math.ceil(EVENTUAL * T), np.random.default_rng(seed + 1))[:2]
+            rows.append(["ML", setting, int(d["task"][j]), name, int(ok), int(t), T])
+    return rows
+
+
+def exp20_joint_baseline(setting, j, dice=range(6_000_000, 6_000_008), slack=1.5):
+    """Exp 20's 'Joint plan (Exp 13)' test value of frozen ML task j: mean success over its 8 test
+    dice with medaroute.rl_multi's executor and a ceil(slack T) budget (for reproduction)."""
+    from .rl_multi import Task, run_episode, planner_policy
+    d = ts.load("ML", setting)
+    T = Task(int(d["seed"][j]), int(d["droplets"]), float(d["blockage"]), size=int(d["size"]), slack=slack)
+    return float(np.mean([run_episode(T, np.random.default_rng(x), planner_policy)[0] for x in dice]))
+
+
+RUN = {"B": run_B, "M": run_M, "R": run_R, "ML": run_ML}
 
 
 def _job(a):
-    if len(a) == 3:                                   # (track, setting, task indices): M only
-        return run_M(a[1], idx=a[2])
+    if len(a) == 3:                                   # (track, setting, task indices): M and ML
+        return (run_M if a[0] == "M" else run_ML)(a[1], idx=a[2])
     return RUN[a[0]](a[1])
 
 
 def run(track, settings=None, out=None, workers=1, chunk=10):
     """Track M is split into chunks of `chunk` tasks so slow settings do not hold up the pool."""
     settings = settings or [n for t, n, _ in ts.settings() if t == track]
-    if track == "M":
+    if track in ("M", "ML"):
         jobs = []
         for s in settings:
-            n = ts.manifest()["files"][f"M/{s}"]["tasks"]
+            n = ts.manifest()["files"][f"{track}/{s}"]["tasks"]
             jobs += [(track, s, list(range(i, min(i + chunk, n)))) for i in range(0, n, chunk)]
         jobs.sort(key=lambda j: -float(j[1].split("_b")[1]) * int(j[1][1]))   # densest, most droplets first
+        jobs = [(track,) + j[1:] for j in jobs]
     else:
         jobs = [(track, s) for s in settings]
     rows = []

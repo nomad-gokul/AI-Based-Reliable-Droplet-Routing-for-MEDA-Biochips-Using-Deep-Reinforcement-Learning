@@ -52,8 +52,11 @@ Add new items where they belong; write down dead ends as negative results, do no
 - [ ] Q1c. Track A task set (needs the UCR MFSimStatic assay files on the laptop: Gokul fetches them
       or approves the download), train / validation seed ranges, and the final v1.0 deadline
       (T_r2 proposed) once the runner can re-score the stored sequence tracks.
-- [ ] Q2. Router interface: one small Python API (`plan(chip, droplets, goals, budget) -> actions`)
+- [x] Q2. (2026-12-23, log entry "Q2", Experiment 27: runner for B and M, reproduces Exp 6 and Exp 24 exactly; rest split to Q2b) Router interface: one small Python API (`plan(chip, droplets, goals, budget) -> actions`)
       plus a Gymnasium environment for learning agents. Example: a 20-line random router.
+- [ ] Q2b. Runner for tracks R, D, S, L, ML, LG (sequence tracks through `seq_scoring`), a Gymnasium
+      environment over the frozen tasks, and a 20-line example router; reproduce Exps 9, 11, 17, 18,
+      20, 21 through it (R3).
 - [ ] Q3. Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line
       runner `medabench run --router my_module --track blockage --tier medium`.
 - [ ] Q4. Liang meda-env compatibility track (uses `medaroute/liang_env.py`, with and without reshaping;

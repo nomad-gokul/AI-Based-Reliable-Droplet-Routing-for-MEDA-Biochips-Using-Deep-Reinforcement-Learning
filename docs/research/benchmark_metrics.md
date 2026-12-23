@@ -21,9 +21,11 @@ One row per (setting, task, router). A setting is one frozen track configuration
 
 ## Per-task metrics
 
-- **On time** (deadline slack s, 2x for M, 1.5x elsewhere): `ok = 1 and t < ceil(s * T)`. This is
-  exactly the rule of Experiments 6-24, so stored results score the same (checked on all 64
-  router x setting rows of Exp 24 at 5 deadlines).
+- **On time** (deadline slack s, 2x for M, 1.5x elsewhere): `ok = 1 and t <= ceil(s * T)` (v1.0
+  rule, P2c). `scoring.on_time(..., rule="<")` gives `t < ceil(s * T)`, the rule of the
+  multi-droplet harness of Experiments 12-24 (checked on all 64 router x setting rows of Exp 24 at
+  5 deadlines). *Correction (23 Dec, Q2):* Experiment 6 used `<=`, not `<`: its env counts a droplet
+  that arrives on the last allowed step (the runner reproduces Exp 6 only with `<=`).
 - **Eventual**: `ok = 1`.
 - **Paired time ratio** against a reference router: `t / t_ref`, only on tasks **both** solved.
   Averaged as a geometric mean (a router twice as slow on half the tasks and equal on the other half
@@ -89,9 +91,9 @@ Open points
   (Exp 25, 396 chip runs x 400 jobs): 7.7 jobs per chip (1.9 %) finish exactly at the deadline, so
   `<` instead of `<=` lowers on-time by 1.9 pts on average (47.2 % -> 45.2 %), about evenly for all
   routers; of all router pairs only one changed order (h0.02_c1, counts vs ours, 0.1 pt apart, a tie
-  either way). The per-task harness of Exp 6-24
-  uses `<`; the benchmark runner gets a `strict` flag that reproduces those stored numbers (R3), and
-  the per-task tiers are recomputed under `<=` in R2. Sequence tracks (Exp 11, 17, 18) already use `<=`.
+  either way). The multi-droplet harness of Exps
+  12-24 uses `<` (Exp 6 already used `<=`, see above); `scoring` has `rule="<"` to reproduce those
+  stored numbers, and the per-task tiers are recomputed under `<=` in R2. Sequence tracks (Exp 11, 17, 18) already use `<=`.
 - Exp 11 used a usable-life window of 100 jobs and levels 0.9 / 0.7 / 0.5; the benchmark fixes 50 / 0.5.
 - **Pooled absolute columns are only comparable between routers run on the same settings.** The
   differences vs the reference are paired per setting and are always comparable. In the benchmark

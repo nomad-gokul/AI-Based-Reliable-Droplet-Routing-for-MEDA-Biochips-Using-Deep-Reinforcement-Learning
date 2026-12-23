@@ -20,8 +20,9 @@ def write_long(path, rows):
 
 def test_on_time_rule_matches_ceil_convention():
     d = {"ok": np.array([1, 1, 1, 0]), "t": np.array([14.0, 15.0, 16.0, 5.0]), "T": np.array([10.0] * 4)}
-    # 1.5 * 10 = 15 -> on time iff t < ceil(15) = 15; unsolved never on time even with small t
-    assert scoring.on_time(d, 1.5).tolist() == [1, 0, 0, 0]
+    # 1.5 * 10 = 15: v1.0 rule t <= 15, legacy multi-droplet rule t < 15; unsolved never on time
+    assert scoring.on_time(d, 1.5).tolist() == [1, 1, 0, 0]
+    assert scoring.on_time(d, 1.5, "<").tolist() == [1, 0, 0, 0]
     assert scoring.eventual(d).tolist() == [1, 1, 1, 0]
 
 
@@ -85,6 +86,6 @@ def test_reproduces_experiment24_on_time_counts(tmp_path):
         d = data[s][r["method"]]
         assert int(scoring.eventual(d).sum()) == int(r["eventual"])
         for slack in (1.5, 1.75, 2.0, 2.5, 3.0):
-            assert int(scoring.on_time(d, slack).sum()) == int(r[f"on_time_{slack}x"]), (s, r["method"], slack)
+            assert int(scoring.on_time(d, slack, "<").sum()) == int(r[f"on_time_{slack}x"]), (s, r["method"], slack)
             checked += 1
     assert checked == 64 * 5

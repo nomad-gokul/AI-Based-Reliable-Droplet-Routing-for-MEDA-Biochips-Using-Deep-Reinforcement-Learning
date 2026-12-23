@@ -10,7 +10,9 @@ Input: a results file in the benchmark's long format, one row per (setting, task
   T    least possible time of the task on a fresh chip (the deadline reference)
 
 Metrics (per setting and router; a "setting" is one track configuration, e.g. "k3_b0.4"):
-  on_time      share of tasks with ok = 1 and t < ceil(slack * T)   (the Exp 6-24 rule)
+  on_time      share of tasks with ok = 1 and t <= ceil(slack * T)  (v1.0 rule, decided in P2c);
+               rule="<" gives t < ceil(slack * T), the rule of the multi-droplet harness (Exps 12-24).
+               Exp 6 (track B) used "<=" (its env counts arrival on the last allowed step).
   eventual     share of tasks with ok = 1
   paired time  geometric mean of t_router / t_ref over tasks BOTH routers solved (ok = 1); < 1 is faster
   CIs          95 % paired bootstrap over tasks (stratified by setting for pooled numbers),
@@ -68,10 +70,16 @@ def wide_to_long(src, dst, track="M"):
 
 
 # ------------------------------------------------------------------ metrics
-def on_time(d, slack):
-    """Per-task 0/1: solved and finished before ceil(slack * T) (the rule of Experiments 6-24)."""
+def on_time(d, slack, rule="<="):
+    """Per-task 0/1: solved and finished by ceil(slack * T) (rule "<="; v1.0) or before it
+    (rule "<"; the multi-droplet harness of Experiments 12-24)."""
     t = np.where(d["ok"] == 1, d["t"], np.inf)
-    return ((d["ok"] == 1) & (t < np.ceil(slack * d["T"]))).astype(float)
+    D = np.ceil(slack * d["T"])
+    if rule == "<=":
+        return ((d["ok"] == 1) & (t <= D)).astype(float)
+    if rule == "<":
+        return ((d["ok"] == 1) & (t < D)).astype(float)
+    raise ValueError(f"rule must be '<=' or '<', not {rule!r}")
 
 
 def eventual(d):
@@ -120,11 +128,11 @@ def _bootstrap(groups, n_boot, seed, stat):
     return p, float(lo), float(hi)
 
 
-def tiers_from_results(data, slack):
+def tiers_from_results(data, slack, rule="<="):
     """Tier of each setting by the rule of benchmark_spec.md section 4 (best router in this file)."""
     out = {}
     for s, routers in data.items():
-        s_on = max(on_time(d, slack).mean() for d in routers.values())
+        s_on = max(on_time(d, slack, rule).mean() for d in routers.values())
         s_ev = max(eventual(d).mean() for d in routers.values())
         out[s] = ("easy" if s_on >= 0.85 else "medium" if s_on >= 0.40 else "hard" if s_on >= 0.10
                   else "stress" if s_ev >= 0.50 else "excluded")
@@ -136,9 +144,9 @@ def load_tiers(path):
         return {r["setting"]: r["tier"] for r in csv.DictReader(f)}
 
 
-def score(data, ref, slack, tiers=None, n_boot=10_000, seed=0):
+def score(data, ref, slack, tiers=None, n_boot=10_000, seed=0, rule="<="):
     """Per-setting table and the leaderboard (headline = medium + hard on-time; stress = eventual)."""
-    tiers = tiers or tiers_from_results(data, slack)
+    tiers = tiers or tiers_from_results(data, slack, rule)
     names = list(next(iter(data.values())))
     ref_name = next((n for n in names if n == ref), None) or next((n for n in names if ref.lower() in n.lower()), None)
     if ref_name is None:
@@ -150,7 +158,7 @@ def score(data, ref, slack, tiers=None, n_boot=10_000, seed=0):
             d = data[s][n]
             pr = paired_ratio(d, R)
             per_setting.append(dict(setting=s, tier=tiers.get(s, "?"), router=n, n=len(d["ok"]),
-                                    on_time=on_time(d, slack).mean(), eventual=eventual(d).mean(),
+                                    on_time=on_time(d, slack, rule).mean(), eventual=eventual(d).mean(),
                                     paired_time_ratio=float(np.exp(np.nanmean(np.log(pr)))) if np.isfinite(pr).any() else np.nan,
                                     n_paired=int(np.isfinite(pr).sum())))
     board = []
@@ -163,7 +171,7 @@ def score(data, ref, slack, tiers=None, n_boot=10_000, seed=0):
             if not ss:
                 row[label] = row[label + "_vs_ref"] = None
                 continue
-            f = (lambda d: on_time(d, slack)) if metric == "on" else eventual
+            f = (lambda d: on_time(d, slack, rule)) if metric == "on" else eventual
             groups = [(f(data[s][n]), f(data[s][ref_name])) for s in ss]
             row[label] = float(np.mean([a.mean() for a, _ in groups]))
             row[label + "_vs_ref"] = bootstrap_diff(groups, n_boot, seed) if n != ref_name else (0.0, 0.0, 0.0)
@@ -189,12 +197,14 @@ def main(argv=None):
     ap.add_argument("results")
     ap.add_argument("--ref", required=True, help="reference router (exact name or a unique substring)")
     ap.add_argument("--slack", type=float, default=2.0)
+    ap.add_argument("--rule", choices=["<=", "<"], default="<=", help="on-time rule (v1.0: <=)")
     ap.add_argument("--tiers", default=None, help="CSV with setting,tier (default: computed from this file)")
     ap.add_argument("--boot", type=int, default=10_000)
     ap.add_argument("--out", default=None, help="write the per-setting table and leaderboard as CSV with this prefix")
     a = ap.parse_args(argv)
     data = load(a.results)
-    ref, tiers, per, board = score(data, a.ref, a.slack, load_tiers(a.tiers) if a.tiers else None, a.boot)
+    ref, tiers, per, board = score(data, a.ref, a.slack, load_tiers(a.tiers) if a.tiers else None, a.boot,
+                                   rule=a.rule)
     counts = {x: sum(v == x for v in tiers.values()) for x in TIER_ORDER}
     print(f"deadline {a.slack}x, reference: {ref}; tiers: " + ", ".join(f"{k} {v}" for k, v in counts.items() if v))
     print(f"\n{'router':52s} {'medium+hard on-time':>20s} {'vs ref (pts, 95% CI)':>24s} "

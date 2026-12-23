@@ -1,0 +1,5 @@
+deadline 1.5x, reference: Health-aware A*; tiers: easy 3, medium 7, hard 5, stress 6, excluded 6
+
+router                                                medium+hard on-time     vs ref (pts, 95% CI)  stress eventual      time / ref (95% CI)
+Health-aware A*                                                     45.4%        +0.0 [+0.0, +0.0]            89.4%     1.000 [1.000, 1.000]
+A*                                                                  13.7%     -31.6 [-33.0, -30.3]            55.6%     1.464 [1.444, 1.485]

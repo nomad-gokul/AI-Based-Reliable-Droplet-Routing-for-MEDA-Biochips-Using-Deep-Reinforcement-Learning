@@ -36,3 +36,37 @@ def test_track_m_reproduces_exp24_per_task():
     for _, _, i, name, ok, t, T in rows:
         r = stored[i]
         assert (ok, t, T) == (int(r[name + "|ok"]), int(r[name + "|t"]), int(r["T"])), (i, name)
+
+
+@pytest.mark.skipif(not os.path.isdir(os.path.join(RES, "sensing", "base")), reason="Exp 17 results not present")
+def test_track_s_reproduces_exp17_jobs():
+    """Legacy settings (ratio-3 library, T_r3): the runner gives Exp 17's per-job flags and reads."""
+    r = runner.run_seq("S", "pcb", "ours", 1, n_jobs=150, max_aspect=3.0)
+    z = np.load(os.path.join(RES, "sensing", "base", "chip01_ours.npz"))
+    assert np.array_equal(r["ok"], z["met"][:150]) and np.array_equal(r["got"], z["got"][:150])
+    assert np.allclose(r["t"], z["time"][:150])
+    assert np.array_equal(np.cumsum(r["reads"]), z["reads"][:150])
+
+
+@pytest.mark.skipif(not os.path.isdir(os.path.join(RES, "hidden_defects_jobs", "h0.05_c1_f5e-5")),
+                    reason="Exp 25 per-job runs not present")
+def test_track_d_reproduces_exp25_jobs():
+    r = runner.run_seq("D", "h0.05_c1", "blacklist", 2, n_jobs=150, max_aspect=3.0)
+    z = np.load(os.path.join(RES, "hidden_defects_jobs", "h0.05_c1_f5e-5", "chip02_blacklist.npz"))
+    assert np.array_equal(r["ok"], z["met"][:150]) and np.allclose(r["t"], z["time"][:150])
+
+
+def test_v1_sequence_run_uses_the_2to1_library_and_t_r2():
+    d = ts.load("D", "h0.05_c1")
+    r = runner.run_seq("D", "h0.05_c1", "counts", 0, n_jobs=20, max_aspect=2.0)
+    D = np.ceil(1.5 * d["T_r2"][0][:20])
+    assert np.array_equal(r["ok"], r["got"] & (r["t"] <= D))
+
+
+def test_b_env_is_the_frozen_task():
+    import gymnasium as gym
+    d = ts.load("B", "soft_b0.30")
+    env = runner.b_env("soft_b0.30", 5)
+    assert isinstance(env, gym.Env)
+    assert tuple(env.pos) == tuple(d["start"][5]) and tuple(env.goal) == tuple(d["goal"][5])
+    assert env.max_steps == int(np.ceil(1.5 * d["least_steps"][5]))

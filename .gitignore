@@ -23,3 +23,4 @@ results/liang_benchmark/models/
 # rebuildable per-job files of the benchmark scoring (kept on the laptop)
 results/benchmark_scoring/seq_*_jobs.csv
 results/hidden_defects_jobs/h*/
+results/runner_seq/cache/

@@ -43,6 +43,23 @@ def b_routers():
     return dict(ROUTERS)
 
 
+def b_env(setting, k, deadline=1.5):
+    """The Gymnasium environment (medaroute.blockage.BlockageEnv) of frozen task k of a track-B
+    setting, reset to that task, with max_steps = ceil(deadline * T) (v1.0: on time = reach the
+    goal within max_steps steps). For learning agents: obs, reward, terminated, truncated, info =
+    env.step(action). Returns None if the task's goal is unreachable (T = -1)."""
+    kw = next(kw for t, n, kw in ts.settings() if t == "B" and n == setting)
+    d = ts.load("B", setting)
+    for j, (seed, env) in enumerate(ts.gen_B(kw["sub"], kw["li"], k + 1)):
+        if j == k:
+            assert seed == d["seed"][k]
+            L = int(d["least_steps"][k])
+            if L < 0:
+                return None
+            env.max_steps = math.ceil(deadline * L)
+            return env
+
+
 def run_B(setting, routers=None):
     from .routers import run_router
     routers = routers or b_routers()
@@ -101,6 +118,104 @@ def run_M(setting, routers=None, n=None, idx=None):
             ok, t = route(chip, S, G, math.ceil(EVENTUAL * T), np.random.default_rng(seed + 1))[:2]
             rows.append(["M", setting, i, name, int(ok), int(t), T])
     return rows
+
+
+# ------------------------------------------------------------------ sequence tracks D, S
+SEQ_FIELDS = ["track", "setting", "chip", "router", "job", "ok", "got", "t", "reads"]
+
+
+def run_seq(track, setting, policy, chip, n_jobs=None, max_aspect=2.0, slack=1.5):
+    """One chip of a sequence track: the policy routes the chip's whole job list in order.
+    max_aspect 2.0 (v1.0): routers use the 2:1 shape library (3x4, 4x3) and the deadline is T_r2;
+    max_aspect 3.0 (legacy): the Exp 17 / 18 library and deadline T_r3.
+    Returns per-job arrays ok (t <= ceil(slack T)), got, t, reads, and the final health map."""
+    from .shapes import shape_library
+    from .sensing import lambda_bins, run_job, Router
+    d = ts.load(track, setting)
+    k = list(d["chip"]).index(chip)
+    sites, jobs = d["sites"][k], d["jobs"][k]
+    T = d["T_r2" if max_aspect == 2.0 else "T_r3"][k]
+    if max_aspect not in (2.0, 3.0):
+        raise ValueError("max_aspect must be 2.0 (v1.0) or 3.0 (legacy)")
+    n = len(jobs) if n_jobs is None else n_jobs
+    shapes = shape_library(12, max_aspect=max_aspect)
+    base = shapes.index((3, 4))
+    if track == "D":
+        from .hidden_faults import HiddenChip, DefectRouter
+        ch = HiddenChip(30, np.random.default_rng(20_000 + chip), hidden=d["hidden"], cluster=d["cluster"],
+                        fault_rate=d["fault_rate"])
+        router = DefectRouter(policy, 30, shapes, lambda_bins(), d["fault_rate"], 2, prior=0.05,
+                              rng=np.random.default_rng(40_000 + chip))
+    elif track == "S":
+        ch = ts._s_chip(d["params"], chip)
+        tau, c = tuple(d["tau"]), tuple(d["c"])
+        router = Router(policy, 30, shapes, lambda_bins(tau=tau, c=c), d["fault_rate"], d["bits"], eta=0.5,
+                        period=25, rng=np.random.default_rng(40_000 + chip), defects=0.0, a_min=1.0)
+    else:
+        raise ValueError(f"no sequence runner for track {track}")
+    ex = np.random.default_rng(30_000 + chip)
+    ok = np.zeros(n, bool); got = np.zeros(n, bool); tt = np.zeros(n); reads = np.zeros(n, np.int64)
+    for j in range(n):
+        a, b = jobs[j]
+        s_, g_ = (int(sites[a][0]), int(sites[a][1]), base), (int(sites[b][0]), int(sites[b][1]), base)
+        ok[j], got[j], tt[j] = run_job(router, ch, s_, g_, math.ceil(slack * T[j]), EVENTUAL * T[j], ex)
+        reads[j] = ch.reads
+    return {"ok": ok, "got": got, "t": tt, "reads": np.diff(np.concatenate([[0], reads])), "final_D": ch.D()}
+
+
+def _cache_path(cache, a):
+    track, setting, policy, chip, n_jobs, max_aspect = a
+    return os.path.join(cache, f"{track}_{setting}_r{max_aspect:g}_n{n_jobs or 'all'}", f"chip{chip:02d}_{policy}.npz")
+
+
+def _seq_job(a, cache=None):
+    if cache:
+        f = _cache_path(cache, a)
+        if os.path.exists(f):
+            z = np.load(f)
+            return a, {k: z[k] for k in z.files}
+    r = run_seq(*a)
+    if cache:
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        np.savez_compressed(f + ".tmp.npz", **r)
+        os.replace(f + ".tmp.npz", f)
+    return a, r
+
+
+def _seq_job_c(x):
+    return _seq_job(*x)
+
+
+def run_sequence(track, settings, policies, chips=None, n_jobs=None, max_aspect=2.0, out=None, end=None,
+                 workers=1, cache=None, log=None):
+    """All (setting, policy, chip) runs of a sequence track -> the job file and chip-end file of
+    medaroute.seq_scoring (dead = electrodes with true health < 0.1 at the end). With `cache`, every
+    chip run is saved as it finishes and reused on a restart."""
+    jobs = []
+    for s in settings:
+        cs = ts.load(track, s)["chip"] if chips is None else chips
+        jobs += [(track, s, p, int(c), n_jobs, max_aspect) for p in policies for c in cs]
+    res = []
+    if workers > 1:
+        with Pool(workers) as pool:
+            for k, (a, r) in enumerate(pool.imap_unordered(_seq_job_c, [(j, cache) for j in jobs]), 1):
+                res.append((a, r))
+                if log:
+                    log(f"  [{k}/{len(jobs)}] {a[1]} {a[2]} chip {a[3]}: on-time {r['ok'].mean():.3f}")
+    else:
+        res = [_seq_job(a, cache) for a in jobs]
+    res.sort(key=lambda x: (x[0][1], x[0][2], x[0][3]))
+    if out:
+        with open(out, "w", newline="") as fj, open(end, "w", newline="") as fe:
+            wj, we = csv.writer(fj), csv.writer(fe)
+            wj.writerow(SEQ_FIELDS)
+            we.writerow(["track", "setting", "chip", "router", "dead"])
+            for (track_, s, p, c, _, _), r in res:
+                for j in range(len(r["ok"])):
+                    wj.writerow([track_, s, c, p, j, int(r["ok"][j]), int(r["got"][j]), f"{r['t'][j]:g}",
+                                 int(r["reads"][j])])
+                we.writerow([track_, s, c, p, int((r["final_D"] < 0.1).sum())])
+    return res
 
 
 RUN = {"B": run_B, "M": run_M}

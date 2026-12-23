@@ -1,0 +1,511 @@
+{
+ "version": "1.0",
+ "generator": "medaroute/tasksets.py",
+ "deadline_rule": "on time = delivered and t <= ceil(s * T); s = 1.5 (B, R, D), 2.0 (M)",
+ "files": {
+  "B/hard_worn_b0.10": {
+   "track": "B",
+   "setting": "hard_worn_b0.10",
+   "tasks": 300,
+   "chip_sha256": "b5baab68f088a73472f57b4cc62920debda70c82b583b931d8828fe8d8cc8ade",
+   "sha256": "094fdc580e99338caf08d2147f15d5ab7a202cc96dcdee5e8115bc9c6b91a734",
+   "bytes": 3609
+  },
+  "B/hard_worn_b0.20": {
+   "track": "B",
+   "setting": "hard_worn_b0.20",
+   "tasks": 300,
+   "chip_sha256": "7393b43c09b814b38472a7876499d9095c2a4a5e3dd7b6baa4ba074a146f8415",
+   "sha256": "cfc993ed18bb288efd66116d659cbd1e96b01e863402da5590fe90a8d3d619ea",
+   "bytes": 3595
+  },
+  "B/hard_worn_b0.30": {
+   "track": "B",
+   "setting": "hard_worn_b0.30",
+   "tasks": 300,
+   "chip_sha256": "2de09c6c3a2941f72023ddad086713f3fde2db91173526468cd44e86ead34780",
+   "sha256": "28bf0730cb04c25bcff364cc9012f73af1c61c4147749f8be2fd8be7e5dfdb21",
+   "bytes": 3595
+  },
+  "B/hard_worn_b0.40": {
+   "track": "B",
+   "setting": "hard_worn_b0.40",
+   "tasks": 300,
+   "chip_sha256": "6bfe672080bd6db3429071faf49117bafaba0e3adf2b6ee1fcb4dee1a66663d4",
+   "sha256": "30191b644448c3189ed8a995e2ea44a8d0963af03a8643b6533477876991ba27",
+   "bytes": 3601
+  },
+  "B/hard_worn_b0.50": {
+   "track": "B",
+   "setting": "hard_worn_b0.50",
+   "tasks": 300,
+   "chip_sha256": "6cca01e79563920bdca970dc550f3f9a3a59f9a8ac54c86b35aa2c07a290ec1a",
+   "sha256": "7cab62e133b78de5be3b973176c13800fafdef45795029b52f586cb0c71fc5d6",
+   "bytes": 3614
+  },
+  "B/hard_worn_b0.60": {
+   "track": "B",
+   "setting": "hard_worn_b0.60",
+   "tasks": 300,
+   "chip_sha256": "d76b2ac6464b79066c7f4965a4d5441c1cec6f21462b44ae586f056f2f49a64a",
+   "sha256": "c3d1004332fe92a95cbce1247eac79d96ccbaf646308722a056ed7ff94ec2d03",
+   "bytes": 3430
+  },
+  "B/hard_worn_b0.70": {
+   "track": "B",
+   "setting": "hard_worn_b0.70",
+   "tasks": 300,
+   "chip_sha256": "60b7a870af7e0c90227f2bfd3812c5d02d5d9c73f80e5a1e6633c8a8acef8622",
+   "sha256": "56d013a482a8199941168ed1b92eead74fcd84c383d2b86c6584c95d9e37fcaa",
+   "bytes": 3215
+  },
+  "B/hard_worn_b0.80": {
+   "track": "B",
+   "setting": "hard_worn_b0.80",
+   "tasks": 300,
+   "chip_sha256": "fe875bdffb29ff7e05d58f2cdb10b9cf666f8aba248c7badcfa499fc86aba50e",
+   "sha256": "452b32817198c3779626cbfe2838b6f73301987e4b072300e957b9d691cfc7a1",
+   "bytes": 3213
+  },
+  "B/hard_worn_b0.90": {
+   "track": "B",
+   "setting": "hard_worn_b0.90",
+   "tasks": 300,
+   "chip_sha256": "179aed358f52c46c73314920ff37c1d1b7cc4175a1909603471f1b74adf97302",
+   "sha256": "ded0276f3e2cbc9ee3666a7ec1d086f7f850c4a5c52d0c8e7fdcb350a1f37eba",
+   "bytes": 3202
+  },
+  "B/soft_b0.10": {
+   "track": "B",
+   "setting": "soft_b0.10",
+   "tasks": 300,
+   "chip_sha256": "23ca939951d003adfefe3c8f34fb9386eaa96dc61a9795097cab8fc1cf8febd6",
+   "sha256": "2ad79b8f7bc4c015098a524868779c7c27caf3aad4f3a9afc7aa283461c2f1a2",
+   "bytes": 3568
+  },
+  "B/soft_b0.20": {
+   "track": "B",
+   "setting": "soft_b0.20",
+   "tasks": 300,
+   "chip_sha256": "aa8d6df1d05118fb523e74fc554a5a7dad95cc5eafa9d7ed8954178ac99c2dc7",
+   "sha256": "d2524ad8b0e898e762cc4ec0ad79a57081614b64fedf37ca7666484c20ea49bd",
+   "bytes": 3547
+  },
+  "B/soft_b0.30": {
+   "track": "B",
+   "setting": "soft_b0.30",
+   "tasks": 300,
+   "chip_sha256": "5ad7bb31a1065e8a089c998fa8cb4c9c9742a00da1168e50d2216d4981898d8e",
+   "sha256": "35ff72620e2fd3c7a7b65024ef47f53802886611f3fd2e34b0770c8e305852c5",
+   "bytes": 3568
+  },
+  "B/soft_b0.40": {
+   "track": "B",
+   "setting": "soft_b0.40",
+   "tasks": 300,
+   "chip_sha256": "cf549e5eab4a20650ce98027c5a473e937957fed8aae445cbc8055e0f598c2a6",
+   "sha256": "70bbc894e1674432a4e7c9a611be74e8a3acc9944c94b99ec8603c40edd5053c",
+   "bytes": 3549
+  },
+  "B/soft_b0.50": {
+   "track": "B",
+   "setting": "soft_b0.50",
+   "tasks": 300,
+   "chip_sha256": "66d551a3332bc2ab1759f3c3d4d609b3dad8292e1c0f44d436edbf6f14baed1f",
+   "sha256": "1c5dbf3e41722acbb201ed34fe7f2defaea37b0b94b9d4d2392e0e880ec329e1",
+   "bytes": 3562
+  },
+  "B/soft_b0.60": {
+   "track": "B",
+   "setting": "soft_b0.60",
+   "tasks": 300,
+   "chip_sha256": "1f0e206a58901b85c162b48df565cf3039e9114526611fee8c37be3eaac53d7a",
+   "sha256": "573c709f190551b54cce0fa14444c9a534e01ddd2833df7d34f340d1853daf20",
+   "bytes": 3565
+  },
+  "B/soft_b0.70": {
+   "track": "B",
+   "setting": "soft_b0.70",
+   "tasks": 300,
+   "chip_sha256": "812a10332fa33bdd22332c12d01f9ad9edbecf95e86f8e4b29e5fef243608d5b",
+   "sha256": "6fb198f21aa489825fe26cd3ee6b19a2b8ce4bfbf6f431cf80b069298c1a3d0c",
+   "bytes": 3527
+  },
+  "B/soft_b0.80": {
+   "track": "B",
+   "setting": "soft_b0.80",
+   "tasks": 300,
+   "chip_sha256": "ce3209cca57c0f79517043dcf15c96caccf6c7268e8ae61a58b4f9313260cbde",
+   "sha256": "4b8c6160b2241dd7fd9a060d25af790c40da16cd801daa2f279ce15680d0a22d",
+   "bytes": 3565
+  },
+  "B/soft_b0.90": {
+   "track": "B",
+   "setting": "soft_b0.90",
+   "tasks": 300,
+   "chip_sha256": "6924c31ef04e2a26e5d9c0cac8737da49474d8d8782dc11aabfdb44784b26a42",
+   "sha256": "98877b6bc7303c353c71f02aa693f071257ee97600f603ada540a694344da7cc",
+   "bytes": 3564
+  },
+  "B/soft_worn_b0.10": {
+   "track": "B",
+   "setting": "soft_worn_b0.10",
+   "tasks": 300,
+   "chip_sha256": "b5baab68f088a73472f57b4cc62920debda70c82b583b931d8828fe8d8cc8ade",
+   "sha256": "e1c60f766aa7e4c716088fdb3c1c91db3c9f38f8091c02e4e1f5617ce3d325f3",
+   "bytes": 3587
+  },
+  "B/soft_worn_b0.20": {
+   "track": "B",
+   "setting": "soft_worn_b0.20",
+   "tasks": 300,
+   "chip_sha256": "7393b43c09b814b38472a7876499d9095c2a4a5e3dd7b6baa4ba074a146f8415",
+   "sha256": "a61797ca5a713f1c909ade12b393ecf3778d46d16bb348233e45231f9e3f5661",
+   "bytes": 3558
+  },
+  "B/soft_worn_b0.30": {
+   "track": "B",
+   "setting": "soft_worn_b0.30",
+   "tasks": 300,
+   "chip_sha256": "2de09c6c3a2941f72023ddad086713f3fde2db91173526468cd44e86ead34780",
+   "sha256": "9183336a7e363ab37ce98ed71e615dcbf058160dbe46b47151a64bdcab00efdb",
+   "bytes": 3578
+  },
+  "B/soft_worn_b0.40": {
+   "track": "B",
+   "setting": "soft_worn_b0.40",
+   "tasks": 300,
+   "chip_sha256": "6bfe672080bd6db3429071faf49117bafaba0e3adf2b6ee1fcb4dee1a66663d4",
+   "sha256": "67f4d0e3c966c17a6fd239849ab7395fb73eea5495c922a1bdfea155c26439a2",
+   "bytes": 3557
+  },
+  "B/soft_worn_b0.50": {
+   "track": "B",
+   "setting": "soft_worn_b0.50",
+   "tasks": 300,
+   "chip_sha256": "6cca01e79563920bdca970dc550f3f9a3a59f9a8ac54c86b35aa2c07a290ec1a",
+   "sha256": "9a90b7d195c32f0ded40918f7e65deaabe7986eaf3bcf12018f023a1febe80d1",
+   "bytes": 3554
+  },
+  "B/soft_worn_b0.60": {
+   "track": "B",
+   "setting": "soft_worn_b0.60",
+   "tasks": 300,
+   "chip_sha256": "d76b2ac6464b79066c7f4965a4d5441c1cec6f21462b44ae586f056f2f49a64a",
+   "sha256": "140867d6d42850345bba9f30bf4df8eb3548b37b9712bad68af241e2aacb915b",
+   "bytes": 3571
+  },
+  "B/soft_worn_b0.70": {
+   "track": "B",
+   "setting": "soft_worn_b0.70",
+   "tasks": 300,
+   "chip_sha256": "60b7a870af7e0c90227f2bfd3812c5d02d5d9c73f80e5a1e6633c8a8acef8622",
+   "sha256": "6758bd3b754d3c7eec5c0df1b7b4ee2a1c9638442f3255a5ec3f5638a2fddfb6",
+   "bytes": 3558
+  },
+  "B/soft_worn_b0.80": {
+   "track": "B",
+   "setting": "soft_worn_b0.80",
+   "tasks": 300,
+   "chip_sha256": "fe875bdffb29ff7e05d58f2cdb10b9cf666f8aba248c7badcfa499fc86aba50e",
+   "sha256": "c25aee7a4ec54ec58c3f42db46bc940c863ff47d2a77e82b6163e98d6899892a",
+   "bytes": 3558
+  },
+  "B/soft_worn_b0.90": {
+   "track": "B",
+   "setting": "soft_worn_b0.90",
+   "tasks": 300,
+   "chip_sha256": "179aed358f52c46c73314920ff37c1d1b7cc4175a1909603471f1b74adf97302",
+   "sha256": "da7944d2e1b9f0fedb5e0df4b492177f6112db1bb47fc0d1edab8b0c7c0534aa",
+   "bytes": 3561
+  },
+  "D/h0.05_c1": {
+   "track": "D",
+   "setting": "h0.05_c1",
+   "tasks": 10,
+   "chip_sha256": "6947066a5ee7b0c20f6f964ad2795907bd821ccfe08e89df1fcc56b3f8f404d9",
+   "sha256": "0f377f2685d9e31876a108556ee3acc5446fd84df2ad585b885439d74d008bf8",
+   "bytes": 13381
+  },
+  "D/h0.05_c2": {
+   "track": "D",
+   "setting": "h0.05_c2",
+   "tasks": 10,
+   "chip_sha256": "2344eebab2fa0d4526363981fd31f5f91a433f42054071748aff3b15a85fb170",
+   "sha256": "c3c4e7e2a657d077e7892926298bf9826fe890184badb07d18ec4397bb760584",
+   "bytes": 13375
+  },
+  "M/k2_b0.10": {
+   "track": "M",
+   "setting": "k2_b0.10",
+   "tasks": 200,
+   "chip_sha256": "b74f78f94f8055948cea20aa16fa805d2c123b3f6a3ab728193bcbe99f78b3c9",
+   "sha256": "803095384f616ee9f2729ea4cd2c5132e81215c94cde4a8c554b3bdfe8bc2bad",
+   "bytes": 4160
+  },
+  "M/k2_b0.20": {
+   "track": "M",
+   "setting": "k2_b0.20",
+   "tasks": 200,
+   "chip_sha256": "4a6e222d68e54b58ec2ce76356c30b7ca9d8693bfa8cddcc1aee6773e8751182",
+   "sha256": "6c037aac080e74f02c62c15080b8acfb57e41cf89a4b8bfd5e95feac1da2d234",
+   "bytes": 4176
+  },
+  "M/k2_b0.30": {
+   "track": "M",
+   "setting": "k2_b0.30",
+   "tasks": 200,
+   "chip_sha256": "7ef38c36e65eda7faad9430881e09cfc1099f94ca3089c0fc264ca44091cecc8",
+   "sha256": "e430e9c80ae410df844c5052311aac0b37f9eb9f5819c3acb68c17934277a40c",
+   "bytes": 4176
+  },
+  "M/k2_b0.40": {
+   "track": "M",
+   "setting": "k2_b0.40",
+   "tasks": 200,
+   "chip_sha256": "8307ba6a151c8983b031125020d9bfece42a2b46f0ea5b7f2ceb49e2c128c92b",
+   "sha256": "ab87fef5775c849d2bf70321330a996a6fc62f77f393e5742bd06dcac0f74e3b",
+   "bytes": 4189
+  },
+  "M/k2_b0.50": {
+   "track": "M",
+   "setting": "k2_b0.50",
+   "tasks": 200,
+   "chip_sha256": "a30b7fedcf9a0c9fa9ec068359781975c3cc90b4609689e75f11ec6164c545c9",
+   "sha256": "76158bab19fa911e632e06637f17e87e2c7184587540fff28fda134923d9030c",
+   "bytes": 4204
+  },
+  "M/k2_b0.60": {
+   "track": "M",
+   "setting": "k2_b0.60",
+   "tasks": 200,
+   "chip_sha256": "5c98893d52295217babe01d757874a226b990595e0f1af2465fe21ed6a422283",
+   "sha256": "594dfb8465c1c102da40ca9056b4341877c357032449de45d43b4e444ac50b41",
+   "bytes": 4181
+  },
+  "M/k2_b0.70": {
+   "track": "M",
+   "setting": "k2_b0.70",
+   "tasks": 200,
+   "chip_sha256": "94405dba491d4bd6e7edacc4ceedb50d47e42f040bc3b0e4d8e560bda99b5a1c",
+   "sha256": "75dc78ec9930f1518c13ff4c4cc01410605e9f25fa147094102f2c68e29fed0c",
+   "bytes": 4204
+  },
+  "M/k2_b0.80": {
+   "track": "M",
+   "setting": "k2_b0.80",
+   "tasks": 200,
+   "chip_sha256": "1257238c1eff2820ef5409c59ce8cdae64df0683c77e82aa23f17cb34ba8a673",
+   "sha256": "bb504fd19613686a2b170a7483a32ecd312cc340a197cc13a57ce64192319214",
+   "bytes": 4185
+  },
+  "M/k3_b0.10": {
+   "track": "M",
+   "setting": "k3_b0.10",
+   "tasks": 200,
+   "chip_sha256": "879d8a24a2ababb483f4c8bf8cd72c729248e641efa84e2ddaec9e56ee31dbd1",
+   "sha256": "b31921f15f6387538fee1de70103b9eadb695a431811e4b4b45560b465ee3052",
+   "bytes": 5228
+  },
+  "M/k3_b0.20": {
+   "track": "M",
+   "setting": "k3_b0.20",
+   "tasks": 200,
+   "chip_sha256": "2db1394a1103b632df7cb1794a75cc2221fc58d53eb8cbd3d1625cd9fbe938c7",
+   "sha256": "7fb012dd17fd96be0e4ae815e3f52f317278eb68f47fd5fd79fef262e40bba1f",
+   "bytes": 5232
+  },
+  "M/k3_b0.30": {
+   "track": "M",
+   "setting": "k3_b0.30",
+   "tasks": 200,
+   "chip_sha256": "fe6e78f05e4986db5aaca8bbff1744b5cc42cccfd9e04e5c7b6c90ab225e6572",
+   "sha256": "f080c4527ba60edf0761775536982016d1ead9112bc34e8444414da7199d2ee3",
+   "bytes": 5252
+  },
+  "M/k3_b0.40": {
+   "track": "M",
+   "setting": "k3_b0.40",
+   "tasks": 200,
+   "chip_sha256": "221bb6ec30694c3e5ed693872ca4bfb5b7e58438f5a0ff9967fe86608f268cf0",
+   "sha256": "0794eb8e734da80f4cb2602c1b67c185a613dc892a6e0f4c578bdc03b79b5f9e",
+   "bytes": 5261
+  },
+  "M/k3_b0.50": {
+   "track": "M",
+   "setting": "k3_b0.50",
+   "tasks": 200,
+   "chip_sha256": "60b551108cad4ecf8e48e5ece2aceee467e143dfd82238da6ccd0e301aaffd48",
+   "sha256": "737a01c80cc9a829a81d4810278460d7b694d0d3010f24f942f82b1a58538cc2",
+   "bytes": 5248
+  },
+  "M/k3_b0.60": {
+   "track": "M",
+   "setting": "k3_b0.60",
+   "tasks": 200,
+   "chip_sha256": "bf3767aef881546e73025c37d6cb49baec4afce3fc5164a10079b1926f302985",
+   "sha256": "2aa3967ec7116cad60628f4db724a8595e9473ba97258bcba74768f147407ad8",
+   "bytes": 5248
+  },
+  "M/k3_b0.70": {
+   "track": "M",
+   "setting": "k3_b0.70",
+   "tasks": 200,
+   "chip_sha256": "d63a02d1451b3c90ccd38fe9485bb9cd9bfd534b2fa3622ae464ef8b54e74d8b",
+   "sha256": "5538d5f04619871b24ebaaae5dac84a4fee93598e547145b346dde3a4fbed4a0",
+   "bytes": 5238
+  },
+  "M/k3_b0.80": {
+   "track": "M",
+   "setting": "k3_b0.80",
+   "tasks": 200,
+   "chip_sha256": "f06de758bc2900fc71fe4eca36092df5093641d8ef8a9a6143652c132d7f00db",
+   "sha256": "decfe34a0a7854671bdd00d5120fdcb6d4abc6a5d1d000531d809969e60f7762",
+   "bytes": 5227
+  },
+  "R/hard_b0.10": {
+   "track": "R",
+   "setting": "hard_b0.10",
+   "tasks": 300,
+   "chip_sha256": "803dca44875bdd7f2badff1e4c236132a85bb21309d3a804933d7a0b1faedaf3",
+   "sha256": "2b12cc98c5bcf8f346a11affa686885d6d7b0ee58ba134f8acd1fa10439e2d9a",
+   "bytes": 3006
+  },
+  "R/hard_b0.20": {
+   "track": "R",
+   "setting": "hard_b0.20",
+   "tasks": 300,
+   "chip_sha256": "a177e92319bfcc56fb1f271659a34818c41426534ad121c333359981f46c6c35",
+   "sha256": "11d6750b710d876280ad9dff395c0808d76fc699a5fdbc7758d179586396cb52",
+   "bytes": 3022
+  },
+  "R/hard_b0.30": {
+   "track": "R",
+   "setting": "hard_b0.30",
+   "tasks": 300,
+   "chip_sha256": "0f2e3b95323ac3c09e2f80815202ffd123b2797979e6e74db3f42508a960a53f",
+   "sha256": "cd3bad8fd1e231ff267e96afc27c53c6fdb78b8427d1be690180d201732e79cd",
+   "bytes": 3013
+  },
+  "R/hard_b0.40": {
+   "track": "R",
+   "setting": "hard_b0.40",
+   "tasks": 300,
+   "chip_sha256": "311dad2c8e817cf00395490f22fc5c5caefbe0277225a3d3a8c02a476d32e5b4",
+   "sha256": "7fafad42b45b2481d658595d56dc16f89ecfa1626d5336a4d93bfbef2423bb52",
+   "bytes": 2999
+  },
+  "R/hard_b0.50": {
+   "track": "R",
+   "setting": "hard_b0.50",
+   "tasks": 300,
+   "chip_sha256": "88c073c28f6882fa993ad754458b913f8e9c5b9ae6ab6d729d945a4684bf3a0e",
+   "sha256": "a0fe62badab9ae2ce99f668dc6fa2085ab4d7b0e045254f995ff63fa772260ef",
+   "bytes": 3004
+  },
+  "R/hard_b0.60": {
+   "track": "R",
+   "setting": "hard_b0.60",
+   "tasks": 300,
+   "chip_sha256": "08f98612d1911f4c3619dccbd96f7f002bf65a0bf1f326f44d22b497ef8e927b",
+   "sha256": "23d9610f07798acf4a73473cf458361e615f40b1c113d76add608809467346b9",
+   "bytes": 3028
+  },
+  "R/hard_b0.70": {
+   "track": "R",
+   "setting": "hard_b0.70",
+   "tasks": 300,
+   "chip_sha256": "68efe28b1d5fb723bf33535bedfe8236ff9613309f2b0948d60eec89cb59ef91",
+   "sha256": "8e143d3c88c01259523241bbb76b4ae290fe1b081fac9e074b2127004da6107b",
+   "bytes": 3018
+  },
+  "R/hard_b0.80": {
+   "track": "R",
+   "setting": "hard_b0.80",
+   "tasks": 300,
+   "chip_sha256": "dbf65dd26bea45bee38d9c7756c0d48338a7f954e74e8e81b4dd191011aa0255",
+   "sha256": "b339cd8393b16eb19eafea3f8a742f9418858d293047273243c56c38d143e786",
+   "bytes": 3001
+  },
+  "R/hard_b0.90": {
+   "track": "R",
+   "setting": "hard_b0.90",
+   "tasks": 300,
+   "chip_sha256": "b7d0975416cb099f1121ff5b561ec78b4aa34083ba82585356d0baa5c286488b",
+   "sha256": "e0cd6c78b09bdb470c84e52207155c09fe369e811495b8d1a77f00be0f9c2991",
+   "bytes": 3011
+  },
+  "R/soft_b0.10": {
+   "track": "R",
+   "setting": "soft_b0.10",
+   "tasks": 300,
+   "chip_sha256": "2600cb318743f28209a5cda1a834b112455b85790034e0ec4efdddf54f5d4305",
+   "sha256": "715a8e56da924daa56e14ed873064585a5f279f86382d497f4e2681aae0c0bf9",
+   "bytes": 3015
+  },
+  "R/soft_b0.20": {
+   "track": "R",
+   "setting": "soft_b0.20",
+   "tasks": 300,
+   "chip_sha256": "252bf8432c6c61c59bb6af04329a1b65c36b9a728456360fddbce53184b92092",
+   "sha256": "76d9787aab03201a2237a934669b4b625e8e0ff17e9a6553f680c20fdb6b68eb",
+   "bytes": 2996
+  },
+  "R/soft_b0.30": {
+   "track": "R",
+   "setting": "soft_b0.30",
+   "tasks": 300,
+   "chip_sha256": "b03fee326332669eac6289b93a54e95ca950fa345c10ca6bcd3d6ea9e0b1658d",
+   "sha256": "a264ea4e7174f7a46a84d1d9fbf05c48340aa20156c93a4ea048c8c6499ce781",
+   "bytes": 3011
+  },
+  "R/soft_b0.40": {
+   "track": "R",
+   "setting": "soft_b0.40",
+   "tasks": 300,
+   "chip_sha256": "d1e96a48e5cda3543f6a9cfe6635c12b4dbada3e176c2cb8419ad8692d5f6da9",
+   "sha256": "c2b7b2dca71ad92ca99155331a6f5e0d34da753a9389d013ecdb1252928757ac",
+   "bytes": 3020
+  },
+  "R/soft_b0.50": {
+   "track": "R",
+   "setting": "soft_b0.50",
+   "tasks": 300,
+   "chip_sha256": "554e7f4b7df6f907f5fffbb50bc683dfe747b2bb7f64865b7ea8e12ad93d3c34",
+   "sha256": "ea3c992b0f00413a0133824b7db8124676611d58fa0f448fe80eba9fffc115b7",
+   "bytes": 3014
+  },
+  "R/soft_b0.60": {
+   "track": "R",
+   "setting": "soft_b0.60",
+   "tasks": 300,
+   "chip_sha256": "e51f7861f6fa2f091b459c40451dbf010b1ad8c5abe337c7215927c886cf09aa",
+   "sha256": "963bafdc575242b52caaa6dbd2989f7dacde3c6a99a9394495034120cadfc2f6",
+   "bytes": 3020
+  },
+  "R/soft_b0.70": {
+   "track": "R",
+   "setting": "soft_b0.70",
+   "tasks": 300,
+   "chip_sha256": "d0a1004796e1cbc7fa0b42539911661a264ec632a34594cc097fd00422e219bd",
+   "sha256": "5180ac6bbc4003b4d84ea7e357ea3e411abde5130b2f401255a9ff28c04dda50",
+   "bytes": 3016
+  },
+  "R/soft_b0.80": {
+   "track": "R",
+   "setting": "soft_b0.80",
+   "tasks": 300,
+   "chip_sha256": "79d500a57ae41e4909c6c57699862dc645b60a6bd64effbf9b930fb5d6a1c7c0",
+   "sha256": "3568f7843006d70a69c5d71101f6c1a1db88b406a3e2ed478fc649ffa8fd14ac",
+   "bytes": 2995
+  },
+  "R/soft_b0.90": {
+   "track": "R",
+   "setting": "soft_b0.90",
+   "tasks": 300,
+   "chip_sha256": "4ad09d569a32d3297da748a129b499e5ad241a6142781d7d82d20296cd3bbc8b",
+   "sha256": "14b9ced36fff25e3872ebab9934055588f5509cdf7f592e28855a8692ff526d4",
+   "bytes": 3020
+  }
+ }
+}

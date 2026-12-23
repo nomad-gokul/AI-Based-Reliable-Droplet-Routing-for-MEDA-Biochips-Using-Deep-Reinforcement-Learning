@@ -3,6 +3,45 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (4): Q1, frozen task sets v1.0 (tracks B, R, M, D)
+
+Backlog item: Q1 (done for B, R, M 2-3 droplets, D; the rest split off as Q1b).
+
+What was done
+- `medaroute/tasksets.py`: generators (the Exp 6, 9, 12/13 and 18 code paths and seeds), `save`,
+  `load(track, setting, chips=False)`. A task-set file stores the seeds, starts, goals and least
+  time per task, plus a SHA-256 fingerprint of the full chip arrays. The chips themselves are not
+  stored (worn chips are float maps, ~60 MB for track B alone): `load(..., chips=True)` regenerates
+  them and **refuses** them if the fingerprint differs, so a change in generator code fails loudly.
+  Every file's own SHA-256 is in `benchmark/tasks/v1.0/manifest.json` and checked on every load.
+- `experiments/build_tasksets_v1.py`: builds all 63 task sets (B 27, R 18, M 16, D 2) in 16 s;
+  0.25 MB in total. `benchmark/tasks/README.md` explains the format and the deadline rule.
+- `tests/test_tasksets.py` (14 tests): every setting is in the manifest and its checksum matches; a
+  changed byte is refused; regenerated chips match the fingerprint (7 settings from all four
+  tracks); track D's 1,000-job lists start with the 400 Exp 18 / Exp 25 jobs; **track B reproduces
+  Exp 6**: the share of reachable goals equals Exp 6's stored `reachable_tasks` on all 27 settings;
+  **track M reproduces Exp 24**: the least time T of all 3,200 tasks equals the stored per-task T.
+  Full suite: 80 passed.
+
+Numbers
+- Task sets: B 3 x 9 x 300 = 8,100 tasks; R 2 x 9 x 300 = 5,400; M 2 x 8 x 200 = 3,200 tasks
+  (8,000 droplets); D 2 settings x 10 chips x 1,000 jobs.
+
+What is not done / caveats
+- Track R stores no least time yet: Exp 9's planner lives inside its script (which runs its sweep on
+  import); the runner (Q2/R1) will add it.
+- Tracks L, S, A, LG and the 4-droplet / 40x40 M sets are not frozen yet (Q1b). Exp 26 showed that
+  the deadline of a reshaping track depends on the shape library used to compute the least time; Q1b
+  must fix one deadline library per track (proposal: the 2:1 library, Elfar TCAD 2022).
+- No train / validation split files yet (spec section 6); the test seeds are the frozen ones.
+
+Files: `medaroute/tasksets.py`, `experiments/build_tasksets_v1.py`, `tests/test_tasksets.py`,
+`benchmark/tasks/README.md`, `benchmark/tasks/v1.0/` (63 files + manifest),
+`results/tasksets_v1/build_log.txt`.
+
+Next step: Q1b (freeze L, S, A, LG and large M; one deadline library per track), then Q2 (router
+API and runner over these task sets).
+
 ## 2026-12-23 (3): S1b, reshaping under Elfar's 2:1 aspect-ratio limit (Experiment 26)
 
 Backlog item: S1b (done).

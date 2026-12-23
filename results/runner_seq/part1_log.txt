@@ -1,0 +1,4 @@
+D h0.05_c1: 50 of 50 stored chip runs identical job by job (178 s)
+D h0.05_c2: 50 of 50 stored chip runs identical job by job (189 s)
+S pcb: 113 of 113 stored chip runs identical job by job (1080 s)
+S sim: 70 of 70 stored chip runs identical job by job (1223 s)

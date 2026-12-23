@@ -42,5 +42,5 @@ is backlog item Q2b / R1.
 ## Reproduction
 
 The runner reproduces the stored experiment results exactly: track B = Experiment 6 (54 of 54
-rows), track M = Experiment 24 (12,800 of 12,800 task results), track D = Experiment 25 (100 of 100
-chip runs, job by job); see `results/runner_check/` and `results/runner_seq/`.
+rows), track M = Experiment 24 (12,800 of 12,800 task results), tracks D and S = Experiments 25 and
+17 (283 of 283 chip runs, job by job); see `results/runner_check/` and `results/runner_seq/`.

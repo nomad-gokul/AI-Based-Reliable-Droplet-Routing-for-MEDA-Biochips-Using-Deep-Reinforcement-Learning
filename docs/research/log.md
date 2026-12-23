@@ -3,6 +3,41 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (7): Q2b (part), sequence-track runner; Experiment 28 part 1 reproduces Exps 17 and 25
+
+Backlog item: Q2b (in progress: D and S done in the runner; R, L, ML, LG still to add).
+
+What was done
+- `medaroute/runner.py`: `run_seq` / `run_sequence` run a sequence-track policy over a chip's
+  whole frozen job list (tracks D and S) and write the job and chip-end files of `seq_scoring`.
+  `max_aspect=2.0` (v1.0: routers use the 2:1 library, deadline T_r2) or `3.0` (legacy: Exp 17/18
+  library, T_r3). Every chip run can be cached (`cache=`), so long runs survive a restart.
+  Also `runner.b_env(setting, k)`: a frozen track-B task as a Gymnasium environment.
+- `benchmark/examples/greedy_router.py` (20-line example router; hard_worn 30 %: on-time 18.0 %
+  against 66.0 % for health-aware A* and 8.7 % for A*) and `benchmark/README.md`.
+- `experiments/exp28_seq_runner.py` part 1: every stored D and S chip run (first 400 / 600 jobs)
+  re-run through the runner with the legacy settings and compared job by job (ok, got, t,
+  cumulative reads).
+- Tests: `tests/test_runner.py` (6), D and S against stored jobs, v1.0 deadline check, b_env.
+
+Numbers (`results/runner_seq/part1_log.txt`)
+- **283 of 283 chip runs identical job by job**: D h0.05_c1 50/50 and h0.05_c2 50/50 (vs Exp 25),
+  S pcb 113/113 (vs Exp 17 base, 11 policies on 10 chips + full_step on 3), S sim 70/70 (vs Exp 17
+  sim_params). Run time 178 + 189 + 1,080 + 1,223 s on 14 processes.
+
+What did not work
+- The first launch of Exp 28 put everything in one pool with no saving in between; part 2 would
+  have needed about 4 hours with nothing on disk until the end. It was stopped after 17 min (track D
+  already 100/100) and restarted with the per-run cache, with full_step only on its 3 stored chips,
+  and with v1.0 track S on 10 chips (0-9) instead of the spec's 20.
+- S0 (Kundu et al. TIST 2025): the open-access host still answers HTTP 429.
+
+Files: `medaroute/runner.py`, `experiments/exp28_seq_runner.py`, `tests/test_runner.py`,
+`benchmark/README.md`, `benchmark/examples/greedy_router.py`, `results/runner_seq/part1_log.txt`.
+Chip-run cache (laptop only): `C:\Users\Gokul\meda-research\results\runner_seq\cache\`.
+
+Next step: Exp 28 part 2 (v1.0 D and S, running now), then the runner for R, L, ML and LG.
+
 ## 2026-12-23 (6): Q2, benchmark runner for tracks B and M; reproduces Exp 6 and Exp 24 exactly (Experiment 27)
 
 Backlog item: Q2 (first part done: runner for B and M; the rest split off as Q2b). Also the first

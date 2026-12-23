@@ -3,6 +3,48 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (14): Q2c, tier rule: best router vs median router (Experiment 32)
+
+Backlog item: Q2c (analysis done; a proposal for v1.0, not yet applied to the leaderboard).
+
+What was done
+- `experiments/exp32_tier_rule.py`: from the stored runner results of B, R, M (2x) and ML (2x), the
+  tier of every setting under the v1.0 rule (thresholds on the BEST reference router's on-time) and
+  under a median rule (same thresholds on the MEDIAN reference router), plus how well each setting
+  separates routers (spread = best - worst on-time). Analysis only, a few seconds.
+
+Numbers (`results/tier_rule/SUMMARY.md`)
+
+| track | rule | easy | medium | hard | stress | excluded | mean spread of the easy settings |
+|---|---|---|---|---|---|---|---|
+| B | best / median | 3 / 2 | 7 / 5 | 5 / 6 | 6 / 7 | 6 / 7 | 10.1 / 3.5 pts |
+| R | best / median | 8 / 2 | 4 / 7 | 2 / 3 | 3 / 3 | 0 / 2 | 32.0 / 4.8 pts |
+| M | best / median | 6 / 3 | 3 / 5 | 3 / 3 | 4 / 5 | 0 / 0 | 17.9 / 9.0 pts |
+| ML | best / median | 5 / 1 | 1 / 4 | 0 / 1 | 0 / 0 | 0 / 0 | 33.2 / 12.0 pts |
+
+- Under the best rule, **12 of the 22 "easy" settings still separate the routers by >= 20 pts**
+  (largest: R hard 10 %, 68 pts; ML k4 30 %, 51 pts). The headline (medium + hard only) therefore
+  throws away many of the settings where routers differ most.
+- Under the median rule, the easy settings really are easy (mean spread 3.5-12 pts), and ML gets 4
+  medium settings instead of 1.
+
+What did not work / caveats
+- The median rule also moves 3 settings to "excluded" (B soft_worn 80 %, R soft 90 % and R hard 20 %)
+  because the MEDIAN router's eventual success is below 0.5, although the best router delivers.
+  "Excluded" is meant for infeasible tasks, so feasibility should stay with the best router.
+- A median depends on which routers are in the reference set. Tiers must therefore be computed once,
+  on the frozen v1.0 reference set, and never updated when new routers are added (the spec's current
+  text says tiers are recomputed when a new router beats s*; that would change with the median rule).
+
+Proposal for v1.0 (to confirm with Gokul): tier = thresholds on the median on-time of the frozen
+reference routers; "excluded" only if the best reference router's eventual success < 0.5; tiers
+frozen in the task-set manifest. Not applied to `LEADERBOARD.md` yet.
+
+Files: `experiments/exp32_tier_rule.py`, `results/tier_rule/` (per_setting.csv, SUMMARY.md).
+
+Next step: if the proposal is accepted, write the tiers into the manifest and rebuild the leaderboard;
+then R1 (learned routers) and T1 (submission guide).
+
 ## 2026-12-23 (13): Q3, pip package `medabench` and command line
 
 Backlog item: Q3 (done for the per-task tracks; sequence tracks run from Python).

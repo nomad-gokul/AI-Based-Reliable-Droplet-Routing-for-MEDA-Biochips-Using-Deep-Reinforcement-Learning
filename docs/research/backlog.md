@@ -57,7 +57,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 - [x] Q2b. (2026-12-23, log entries (7)-(12), Exps 28-31: all tracks but A run through the runner and reproduce Exps 9, 11, 17, 20, 21, 25) Runner for tracks R, D, S, L, ML, LG (sequence tracks through `seq_scoring`), a Gymnasium
       environment over the frozen tasks, and a 20-line example router; reproduce Exps 9, 11, 17, 18,
       20, 21 through it (R3).
-- [ ] Q2c. Tier rule: tiers come from the best router, so 5 of 6 ML settings are "easy" while the
+- [x] Q2c. (2026-12-23, log entry "Q2c", Experiment 32: median rule proposed, to confirm with Gokul) Tier rule: tiers come from the best router, so 5 of 6 ML settings are "easy" while the
       sequential routers are at 25-67 % (Exp 31). Decide: denser ML levels or tiers from the median router.
 - [x] Q3. (2026-12-23, log entry "Q3": wheel builds and runs outside the repo; not on PyPI) Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line
       runner `medabench run --router my_module --track blockage --tier medium`.

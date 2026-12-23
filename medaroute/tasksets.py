@@ -46,7 +46,22 @@ import numpy as np
 
 VERSION = "1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "..", "benchmark", "tasks", "v" + VERSION)
+def _root():
+    """The task sets: $MEDABENCH_TASKS, else the repository copy (benchmark/tasks/v1.0), else the copy
+    installed with the package (module medabench_tasks)."""
+    if os.environ.get("MEDABENCH_TASKS"):
+        return os.environ["MEDABENCH_TASKS"]
+    repo = os.path.join(HERE, "..", "benchmark", "tasks", "v" + VERSION)
+    if os.path.isfile(os.path.join(repo, "manifest.json")):
+        return repo
+    try:
+        import medabench_tasks
+        return os.path.join(os.path.dirname(medabench_tasks.__file__), "v" + VERSION)
+    except ImportError:
+        return repo
+
+
+ROOT = _root()
 LEVELS_B = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 LEVELS_M = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
 LEVELS_R = {"soft": LEVELS_B, "hard": (0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2)}   # Exp 9's levels

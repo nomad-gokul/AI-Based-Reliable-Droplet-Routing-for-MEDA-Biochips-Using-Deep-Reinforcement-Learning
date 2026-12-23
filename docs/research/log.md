@@ -3,6 +3,37 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-23 (13): Q3, pip package `medabench` and command line
+
+Backlog item: Q3 (done for the per-task tracks; sequence tracks run from Python).
+
+What was done
+- `pyproject.toml`: package `medabench` (1.0.0.dev0), modules `medaroute` and `medabench_tasks` (the
+  81 frozen task sets, mapped from `benchmark/tasks/`), dependencies numpy, gymnasium, scipy
+  (torch and stable-baselines3 optional, for the learning code only). `medaroute.tasksets.ROOT`
+  uses `$MEDABENCH_TASKS`, else the repository copy, else the installed copy.
+- `medaroute/cli.py` (console script `medabench`): `list`, `verify [--chips]`, `run --track B|R|M|ML
+  --router module:function`, `score`. `tests/test_cli.py` (2 tests). `benchmark/README.md`: install
+  section.
+- Checked outside the repository: built the wheel (111 files, 81 task sets inside), installed it into
+  a scratch folder, and from another folder ran a user router module (the example greedy router) on
+  hard_worn 30 % with the references, scored it (Greedy 18.0 %, -48.0 [-53.7, -42.0] pts against
+  health-aware A* 66.0 %), and verified all 81 task sets from the installed data. Full suite: see
+  the commit.
+
+What is not done
+- Not published to PyPI (needs an account and Gokul's decision; also the licence of bundling task
+  sets derived from Liang et al.'s simulator: our files hold only our seeds and droplet positions,
+  not their code).
+- Sequence tracks have no command-line entry yet; user routers for them follow
+  `medaroute.sensing.Router` (S), `DefectRouter` (D), `lifetime_wear.route` (L).
+
+Files: `pyproject.toml`, `medaroute/cli.py`, `medaroute/tasksets.py`, `benchmark/tasks/__init__.py`,
+`tests/test_cli.py`, `benchmark/README.md`, `.gitignore`.
+
+Next step: R1 (learned routers on the board, with the critic re-scored under one executor), Q2c (tier
+rule), T1 (submission guide).
+
 ## 2026-12-23 (12): Experiment 31, track ML through the runner (reproduces Exp 20's joint-plan baseline)
 
 Backlog item: Q2b (done: every frozen per-task and sequence track except A now runs through the

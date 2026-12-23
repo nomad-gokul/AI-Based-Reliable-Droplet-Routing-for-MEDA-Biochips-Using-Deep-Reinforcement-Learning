@@ -59,7 +59,7 @@ Add new items where they belong; write down dead ends as negative results, do no
       20, 21 through it (R3).
 - [ ] Q2c. Tier rule: tiers come from the best router, so 5 of 6 ML settings are "easy" while the
       sequential routers are at 25-67 % (Exp 31). Decide: denser ML levels or tiers from the median router.
-- [ ] Q3. Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line
+- [x] Q3. (2026-12-23, log entry "Q3": wheel builds and runs outside the repo; not on PyPI) Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line
       runner `medabench run --router my_module --track blockage --tier medium`.
 - [ ] Q4. Liang meda-env compatibility track (uses `medaroute/liang_env.py`, with and without reshaping;
       reshaping moves already added in A1).

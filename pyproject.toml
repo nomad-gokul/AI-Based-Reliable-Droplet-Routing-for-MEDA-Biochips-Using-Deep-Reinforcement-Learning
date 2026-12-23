@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medabench"
+version = "1.0.0.dev0"
+description = "An open benchmark for droplet routing on MEDA biochips: frozen task sets, a runner, scoring with paired bootstrap CIs, and reference routers"
+readme = "benchmark/README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Gokul Kumar" }]
+dependencies = ["numpy>=1.24", "gymnasium>=0.29", "scipy>=1.10"]
+
+[project.optional-dependencies]
+learning = ["torch>=2.0", "stable-baselines3>=2.3"]
+plots = ["matplotlib>=3.7"]
+
+[project.scripts]
+medabench = "medaroute.cli:main"
+
+[tool.setuptools]
+packages = ["medaroute", "medabench_tasks"]
+
+[tool.setuptools.package-dir]
+medaroute = "medaroute"
+medabench_tasks = "benchmark/tasks"
+
+[tool.setuptools.package-data]
+medabench_tasks = ["v1.0/manifest.json", "v1.0/*/*.npz", "README.md"]

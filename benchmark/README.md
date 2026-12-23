@@ -6,6 +6,18 @@ of health sensing, and several droplets at once. Design: `docs/research/benchmar
 `docs/research/benchmark_metrics.md`; where each simulator parameter comes from:
 `docs/research/realism.md`.
 
+## Install and first run
+
+    pip install .                      # from a checkout; installs the package and the 81 task sets
+    medabench list                     # tracks, settings, task counts
+    medabench verify --chips           # checksums of every file + regenerated chip fingerprints
+    medabench run --track B --settings hard_worn_b0.30 --router my_module:my_planner --name mine --out res.csv
+    medabench score res.csv --ref "Health-aware A*" --slack 1.5
+
+`--router module:function` is imported from the current directory. Tracks B, M and ML take user
+routers on the command line; the sequence tracks (D, S, L, LG) run from Python through
+`medaroute.runner.run_sequence`.
+
 ## Pieces
 
 | What | Where |

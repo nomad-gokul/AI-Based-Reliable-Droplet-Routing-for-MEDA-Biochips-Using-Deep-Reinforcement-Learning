@@ -24,3 +24,5 @@ results/liang_benchmark/models/
 results/benchmark_scoring/seq_*_jobs.csv
 results/hidden_defects_jobs/h*/
 results/runner_seq/cache/
+build/
+*.egg-info/

@@ -120,15 +120,41 @@ def run_M(setting, routers=None, n=None, idx=None):
     return rows
 
 
-# ------------------------------------------------------------------ sequence tracks D, S
+# ------------------------------------------------------------------ sequence tracks D, S, L
 SEQ_FIELDS = ["track", "setting", "chip", "router", "job", "ok", "got", "t", "reads"]
 
 
+LG_ROUTERS = ("Static router (Liang baseline)", "Planner (health-blind)", "Health-aware planner")
+
+
+def run_LG(setting, policy, chip, n_games=None):
+    """Track LG: Liang et al.'s meda-env (unchanged), one chip, its frozen games in order (the chip
+    wears across games). ok = clean success (every droplet arrived, never too close), got = every
+    droplet arrived, t = steps; as Experiment 21."""
+    from .liang_env import make_env, run_episode, StaticRouter, PlannerAgent
+    d = ts.load("LG", setting)
+    k = list(d["chip"]).index(chip)
+    env = make_env(int(d["width"]), int(d["length"]), int(d["droplets"]), float(d["degrade"]), seed=chip)
+    pol = {LG_ROUTERS[0]: StaticRouter, LG_ROUTERS[1]: lambda: PlannerAgent(health_aware=False),
+           LG_ROUTERS[2]: lambda: PlannerAgent(health_aware=True)}[policy]()
+    n = d["start"].shape[1] if n_games is None else n_games
+    ok, got, tt = np.zeros(n, bool), np.zeros(n, bool), np.zeros(n)
+    for g in range(n):
+        task = ([tuple(int(v) for v in x) for x in d["start"][k][g]], [tuple(int(v) for v in x) for x in d["goal"][k][g]])
+        r = run_episode(env, task, pol)
+        ok[g], got[g], tt[g] = r["clean"], r["success"], r["steps"]
+    return {"ok": ok, "got": got, "t": tt, "reads": np.zeros(n, np.int64), "final_D": np.asarray(env.m_health, float)}
+
+
 def run_seq(track, setting, policy, chip, n_jobs=None, max_aspect=2.0, slack=1.5):
-    """One chip of a sequence track: the policy routes the chip's whole job list in order.
+    """One chip of a sequence track (D, S or L): the policy routes the chip's whole job list in order.
+    Track L legacy (max_aspect 3.0) is Exp 11 exactly: deadline recomputed on the worn chip, budget =
+    deadline; v1.0 uses T_r2 and the eventual budget 10 T like D and S.
     max_aspect 2.0 (v1.0): routers use the 2:1 shape library (3x4, 4x3) and the deadline is T_r2;
     max_aspect 3.0 (legacy): the Exp 17 / 18 library and deadline T_r3.
     Returns per-job arrays ok (t <= ceil(slack T)), got, t, reads, and the final health map."""
+    if track == "LG":                                  # Liang's own env, library and step limit
+        return run_LG(setting, policy, chip, n_jobs)
     from .shapes import shape_library
     from .sensing import lambda_bins, run_job, Router
     d = ts.load(track, setting)
@@ -140,6 +166,15 @@ def run_seq(track, setting, policy, chip, n_jobs=None, max_aspect=2.0, slack=1.5
     n = len(jobs) if n_jobs is None else n_jobs
     shapes = shape_library(12, max_aspect=max_aspect)
     base = shapes.index((3, 4))
+    if track == "L":                                   # Exp 11's chip and routers (no health reads)
+        from . import lifetime_wear as lw
+        if max_aspect == 2.0:
+            r = lw.run_chip(chip, d["model"], policy, sites, jobs, shapes, T=T, slack=slack, n_jobs=n,
+                            eventual=EVENTUAL)
+        else:                                          # legacy: Exp 11's own deadline and budget
+            r = lw.run_chip(chip, d["model"], policy, sites, jobs, shapes, slack=slack, n_jobs=n)
+        r["reads"] = np.zeros(n, np.int64)
+        return r
     if track == "D":
         from .hidden_faults import HiddenChip, DefectRouter
         ch = HiddenChip(30, np.random.default_rng(20_000 + chip), hidden=d["hidden"], cluster=d["cluster"],

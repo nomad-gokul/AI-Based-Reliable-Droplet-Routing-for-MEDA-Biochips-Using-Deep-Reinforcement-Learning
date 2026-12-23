@@ -7,9 +7,11 @@ Part 1, reproduction (legacy library: max aspect ratio 3, deadline T_r3):
   S  pcb, chips 0-9, every stored policy, first 600 jobs  vs  Exp 17 base (results/sensing/base/)
      sim, chips 0-9, every stored policy, 600 jobs        vs  Exp 17 sim_params
   compared job by job (ok, got, t, cumulative reads).
-Part 2, benchmark v1.0 (Elfar's 2:1 library for routers and deadline, T_r2; full job lists):
-  D  2 settings x 10 chips x 5 controllers x 1,000 jobs
-  S  2 settings x 10 chips (0-9; the spec's 20 later) x 8 policies x 1,500 jobs
+Part 2, benchmark v1.0 (Elfar's 2:1 library for routers and deadline, T_r2):
+  D  2 settings x 10 chips x 5 controllers x the first 400 jobs (Exp 18's length)
+  S  2 settings x 10 chips (0-9; the spec's 20 later) x 8 policies x the first 600 jobs (Exp 17's)
+  (a first try with the full 1,000-job lists took ~25 min per chip run: after the chip's usable life
+  of ~250 jobs every job runs up to its 10 T budget on a worn-out chip.)
 Every chip run is cached in results/runner_seq/cache/ (laptop only), so the script can be restarted.
 Part 1 checks only the (chip, policy) pairs that were stored (full_step: 3 chips).
   scored with medaroute.seq_scoring (bootstrap over chips).
@@ -95,8 +97,8 @@ def part2(workers):
         t0 = time.time()
         jobs, end = os.path.join(OUT, f"{track}_v1_jobs.csv"), os.path.join(OUT, f"{track}_v1_end.csv")
         chips = None if track == "D" else list(range(10))
-        runner.run_sequence(track, settings, pols, chips=chips, max_aspect=2.0, out=jobs, end=end, workers=workers,
-                            cache=CACHE, log=log)
+        runner.run_sequence(track, settings, pols, chips=chips, n_jobs=400 if track == "D" else 600, max_aspect=2.0,
+                            out=jobs, end=end, workers=workers, cache=CACHE, log=log)
         lines.append(f"{track} v1.0 run: {time.time() - t0:.0f} s")
         print(lines[-1], flush=True)
         for s in settings + [None]:

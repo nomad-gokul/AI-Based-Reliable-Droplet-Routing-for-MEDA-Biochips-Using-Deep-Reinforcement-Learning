@@ -70,3 +70,33 @@ def test_b_env_is_the_frozen_task():
     assert isinstance(env, gym.Env)
     assert tuple(env.pos) == tuple(d["start"][5]) and tuple(env.goal) == tuple(d["goal"][5])
     assert env.max_steps == int(np.ceil(1.5 * d["least_steps"][5]))
+
+
+@pytest.mark.parametrize("model,folder", [("simple", "lifetime_wear"), ("elfar", "lifetime_wear_elfar")])
+def test_track_l_reproduces_exp11_jobs(model, folder):
+    """Legacy settings: the runner gives Experiment 11's per-job results (first 120 jobs, chip 2,
+    fixed-shape health-aware A* and health- and velocity-aware reshaping)."""
+    from medaroute import lifetime_wear as lw
+    f = os.path.join(RES, folder, "chip2_curves.npz")
+    if not os.path.isfile(f):
+        pytest.skip("Exp 11 results not present")
+    z = np.load(f)
+    for m in (0, 2):
+        r = runner.run_seq("L", model, lw.METHODS[m], 2, n_jobs=120, max_aspect=3.0)
+        assert np.array_equal(r["ok"], z[f"m{m}"][:120]), (model, m)
+
+
+LIANG_GAMES = os.environ.get("MEDA_LIANG_GAMES", r"C:\Users\Gokul\meda-liang\results\liang_benchmark\games.csv")
+
+
+@pytest.mark.skipif(not os.path.isfile(LIANG_GAMES), reason="Exp 21 games.csv not present")
+@pytest.mark.skipif(not os.path.isfile(os.path.join(os.path.dirname(__file__), "..", "data", "liang_meda_env", "meda.py")),
+                    reason="Liang et al.'s meda.py not present")
+def test_track_lg_reproduces_exp21_games():
+    rows = [r for r in csv.DictReader(open(LIANG_GAMES))
+            if r["agents"] == "2" and r["degrade"] == "1.0" and r["chip"] == "3"]
+    for m in runner.LG_ROUTERS:
+        st = [r for r in rows if r["method"] == m][:25]
+        r = runner.run_LG("n2_d1.0", m, 3, n_games=25)
+        assert np.array_equal(r["ok"], np.array([int(x["clean"]) for x in st], bool)), m
+        assert np.array_equal(r["t"], np.array([int(x["steps"]) for x in st], float)), m

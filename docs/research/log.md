@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (31): the bioassay track as chip life with 20 chips (Experiment 66)
+
+New variants A-pcr-c20 (30 runs), A-invitro-c20 and A-protein-c20 (10 runs): v1.0 assays and deadline on chips 0-19
+(chips 0-4 reproduce the v1.0 board exactly). Runs before the first late run, mean over 20 chips:
+  | track | ours | health-aware A* | Shiro 2022 | A* | ours minus health-aware A* (95 % CI over chips) | ratio |
+  |---|---|---|---|---|---|---|
+  | A-pcr | 13.2 | 11.5 | 9.8 | 7.7 | +1.70 [+1.10, +2.30] runs | 1.15 |
+  | A-invitro | 3.0 | 3.0 | 2.5 | 1.9 | +0.05 [+0.00, +0.15] | 1.02 |
+  | A-protein | 2.0 | 2.0 | 1.0 | 1.0 | +0.00 | 1.00 |
+
+What this says
+- Scored as chip life with 20 chips, PCR separates the routers clearly: ours keeps the chip in service 15 % longer
+  than health-aware A* (+1.7 runs), 35 % longer than Shiro 2022 and 71 % longer than A*.
+- In-vitro and protein assays at the 1.5 x deadline wear the chip out after 2-3 runs for every health-aware router,
+  so they cannot separate them; at 3 x (Exp 47) ours lasts 8.0 against 7.2 runs (in vitro) and 4.0 against 3.4
+  (protein). Proposal for v1.1: score track A as chip life over 20 chips, PCR at 1.5 x, the other two at 3 x.
+
+Files: `medabench/tracks.py` (A-*-c20), `medabench/tasks/A-*-c20.json`, `experiments/exp66_assay_life.py`,
+`results/assay_life/`, `results/benchmark/A-*-c20/`.
+
 ## 2026-12-27 (30): what the bioassay track measures (from the stored A-* runs)
 
 Per chip, every router completes its runs on time until the chip is worn out, then none (the success sequence is

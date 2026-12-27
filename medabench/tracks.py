@@ -195,6 +195,10 @@ from dataclasses import replace as _replace
 TRACKS["M-k4"] = _replace(TRACKS["multi-droplet"], name="M-k4", droplets=(4,), levels=(0.3, 0.4, 0.5), n=100,
                           description=TRACKS["multi-droplet"].description + " Four droplets (Experiment 63).")
 
+for _base, _runs in (("A-pcr", 30), ("A-invitro", 10), ("A-protein", 10)):
+    TRACKS[f"{_base}-c20"] = _replace(TRACKS[_base], name=f"{_base}-c20", chips=tuple(range(20)), runs=_runs,
+                                      description=TRACKS[_base].description + f" 20 chips, {_runs} runs each (Experiment 66).")
+
 
 def get_track(name):
     try:

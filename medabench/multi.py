@@ -344,3 +344,62 @@ class JointOnTime(JointHVReshaping):
             return None
         self.last_choice = [_plan_on_time(chip, S, c, D) for c in cands]
         return cands[int(np.argmax(self.last_choice))]
+
+
+@register
+class JointOnTimeRollout(JointOnTime):
+    """joint-on-time, but the best few candidate plans (by exact value) are compared by simulating their
+    execution on the sensed model with the router's own random numbers (Experiment 65), so the choice also
+    sees delays from the planned order between droplets."""
+
+    name = "joint-on-time-rollout"
+    citation = "joint planning, plan chosen by simulated on-time execution (this repository, Experiment 65)"
+    top, rollouts = 3, 8
+
+    def begin(self, chip, starts, goals, budget):
+        key = (tuple(starts), tuple(goals))
+        if getattr(self, "_cache", None) is None or self._cache[0] != key:
+            self._choose(chip, starts, goals, budget)
+        super().begin(chip, starts, goals, budget)
+
+    def _choose(self, chip, S, G, budget):
+        import itertools
+        import math
+        k = len(S)
+        T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True) or []) for j in range(k))
+        D = math.ceil(self.slack * max(T, 1))
+        cands = []
+        paths, _, _ = _m.cbs(chip, S, G, self.cost, self.reshapes)
+        if paths is not None:
+            cands.append(paths)
+        ctgs = [_m.cost_to_go(chip, G[i], self.cost, self.reshapes) for i in range(k)]
+        orders = list(itertools.permutations(range(k))) if k <= 3 else []
+        for order in orders:
+            ps, cons = [None] * k, []
+            for i in order:
+                st, _ = _m.low_level(chip, S[i], G[i], self.cost, self.reshapes, cons, ctgs[i], max_exp=100_000)
+                if st is None:
+                    break
+                ps[i] = st
+                cons = cons + _m._segments(chip, S[i], st)
+            else:
+                cands.append(ps)
+        key = (tuple(S), tuple(G))
+        if not cands:
+            self._cache = (key, None)
+            return
+        vals = [_plan_on_time(chip, S, c, D) for c in cands]
+        best = sorted(range(len(cands)), key=lambda c: -vals[c])[: self.top]
+        rng = np.random.default_rng(12345)
+        sim = chip._chip if hasattr(chip, "_chip") else chip
+        scores = []
+        for c in best:
+            self._cache = (key, cands[c])
+            ok = 0
+            for _ in range(self.rollouts):
+                r = JointHVReshaping.__new__(JointHVReshaping)
+                r._cache = (key, cands[c])
+                done, t, _, _ = run_multi(r, sim, S, G, min(budget, D), rng)
+                ok += done and t <= D
+            scores.append(ok + vals[c])               # exact value breaks ties
+        self._cache = (key, cands[best[int(np.argmax(scores))]])

@@ -3,6 +3,16 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (28): pilot, choosing the joint plan by simulated execution (Experiment 65, negative)
+
+`joint-on-time-rollout` (`medabench/multi.py`): of the three candidate joint plans with the highest exact on-time
+value (Exp 61), keep the one that does best in 8 simulated executions on the sensed model (the router's own random
+numbers, the benchmark's executor and dependency rules), to also see delays from the planned order between droplets.
+Pilot: 40 tasks of M with 3 droplets at 40 % blocked (the setting with the largest execution gap in Exp 60), 5 dice:
+joint-on-time 80.5 %, rollout choice 80.0 %; planning time about 10 x. Not pursued: the exact value already picks
+plans whose execution loss is similar, and 8 rollouts are too noisy to separate them. The router stays registered
+for reproducibility, not as a reference router.
+
 ## 2026-12-27 (27): the single-droplet board with 5 dice per task (Experiment 64)
 
 Every router on the headline settings of V-soft and V-hard (frozen Exp 34 tiers) with 5 dice per task; paired

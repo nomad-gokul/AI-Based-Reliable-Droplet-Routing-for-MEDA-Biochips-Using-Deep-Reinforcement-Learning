@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "hv-reshaping",
+  "citation": "health- and velocity-aware reshaping (this repository, paper/draft.md)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "V-hard-v24",
+  "quick": false,
+  "seconds": 2.5,
+  "commit": "c65d2d7",
+  "date": "2026-12-27"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 249,
+   "on_time_ci95": [
+    0.7833848085580865,
+    0.8682705276434078
+   ],
+   "delivered": 294,
+   "delivered_ci95": [
+    0.9570598132699448,
+    0.9908024939322289
+   ],
+   "mean_time_delivered": 107.98639455782313,
+   "reshapes_per_task": 0.6333333333333333
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 185,
+   "on_time_ci95": [
+    0.5605020926949223,
+    0.6698811069722727
+   ],
+   "delivered": 235,
+   "delivered_ci95": [
+    0.7332891734257104,
+    0.826212882908906
+   ],
+   "mean_time_delivered": 120.86808510638298,
+   "reshapes_per_task": 0.7266666666666667
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 98,
+   "on_time_ci95": [
+    0.27607755922349825,
+    0.38163882984238345
+   ],
+   "delivered": 132,
+   "delivered_ci95": [
+    0.3849382095794712,
+    0.49657900202025707
+   ],
+   "mean_time_delivered": 107.34848484848484,
+   "reshapes_per_task": 0.36666666666666664
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 54,
+   "on_time_ci95": [
+    0.1406576554702192,
+    0.2274341397283316
+   ],
+   "delivered": 68,
+   "delivered_ci95": [
+    0.18291876819709538,
+    0.2773263068683335
+   ],
+   "mean_time_delivered": 92.17647058823529,
+   "reshapes_per_task": 0.18666666666666668
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 41,
+   "on_time_ci95": [
+    0.10236459725248649,
+    0.18015629521253473
+   ],
+   "delivered": 47,
+   "delivered_ci95": [
+    0.11990622028482688,
+    0.20210893498028493
+   ],
+   "mean_time_delivered": 86.42553191489361,
+   "reshapes_per_task": 0.16666666666666666
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 20,
+   "on_time_ci95": [
+    0.04356717679698387,
+    0.10072379586772039
+   ],
+   "delivered": 24,
+   "delivered_ci95": [
+    0.05434646978454494,
+    0.11627401141355304
+   ],
+   "mean_time_delivered": 77.25,
+   "reshapes_per_task": 0.04666666666666667
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 15,
+   "on_time_ci95": [
+    0.030531367290852585,
+    0.08084771970710952
+   ],
+   "delivered": 19,
+   "delivered_ci95": [
+    0.04091655604878176,
+    0.09679203948257407
+   ],
+   "mean_time_delivered": 70.63157894736842,
+   "reshapes_per_task": 0.04
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 8,
+   "on_time_ci95": [
+    0.013572906766976815,
+    0.051729540297546284
+   ],
+   "delivered": 8,
+   "delivered_ci95": [
+    0.013572906766976815,
+    0.051729540297546284
+   ],
+   "mean_time_delivered": 53.0,
+   "reshapes_per_task": 0.0
+  }
+ ]
+}

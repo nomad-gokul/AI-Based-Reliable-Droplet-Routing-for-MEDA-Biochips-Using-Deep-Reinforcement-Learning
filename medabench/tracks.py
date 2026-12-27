@@ -27,11 +27,13 @@ SLACK = 1.5                       # deadline = 1.5 x least possible time (health
 NO_DEADLINE = 10.0                # "delivered eventually" budget
 
 
-def shapes_and_base(aspect=3.0):
-    """The droplet's shape library and the index of the 3x4 shape. aspect 3 allows
-    2x6 and 6x2 (Experiments 10-14); aspect 2 is Elfar et al.'s 2:1 limit (v1.0)."""
-    shapes = shape_library(VOLUME, max_aspect=aspect)
-    return shapes, shapes.index((3, 4))
+def shapes_and_base(aspect=3.0, volume=VOLUME):
+    """The droplet's shape library and the index of its start shape (the squarest h <= w shape:
+    3x4 for 12 electrodes). aspect 3 allows 2x6 and 6x2 (Experiments 10-14); aspect 2 is Elfar
+    et al.'s 2:1 limit (v1.0). Other volumes: Experiment 54."""
+    shapes = shape_library(volume, max_aspect=aspect)
+    base = min((i for i, (h, w) in enumerate(shapes) if h <= w), key=lambda i: shapes[i][1] / shapes[i][0])
+    return shapes, base
 
 
 @dataclass(frozen=True)
@@ -54,6 +56,7 @@ class Track:
     size: int = SIZE              # single droplet: chip width and height
     unit_speed: bool = False      # True: every move takes one time step (no shape-dependent speed)
     slack: float = SLACK          # bioassay: time limit of a run = slack x its ideal time
+    volume: int = VOLUME          # single droplet: electrodes the droplet covers (Experiment 54)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -159,6 +162,16 @@ def _slack(t, name, slack):
     return replace(t, name=name, slack=slack, description=t.description + f" Run deadline {slack:g} x the ideal time.")
 
 
+def _volume(t, name, volume):
+    """Track t with another droplet volume (Experiment 54: does the ranking depend on droplet size?)."""
+    from dataclasses import replace
+    return replace(t, name=name, volume=volume, description=t.description + f" Droplet of {volume} electrodes.")
+
+
+for _base in ("V-soft", "V-hard"):
+    for _v in (6, 20, 24):
+        TRACKS[f"{_base}-v{_v}"] = _volume(TRACKS[_base], f"{_base}-v{_v}", _v)
+
 for _base in ("A-pcr", "A-invitro", "A-protein"):
     for _s in (2.0, 3.0):
         TRACKS[f"{_base}-{_s:g}x"] = _slack(TRACKS[_base], f"{_base}-{_s:g}x", _s)
@@ -189,7 +202,7 @@ def single_seed(level_index, i):
 
 def make_single(track: Track, level_index: int, i: int):
     """One task of a blockage track: (chip, start, goal, deadline budget, delivery budget, seed, fingerprint)."""
-    shapes, base = shapes_and_base(track.aspect)
+    shapes, base = shapes_and_base(track.aspect, track.volume)
     b = track.levels[level_index]
     seed = single_seed(level_index, i) + track.seed_offset
     size = track.size

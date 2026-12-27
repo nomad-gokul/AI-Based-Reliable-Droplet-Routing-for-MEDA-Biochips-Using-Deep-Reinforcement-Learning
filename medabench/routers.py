@@ -48,3 +48,27 @@ class HealthVelocityReshaping(_ShapePlanner):
     name = "hv-reshaping"
     citation = "health- and velocity-aware reshaping (this repository, paper/draft.md)"
     cost, uses_health, reshapes = "health_time", True, True
+
+
+# ---------------------------------------------------------------- ablations (Experiment 35)
+# The three missing corners of the grid {step cost: unit, health, time, health_time} x
+# {reshaping: no, yes}; the other five are the routers above. Not reference routers.
+@register
+class AblTimeFixed(_ShapePlanner):
+    name = "abl-time"
+    citation = "ablation: shape-dependent time as the step cost, fixed 3x4 shape, health ignored"
+    cost, uses_health, reshapes = "time", False, False
+
+
+@register
+class AblHealthTimeFixed(_ShapePlanner):
+    name = "abl-health-time"
+    citation = "ablation: expected time (duration / p) as the step cost, fixed 3x4 shape"
+    cost, uses_health, reshapes = "health_time", True, False
+
+
+@register
+class AblHealthReshape(_ShapePlanner):
+    name = "abl-health-reshape"
+    citation = "ablation: expected number of attempts (1 / p) as the step cost, reshaping allowed, durations ignored"
+    cost, uses_health, reshapes = "health", True, True

@@ -3,6 +3,35 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (2): ablation health x speed x shape (Experiment 35); deadline sensitivity (Experiment 36)
+
+Experiment 35. All eight combinations of three switches of the planner (health in the step cost, shape-dependent
+duration in the step cost, reshaping allowed) on the four 2:1 V tracks, scored on the frozen Exp 34 tiers.
+Three new ablation routers in `medabench/routers.py` (abl-time, abl-health-time, abl-health-reshape).
+- The full router is first on all four tracks.
+- V-soft: health +15.8 [+13.6, +18.0] pts, speed +8.3, shape +2.3, speed x shape +2.3 (2^3 contrasts / 4).
+  Adding only the speed term to health-aware A* (fixed shape) gives 43.6 % against 37.6 %; letting it also reshape
+  gives 47.1 %. Reshaping with health but without the speed term gives no gain at all (37.6 %).
+- V-hard (walls): shape +9.6 is the largest effect, health +6.0, speed +5.8.
+- V-soft-elfar: health +26.3, speed +10.2, shape +3.8, speed x shape +4.2. V-hard-elfar: health +13.4, speed +5.5,
+  shape +5.1.
+- Reading: under the 2:1 limit, reshaping pays only together with the speed model (positive speed x shape
+  interaction on every track); its own share of the lead is about a third on soft chips and the largest single part
+  on chips with walls.
+
+Experiment 36. The stored Exp 34 results rescored with deadlines 1.25x, 1.5x, 2x and 3x.
+- The reshaping router is first by mean on-time over all settings at every slack on V-soft, V-soft-elfar and
+  V-hard-elfar, and joint planning on M; on V-hard at 3x every reshaping router reaches the same 53.8 %.
+- Second place depends on the deadline: at 1.25x Shiro 2022 beats health-aware A* on V-soft (20.2 % against 19.1 %
+  over all settings), at 1.5x and above health-aware A* is ahead. Tight deadlines reward speed, loose ones health.
+- The rebuilt Elfar 2023 gains most from a loose deadline (V-soft-elfar: 6.7 % at 1.5x, 34.7 % at 3x, level with
+  Shiro 2022 at 34.9 %), as expected of a router that counts moves rather than time.
+
+Files: `experiments/exp35_ablation.py`, `experiments/exp36_deadline_sensitivity.py`, `results/ablation/`,
+`results/deadline_sensitivity/`, `results/benchmark/V-*/abl-*`.
+
+Next step: track M with the 2:1 library (does joint planning's lead hold), then sensor precision.
+
 ## 2026-12-27: R1 / R2 (part), the published routers on the v1.0 rules (Experiment 34); benchmark paper draft (T4)
 
 Backlog items: R1 (Keszocze 2017, Shiro 2022 on single-droplet tracks, Elfar 2023 DRL and Liang 2021 MARL wrapped),

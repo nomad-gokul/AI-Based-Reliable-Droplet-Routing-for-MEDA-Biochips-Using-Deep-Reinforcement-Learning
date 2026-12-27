@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "router": "hv-reshaping-mid",
+  "citation": "ours with a bin-midpoint health estimate for b-bit sensors (Experiment 49)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "V-soft-elfar",
+  "quick": false,
+  "seconds": 34.4,
+  "commit": "fe4ff8a",
+  "date": "2026-12-27"
+ },
+ "levels": [
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 291,
+   "on_time_ci95": [
+    0.943976849008093,
+    0.9841383267940355
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 55.31666666666667,
+   "reshapes_per_task": 0.88
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 244,
+   "on_time_ci95": [
+    0.7653802718106468,
+    0.8533631787241056
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 63.336666666666666,
+   "reshapes_per_task": 1.0266666666666666
+  },
+  {
+   "blockage": 0.3,
+   "n": 300,
+   "on_time": 132,
+   "on_time_ci95": [
+    0.3849382095794712,
+    0.49657900202025707
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 78.23666666666666,
+   "reshapes_per_task": 1.06
+  },
+  {
+   "blockage": 0.4,
+   "n": 300,
+   "on_time": 48,
+   "on_time_ci95": [
+    0.12285294152977377,
+    0.20574459086868646
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 96.23,
+   "reshapes_per_task": 1.2933333333333332
+  },
+  {
+   "blockage": 0.5,
+   "n": 300,
+   "on_time": 11,
+   "on_time_ci95": [
+    0.02059509146818067,
+    0.06445448699638771
+   ],
+   "delivered": 295,
+   "delivered_ci95": [
+    0.9615840563782944,
+    0.9928606279572277
+   ],
+   "mean_time_delivered": 128.2135593220339,
+   "reshapes_per_task": 1.6033333333333333
+  },
+  {
+   "blockage": 0.6,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 262,
+   "delivered_ci95": [
+    0.8309179640519985,
+    0.9063082748830255
+   ],
+   "mean_time_delivered": 167.32442748091603,
+   "reshapes_per_task": 1.7366666666666666
+  },
+  {
+   "blockage": 0.7,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 111,
+   "delivered_ci95": [
+    0.3173308011545093,
+    0.42595649064490193
+   ],
+   "mean_time_delivered": 199.86486486486487,
+   "reshapes_per_task": 1.3933333333333333
+  },
+  {
+   "blockage": 0.8,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 9,
+   "delivered_ci95": [
+    0.015861673205964575,
+    0.05602315099190695
+   ],
+   "mean_time_delivered": 216.88888888888889,
+   "reshapes_per_task": 0.6733333333333333
+  },
+  {
+   "blockage": 0.9,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 0,
+   "delivered_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "mean_time_delivered": null,
+   "reshapes_per_task": 0.31666666666666665
+  }
+ ]
+}

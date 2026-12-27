@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (20): what the 3-bit sensor costs (Experiment 57)
+
+On Elfar et al.'s frontier-set tracks the router sees health through the 3-bit sensor. Exact values under the
+true move probabilities, headline settings of Exp 34 (`experiments/exp57_sensing_gap.py`):
+  | router | V-hard-elfar | share of oracle | V-soft-elfar | share of oracle |
+  |---|---|---|---|---|
+  | oracle optimum (true health + deadline-aware DP) | 32.6 % | 100 % | 48.2 % | 100 % |
+  | deadline-aware DP on sensed health | 32.5 % | 100 % | 48.2 % | 100 % |
+  | ours + bin-midpoint estimate | 30.9 % | 95 % | 46.2 % | 96 % |
+  | ours, planned on true health | 30.9 % | 95 % | 46.0 % | 95 % |
+  | ours (v1.0, sensed) | 30.4 % | 93 % | 46.0 % | 95 % |
+  | health-aware A* | 21.1 % | 65 % | 37.4 % | 77 % |
+  | Shiro 2022 | 19.1 % | 59 % | 25.3 % | 52 % |
+
+What this says
+- The 3-bit sensor costs almost nothing once the policy is deadline-aware (32.5 against 32.6 %), and costs our
+  expected-time router 0.5 points (walls), which the bin-midpoint estimate recovers.
+- The remaining gap to the optimum on these tracks (about 2 points) is deadline-awareness, not sensing: larger
+  than on the mean-health tracks (0.5-1.1, Exp 56), because the frontier model gives more varied step
+  probabilities, so the time distribution has a longer tail that a deadline-aware policy can trade against.
+- The DP policy is cheap (tens of ms per task), so `deadline-dp` is a usable router, not only a bound. Next:
+  score it with dice on V-*-elfar and on the lifetime tracks, where maximising each job's on-time chance may
+  wear the chip faster.
+
 ## 2026-12-27 (19): a noisy health sensor (Experiment 55)
 
 New: `FrontierChip(noise=sigma, noise_seed)`: the sensor reads health plus N(0, sigma) per electrode, fresh at

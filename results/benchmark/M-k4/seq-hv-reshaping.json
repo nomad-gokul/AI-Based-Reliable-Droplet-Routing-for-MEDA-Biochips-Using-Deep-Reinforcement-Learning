@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "router": "seq-hv-reshaping",
+  "citation": "health- and velocity-aware reshaping (this repository), prioritised planning (Experiment 12)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-k4",
+  "quick": false,
+  "seconds": 37.5,
+  "commit": "bb83346",
+  "date": "2026-12-27"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.3,
+   "n": 100,
+   "on_time": 25,
+   "on_time_ci95": [
+    0.1754509400372426,
+    0.3430464637007583
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 134.39,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.4,
+   "n": 100,
+   "on_time": 5,
+   "on_time_ci95": [
+    0.02154336145631356,
+    0.11175196527208817
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 166.56,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.5,
+   "n": 100,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.03699480747600191
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 191.43,
+   "merges": 0
+  }
+ ]
+}

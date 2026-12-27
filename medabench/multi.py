@@ -325,7 +325,12 @@ class JointOnTime(JointHVReshaping):
         if paths is not None:
             cands.append(paths)
         ctgs = [_m.cost_to_go(chip, G[i], self.cost, self.reshapes) for i in range(k)]
-        for order in itertools.permutations(range(k)):
+        if k <= 3:
+            orders = list(itertools.permutations(range(k)))
+        else:                       # longest first, its rotations, and shortest first (k! is too many)
+            first = sorted(range(k), key=lambda i: -ctgs[i][0].get(S[i], 0))
+            orders = [first[r:] + first[:r] for r in range(k)] + [first[::-1]]
+        for order in orders:
             ps, cons = [None] * k, []
             for i in order:
                 st, _ = _m.low_level(chip, S[i], G[i], self.cost, self.reshapes, cons, ctgs[i], max_exp=100_000)

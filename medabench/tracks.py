@@ -191,6 +191,10 @@ for _base in ("V-hard-elfar", "L-elfar"):
     for _sg in (0.05, 0.1, 0.2):
         TRACKS[f"{_base}-n{int(round(100 * _sg)):02d}"] = _noisy(TRACKS[_base], f"{_base}-n{int(round(100 * _sg)):02d}", _sg)
 
+from dataclasses import replace as _replace
+TRACKS["M-k4"] = _replace(TRACKS["multi-droplet"], name="M-k4", droplets=(4,), levels=(0.3, 0.4, 0.5), n=100,
+                          description=TRACKS["multi-droplet"].description + " Four droplets (Experiment 63).")
+
 
 def get_track(name):
     try:

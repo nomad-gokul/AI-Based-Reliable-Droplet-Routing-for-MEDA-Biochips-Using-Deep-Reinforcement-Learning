@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "router": "seq-health-astar",
+  "citation": "health-aware A* (fixed shape), prioritised planning as in Experiment 12",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "M-k4",
+  "quick": false,
+  "seconds": 8.3,
+  "commit": "bb83346",
+  "date": "2026-12-27"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.3,
+   "n": 100,
+   "on_time": 9,
+   "on_time_ci95": [
+    0.04807199516388488,
+    0.16226374696643667
+   ],
+   "delivered": 99,
+   "delivered_ci95": [
+    0.9455124752390653,
+    0.9982326134344526
+   ],
+   "mean_time_delivered": 149.22222222222223,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.4,
+   "n": 100,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.005501852234968185,
+    0.07001316294199365
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 176.69,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.5,
+   "n": 100,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.03699480747600191
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 202.94,
+   "merges": 0
+  }
+ ]
+}

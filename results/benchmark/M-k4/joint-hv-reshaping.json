@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "router": "joint-hv-reshaping",
+  "citation": "joint CBS + action dependency graph with health- and velocity-aware reshaping (this repository, Experiment 13)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-k4",
+  "quick": false,
+  "seconds": 486.9,
+  "commit": "bb83346",
+  "date": "2026-12-27"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.3,
+   "n": 100,
+   "on_time": 43,
+   "on_time_ci95": [
+    0.3373313900052838,
+    0.5278478830413564
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 103.95,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.4,
+   "n": 100,
+   "on_time": 6,
+   "on_time_ci95": [
+    0.02778574526665662,
+    0.12476968531222507
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 127.53,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.5,
+   "n": 100,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.03699480747600191
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 150.48,
+   "merges": 0
+  }
+ ]
+}

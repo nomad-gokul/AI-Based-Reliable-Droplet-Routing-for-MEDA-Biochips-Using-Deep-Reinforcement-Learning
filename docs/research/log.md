@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (34): planning time of the new routers (Experiment 69)
+
+Median and 90th percentile per task, one core in Python (other jobs not running):
+  | router | track | median | 90th percentile |
+  |---|---|---|---|
+  | ours (hv-reshaping) | V-soft 30-50 % | 5.7 ms | 13.8 ms |
+  | deadline-dp | V-soft 30-50 % | 42 ms | 51 ms |
+  | joint planning | M (2-3 droplets, 40-50 %) | 0.18 s | 3.6 s |
+  | joint, plan chosen for the deadline | M | 0.42 s | 5.7 s |
+  | joint planning | M-k4 (30-40 %) | 1.5 s | 7.7 s |
+  | joint, plan chosen for the deadline | M-k4 | 3.1 s | 12.1 s |
+
+What this says
+- The optimal on-time router costs about 7 x our router (42 against 6 ms), still far below one actuation cycle of a
+  MEDA chip at the time scales Elfar et al. report, so it is usable online, not only as a bound.
+- The deadline-aware plan choice costs about 2 x joint planning. Both are pre-planning costs paid once per task (and
+  at a re-plan); the long tail (seconds) comes from CBS on crowded chips, the same for both. A C++ CBS would cut it,
+  which is engineering, not part of the comparison.
+
+Files: `experiments/exp69_planning_time_new.py`, `results/planning_time_new/`.
+
 ## 2026-12-27 (33): spreading actuations on wearing chips (Experiment 67, negative)
 
 `hv-wear-<lambda>` and `hv-wear-rel-<lambda>` (`medabench/routers.py`): our router with step cost

@@ -3,6 +3,19 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (29): how the gap to the optimum is spread over tasks (Exp 56 values)
+
+Per task of the headline settings, optimum minus our router's exact on-time probability:
+- V-soft (900 tasks): mean 1.09 points; over 1 point on 36.1 % of tasks, over 5 on 2.2 %, over 10 on 0.2 %
+  (largest 12.5). Health-aware A* is more than 5 points below the optimum on 54.4 % of tasks, more than 10 on 34.4 %.
+- V-hard (1,800 tasks): mean 0.49; over 1 point on 17.3 %, over 5 on 0.4 %, over 10 on 0.1 % (largest 10.4).
+  Health-aware A*: over 5 points on 47.3 %, over 10 on 36.8 %.
+- So the near-optimality of our router is task by task, not an average of wins and losses: on 98-99.6 % of tasks
+  it is within 5 points of the best possible. Minimising expected time is a close stand-in for maximising the
+  on-time chance here, because retry delays are geometric and the deadline is 1.5 x the least time.
+
+Files: `results/deadline_optimum/gap_distribution.md`.
+
 ## 2026-12-27 (28): pilot, choosing the joint plan by simulated execution (Experiment 65, negative)
 
 `joint-on-time-rollout` (`medabench/multi.py`): of the three candidate joint plans with the highest exact on-time

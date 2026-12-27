@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "router": "elfar2023",
+  "citation": "Elfar et al., Adaptive droplet routing for MEDA biochips via deep RL, IEEE TCAD 2023 (retrained here)",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "L-elfar-b2",
+  "quick": false,
+  "seconds": 68.3,
+  "commit": "8addc4c",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 2,
+   "tasks": 1000,
+   "success": 0.112,
+   "tasks_before_first_failure": 1,
+   "success_last_500": 0.002,
+   "dead_electrodes": 92,
+   "electrodes_used": 658,
+   "total_time": 83953
+  },
+  {
+   "chip": 3,
+   "tasks": 1000,
+   "success": 0.078,
+   "tasks_before_first_failure": 6,
+   "success_last_500": 0.0,
+   "dead_electrodes": 99,
+   "electrodes_used": 539,
+   "total_time": 74345
+  },
+  {
+   "chip": 4,
+   "tasks": 1000,
+   "success": 0.078,
+   "tasks_before_first_failure": 3,
+   "success_last_500": 0.0,
+   "dead_electrodes": 93,
+   "electrodes_used": 715,
+   "total_time": 90081
+  },
+  {
+   "chip": 5,
+   "tasks": 1000,
+   "success": 0.093,
+   "tasks_before_first_failure": 10,
+   "success_last_500": 0.004,
+   "dead_electrodes": 86,
+   "electrodes_used": 684,
+   "total_time": 77443
+  },
+  {
+   "chip": 6,
+   "tasks": 1000,
+   "success": 0.107,
+   "tasks_before_first_failure": 4,
+   "success_last_500": 0.0,
+   "dead_electrodes": 95,
+   "electrodes_used": 721,
+   "total_time": 83988
+  },
+  {
+   "chip": 7,
+   "tasks": 1000,
+   "success": 0.074,
+   "tasks_before_first_failure": 0,
+   "success_last_500": 0.0,
+   "dead_electrodes": 87,
+   "electrodes_used": 676,
+   "total_time": 82132
+  },
+  {
+   "chip": 8,
+   "tasks": 1000,
+   "success": 0.075,
+   "tasks_before_first_failure": 0,
+   "success_last_500": 0.0,
+   "dead_electrodes": 94,
+   "electrodes_used": 750,
+   "total_time": 79157
+  },
+  {
+   "chip": 9,
+   "tasks": 1000,
+   "success": 0.074,
+   "tasks_before_first_failure": 2,
+   "success_last_500": 0.0,
+   "dead_electrodes": 87,
+   "electrodes_used": 549,
+   "total_time": 70469
+  },
+  {
+   "chip": 10,
+   "tasks": 1000,
+   "success": 0.089,
+   "tasks_before_first_failure": 1,
+   "success_last_500": 0.0,
+   "dead_electrodes": 84,
+   "electrodes_used": 740,
+   "total_time": 85823
+  },
+  {
+   "chip": 11,
+   "tasks": 1000,
+   "success": 0.099,
+   "tasks_before_first_failure": 0,
+   "success_last_500": 0.002,
+   "dead_electrodes": 93,
+   "electrodes_used": 581,
+   "total_time": 73534
+  }
+ ],
+ "summary": {
+  "success": {
+   "mean": 0.08789999999999999,
+   "ci95": [
+    0.07902596306320761,
+    0.09677403693679237
+   ]
+  },
+  "tasks_before_first_failure": {
+   "mean": 2.7,
+   "ci95": [
+    0.6958527443767459,
+    4.704147255623255
+   ]
+  },
+  "success_last_500": {
+   "mean": 0.0008,
+   "ci95": [
+    -6.674461187954441e-05,
+    0.0016667446118795444
+   ]
+  },
+  "dead_electrodes": {
+   "mean": 91.0,
+   "ci95": [
+    88.0491312013804,
+    93.9508687986196
+   ]
+  }
+ }
+}

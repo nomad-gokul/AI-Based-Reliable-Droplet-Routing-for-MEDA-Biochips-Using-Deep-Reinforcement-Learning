@@ -134,6 +134,20 @@ Deadline 2x; headline = on-time over the medium + hard tiers; reference: Joint p
 
 Tiers: k2_b0.10 easy, k2_b0.20 easy, k2_b0.30 easy, k2_b0.40 medium, k2_b0.50 medium, k2_b0.60 hard, k2_b0.70 stress, k2_b0.80 stress, k3_b0.10 easy, k3_b0.20 easy, k3_b0.30 easy, k3_b0.40 medium, k3_b0.50 hard, k3_b0.60 hard, k3_b0.70 stress, k3_b0.80 stress. A merge of two droplets fails the task.
 
+### Track M-2to1 (2 and 3 droplets, 2:1 shapes), medabench executor
+
+Deadline 2x; headline = on-time over the medium + hard tiers; reference: Joint planning (ours). Brackets: 95 % paired bootstrap CI.
+
+| Router | headline on-time | vs ref (pts) | stress tier: eventual | time / ref |
+|---|---|---|---|---|
+| Joint planning (ours) | 48.9 % | +0.0 [+0.0, +0.0] | 97.6 % | 1.000 [1.000, 1.000] |
+| Sequential reshaping (ours) | 38.4 % | -10.5 [-12.6, -8.4] | 95.5 % | 1.098 [1.087, 1.108] |
+| Health-aware A* (sequential) | 32.8 % | -16.1 [-18.8, -13.4] | 86.2 % | 1.154 [1.141, 1.167] |
+| Shiro 2022 (sequential) | 24.5 % | -24.4 [-27.2, -21.7] | 38.9 % | 1.299 [1.272, 1.326] |
+| Liang 2021 (multi-agent RL, rebuilt) | 4.9 % | -44.0 [-46.5, -41.4] | 31.9 % | 1.719 [1.688, 1.751] |
+
+Tiers: k2_b0.10 easy, k2_b0.20 easy, k2_b0.30 easy, k2_b0.40 medium, k2_b0.50 medium, k2_b0.60 hard, k2_b0.70 stress, k2_b0.80 stress, k3_b0.10 easy, k3_b0.20 easy, k3_b0.30 easy, k3_b0.40 medium, k3_b0.50 medium, k3_b0.60 hard, k3_b0.70 stress, k3_b0.80 stress. A merge of two droplets fails the task.
+
 ### Track A-pcr (the assay run again and again on one wearing chip; 5 chips)
 
 Reference: Health-aware A*. on-time = share of runs finished within 1.5x the least time; first failure = runs before the first late run; brackets: 95 % paired bootstrap over chips.

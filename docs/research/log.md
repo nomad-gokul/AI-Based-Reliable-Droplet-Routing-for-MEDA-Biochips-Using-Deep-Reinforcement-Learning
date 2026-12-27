@@ -3,6 +3,19 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (12): the bin-midpoint estimate for health-aware A* too (Experiment 49, part 2)
+
+`health-astar-mid`: health-aware A* (fixed shape, cost 1 / p) planning on the bin midpoint.
+- L-elfar: +1.8 [+1.4, +2.3] pts over plain health-aware A* with 1 bit (74 jobs before the first late one, against
+  14), +0.7 with 2 bits, +0.3 with 3 bits. V-hard-elfar: +0.9 [-0.2, +2.1] with 1 bit, not significant.
+- Ours gains far more from the same estimate (+7.5 pts of on-time jobs at 1 bit on L), so the estimate matters most
+  for a cost that multiplies durations by 1 / p and for a router that can steer the droplet's footprint.
+- Compared fairly, both with the midpoint estimate, ours still leads with every sensor: L-elfar 25.3 % against
+  21.4 % (1 bit), 27.4 % against 23.4 % (2 bits), 27.8 % against 23.8 % (3 bits); V-hard-elfar 31.1 against 21.7,
+  30.8 against 21.8, 31.2 against 22.3.
+- Benchmark consequence: every health-aware router submitted to a sensed-health track should state how it reads
+  the sensor (lower edge or bin estimate), since that alone moves results by up to 7 points on coarse sensors.
+
 ## 2026-12-27 (11): planning on the middle of the sensor bin (Experiment 49), a fix for coarse sensors
 
 New router `hv-reshaping-mid` (medabench/routers.py): our router, but it plans on reading + 1 / 2^(b+1) for every

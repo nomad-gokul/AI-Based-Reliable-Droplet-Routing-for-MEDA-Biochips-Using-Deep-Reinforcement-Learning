@@ -21,8 +21,9 @@ from medaroute import scoring, seq_scoring                       # noqa: E402
 import exp34_published_routers as e34                            # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "sensor_aware")
-ROUTERS = ["health-astar", "hv-reshaping", "hv-reshaping-mid"]
+ROUTERS = ["health-astar", "health-astar-mid", "hv-reshaping", "hv-reshaping-mid"]
 e34.NAMES["hv-reshaping-mid"] = "ours + bin-midpoint estimate"
+e34.NAMES["health-astar-mid"] = "health-aware A* + bin-midpoint estimate"
 BITS = [("-b1", "1 bit"), ("-b2", "2 bits"), ("", "3 bits")]
 
 

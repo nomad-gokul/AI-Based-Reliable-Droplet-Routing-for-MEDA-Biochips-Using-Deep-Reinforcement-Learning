@@ -98,3 +98,11 @@ class HVReshapingMidpoint(_ShapePlanner):
         proxy = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
         proxy.unit_speed = chip.unit_speed
         return plan(proxy, start, goal, self.cost, self.reshapes)
+
+
+@register
+class HealthAStarMidpoint(HVReshapingMidpoint):
+    """Health-aware A* (fixed shape, step cost 1 / p) with the same bin-midpoint estimate (Experiment 49)."""
+    name = "health-astar-mid"
+    citation = "health-aware A* with a bin-midpoint health estimate for b-bit sensors (Experiment 49)"
+    cost, uses_health, reshapes = "health", True, False

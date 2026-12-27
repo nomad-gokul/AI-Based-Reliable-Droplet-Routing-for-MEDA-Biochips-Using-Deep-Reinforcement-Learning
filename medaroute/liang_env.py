@@ -413,3 +413,120 @@ def shape_prob_maps(health):
         s = c[y0 + h, x0 + ww] - c[y0, x0 + ww] - c[y0 + h, x0] + c[y0, x0]
         out[k] = s / (h * ww)
     return out
+
+
+# ------------------------------------------------------------------ reshaping planner (Experiment 52)
+def _centre_range(n, size):
+    """Centres an extent of `size` electrodes can have on a chip `n` electrodes long (their clamping)."""
+    return (size - 1) // 2, n - size + (size - 1) // 2
+
+
+class ShapedCostToGo:
+    """Expected steps to the goal over (shape, centre) in their simulator with reshaping.
+
+    A move keeps the shape and succeeds with the mean health of the current footprint (their
+    getMoveProb); a reshape to shape j at the same centre succeeds with the mean health of the
+    new footprint (enable_reshaping). Every attempt costs one step, so an action costs 1/p
+    expected steps. V[k, y, x] = min over the 8 moves and the reshapes; V = 0 at the goal.
+    With shapes=[0] this equals CostToGo (tests/test_liang_reshape.py)."""
+
+    def __init__(self, health, goal, shapes=None):
+        w, l = health.shape
+        self.w, self.l = w, l
+        ks = list(range(len(SHAPES))) if shapes is None else list(shapes)
+        self.ks = ks
+        P = shape_prob_maps(health)
+        cost = 1.0 / np.maximum(P, 1e-3)
+        ys, xs = np.mgrid[0:w, 0:l]
+        K = len(SHAPES)
+        valid = np.zeros((K, w, l), bool)
+        self.clampc = {}
+        for k in ks:
+            h, ww = SHAPES[k]
+            ylo, yhi = _centre_range(w, h)
+            xlo, xhi = _centre_range(l, ww)
+            valid[k] = (ys >= ylo) & (ys <= yhi) & (xs >= xlo) & (xs <= xhi)
+            self.clampc[k] = (np.clip(ys, ylo, yhi), np.clip(xs, xlo, xhi))
+        goal_mask = np.hypot(ys - goal[0], xs - goal[1]) < GOAL_DIST
+        self.nxt = {}
+        for k in ks:
+            h, ww = SHAPES[k]
+            ylo, yhi = _centre_range(w, h)
+            xlo, xhi = _centre_range(l, ww)
+            self.nxt[k] = [(np.clip(ys + dy, ylo, yhi), np.clip(xs + dx, xlo, xhi)) for dy, dx in MOVES]
+        V = np.full((K, w, l), np.inf)
+        for k in ks:
+            V[k][goal_mask & valid[k]] = 0.0
+        for _ in range(6 * (w + l)):
+            newV = np.full_like(V, np.inf)
+            for k in ks:
+                mv = np.min([V[k][ny, nx] for ny, nx in self.nxt[k]], axis=0) + cost[k]
+                rs = [cost[j] + V[j][self.clampc[j]] for j in ks if j != k]
+                best = np.minimum(mv, np.min(rs, axis=0)) if rs else mv
+                best = np.where(goal_mask, 0.0, best)
+                best[~valid[k]] = np.inf
+                newV[k] = best
+            if np.allclose(np.nan_to_num(newV, posinf=1e9), np.nan_to_num(V, posinf=1e9)):
+                V = newV
+                break
+            V = newV
+        self.V = V
+        self.cost = cost
+
+    def options(self, k, y, x):
+        """(action, next centre, expected steps from here) for every move and reshape of shape k at (y, x)."""
+        out = []
+        for a, (ny, nx) in enumerate(self.nxt[k]):
+            t = (int(ny[y, x]), int(nx[y, x]))
+            out.append((a, t, self.cost[k][y, x] + self.V[k][t]))
+        for j in self.ks:
+            if j != k:
+                cy, cx = self.clampc[j]
+                t = (int(cy[y, x]), int(cx[y, x]))
+                out.append((N_MOVES + j, t, self.cost[j][y, x] + self.V[j][t]))
+        return out
+
+
+class ShapedPlannerAgent(PlannerAgent):
+    """PlannerAgent over (shape, centre): the same urgency order and spacing penalty, with
+    the four reshapes as extra actions. Use with run_episode(..., reshape=True)."""
+
+    def __init__(self, spacing=20.0, shapes=None):
+        super().__init__(health_aware=True, spacing=spacing)
+        self.shapes = shapes
+
+    def reset(self, env):
+        rm = env.routing_manager
+        self.maps = [ShapedCostToGo(env.m_health, (d.y_center, d.x_center), self.shapes)
+                     for d in rm.destinations]
+
+    def act(self, env):
+        rm = env.routing_manager
+        pos = [(d.y_center, d.x_center) for d in rm.droplets]
+        shp = [getattr(d, "shape", 0) for d in rm.droplets]
+        status = rm.getTaskStatus()
+        n = len(pos)
+        urg = []
+        for i in range(n):
+            v = self.maps[i].V[shp[i]][pos[i]]
+            urg.append(v if np.isfinite(v) else 1e9)
+        order = sorted(range(n), key=lambda i: -urg[i])
+        chosen, actions = {}, [0] * n
+        for i in order:
+            if status[i]:
+                continue
+            others = [pos[j] for j in range(n) if j != i] + [chosen[j] for j in chosen]
+            best, pick, tgt = np.inf, 0, pos[i]
+            here = self.maps[i].V[shp[i]][pos[i]]
+            for a, t, c in self.maps[i].options(shp[i], *pos[i]):
+                # A reshape keeps the centre, so near another droplet it would look like a cheap way
+                # to wait and two droplets would swap shapes forever (Experiment 52 pilot). Take a
+                # reshape only when it lies on a best path from here.
+                if a >= N_MOVES and not (np.isfinite(c) and c <= here + 1e-9):
+                    continue
+                c = (c if np.isfinite(c) else 1e6) + self.spacing * sum(_close(t, o) for o in others)
+                if c < best:
+                    best, pick, tgt = c, a, t
+            actions[i] = pick
+            chosen[i] = tgt
+        return actions

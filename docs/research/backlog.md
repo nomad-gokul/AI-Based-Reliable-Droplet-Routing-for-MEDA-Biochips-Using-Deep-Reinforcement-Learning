@@ -85,7 +85,7 @@ Add new items where they belong; write down dead ends as negative results, do no
 - [x] S1b. (2026-12-23, log entry "S1b", Experiment 26: gain +15.7 -> +8.3 pts simple, +8.7 -> +2.9 Elfar) (from P3) Elfar TCAD 2022 limits droplet aspect ratio to 2:1 (splitting); our library allows 3:1.
       Re-run the reshaping comparisons (Exp 9 blockage, Exp 11 lifetime) with max ratio 2 (3x4 and 4x3
       only) against 3; report how much of the reshaping gain is left.
-- [ ] S2. Health-aware reshaping planner in the Liang simulator (position + shape), pilot 2 droplets,
+- [x] S2. (2026-12-27, Experiments 52 and 53: negative, gain at most about 1 point, not significant; log entry 16) Health-aware reshaping planner in the Liang simulator (position + shape), pilot 2 droplets,
       worn chips, 500 games, against the Exp 21 planner on the same games. If the gain is under about
       1 point, log it as negative and try chips with worn corridors.
 - [ ] S3. Full run (2/3/4 droplets, fresh and worn, 5 chips x 2000 games) as part of R2.

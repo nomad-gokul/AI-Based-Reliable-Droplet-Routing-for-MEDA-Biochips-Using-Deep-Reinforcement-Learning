@@ -107,3 +107,25 @@ def test_no_change_when_reshaping_unused():
     b, ub, hb = _play(True)
     assert a == b
     assert np.array_equal(ua, ub) and np.array_equal(ha, hb)
+
+
+def test_shaped_cost_to_go_with_one_shape_equals_cost_to_go():
+    """Experiment 52: over the 7 x 7 shape alone the (shape, centre) cost-to-go is the planner's own."""
+    env = le.make_env(30, 60, 2, 1.0, seed=3)
+    env.m_health = np.random.default_rng(0).uniform(0.2, 1.0, (30, 60))
+    a = le.CostToGo(env.m_health, (12, 40))
+    b = le.ShapedCostToGo(env.m_health, (12, 40), shapes=[0])
+    fin = np.isfinite(a.V)
+    assert np.array_equal(fin, np.isfinite(b.V[0]))
+    assert np.allclose(a.V[fin], b.V[0][fin])
+    c = le.ShapedCostToGo(env.m_health, (12, 40))
+    assert np.all(c.V[0][fin] <= a.V[fin] + 1e-9)       # more actions never cost more
+
+
+def test_shaped_planner_does_not_stall_by_reshaping():
+    """Two droplets meeting head-on must not swap shapes in place until the step limit."""
+    env = le.make_env(30, 60, 2, 0.5, seed=0)
+    tasks = le.task_list(env, 100, 0)
+    random.seed(5)
+    out = [le.run_episode(env, t, le.ShapedPlannerAgent(), reshape=True) for t in tasks]
+    assert np.mean([r["success"] for r in out]) >= 0.9

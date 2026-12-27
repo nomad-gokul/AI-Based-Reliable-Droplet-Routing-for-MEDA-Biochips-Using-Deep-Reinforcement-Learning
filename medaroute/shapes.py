@@ -39,6 +39,8 @@ def shape_library(volume=12, max_aspect=3.0):
 
 
 class ShapeChip:
+    unit_speed = False   # True: every move and reshape takes one time step (no shape-dependent speed)
+
     def __init__(self, health, shapes, walls=None):
         """health: H x W in [0, 1]; walls: optional bool mask of electrodes the
         droplet may never cover (hard blockage)."""
@@ -91,7 +93,7 @@ class ShapeChip:
                     continue
                 nxt = (y + dy, x + dx, s)
                 if self.valid(nxt):
-                    dur = ww if dy == 0 else hh if dx == 0 else max(hh, ww)
+                    dur = 1 if self.unit_speed else ww if dy == 0 else hh if dx == 0 else max(hh, ww)
                     yield nxt, dur, self.step_prob(st, nxt, true=False)
         if not reshape:
             return
@@ -106,7 +108,7 @@ class ShapeChip:
                         continue
                     nxt = (y2, x2, s2)
                     if self.valid(nxt):
-                        yield nxt, max(h2, w2), self.step_prob(st, nxt, true=False)
+                        yield nxt, 1 if self.unit_speed else max(h2, w2), self.step_prob(st, nxt, true=False)
 
 
 class FrontierChip(ShapeChip):
@@ -179,7 +181,8 @@ def plan(chip, start, goal, cost="health_time", reshape=True, extra=None):
     penalty multiplier (used for wear-aware routing). Returns a list of
     (next_state, duration, prob) or None."""
     f = COSTS[cost]
-    min_dur = min(min(hw) for hw in chip.shapes) if cost in ("time", "health_time") else 1
+    min_dur = (min(min(hw) for hw in chip.shapes)
+               if cost in ("time", "health_time") and not getattr(chip, "unit_speed", False) else 1)
     h = lambda st: max(abs(st[0] - goal[0]), abs(st[1] - goal[1])) * min_dur
     tie = itertools.count()
     g, parent, closed = {start: 0.0}, {start: None}, set()

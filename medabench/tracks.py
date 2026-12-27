@@ -52,6 +52,7 @@ class Track:
     bits: int = 3                 # frontier model: bits of the health sensor (0 = exact health)
     seed_offset: int = 0          # single droplet: 0 = the frozen test tasks; others give fresh task sets
     size: int = SIZE              # single droplet: chip width and height
+    unit_speed: bool = False      # True: every move takes one time step (no shape-dependent speed)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -141,6 +142,16 @@ for _base in ("V-soft", "V-hard"):
     for _n in (20, 45):
         TRACKS[f"{_base}-s{_n}"] = _sized(TRACKS[_base], f"{_base}-s{_n}", _n)
 
+def _unit(t, name):
+    """Track t with unit speed: every move and reshape takes one time step (Experiment 46: does the
+    reshaping gain depend on Shiro et al.'s shape-dependent speed model?)."""
+    from dataclasses import replace
+    return replace(t, name=name, unit_speed=True, description=t.description + " Unit speed (no shape-dependent speed).")
+
+
+for _base in ("V-soft", "V-hard", "V-hard-elfar"):
+    TRACKS[f"{_base}-unit"] = _unit(TRACKS[_base], f"{_base}-unit")
+
 for _base in ("V-hard-elfar", "L-elfar"):
     for _b, _sfx in ((0, "exact"), (1, "b1"), (2, "b2")):
         TRACKS[f"{_base}-{_sfx}"] = _sensor(TRACKS[_base], f"{_base}-{_sfx}", _b)
@@ -194,6 +205,7 @@ def make_single(track: Track, level_index: int, i: int):
         chip = FrontierChip(health, shapes, walls=walls, bits=track.bits)
     else:
         chip = ShapeChip(health, shapes, walls=walls)
+    chip.unit_speed = track.unit_speed
     start, goal = (*s, base), (*g, base)
     ref = plan(chip, start, goal, "time", True)  # least possible time, health ignored
     T = sum(d for _, d, _ in ref) if ref else 1

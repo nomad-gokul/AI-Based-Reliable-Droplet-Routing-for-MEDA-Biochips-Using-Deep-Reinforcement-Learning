@@ -45,6 +45,10 @@ class ChipView:
         return self._chip.walls
 
     @property
+    def unit_speed(self):
+        return getattr(self._chip, "unit_speed", False)
+
+    @property
     def health(self):
         """Sensed health, H x W in [0, 1]."""
         c = self._chip
@@ -64,8 +68,10 @@ class ChipView:
         return self._chip.transitions(st, reshape)
 
 
-def step_duration(shapes, u, v):
-    """Time steps a move or reshape takes (shape-dependent speed, Shiro et al. 2022)."""
+def step_duration(shapes, u, v, unit=False):
+    """Time steps a move or reshape takes (shape-dependent speed, Shiro et al. 2022; unit=True: 1)."""
+    if unit:
+        return 1
     (y, x, s), (y2, x2, s2) = u, v
     if s != s2:
         return max(shapes[s2])
@@ -102,7 +108,7 @@ class Actuator:
         cur, chip = self.state, self._chip
         if not (legal_step(chip.shapes, cur, v) and chip.valid(v)):
             raise ValueError(f"illegal step {cur} -> {v}")
-        dur = step_duration(chip.shapes, cur, v)
+        dur = step_duration(chip.shapes, cur, v, getattr(chip, "unit_speed", False))
         p = chip.step_prob(cur, v)
         if self.time + dur > self.budget:
             self.time = self.budget

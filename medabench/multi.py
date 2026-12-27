@@ -72,7 +72,8 @@ class MultiActuator:
         if not self.safe(i, v):
             self.merged = True
             return False
-        self._active[i] = (v, self.time + step_duration(chip.shapes, u, v), chip.step_prob(u, v))
+        self._active[i] = (v, self.time + step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False)),
+                          chip.step_prob(u, v))
         self.attempts += 1
         return True
 

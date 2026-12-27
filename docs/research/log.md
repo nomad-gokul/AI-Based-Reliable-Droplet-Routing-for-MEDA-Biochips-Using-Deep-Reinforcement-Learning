@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (8): unit speed (Experiment 46): how much of the gain rests on the speed model
+
+Same tasks with every move and reshape taking one time step (tracks V-soft-unit, V-hard-unit, V-hard-elfar-unit;
+`ShapeChip.unit_speed`, the A* heuristic uses a step of 1 then). Lead over health-aware A*, headline pts:
+
+  | track | shape-dependent speed | unit speed |
+  |---|---|---|
+  | V-soft | +9.6 [+7.2, +11.9] | +0.4 [-0.1, +1.1] |
+  | V-hard (walls) | +13.9 [+12.2, +15.7] | +9.7 [+8.4, +11.1] |
+  | V-hard-elfar | +8.9 [+7.1, +10.7] | +7.4 [+6.0, +8.9] |
+
+- On soft chips (blocked electrodes can be crossed) the whole reshaping gain comes from the speed model: with unit
+  speed, health + reshaping is level with health-aware A*. This matches Exp 35 (no gain from health + shape without
+  the speed term).
+- Where blocked electrodes are walls the gain stays (+9.7, +7.4) with unit speed: there it is reachability
+  (Exp 44), which does not depend on how fast a shape moves.
+- What a paper can claim: reshaping helps through two separate mechanisms, passing walls (robust to the speed model)
+  and choosing a faster orientation (only if speed depends on shape, as Shiro et al. model it). Measuring droplet
+  speed per shape on a real chip would settle the second.
+
+Files: `medaroute/shapes.py`, `medabench/api.py`, `medabench/multi.py`, `medabench/tracks.py` (unit_speed),
+`experiments/exp46_unit_speed.py`, `results/unit_speed/`.
+
 ## 2026-12-27 (7): chip size (Experiment 45)
 
 The V generator on 20 x 20 and 45 x 45 chips (new tracks V-soft-s20/-s45, V-hard-s20/-s45, not scored tracks),

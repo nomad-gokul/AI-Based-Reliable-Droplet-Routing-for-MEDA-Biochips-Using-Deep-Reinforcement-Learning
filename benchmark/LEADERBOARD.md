@@ -249,6 +249,24 @@ Deadline 2x; headline = on-time over the medium + hard tiers; reference: Joint p
 
 Tiers: k2_b0.10 easy, k2_b0.20 easy, k2_b0.30 easy, k2_b0.40 medium, k2_b0.50 medium, k2_b0.60 hard, k2_b0.70 stress, k2_b0.80 stress, k3_b0.10 easy, k3_b0.20 easy, k3_b0.30 easy, k3_b0.40 medium, k3_b0.50 medium, k3_b0.60 hard, k3_b0.70 stress, k3_b0.80 stress. A merge of two droplets fails the task.
 
+## Optimum and deadline-aware routers (Experiments 56-61)
+
+Single droplet, headline on time (frozen Exp 34 tiers, one die; exact values without dice in brackets):
+
+| track | deadline-aware DP (optimal on the sensed model) | ours (hv-reshaping) | health-aware A* |
+|---|---|---|---|
+| V-soft | 48.7 % (47.8 %) | 47.1 % (46.7 %) | 37.6 % (38.4 %) |
+| V-hard | 52.7 % (52.4 %) | 52.1 % (51.9 %) | 38.2 % (37.1 %) |
+| V-soft-elfar | 47.6 % | 46.4 % | 37.2 % |
+| V-hard-elfar | 33.3 % | 30.9 % | 21.9 % |
+
+On V-soft and V-hard the sensor is exact, so the DP row is the highest on-time rate any router can reach.
+Lifetime: the DP is a per-job optimum only (L-simple 49.3 % against ours 48.7 %; L-elfar 27.5 % against 27.1 %).
+
+Multi-droplet, headline on time (deadline 2 x): joint planning with the plan chosen for the deadline
+(`joint-on-time`) 46.7 % against joint planning 45.1 % on M (+1.6 [+0.4, +2.7]) and 50.9 % against 48.9 % on
+M-2to1 (+2.0 [+0.7, +3.3]). Upper bound on M (independent droplets, each optimal): 54.9 %.
+
 ## Not on the board yet
 
 - The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

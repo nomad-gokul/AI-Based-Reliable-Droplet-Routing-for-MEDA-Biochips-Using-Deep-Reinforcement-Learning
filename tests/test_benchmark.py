@@ -1,4 +1,6 @@
 """Benchmark suite checks: registry, interface, frozen tasks, executor."""
+import os
+
 import numpy as np
 import pytest
 
@@ -299,3 +301,17 @@ def test_sensor_bits_and_slack_variants():
     assert get_track("A-pcr-2x").slack == 2.0 and get_track("A-pcr").slack == 1.5
     a = make_single(get_track("V-hard-elfar-b1"), 0, 0)[0]
     assert set(np.unique(a.obs)) <= {0.0, 0.5, 1.0}
+
+
+def test_deadline_dp_bounds_fixed_routes():
+    """Experiment 56: the deadline-aware DP value is at least every planner's exact on-time probability."""
+    import math
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import dataclasses
+    import exp56_deadline_optimum as e56
+    from medabench.tracks import TRACKS
+    e56.TRACKS["_t"] = dataclasses.replace(TRACKS["V-hard"], n=4)
+    out = e56.job(("_t", 3))
+    assert np.all(out[:-1] <= out[-1] + 1e-9)
+    assert out[-1].max() > 0

@@ -57,6 +57,7 @@ class Track:
     unit_speed: bool = False      # True: every move takes one time step (no shape-dependent speed)
     slack: float = SLACK          # bioassay: time limit of a run = slack x its ideal time
     volume: int = VOLUME          # single droplet: electrodes the droplet covers (Experiment 54)
+    noise: float = 0.0            # frontier model: sensor noise, N(0, noise) per electrode and reading (Experiment 55)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -180,6 +181,16 @@ for _base in ("V-hard-elfar", "L-elfar"):
     for _b, _sfx in ((0, "exact"), (1, "b1"), (2, "b2")):
         TRACKS[f"{_base}-{_sfx}"] = _sensor(TRACKS[_base], f"{_base}-{_sfx}", _b)
 
+def _noisy(t, name, noise):
+    """Track t with a noisy health sensor (Experiment 55: is the ranking robust to sensing error?)."""
+    from dataclasses import replace
+    return replace(t, name=name, noise=noise, description=t.description + f" Sensor noise sigma {noise:g}.")
+
+
+for _base in ("V-hard-elfar", "L-elfar"):
+    for _sg in (0.05, 0.1, 0.2):
+        TRACKS[f"{_base}-n{int(round(100 * _sg)):02d}"] = _noisy(TRACKS[_base], f"{_base}-n{int(round(100 * _sg)):02d}", _sg)
+
 
 def get_track(name):
     try:
@@ -226,7 +237,7 @@ def make_single(track: Track, level_index: int, i: int):
             health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
     walls = blocked if track.mode == "hard" else None
     if track.model == "elfar":
-        chip = FrontierChip(health, shapes, walls=walls, bits=track.bits)
+        chip = FrontierChip(health, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17)
     else:
         chip = ShapeChip(health, shapes, walls=walls)
     chip.unit_speed = track.unit_speed
@@ -245,7 +256,7 @@ THRESH = 50                                       # actuations per decay event (
 class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
-    def __init__(self, seed, size, shapes, model, bits=3):
+    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0):
         rng = np.random.default_rng(seed)
         self.model = model
         self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
@@ -255,7 +266,7 @@ class WearingChip:
         if model == "elfar":
             self.tau, self.c = elfar_degradation(rng, size, size)
             self.n = np.zeros((size, size))
-            self.chip = FrontierChip(self.health, shapes, bits=bits)
+            self.chip = FrontierChip(self.health, shapes, bits=bits, noise=noise, noise_seed=seed + 17)
         else:
             self.chip = ShapeChip(self.health, shapes)
 
@@ -300,7 +311,7 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     shapes, base = shapes_and_base(track.aspect)
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
-    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits)
+    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits, track.noise)
     ports = make_ports(rng, SIZE, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

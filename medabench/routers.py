@@ -106,3 +106,81 @@ class HealthAStarMidpoint(HVReshapingMidpoint):
     name = "health-astar-mid"
     citation = "health-aware A* with a bin-midpoint health estimate for b-bit sensors (Experiment 49)"
     cost, uses_health, reshapes = "health", True, False
+
+
+# ---------------------------------------------------------------- deadline-aware optimum (Experiment 56)
+@register
+class DeadlineDP(Router):
+    """The policy that maximises the probability of arriving on time, by dynamic programming over
+    (state, time left) on the sensed move model. The router computes the deadline itself from the
+    public v1.0 rule (ceil(slack x least time, health ignored)); after the deadline, or once no
+    on-time route is left, it follows our expected-time route (hv-reshaping) to deliver eventually.
+    On the mean-health tracks (exact sensor) its on-time rate is the best any router can reach in
+    expectation, so it bounds the leaderboard from above."""
+    name = "deadline-dp"
+    citation = "optimal on-time policy (dynamic programming; this repository, Experiment 56)"
+    uses_health, reshapes = True, True
+    slack = 1.5
+
+    def _tables(self, chip):
+        idx, states = {}, []
+        for s in range(len(chip.shapes)):
+            for y in range(chip.H):
+                for x in range(chip.W):
+                    if chip.valid((y, x, s)):
+                        idx[(y, x, s)] = len(states)
+                        states.append((y, x, s))
+        trans = [list(chip.transitions(st, True)) for st in states]
+        A = max(len(t) for t in trans)
+        N = len(states)
+        nxt = np.tile(np.arange(N), (A, 1))
+        dur = np.full((A, N), 10 ** 6, np.int64)
+        p = np.zeros((A, N))
+        for n, t in enumerate(trans):
+            for a, (v, d, pr) in enumerate(t):
+                nxt[a, n], dur[a, n], p[a, n] = idx[v], d, pr
+        return idx, states, nxt, dur, p
+
+    def route(self, chip, start, goal, act):
+        ref = plan(chip, start, goal, "time", True)
+        if ref is None:
+            return
+        T = sum(d for _, d, _ in ref)
+        D = min(int(np.ceil(self.slack * T)), act.budget)
+        idx, states, nxt, dur, p = self._tables(chip)
+        N, g = len(states), idx[goal]
+        V = np.zeros((D + 1, N))
+        V[:, g] = 1.0
+        best = np.full((D + 1, N), -1, np.int64)
+        cols = np.arange(N)
+        for tau in range(1, D + 1):
+            ok = dur <= tau
+            left = np.where(ok, tau - dur, 0)
+            q = np.where(ok, p * V[left, nxt] + (1 - p) * V[left, cols], -1.0)
+            a = q.argmax(0)
+            V[tau] = np.maximum(q[a, cols], 0.0)
+            best[tau] = np.where(q[a, cols] > 0, a, -1)
+            V[tau, g] = 1.0
+        st = start
+        while st != goal:
+            tau = D - act.time
+            n = idx[st]
+            if tau <= 0 or best[tau, n] < 0:
+                break
+            a = best[tau, n]
+            r = act.attempt(states[nxt[a, n]])
+            if r is None:
+                return
+            st = act.state
+        if st == goal:
+            return
+        rest = plan(chip, st, goal, "health_time", True)      # deliver eventually
+        if rest is None:
+            return
+        for v, _, _ in rest:
+            while True:
+                r = act.attempt(v)
+                if r is None:
+                    return
+                if r:
+                    break

@@ -3,6 +3,40 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (18): how far from the best possible on-time rate? (Experiment 56)
+
+New router `deadline-dp` (`medabench/routers.py`): it computes the v1.0 deadline itself (ceil(1.5 x least time,
+health ignored), a public rule) and follows the policy that maximises the probability of arriving by it, by
+dynamic programming over (state, time left) on the sensed move model; after the deadline, or once no on-time
+route is left, it follows our expected-time route to deliver eventually. On the mean-health tracks the sensor is
+exact, so its value at the start is the highest on-time probability any router can reach on that task.
+
+Exact values, no dice (for each task: the DP value, and each planner's fixed route evaluated by convolving
+duration x geometric tries per step up to the deadline); expected headline = mean over the Exp 34 headline settings:
+  | router | V-soft | share of the optimum | V-hard | share of the optimum |
+  |---|---|---|---|---|
+  | optimum (deadline-aware DP) | 47.8 % | 100 % | 52.4 % | 100 % |
+  | ours (hv-reshaping) | 46.7 % | 98 % | 51.9 % | 99 % |
+  | health-aware A* | 38.4 % | 80 % | 37.1 % | 71 % |
+  | Shiro 2022 | 33.9 % | 71 % | 46.7 % | 89 % |
+  | Keszocze 2017 | 21.0 % | 44 % | 36.7 % | 70 % |
+  | A* | 21.0 % | 44 % | 29.7 % | 57 % |
+- With the benchmark's dice (v1.0 scoring, frozen tiers): optimum 48.7 % against ours 47.1 % on V-soft
+  (+1.6 [+0.2, +2.9]), 52.7 % against 52.1 % on V-hard (+0.6 [-0.0, +1.3]).
+- Check: on every task tested no planner's exact value exceeds the DP value (new test).
+
+What this says
+- Our router, which minimises expected time and ignores the deadline, is within 1.1 points (soft) and 0.5 points
+  (walls) of the best any router can do on time. Knowing the deadline adds almost nothing on these tracks.
+- For the paper: the strongest single statement about the method ("98-99 % of the provable optimum"), and an
+  upper bound row for the leaderboard on every track with an exact sensor.
+- For the benchmark: V-soft and V-hard are close to saturated by a planner; the open headroom is where the
+  optimum is not computable or not reached: several droplets (M), wear over a sequence (L), imperfect sensing
+  (Elfar model, Exps 37, 49, 55) and learned policies. The paper should say this plainly.
+
+Files: `medabench/routers.py` (DeadlineDP), `experiments/exp56_deadline_optimum.py` (exact; `--dice` for the
+board), `results/deadline_optimum/`, `results/benchmark/V-soft|V-hard/deadline-dp.*`, test in `tests/test_benchmark.py`.
+
 ## 2026-12-27 (17): droplet volume (Experiment 54)
 
 New: `Track.volume` and `shapes_and_base(aspect, volume)` (start shape = the squarest h <= w shape, 3x4 for 12, so

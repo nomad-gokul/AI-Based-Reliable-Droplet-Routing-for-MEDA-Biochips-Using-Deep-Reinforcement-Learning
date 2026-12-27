@@ -184,3 +184,20 @@ class DeadlineDP(Router):
                     return
                 if r:
                     break
+
+
+# ---------------------------------------------------------------- speed-model mismatch (Experiment 62)
+@register
+class HVReshapingShiroModel(_ShapePlanner):
+    """Our router planning with Shiro et al.'s shape-dependent speed whatever the chip's real speed is,
+    to measure the cost of a wrong speed model (Experiment 62). On chips with that speed model it is
+    the same as hv-reshaping. Mean-health chips only. Not a reference router."""
+    name = "hv-reshaping-shiro-model"
+    citation = "ours, always assuming shape-dependent speed (Experiment 62)"
+    cost, uses_health, reshapes = "health_time", True, True
+
+    def plan(self, chip, start, goal, budget):
+        from medaroute.shapes import ShapeChip
+        proxy = ShapeChip(chip.health, chip.shapes, walls=chip.walls)
+        proxy.unit_speed = False
+        return plan(proxy, start, goal, self.cost, self.reshapes)

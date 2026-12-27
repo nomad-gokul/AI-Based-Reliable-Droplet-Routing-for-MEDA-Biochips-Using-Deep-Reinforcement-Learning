@@ -3,6 +3,34 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (25): what a wrong speed model costs (Experiment 62)
+
+New (not a reference router): `hv-reshaping-shiro-model`, our router always planning with Shiro et al.'s
+shape-dependent speed. Headline on time against health-aware A* (paired, 95 % CI):
+  | track | true speed | router | on time | vs health-aware A* |
+  |---|---|---|---|---|
+  | V-soft-unit | unit | ours (knows the speed) | 58.3 % | +0.4 [-0.1, +1.1] |
+  | V-soft-unit | unit | ours, assuming shape-dependent speed | 49.7 % | -8.2 [-10.4, -6.1] |
+  | V-hard-unit | unit | ours (knows the speed) | 44.6 % | +9.7 [+8.4, +11.1] |
+  | V-hard-unit | unit | ours, assuming shape-dependent speed | 41.0 % | +6.1 [+4.6, +7.7] |
+  | V-soft | shape-dependent | ours (knows the speed) | 47.1 % | +9.6 [+7.2, +11.9] |
+  | V-soft | shape-dependent | ours, assuming unit speed | 37.6 % | -0.0 [-0.6, +0.6] |
+  | V-hard | shape-dependent | ours (knows the speed) | 52.1 % | +13.9 [+12.2, +15.7] |
+  | V-hard | shape-dependent | ours, assuming unit speed | 46.2 % | +8.1 [+6.7, +9.4] |
+
+What this says
+- The speed model has to match the chip. Assuming shape-dependent speed on a unit-speed chip without walls puts our
+  router 8.2 points BELOW health-aware A*: it takes reshapes and orientations that only pay under that model.
+  Assuming unit speed on a shape-dependent chip throws away the whole soft-chip gain (+9.6 -> 0.0).
+- With walls, reshaping helps under either model (+6.1 to +13.9), because it opens routes; the speed model then
+  decides how much of the gain is kept.
+- For the paper: state this as a limitation and a requirement. A real MEDA controller should measure how long a
+  move takes for each droplet shape (a few timed moves at start-up) and plan with those durations; the
+  benchmark's ChipView already exposes the speed model, so a router can read it rather than assume it.
+
+Files: `medabench/routers.py` (HVReshapingShiroModel), `experiments/exp62_speed_model_mismatch.py`,
+`results/speed_model_mismatch/`, `results/benchmark/V-*-unit/hv-reshaping-shiro-model.*`.
+
 ## 2026-12-27 (24): choosing the joint plan for the deadline (Experiment 61)
 
 New router `joint-on-time` (`medabench/multi.py`): candidate joint plans are the CBS plan and prioritised

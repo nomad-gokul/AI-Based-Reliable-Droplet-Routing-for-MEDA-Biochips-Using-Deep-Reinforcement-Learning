@@ -1,0 +1,258 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Astar}{\texorpdfstring{A\textsuperscript{*}}{A*}}
+\newcommand{\bench}{MEDABench}
+\input{numbers}
+
+\begin{document}
+
+\title{\bench: An Open Benchmark for Reliable Droplet Routing\\on Degrading MEDA Biochips}
+
+\author{\IEEEauthorblockN{Gokul Kumar, Mohammed Eshaan, Kashika Puri, Ankur Gupta}
+\IEEEauthorblockA{Department of Computer Science and Engineering\\
+Netaji Subhas University of Technology (NSUT), New Delhi, India}}
+
+\maketitle
+
+\begin{abstract}
+Micro-electrode-dot-array (MEDA) biochips route droplets over arrays of microelectrodes that wear out with use.
+Many routers have been proposed for them, from exact search to deep and multi-agent reinforcement learning, but each
+paper evaluates on its own random chips, droplet model and metrics, so their results cannot be compared. We present
+\bench, to our knowledge the first open benchmark for MEDA droplet routing. It provides frozen, checksummed task sets
+for \NTracks{} track families that cover blockage, chip wear over long job sequences, hidden defects, the cost of
+health sensing, several droplets at once, published bioassays and the published meda-env simulator; one runner with a
+Gymnasium interface; and a fixed scoring protocol with deadline tiers and paired bootstrap confidence intervals over
+tasks or chips. We rebuild and run the published routers of four families on the same tasks: shortest-path and exact
+routing (Keszocze et al.), shape-dependent-velocity routing (Shiro et al.), deep reinforcement learning (Elfar et al.)
+and multi-agent reinforcement learning (Liang et al.), together with health-aware planners. The benchmark exposes
+three findings that per-paper evaluation hides. First, a router that plans the droplet's shape and route together by
+expected time leads every single-droplet track, but Elfar et al.'s 2:1 aspect-ratio limit, which earlier evaluations
+ignored, cuts its gain over health-aware \Astar{} from \GainRthree{} to \GainRtwo{} points. Second, joint planning of
+several droplets leads the multi-droplet tracks by \GainJoint{} points over sequential planning. Third, the rebuilt
+learning-based routers deliver most droplets but miss most deadlines, because their objectives count moves rather
+than time and, for multi-agent learning, ignore electrode health. Task sets, code and results are public.
+\end{abstract}
+
+\begin{IEEEkeywords}
+microfluidic biochips, MEDA, droplet routing, benchmark, reliability, reinforcement learning
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+
+A micro-electrode-dot-array (MEDA) biochip moves a droplet by actuating a group of microelectrodes under it
+\cite{li2017size}. Droplets can take different shapes and sizes, which makes MEDA more flexible than conventional
+digital microfluidic biochips (DMFBs), but the electrodes degrade with use through charge trapping, so moves fail more
+often as a chip ages \cite{liang2020selective}. Droplet routing on MEDA has therefore moved from exact shortest-path
+formulations \cite{keszocze2017exact} to routers that model droplet speed \cite{shiro2022shape,hamachiyo2025target},
+read electrode health \cite{elfar2021formal,elfar2022adaptive,elfar2023drl}, or learn policies for several droplets
+\cite{liang2021parallel}.
+
+These routers cannot be compared from their papers. Each paper draws its own random chips, uses its own droplet model
+(fixed $3\times3$ droplets, $7\times7$ droplets, shape libraries with different aspect-ratio limits), its own degradation
+model and its own success metric. The classic DMFB routing suites \cite{su2006routing,cho2008routing,huang2009routing}
+have unit-size droplets and no electrode health, and the published MEDA simulators \cite{liang2021medaenv} come without
+frozen tasks, fixed metrics or baselines. A new router can only be compared with old ones by re-implementing them, which
+most papers do not do.
+
+We close this gap with \bench. Our contributions are:
+\begin{enumerate}
+\item \textbf{Frozen task sets} for \NTracks{} track families (Table~\ref{tab:tracks}) that isolate one difficulty each:
+blockage, realistic shape-changing droplets, several droplets, chip wear over 1{,}000-job sequences, hidden defects,
+sensing cost, published bioassays and Liang et al.'s meda-env. Every file carries a checksum and every chip a regenerated
+fingerprint, so a result can only be reported on the exact tasks.
+\item \textbf{A scoring protocol} defined once: on-time and eventual success, paired time ratios, difficulty tiers set
+from reference results, and paired, stratified bootstrap confidence intervals over tasks, or over chips for sequence
+tracks, with common random numbers for move outcomes.
+\item \textbf{Reference results for the published routers of four families}, rebuilt where no code exists and run on
+every applicable track, with every detail their papers leave open documented.
+\item \textbf{Three findings} that no single paper could show: the realistic 2:1 shape limit halves the reshaping gain;
+joint planning dominates multi-droplet routing; and the rebuilt learning-based routers trail planners on deadlines for
+reasons the benchmark makes visible.
+\end{enumerate}
+
+%=====================================================================
+\section{Related Work}
+
+\textbf{DMFB routing benchmarks.} Conventional DMFB routing was evaluated on shared test suites
+\cite{su2006routing,cho2008routing,huang2009routing}. Those cases use unit droplets on electrodes that never wear,
+and we found no public download of them. Benchmarks for bioassay synthesis \cite{mfsim} fix the sequencing graphs of
+assays such as PCR, but not the routing tasks on a chip.
+
+\textbf{MEDA routers.} Keszocze et al.\ solve MEDA routing exactly as a sequence of satisfiability problems with a
+library of droplet aspect ratios \cite{keszocze2017exact}. Shiro et al.\ make a droplet's speed depend on its shape and
+route to minimise time \cite{shiro2022shape,shiro2025washing,hamachiyo2025target}. Elfar et al.\ synthesise adaptive
+routing strategies from sensed health, first formally and then with deep reinforcement learning (DRL)
+\cite{elfar2021formal,elfar2022adaptive,elfar2023drl}; they also limit droplet aspect ratio to 2:1 to avoid unintended
+splitting \cite{elfar2023drl}. Liang et al.\ route several droplets with multi-agent RL \cite{liang2021parallel} and
+publish the meda-env simulator \cite{liang2021medaenv}. A recent RL method synthesises bioassays reliably on MEDA
+\cite{kundu2025rl}. None of these releases frozen tasks with metrics and baselines.
+
+\textbf{Benchmark methodology.} We follow the practice of learning benchmarks: frozen and versioned tasks, a fixed
+train/test split for learned routers, one interface, fixed metrics and confidence intervals, and reproduction checks
+against stored results.
+
+%=====================================================================
+\section{The Benchmark}
+
+\subsection{Chip and droplet model}
+
+A chip is a $W\times H$ array; each electrode has a health $h\in[0,1]$. A droplet is a rectangle of electrodes. Every
+track fixes one of two \emph{move models}: in the \emph{mean} model a move succeeds with probability equal to the mean
+health under the droplet's new footprint \cite{liang2021parallel}; in the \emph{frontier} model it succeeds with the
+mean health of the electrodes the droplet moves onto, which the router sees through a 3-bit sensor
+\cite{elfar2021formal}. A failed move costs its full duration and may be retried. Wear follows either Elfar et al.'s
+$h=\tau^{n/c}$ after $n$ actuations \cite{elfar2023drl} or Liang et al.'s $h=\tau^{\lfloor n/50\rfloor}$
+\cite{liang2021parallel}. Tracks with realistic droplets keep the volume at 12 electrodes, let the droplet change
+shape, and make its speed depend on its shape: a horizontal move of a $w\times h$ droplet takes $w$ time steps, a
+vertical move $h$, a diagonal move $\max(w,h)$ \cite{shiro2022shape}. Version 1.0 limits shapes to Elfar et al.'s 2:1
+aspect ratio ($3\times4$ and $4\times3$); the earlier 3:1 library ($2\times6$, $6\times2$ as well) remains available as
+a legacy setting. Every parameter is traced to a published source in the repository.
+
+\subsection{Tracks}
+
+Table~\ref{tab:tracks} lists the track families. Each has several \emph{settings} (for example, 40\% of the
+electrodes blocked with 3 droplets), and each setting has a frozen set of tasks: chip, start and goal of every droplet,
+and the seed of the move-outcome dice. Single-task tracks score each task on its own; sequence tracks (L, S, D, A, LG)
+run a whole job list on one chip that wears as it goes, so a router's early choices change its later tasks.
+
+\input{tables/tracks}
+
+\subsection{Interface}
+
+A router is a Python object that receives a view of the chip (shapes, walls, sensed or true health as the track
+allows) and an actuator that executes one move at a time and reports its outcome. Planners and step-by-step policies
+use the same interface, and learned routers get each frozen task as a Gymnasium environment. Training and validation
+seeds are disjoint from the test seeds. A command line lists, verifies, runs and scores tracks.
+
+%=====================================================================
+\section{Scoring Protocol}
+
+\textbf{Deadlines.} Each task has a least possible time $T$, computed on a fresh chip with the track's droplet model
+and health ignored. A task is \emph{on time} if every droplet arrives by $\lceil sT\rceil$, with $s=1.5$ for single
+droplets and sequences and $s=2$ for several droplets (with $s=1.5$, eight of sixteen multi-droplet settings were
+near-impossible for every router). It is \emph{eventually} successful if every droplet arrives within $10T$. Two
+droplets that come within one free electrode of each other fail the task.
+
+\textbf{Tiers.} Each setting carries a frozen tier from the on-time success $s^*$ of the best reference router: easy
+($s^*\geq0.85$), medium ($0.40\leq s^*<0.85$), hard ($0.10\leq s^*<0.40$), stress ($s^*<0.10$ but eventual success at
+least $0.5$), or excluded. The headline score of a router is its mean on-time success over the medium and hard settings,
+with equal weight per setting; stress settings are scored on eventual success. Tiers are labels of frozen settings and
+are not recomputed from a submission, so a stronger router cannot change which settings count.
+
+\textbf{Statistics.} All routers on a setting see the same chips and the same move-outcome random numbers, so every
+comparison is paired. We report 95\% confidence intervals of the difference to a reference router by a paired,
+stratified bootstrap (10{,}000 resamples): tasks are resampled within each setting, the same tasks for both routers.
+In sequence tracks jobs on one chip are not independent, so the unit is the chip. Routing time is compared as the
+geometric mean of $t/t_{\mathrm{ref}}$ over tasks that both routers solved.
+
+\textbf{Reproduction.} The runner reproduces our earlier stored experiment results exactly (for example all
+180{,}000 meda-env games, and every per-task result of the blockage and multi-droplet experiments), and these checks run as tests.
+
+%=====================================================================
+\section{Reference Routers}
+
+\textbf{Search.} \Astar{} finds the fewest moves; health-aware \Astar{} uses the expected time of a move, its duration
+divided by its success probability, as the step cost. Keszocze et al.'s exact router \cite{keszocze2017exact}, solved exactly for one droplet,
+finds the fewest steps over position and shape; where no electrode is a wall it never needs to reshape and scores as
+\Astar{}.
+
+\textbf{Shape-aware.} Shiro et al.\ \cite{shiro2022shape} choose shape and route by time on a healthy chip. Our
+health- and velocity-aware reshaping router plans over position and shape with the expected-time step cost; for several
+droplets it plans jointly with conflict-based search \cite{sharon2015cbs} and re-plans when a droplet is delayed
+\cite{honig2019persistent}.
+
+\textbf{Deep RL (Elfar et al.\ \cite{elfar2023drl}).} No code is published with the paper's policy, so we rebuilt it: a
+PPO policy \cite{schulman2017ppo,raffin2021sb3} over the paper's three-channel observation (masked health, droplet,
+goal) and multi-step moves, trained for two million steps on the paper's chip distribution. Details the paper leaves
+open (network size, reward weights, whether to sample moves) were tuned only on held-out chips of that distribution.
+
+\textbf{Multi-agent RL (Liang et al.\ \cite{liang2021parallel}).} We rebuilt the shared-parameter policy with each
+droplet's own view of itself, its goal and the other droplets, trained for 3.5 million steps; a move that would merge
+two droplets waits instead. Both rebuilt policies are smaller-scale and trained on CPU, so their scores are lower
+bounds for the published methods; the training logs and weights are part of the release.
+
+%=====================================================================
+\section{Results}
+
+Table~\ref{tab:board} gives the headline scores on the single-droplet and multi-droplet tracks;
+Fig.~\ref{fig:blockage} shows on-time success against blockage.
+
+\input{tables/board}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/blockage_v_soft.pdf}
+\caption{On-time success on track V-soft (realistic droplet, 2:1 shapes, mean move model) against the share of
+blocked electrodes; 300 tasks per point.}
+\label{fig:blockage}
+\end{figure}
+
+\textbf{Health and shape together lead single-droplet routing.} On every single-droplet track the health- and
+velocity-aware reshaping router has the highest headline score, and health-aware \Astar{} is second. Shiro et al.'s
+router, which chooses shapes for speed but ignores health, beats health-aware \Astar{} where blocked electrodes are walls
+(\ShiroHard{} points on V-hard), since a thinner shape is then the only way through, but falls behind it where worn
+electrodes can be crossed (\ShiroSoft{} on V-soft). Using health and shape together is what wins on both kinds of chip.
+
+\textbf{The 2:1 shape limit matters.} Table~\ref{tab:aspect} compares the same tasks with the legacy 3:1 shape library
+and with Elfar et al.'s 2:1 limit. The long $2\times6$ and $6\times2$ shapes are the ones that slip between blocked
+electrodes, so removing them shrinks the reshaping router's lead over health-aware \Astar{} from \GainRthree{} to
+\GainRtwo{} points on soft chips and from \GainHardThree{} to \GainHardTwo{} points where blocked electrodes are walls. Results reported with a 3:1 library therefore overstate reshaping gains on real chips;
+a fixed droplet model is exactly what a benchmark has to pin down.
+
+\input{tables/aspect}
+
+\textbf{Several droplets: plan jointly.} On track M (Table~\ref{tab:multi}) joint planning leads sequential reshaping by \GainJoint{} points and
+sequential health-aware \Astar{} by \GainJointAstar{} points. The rebuilt multi-agent RL policy delivers most droplets
+when few electrodes are blocked and never merges two droplets, but it has no health map, so it cannot see blocked
+electrodes and meets few deadlines (\LiangHeadline{} headline against \JointHeadline{}). The runner's own multi-droplet executor and
+the one used for the published routers agree on the joint planner's headline to the first decimal, a check that the
+two implementations score the same tasks the same way.
+
+\textbf{Why the rebuilt DRL router misses deadlines.} Elfar et al.'s reward counts actions, and its multi-step moves
+favour axis-aligned moves, which the shape-dependent speed model makes slower than diagonal ones. The rebuilt policy
+therefore meets few deadlines, yet in the stress settings it delivers almost as many droplets as \Astar{} on V-soft
+(\ElfarStressMean{} against \AstarStressMean{}) and over three times as many under Elfar's own move model, where it reads
+the sensed health (\ElfarStressFront{} against \AstarStressFront{}). The benchmark separates the two effects: eventual success
+measures reliability, the deadline measures speed.
+
+\textbf{Sequence tracks.} On the lifetime track (L, Table~\ref{tab:assay}) the reshaping router meets the most
+jobs and goes longest before its first late job under both wear models; an extra cost that anticipates wear makes it
+worse, which we report as a negative result. On the bioassay tracks the ranking of the single-droplet tracks holds for
+published assays run back to back on one wearing chip, although every router meets few run deadlines once the chip has
+worn. On the sensing-cost track (S), reading the whole array before every job costs 13.8 points of on-time jobs because
+reads wear electrodes, while predicting health from actuation counts is within about one point of perfect knowledge. On the
+hidden-defect track (D), inferring dead electrodes from failed moves gains 2.3 points over counts alone, against 5.5
+for an oracle. On meda-env (LG), a health-aware planner meets 35.8 points more games than Liang et al.'s static router.
+
+\input{tables/assay}
+
+%=====================================================================
+\section{Discussion and Limitations}
+
+\bench{} is a simulation benchmark: it models move failures, wear, sensing and droplet spacing, but not fluid
+dynamics, evaporation or volume changes when droplets mix. The rebuilt learning-based routers are lower bounds for the
+published methods; we release their training code so that stronger versions can replace them on the board. The tier
+rule uses the best reference router; a rule based on the median router labels more settings medium or hard but leaves
+the ranking of Table~\ref{tab:board} unchanged on \TierRobust{} tracks. Version 1.0 keeps the multi-droplet track on the legacy 3:1
+library, which a later version should align with the 2:1 limit.
+
+%=====================================================================
+\section{Conclusion}
+
+\bench{} gives MEDA droplet routing what DMFB routing once had: shared tasks. With frozen task sets, one interface, a
+fixed protocol and the published routers rebuilt on the same chips, it turns per-paper numbers into one table, and it
+already shows that the droplet model, the deadline and the multi-droplet coordination change which method looks best.
+Task sets, code, training logs and all results are available at \cite{medabench}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

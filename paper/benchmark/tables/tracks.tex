@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Track families of \bench{} v1.0. Settings: frozen configurations; tasks or chips per setting in brackets.
+Single-task tracks are scored per task, sequence tracks per chip. All task files are checksummed.}
+\label{tab:tracks}
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{llllll}
+\toprule
+Track & What it isolates & Chip & Droplets & Settings & Router sees \\
+\midrule
+B  & blockage, fixed droplet & 30$\times$30 & 1 ($3\times3$ or $1\times1$) & 4 sub-tracks $\times$ 9 levels (300) & true \\
+R  & blockage with reshaping (unit speed) & 30$\times$30 & 1 ($3\times3$, $2\times4$, $4\times2$) & 2 modes $\times$ 9 levels (300) & true \\
+V  & blockage, realistic droplet & 30$\times$30 & 1 (12 electrodes, 2:1 shapes) & 4 sub-tracks $\times$ 8--9 levels (300) & true / 3-bit \\
+M  & several droplets & 30$\times$30 & 2, 3 & 16 levels (200) & true \\
+ML & several droplets, large & 30$\times$30, 40$\times$40 & 3, 4 & 6 (100 $\times$ 8 dice) & true \\
+L  & chip wear over a lifetime & 30$\times$30, 6 sites & 1 & 2 wear models (10 chips $\times$ 1{,}000 jobs) & true / 3-bit \\
+S  & cost of sensing health & 30$\times$30, 6 sites & 1 & 2 parameter sets (10 chips $\times$ 600 jobs) & own reads \\
+D  & hidden defects & 30$\times$30, 6 sites & 1 & 2 cluster sizes (10 chips $\times$ 400 jobs) & sensed only \\
+A  & published bioassays \cite{mfsim} & 24$\times$24 & assay graph & PCR, in-vitro, protein (5 chips) & 3-bit \\
+LG & Liang et al.'s meda-env \cite{liang2021medaenv} & 30$\times$60 & 2, 3, 4 ($7\times7$) & 3 wear levels (5 chips $\times$ 2{,}000 games) & theirs \\
+\bottomrule
+\end{tabular}
+\end{table*}

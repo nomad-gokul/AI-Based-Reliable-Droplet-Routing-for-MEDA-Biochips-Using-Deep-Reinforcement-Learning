@@ -117,9 +117,9 @@ class _Sampler:
         return ok[int(self.rng.choice(len(ok), p=q))]
 
 
-def _paint(img, st, value=1.0):
+def _paint(img, st, value=1.0, shapes=SHAPES):
     y, x, s = st
-    h, w = SHAPES[s]
+    h, w = shapes[s]
     img[max(y, 0):y + h, max(x, 0):x + w] = value
 
 
@@ -129,20 +129,20 @@ def _toward(cur, goal, d):
 
 
 # ====================================================================== Elfar 2023
-def elfar_obs(health, valid_mask, st, goal):
+def elfar_obs(health, valid_mask, st, goal, shapes=SHAPES):
     """3 x 30 x 30: health masked to the chip's hazard bounds, droplet, goal."""
     H, W = health.shape
     obs = np.zeros((3, CANVAS, CANVAS), np.float32)
     obs[0, :H, :W] = np.where(valid_mask, health, 0.0)
-    _paint(obs[1], st)
-    _paint(obs[2], goal)
+    _paint(obs[1], st, shapes=shapes)
+    _paint(obs[2], goal, shapes=shapes)
     return obs
 
 
-def elfar_reach(st, goal, d):
+def elfar_reach(st, goal, d, shapes=SHAPES):
     """Electrodes a multi-step action moves: up to the droplet's reliable distance
     (half its extent along the axis, Elfar et al.), never past the goal."""
-    h, w = SHAPES[st[2]]
+    h, w = shapes[st[2]]
     n = []
     if d[0]:
         if (goal[0] - st[0]) * d[0] > 0:
@@ -248,16 +248,17 @@ class Elfar2023(_Sampler, Router):
         pol = self.policy()
         self._new_run()
         health, mask = chip.health, _valid_mask(chip)
-        if start[2] != BASE or goal[2] != start[2] or max(chip.H, chip.W) > CANVAS:
+        shapes = list(chip.shapes)
+        if shapes[start[2]] != (3, 4) or goal[2] != start[2] or max(chip.H, chip.W) > CANVAS:
             raise ValueError("elfar2023 routes the 3x4 droplet on chips up to 30 x 30")
         while act.state != goal:
             st = act.state
-            p = pol.probs(elfar_obs(health, mask, st, goal))
+            p = pol.probs(elfar_obs(health, mask, st, goal, shapes))
             ok = [a for a, d in enumerate(DIRS) if chip.valid((st[0] + d[0], st[1] + d[1], st[2]))]
             if not ok:
                 return
             d = DIRS[self.pick(p, ok)]               # a legal direction drawn from the policy
-            for _ in range(elfar_reach(st, goal, d)):
+            for _ in range(elfar_reach(st, goal, d, shapes)):
                 v = (act.state[0] + d[0], act.state[1] + d[1], st[2])
                 if not chip.valid(v):
                     break
@@ -269,19 +270,19 @@ class Elfar2023(_Sampler, Router):
 
 
 # ====================================================================== Liang 2021
-def liang_obs(H, W, k, pos, goals, i):
+def liang_obs(H, W, k, pos, goals, i, shapes=SHAPES):
     """3 x 30 x 30: this droplet, its goal, the other droplets (where they are and
     where they are moving into). Outside the chip is marked occupied.
     pos[j] lists droplet j's states: where it is, then where it is moving into."""
     obs = np.zeros((3, CANVAS, CANVAS), np.float32)
-    _paint(obs[0], pos[i][0])
-    _paint(obs[1], goals[i])
+    _paint(obs[0], pos[i][0], shapes=shapes)
+    _paint(obs[1], goals[i], shapes=shapes)
     obs[2, H:, :] = 1.0
     obs[2, :, W:] = 1.0
     for j in range(k):
         if j != i:
             for st in pos[j]:
-                _paint(obs[2], st)
+                _paint(obs[2], st, shapes=shapes)
     return obs
 
 
@@ -367,7 +368,8 @@ class Liang2021(_Sampler, MultiRouter):
         return cls._policy
 
     def begin(self, chip, starts, goals, budget):
-        if any(s[2] != BASE for s in starts) or max(chip.H, chip.W) > CANVAS:
+        self.shapes = list(chip.shapes)
+        if any(self.shapes[s[2]] != (3, 4) for s in starts) or max(chip.H, chip.W) > CANVAS:
             raise ValueError("liang2021 routes 3x4 droplets on chips up to 30 x 30")
         self.goals = list(goals)
         self.pol = self.policy()
@@ -379,7 +381,7 @@ class Liang2021(_Sampler, MultiRouter):
             if act.busy(i) or act.pos[i] == self.goals[i]:
                 continue
             others = [[act.pos[j]] + ([act.target(j)] if act.busy(j) else []) for j in range(k)]
-            p = self.pol.probs(liang_obs(chip.H, chip.W, k, others, self.goals, i))
+            p = self.pol.probs(liang_obs(chip.H, chip.W, k, others, self.goals, i, self.shapes))
             u = act.pos[i]
             ok = [a for a, d in enumerate(DIRS) if chip.valid((u[0] + d[0], u[1] + d[1], u[2]))]
             if not ok:

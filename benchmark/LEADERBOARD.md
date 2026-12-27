@@ -92,7 +92,149 @@ Reference: Health-aware planner. Usable life = jobs until the rolling on-time sh
 | Planner (health-blind) | 66.8 % | -1.1 [-1.6, -0.6] | 1085 | -100.3 [-333.9, +106.0] | 0.0 | 555 |
 | Static router (Liang baseline) | 32.0 % | -35.8 [-36.4, -35.2] | 326 | -859.3 [-1066.6, -627.3] | 0.0 | 557 |
 
+## Published routers on the realistic droplet (Experiment 34)
+
+Tracks of the `medabench` package with Elfar et al.'s 2:1 shape limit; Keszocze 2017, Shiro 2022, Elfar 2023 (deep RL, rebuilt) and Liang 2021 (multi-agent RL, rebuilt). Built by `experiments/exp34_published_routers.py`.
+
+#### Track V-soft
+
+Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Health-aware A*. Brackets: 95 % paired bootstrap CI.
+
+| Router | headline on-time | vs ref (pts) | stress tier: eventual | time / ref |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 47.1 % | +9.6 [+7.2, +12.0] | 87.5 % | 0.944 [0.937, 0.951] |
+| Health-aware A* | 37.6 % | +0.0 [+0.0, +0.0] | 81.7 % | 1.000 [1.000, 1.000] |
+| Shiro 2022 | 32.9 % | -4.7 [-7.4, -1.9] | 58.2 % | 1.114 [1.093, 1.138] |
+| A* | 21.2 % | -16.3 [-19.0, -13.8] | 56.3 % | 1.221 [1.198, 1.247] |
+| Keszocze 2017 | 21.2 % | -16.3 [-19.0, -13.8] | 56.3 % | 1.221 [1.198, 1.247] |
+| Elfar 2023 (deep RL, rebuilt) | 5.8 % | -31.8 [-34.8, -28.8] | 48.8 % | 1.502 [1.469, 1.535] |
+
+Tiers: b0.10 easy, b0.20 easy, b0.30 medium, b0.40 medium, b0.50 hard, b0.60 stress, b0.70 stress, b0.80 stress, b0.90 stress. Stored on-time flags that differ from the v1.0 rule: 164.
+
+#### Track V-hard
+
+Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Health-aware A*. Brackets: 95 % paired bootstrap CI.
+
+| Router | headline on-time | vs ref (pts) | stress tier: eventual | time / ref |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 52.1 % | +13.9 [+12.2, +15.6] | - | 0.944 [0.936, 0.952] |
+| Shiro 2022 | 48.1 % | +9.9 [+8.1, +11.7] | - | 0.970 [0.961, 0.979] |
+| Health-aware A* | 38.2 % | +0.0 [+0.0, +0.0] | - | 1.000 [1.000, 1.000] |
+| Keszocze 2017 | 37.9 % | -0.3 [-2.1, +1.5] | - | 1.024 [1.014, 1.034] |
+| A* | 31.1 % | -7.1 [-8.5, -5.7] | - | 1.045 [1.038, 1.052] |
+| Elfar 2023 (deep RL, rebuilt) | 6.7 % | -31.5 [-33.5, -29.5] | - | 1.384 [1.345, 1.428] |
+
+Tiers: b0.02 medium, b0.04 medium, b0.06 medium, b0.08 medium, b0.10 hard, b0.12 hard, b0.15 excluded, b0.20 excluded. Stored on-time flags that differ from the v1.0 rule: 111.
+
+#### Track V-soft-elfar
+
+Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Health-aware A*. Brackets: 95 % paired bootstrap CI.
+
+| Router | headline on-time | vs ref (pts) | stress tier: eventual | time / ref |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 46.4 % | +9.2 [+6.9, +11.7] | 87.2 % | 0.928 [0.921, 0.934] |
+| Health-aware A* | 37.2 % | +0.0 [+0.0, +0.0] | 82.6 % | 1.000 [1.000, 1.000] |
+| Shiro 2022 | 25.4 % | -11.8 [-14.9, -8.7] | 10.3 % | 1.218 [1.116, 1.351] |
+| A* | 6.7 % | -30.6 [-33.6, -27.6] | 5.9 % | 1.773 [1.563, 1.996] |
+| Keszocze 2017 | 6.7 % | -30.6 [-33.6, -27.6] | 5.9 % | 1.773 [1.563, 1.996] |
+| Elfar 2023 (deep RL, rebuilt) | 6.7 % | -30.6 [-33.4, -27.7] | 20.2 % | 1.627 [1.568, 1.689] |
+
+Tiers: b0.10 easy, b0.20 medium, b0.30 medium, b0.40 hard, b0.50 stress, b0.60 stress, b0.70 stress, b0.80 excluded, b0.90 excluded. Stored on-time flags that differ from the v1.0 rule: 121.
+
+#### Track V-hard-elfar
+
+Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Health-aware A*. Brackets: 95 % paired bootstrap CI.
+
+| Router | headline on-time | vs ref (pts) | stress tier: eventual | time / ref |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 30.9 % | +8.9 [+7.1, +10.7] | - | 0.937 [0.925, 0.948] |
+| Health-aware A* | 21.9 % | +0.0 [+0.0, +0.0] | - | 1.000 [1.000, 1.000] |
+| Shiro 2022 | 19.5 % | -2.5 [-4.4, -0.5] | - | 1.103 [1.081, 1.125] |
+| Keszocze 2017 | 8.7 % | -13.2 [-15.2, -11.3] | - | 1.337 [1.303, 1.371] |
+| A* | 7.1 % | -14.8 [-16.7, -13.0] | - | 1.372 [1.341, 1.405] |
+| Elfar 2023 (deep RL, rebuilt) | 4.2 % | -17.7 [-19.7, -15.7] | - | 1.429 [1.383, 1.477] |
+
+Tiers: b0.02 medium, b0.04 hard, b0.06 hard, b0.08 hard, b0.10 hard, b0.12 excluded, b0.15 excluded, b0.20 excluded. Stored on-time flags that differ from the v1.0 rule: 73.
+
+#### Track M (2 and 3 droplets), medabench executor
+
+Deadline 2x; headline = on-time over the medium + hard tiers; reference: Joint planning (ours). Brackets: 95 % paired bootstrap CI.
+
+| Router | headline on-time | vs ref (pts) | stress tier: eventual | time / ref |
+|---|---|---|---|---|
+| Joint planning (ours) | 45.1 % | +0.0 [+0.0, +0.0] | 99.2 % | 1.000 [1.000, 1.000] |
+| Sequential reshaping (ours) | 33.7 % | -11.4 [-13.6, -9.3] | 95.1 % | 1.102 [1.092, 1.113] |
+| Health-aware A* (sequential) | 27.9 % | -17.2 [-19.9, -14.5] | 85.8 % | 1.180 [1.166, 1.193] |
+| Shiro 2022 (sequential) | 23.3 % | -21.8 [-24.5, -18.9] | 38.1 % | 1.291 [1.264, 1.316] |
+| Liang 2021 (multi-agent RL, rebuilt) | 4.0 % | -41.1 [-43.6, -38.6] | 31.1 % | 1.765 [1.726, 1.807] |
+
+Tiers: k2_b0.10 easy, k2_b0.20 easy, k2_b0.30 easy, k2_b0.40 medium, k2_b0.50 medium, k2_b0.60 hard, k2_b0.70 stress, k2_b0.80 stress, k3_b0.10 easy, k3_b0.20 easy, k3_b0.30 easy, k3_b0.40 medium, k3_b0.50 hard, k3_b0.60 hard, k3_b0.70 stress, k3_b0.80 stress. A merge of two droplets fails the task.
+
+#### Track A-pcr (the assay run again and again on one wearing chip; 5 chips)
+
+Reference: Health-aware A*. on-time = share of runs finished within 1.5x the ideal time; first failure = runs before the first late run; brackets: 95 % paired bootstrap over chips.
+
+| Router | runs on time | vs ref (pts) | runs before first failure | vs ref (runs) |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 9.2 % | +1.1 [+0.5, +1.6] | 13.8 | +2.0 [+0.8, +3.2] |
+| Health-aware A* | 8.1 % | +0.0 [+0.0, +0.0] | 11.8 | +0.0 [+0.0, +0.0] |
+| Shiro 2022 | 6.1 % | -2.0 [-2.7, -1.5] | 9.2 | -2.6 [-3.4, -1.6] |
+| A* | 5.2 % | -2.9 [-3.3, -2.4] | 7.8 | -4.0 [-4.8, -3.0] |
+| Keszocze 2017 | 5.2 % | -2.9 [-3.3, -2.4] | 7.8 | -4.0 [-4.8, -3.0] |
+| Elfar 2023 (deep RL, rebuilt) | 3.1 % | -5.1 [-5.3, -4.8] | 4.2 | -7.6 [-8.0, -7.2] |
+
+#### Track A-invitro (the assay run again and again on one wearing chip; 5 chips)
+
+Reference: Health-aware A*. on-time = share of runs finished within 1.5x the ideal time; first failure = runs before the first late run; brackets: 95 % paired bootstrap over chips.
+
+| Router | runs on time | vs ref (pts) | runs before first failure | vs ref (runs) |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 5.0 % | +0.3 [+0.0, +1.0] | 3.0 | +0.2 [+0.0, +0.6] |
+| Health-aware A* | 4.7 % | +0.0 [+0.0, +0.0] | 2.8 | +0.0 [+0.0, +0.0] |
+| Shiro 2022 | 4.3 % | -0.3 [-1.0, +0.0] | 2.6 | -0.2 [-0.6, +0.0] |
+| A* | 3.3 % | -1.3 [-1.7, -0.7] | 2.0 | -0.8 [-1.0, -0.4] |
+| Keszocze 2017 | 3.3 % | -1.3 [-1.7, -0.7] | 2.0 | -0.8 [-1.0, -0.4] |
+| Elfar 2023 (deep RL, rebuilt) | 1.7 % | -3.0 [-3.3, -2.3] | 1.0 | -1.8 [-2.0, -1.4] |
+
+#### Track A-protein (the assay run again and again on one wearing chip; 5 chips)
+
+Reference: Health-aware A*. on-time = share of runs finished within 1.5x the ideal time; first failure = runs before the first late run; brackets: 95 % paired bootstrap over chips.
+
+| Router | runs on time | vs ref (pts) | runs before first failure | vs ref (runs) |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 3.3 % | +0.0 [+0.0, +0.0] | 2.0 | +0.0 [+0.0, +0.0] |
+| Health-aware A* | 3.3 % | +0.0 [+0.0, +0.0] | 2.0 | +0.0 [+0.0, +0.0] |
+| A* | 1.7 % | -1.7 [-1.7, -1.7] | 1.0 | -1.0 [-1.0, -1.0] |
+| Keszocze 2017 | 1.7 % | -1.7 [-1.7, -1.7] | 1.0 | -1.0 [-1.0, -1.0] |
+| Shiro 2022 | 1.7 % | -1.7 [-1.7, -1.7] | 1.0 | -1.0 [-1.0, -1.0] |
+| Elfar 2023 (deep RL, rebuilt) | 0.3 % | -3.0 [-3.3, -2.3] | 0.2 | -1.8 [-2.0, -1.4] |
+
+#### Track L-simple (1,000 back-to-back jobs between 6 sites on one wearing chip; 10 chips)
+
+Reference: Health-aware A*. on-time = share of jobs finished within 1.5x the least time; first failure = jobs before the first late job; brackets: 95 % paired bootstrap over chips.
+
+| Router | jobs on time | vs ref (pts) | jobs before first failure | vs ref (jobs) |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 48.7 % | +9.8 [+8.9, +10.8] | 104.9 | +31.9 [+16.1, +46.3] |
+| Health-aware A* | 38.9 % | +0.0 [+0.0, +0.0] | 73.0 | +0.0 [+0.0, +0.0] |
+| Shiro 2022 | 36.4 % | -2.4 [-3.6, -1.1] | 80.6 | +7.6 [-9.7, +25.0] |
+| A* | 20.6 % | -18.3 [-20.9, -15.9] | 43.1 | -29.9 [-43.2, -14.0] |
+| Keszocze 2017 | 20.6 % | -18.3 [-20.9, -15.9] | 43.1 | -29.9 [-43.2, -14.0] |
+| Elfar 2023 (deep RL, rebuilt) | 8.2 % | -30.6 [-34.1, -27.3] | 1.5 | -71.5 [-82.3, -60.6] |
+
+#### Track L-elfar (1,000 back-to-back jobs between 6 sites on one wearing chip; 10 chips)
+
+Reference: Health-aware A*. on-time = share of jobs finished within 1.5x the least time; first failure = jobs before the first late job; brackets: 95 % paired bootstrap over chips.
+
+| Router | jobs on time | vs ref (pts) | jobs before first failure | vs ref (jobs) |
+|---|---|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 27.1 % | +3.7 [+2.9, +4.5] | 100.3 | +17.9 [+4.6, +30.6] |
+| Health-aware A* | 23.4 % | +0.0 [+0.0, +0.0] | 82.4 | +0.0 [+0.0, +0.0] |
+| Shiro 2022 | 21.7 % | -1.8 [-2.4, -1.1] | 86.1 | +3.7 [-3.4, +10.4] |
+| A* | 10.8 % | -12.7 [-14.0, -11.4] | 31.1 | -51.3 [-60.8, -43.6] |
+| Keszocze 2017 | 10.8 % | -12.7 [-14.0, -11.4] | 31.1 | -51.3 [-60.8, -43.6] |
+| Elfar 2023 (deep RL, rebuilt) | 9.0 % | -14.5 [-15.4, -13.5] | 1.5 | -80.9 [-88.0, -72.9] |
+
 ## Not on the board yet
 
-- A (bioassays; task set not frozen, needs the UCR assay files).
-- Learned routers (PPO, Liang's MARL, the plan critic) are not wrapped yet (backlog R1).
+- The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

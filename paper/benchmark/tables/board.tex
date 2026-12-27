@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering
+\caption{Single-droplet tracks with the realistic droplet (12 electrodes, shape-dependent speed, 2:1 shapes). Headline: mean on-time success (\%) over the medium and hard settings, deadline $1.5T$; in brackets the difference to health-aware \Astar{} in points, all 95\% paired bootstrap intervals exclude 0 unless marked $^\circ$. Time: geometric mean of the routing time relative to health-aware \Astar{} on tasks both solved. $^\dagger$Rebuilt and retrained here, a lower bound for the published method.}
+\label{tab:board}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{V-soft} & \multicolumn{2}{c}{V-hard} & \multicolumn{2}{c}{V-soft-elfar} & \multicolumn{2}{c}{V-hard-elfar} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Router & on time (pts) & time & on time (pts) & time & on time (pts) & time & on time (pts) & time \\
+\midrule
+HV reshaping (ours) & 47.1 (+9.6) & 0.94 & 52.1 (+13.9) & 0.94 & 46.4 (+9.2) & 0.93 & 30.9 (+8.9) & 0.94 \\
+Health-aware \Astar{} & 37.6 (ref) & 1.00 & 38.2 (ref) & 1.00 & 37.2 (ref) & 1.00 & 21.9 (ref) & 1.00 \\
+Shiro et al.\ \cite{shiro2022shape} & 32.9 (-4.7) & 1.11 & 48.1 (+9.9) & 0.97 & 25.4 (-11.8) & 1.22 & 19.5 (-2.5) & 1.10 \\
+Keszocze et al.\ \cite{keszocze2017exact} & 21.2 (-16.3) & 1.22 & 37.9 (-0.3)$^\circ$ & 1.02 & 6.7 (-30.6) & 1.77 & 8.7 (-13.2) & 1.34 \\
+\Astar{} & 21.2 (-16.3) & 1.22 & 31.1 (-7.1) & 1.04 & 6.7 (-30.6) & 1.77 & 7.1 (-14.8) & 1.37 \\
+Elfar et al.\ \cite{elfar2023drl}$^\dagger$ & 5.8 (-31.8) & 1.50 & 6.7 (-31.5) & 1.38 & 6.7 (-30.6) & 1.63 & 4.2 (-17.7) & 1.43 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Track M (2 and 3 droplets, 30$\times$30 chip, 16 settings, 200 tasks each), deadline $2T$. Headline over the medium and hard settings; difference to joint planning in points (95\% bootstrap interval); stress: eventual success where no router meets the deadline. $^\dagger$Rebuilt.}
+\label{tab:multi}
+\setlength{\tabcolsep}{2pt}\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Router & headline & vs joint (95\% CI) & stress ev. \\
+\midrule
+Joint planning (ours) & 45.1 & ref & 99.2 \\
+Seq.\ reshaping (ours) & 33.7 & -11.4 [-13.6, -9.3] & 95.1 \\
+Seq.\ health-aware \Astar{} & 27.9 & -17.2 [-19.9, -14.5] & 85.8 \\
+Seq.\ Shiro et al. & 23.3 & -21.8 [-24.5, -18.9] & 38.1 \\
+Liang et al.\ \cite{liang2021parallel}$^\dagger$ & 4.0 & -41.1 [-43.6, -38.6] & 31.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -27,8 +27,10 @@ SLACK = 1.5                       # deadline = 1.5 x least possible time (health
 NO_DEADLINE = 10.0                # "delivered eventually" budget
 
 
-def shapes_and_base():
-    shapes = shape_library(VOLUME)
+def shapes_and_base(aspect=3.0):
+    """The droplet's shape library and the index of the 3x4 shape. aspect 3 allows
+    2x6 and 6x2 (Experiments 10-14); aspect 2 is Elfar et al.'s 2:1 limit (v1.0)."""
+    shapes = shape_library(VOLUME, max_aspect=aspect)
     return shapes, shapes.index((3, 4))
 
 
@@ -46,6 +48,7 @@ class Track:
     droplets: tuple = ()          # multi: droplets per task
     assay: str = ""               # bioassay: which bioassay
     runs: int = 0                 # bioassay: runs per chip
+    aspect: float = 3.0           # largest droplet aspect ratio (3: Exps 10-14; 2: Elfar's limit, v1.0)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -91,6 +94,21 @@ TRACKS = {t.name: t for t in [
 ]}
 
 
+def _two_to_one(t, name):
+    """The same tasks and chips as track t, with Elfar et al.'s 2:1 shape limit
+    (droplet shapes 3x4 and 4x3 only); the deadline is recomputed with that library."""
+    from dataclasses import replace
+    return replace(t, name=name, aspect=2.0,
+                   description=t.description + " Droplet shapes limited to 2:1 (3x4, 4x3), Elfar et al. TCAD 2022.")
+
+
+for _old, _new in [("blockage-soft", "V-soft"), ("blockage-hard", "V-hard"),
+                   ("blockage-soft-elfar", "V-soft-elfar"), ("blockage-hard-elfar", "V-hard-elfar"),
+                   ("bioassay-invitro", "A-invitro"), ("bioassay-protein", "A-protein"),
+                   ("bioassay-pcr", "A-pcr"), ("lifetime", "L-simple"), ("lifetime-elfar", "L-elfar")]:
+    TRACKS[_new] = _two_to_one(TRACKS[_old], _new)
+
+
 def get_track(name):
     try:
         return TRACKS[name]
@@ -112,7 +130,7 @@ def single_seed(level_index, i):
 
 def make_single(track: Track, level_index: int, i: int):
     """One task of a blockage track: (chip, start, goal, deadline budget, delivery budget, seed, fingerprint)."""
-    shapes, base = shapes_and_base()
+    shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
     seed = single_seed(level_index, i)
     size = SIZE
@@ -203,7 +221,7 @@ def make_ports(rng, size, hh, ww, n=6, sep=8):
 
 def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     """A wearing chip, its 6 sites, the task order and the executor's random numbers."""
-    shapes, base = shapes_and_base()
+    shapes, base = shapes_and_base(track.aspect)
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
     W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model)
@@ -223,7 +241,7 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
     """One task of the multi-droplet track: (chip, starts, goals, deadline budget,
     delivery budget, seed, fingerprint). Same tasks as Experiments 12 and 13."""
     from medaroute.multi import sample_task
-    shapes, base = shapes_and_base()
+    shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
     seed = multi_seed(k, b, i)
     rng = np.random.default_rng(seed)
@@ -241,7 +259,7 @@ def make_bioassay(track: Track, chip_id: int):
     """A fresh wearing chip for a bioassay track, the executor's random numbers,
     the assay graph, the time limit of a run and the fingerprint."""
     from .bioassay import ASSAY_SIZE, ElfarChip, assay_file, ideal_time, load_dag
-    shapes, base = shapes_and_base()
+    shapes, base = shapes_and_base(track.aspect)
     dag = load_dag(track.assay)
     ideal = ideal_time(dag, shapes, base)
     limit = math.ceil(SLACK * ideal)

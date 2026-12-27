@@ -3,6 +3,51 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27: R1 / R2 (part), the published routers on the v1.0 rules (Experiment 34); benchmark paper draft (T4)
+
+Backlog items: R1 (Keszocze 2017, Shiro 2022 on single-droplet tracks, Elfar 2023 DRL and Liang 2021 MARL wrapped),
+R2 (part), Q1c (track A frozen), S1b (rescored on the realistic droplet), T4 (first draft).
+
+What was done
+- Merged the `benchmark-suite` branch (the `medabench` package: Experiment 10-14 tracks, the published routers, the
+  rebuilt Elfar 2023 and Liang 2021 policies with their training logs and weights). It only imports
+  `medaroute.shapes` and `medaroute.multi`, which are the same on both branches.
+- New tracks with Elfar's 2:1 shape limit (3x4, 4x3), same chips and tasks as the legacy 3:1 ones, deadline recomputed
+  with the 2:1 library: V-soft, V-hard, V-soft-elfar, V-hard-elfar (Exp 10 tasks), A-pcr, A-invitro, A-protein
+  (Exp 14 assays; the UCR graphs are downloaded on first use, not shipped) and L-simple, L-elfar (Exp 11 chips).
+  `Track.aspect` holds the ratio; fingerprints frozen in `medabench/tasks/`. The learned routers now read droplet
+  shapes from the chip, so they run with either library.
+- Ran all six single-droplet routers on the nine 2:1 tracks; `experiments/exp34_published_routers.py` converts the
+  per-task files to the long format and scores them with `medaroute.scoring` (tiers, paired bootstrap) and
+  `medaroute.seq_scoring` (chips). Summary: `results/published_v1/SUMMARY.md`.
+
+Numbers (headline = medium + hard on-time, difference to health-aware A*, 95 % CI)
+- V-soft: HV reshaping +9.6 [+7.2, +12.0]; Shiro 2022 -4.7; A* = Keszocze 2017 -16.3; Elfar 2023 (rebuilt) -31.8.
+- V-hard: HV reshaping +13.9; Shiro 2022 +9.9 (walls: thin shapes are the only way through); Keszocze -0.3; A* -7.1.
+- 2:1 against 3:1 on the same tasks: the reshaping lead falls from +13.6 to +9.6 (soft) and +26.2 to +13.9 (walls),
+  in line with Exp 26.
+- Track M through the medabench executor: joint planning 45.1 % headline at 2x, the same as the runner's Exp 24
+  number; Liang 2021 (rebuilt) 4.0 % headline, 31.1 % eventual in the stress tier, never merges.
+- L-simple: HV reshaping +9.8 pts of on-time jobs, +31.9 jobs before the first late job; L-elfar +3.7, +17.9.
+- A: the single-droplet ranking holds (PCR +1.1 pts, +2.0 runs before the first failure for HV reshaping).
+- Tier rule: ranking unchanged with tiers from the median router on all four V tracks.
+
+What did not work / open
+- Six tests of the frozen task sets fail on this machine and also on the unchanged research-daily branch
+  (B hard_worn chips, R hard_b0.15, S pcb/sim): regenerated chips differ from the stored fingerprints, while starts
+  and goals match. Most likely last-bit float differences between numpy builds; a fingerprint of rounded values would
+  make the check portable.
+- The Kundu et al. 2025 paper (S0) could not be fetched (the repository host turned the request away), so the
+  paper cites it as related work without a claim about its use of morphing.
+- M stays on the 3:1 library in v1.0; aligning it with 2:1 needs a decision.
+
+Files: `medabench/` (tracks, learned routers), `experiments/exp34_published_routers.py`, `results/published_v1/`,
+`results/benchmark/{V-*,A-*,L-*}/`, `paper/benchmark/` (main.tex, make_tables.py, tables, figure), tests in
+`tests/test_benchmark.py`.
+
+Next step: R2 for the remaining routers (plan critic on ML, learned routers on the sequence tracks S and D), then
+T2 (Zenodo) and the paper's statistics pass (T3).
+
 ## 2026-12-23 (15): R1 (part), Exp 7's PPO agents on the benchmark (Experiment 33); T1 submission guide
 
 Backlog item: R1 (PPO agents done; Liang MARL and the Exp 20 plan critic still to wrap) and T1 (draft).

@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "router": "keszocze2017",
+  "citation": "Keszocze et al., Exact routing for MEDA biochips, ASP-DAC 2017",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "L-elfar",
+  "quick": false,
+  "seconds": 49.2,
+  "commit": "2f581b7",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 2,
+   "tasks": 1000,
+   "success": 0.116,
+   "tasks_before_first_failure": 14,
+   "success_last_500": 0.0,
+   "dead_electrodes": 81,
+   "electrodes_used": 539,
+   "total_time": 83849
+  },
+  {
+   "chip": 3,
+   "tasks": 1000,
+   "success": 0.097,
+   "tasks_before_first_failure": 19,
+   "success_last_500": 0.0,
+   "dead_electrodes": 83,
+   "electrodes_used": 472,
+   "total_time": 73670
+  },
+  {
+   "chip": 4,
+   "tasks": 1000,
+   "success": 0.113,
+   "tasks_before_first_failure": 34,
+   "success_last_500": 0.0,
+   "dead_electrodes": 97,
+   "electrodes_used": 513,
+   "total_time": 89274
+  },
+  {
+   "chip": 5,
+   "tasks": 1000,
+   "success": 0.099,
+   "tasks_before_first_failure": 33,
+   "success_last_500": 0.002,
+   "dead_electrodes": 84,
+   "electrodes_used": 408,
+   "total_time": 77055
+  },
+  {
+   "chip": 6,
+   "tasks": 1000,
+   "success": 0.099,
+   "tasks_before_first_failure": 13,
+   "success_last_500": 0.0,
+   "dead_electrodes": 87,
+   "electrodes_used": 504,
+   "total_time": 83729
+  },
+  {
+   "chip": 7,
+   "tasks": 1000,
+   "success": 0.107,
+   "tasks_before_first_failure": 43,
+   "success_last_500": 0.0,
+   "dead_electrodes": 100,
+   "electrodes_used": 416,
+   "total_time": 81142
+  },
+  {
+   "chip": 8,
+   "tasks": 1000,
+   "success": 0.087,
+   "tasks_before_first_failure": 34,
+   "success_last_500": 0.0,
+   "dead_electrodes": 90,
+   "electrodes_used": 370,
+   "total_time": 78764
+  },
+  {
+   "chip": 9,
+   "tasks": 1000,
+   "success": 0.131,
+   "tasks_before_first_failure": 40,
+   "success_last_500": 0.0,
+   "dead_electrodes": 82,
+   "electrodes_used": 463,
+   "total_time": 69329
+  },
+  {
+   "chip": 10,
+   "tasks": 1000,
+   "success": 0.13,
+   "tasks_before_first_failure": 45,
+   "success_last_500": 0.0,
+   "dead_electrodes": 94,
+   "electrodes_used": 539,
+   "total_time": 84519
+  },
+  {
+   "chip": 11,
+   "tasks": 1000,
+   "success": 0.101,
+   "tasks_before_first_failure": 36,
+   "success_last_500": 0.0,
+   "dead_electrodes": 80,
+   "electrodes_used": 468,
+   "total_time": 73018
+  }
+ ],
+ "summary": {
+  "success": {
+   "mean": 0.10800000000000001,
+   "ci95": [
+    0.09905147957605406,
+    0.11694852042394596
+   ]
+  },
+  "tasks_before_first_failure": {
+   "mean": 31.1,
+   "ci95": [
+    23.86922023568689,
+    38.330779764313114
+   ]
+  },
+  "success_last_500": {
+   "mean": 0.0002,
+   "ci95": [
+    -0.00019199999999999998,
+    0.000592
+   ]
+  },
+  "dead_electrodes": {
+   "mean": 87.8,
+   "ci95": [
+    83.390120989314,
+    92.209879010686
+   ]
+  }
+ }
+}

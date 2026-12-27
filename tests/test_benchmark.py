@@ -239,3 +239,37 @@ def test_learned_routers_run_on_tracks():
         router.reset("multi-droplet", i)
         ok, t, rs, merged = run_multi(router, chip, S, G, b_nd, np.random.default_rng(seed + 1))
         assert not merged and rs == 0
+
+
+# ---------------------------------------------------------------- v1.0 2:1 tracks (Experiment 34)
+TWO_TO_ONE = {"V-soft": "blockage-soft", "V-hard": "blockage-hard", "V-soft-elfar": "blockage-soft-elfar",
+              "V-hard-elfar": "blockage-hard-elfar", "A-pcr": "bioassay-pcr", "A-invitro": "bioassay-invitro",
+              "A-protein": "bioassay-protein", "L-simple": "lifetime", "L-elfar": "lifetime-elfar"}
+
+
+@pytest.mark.parametrize("new,old", sorted(TWO_TO_ONE.items()))
+def test_two_to_one_tracks_keep_the_legacy_tasks(new, old):
+    """A 2:1 track has the legacy track's chips and tasks, with only 3x4 and 4x3 droplet shapes."""
+    from medabench.tracks import shapes_and_base
+    t, l = get_track(new), get_track(old)
+    assert t.aspect == 2.0 and l.aspect == 3.0
+    assert shapes_and_base(t.aspect)[0] == [(3, 4), (4, 3)]
+    if t.kind == "single":
+        man = load_manifest(t)
+        a, b = make_single(t, 0, 0), make_single(l, 0, 0)
+        assert np.array_equal(a[0].h, b[0].h) and a[1][:2] == b[1][:2] and a[2][:2] == b[2][:2]
+        assert a[-1] == man["fingerprints"]["0"][0]
+        assert a[3][0] >= b[3][0]                    # fewer shapes: the least time can only grow
+    elif t.kind == "lifetime":
+        assert make_lifetime(t, t.chips[0], 1)[-1] == load_manifest(t)["fingerprints"]["chips"][0]
+
+
+def test_learned_routers_run_on_two_to_one_tracks():
+    """The learned routers read droplet shapes from the chip, so they also run with the 2:1 library."""
+    if not _have_models():
+        pytest.skip("PyTorch, Stable-Baselines3 or the trained models are missing")
+    router = get_router("elfar2023")
+    for name in ("V-soft", "V-hard-elfar"):
+        chip, s, g, (b_dl, _), seed, _ = make_single(get_track(name), 0, 0)
+        r = run_task(router, chip, s, g, b_dl, np.random.default_rng(seed + 1))
+        assert 0 < r.time <= b_dl and r.reshapes == 0

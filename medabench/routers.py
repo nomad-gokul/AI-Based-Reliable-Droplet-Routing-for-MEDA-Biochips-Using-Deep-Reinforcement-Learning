@@ -2,7 +2,9 @@
 A* over (position, shape) states (medaroute/shapes.py)."""
 from __future__ import annotations
 
-from medaroute.shapes import plan
+import numpy as np
+
+from medaroute.shapes import FrontierChip, plan
 
 from .api import Router
 from .registry import register
@@ -72,3 +74,27 @@ class AblHealthReshape(_ShapePlanner):
     name = "abl-health-reshape"
     citation = "ablation: expected number of attempts (1 / p) as the step cost, reshaping allowed, durations ignored"
     cost, uses_health, reshapes = "health", True, True
+
+
+# ---------------------------------------------------------------- sensor-aware planning (Experiment 49)
+@register
+class HVReshapingMidpoint(_ShapePlanner):
+    """Our router, planning on the expected health within each sensor bin instead of its lower edge.
+
+    A b-bit sensor reports health rounded down to a multiple of 1 / 2^b, so a reading r < 1 means the
+    true health lies in [r, r + 1 / 2^b). Planning on r (as every other router does) treats a 1-bit
+    reading of 0.5 as 0.5 even when the electrode is at 0.99. This router plans on r + 1 / 2^(b+1), the
+    mean of the bin under a uniform prior; a reading of 1 stays 1. Not a published router."""
+    name = "hv-reshaping-mid"
+    citation = "ours with a bin-midpoint health estimate for b-bit sensors (Experiment 49)"
+    cost, uses_health, reshapes = "health_time", True, True
+
+    def plan(self, chip, start, goal, budget):
+        b = chip.sensor_bits
+        if not b:
+            return plan(chip, start, goal, self.cost, self.reshapes)
+        r = chip.health
+        est = np.where(r < 1.0, r + 0.5 / 2 ** b, 1.0)
+        proxy = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
+        proxy.unit_speed = chip.unit_speed
+        return plan(proxy, start, goal, self.cost, self.reshapes)

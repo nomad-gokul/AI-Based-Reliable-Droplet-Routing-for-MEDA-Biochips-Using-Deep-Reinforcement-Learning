@@ -49,6 +49,11 @@ class ChipView:
         return getattr(self._chip, "unit_speed", False)
 
     @property
+    def sensor_bits(self):
+        """Bits of the health sensor (frontier model), or None where the router sees exact health."""
+        return self._chip.bits if isinstance(self._chip, FrontierChip) and self._chip.bits else None
+
+    @property
     def health(self):
         """Sensed health, H x W in [0, 1]."""
         c = self._chip

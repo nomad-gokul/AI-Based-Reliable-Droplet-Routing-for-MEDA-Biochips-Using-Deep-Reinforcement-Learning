@@ -1,2 +1,3 @@
 timesteps,heldout_success,heldout_mean_actions
 8,0.005,294.35
+250000,0.0,294.6

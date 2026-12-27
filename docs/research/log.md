@@ -3,6 +3,20 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (7): chip size (Experiment 45)
+
+The V generator on 20 x 20 and 45 x 45 chips (new tracks V-soft-s20/-s45, V-hard-s20/-s45, not scored tracks),
+the five planners, v1.0 protocol with each set's own tiers.
+- Our router is first at every size. Its lead over the next router grows with the chip: V-soft +4.5 [+2.9, +6.1]
+  (20 x 20), +9.6 (30 x 30), +10.7 [+8.3, +13.1] (45 x 45) over health-aware A*; V-hard +3.0, +4.0, +8.7 over
+  Shiro 2022. Longer routes leave more moves where shape and timing can be chosen well.
+- Rank order: Kendall tau 1.00 against 30 x 30 in three of four cases; on 20 x 20 walls Keszocze 2017 and
+  health-aware A* swap (39.3 % against 38.0 %).
+- The rebuilt Elfar 2023 policy takes chips up to 30 x 30 only (its fixed 30 x 30 observation), so it is left out;
+  a benchmark track on larger chips would exclude fixed-canvas learned routers, which is worth stating in the rules.
+
+Files: `medabench/tracks.py` (Track.size), `experiments/exp45_chip_size.py`, `results/chip_size/`.
+
 ## 2026-12-27 (6): decision time (Experiment 43); how many wall tasks can be routed at all (Experiment 44)
 
 Experiment 43 (median ms per task over 50 tasks of V-soft at 20 / 50 / 80 % blocked, one core, other jobs running)

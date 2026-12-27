@@ -51,6 +51,7 @@ class Track:
     aspect: float = 3.0           # largest droplet aspect ratio (3: Exps 10-14; 2: Elfar's limit, v1.0)
     bits: int = 3                 # frontier model: bits of the health sensor (0 = exact health)
     seed_offset: int = 0          # single droplet: 0 = the frozen test tasks; others give fresh task sets
+    size: int = SIZE              # single droplet: chip width and height
     quick: dict = field(default_factory=dict)
 
     @property
@@ -130,6 +131,16 @@ for _base in ("V-soft", "V-hard"):
     for _j in (1, 2):
         TRACKS[f"{_base}-alt{_j}"] = _fresh(TRACKS[_base], f"{_base}-alt{_j}", 1_000_000 * _j)
 
+def _sized(t, name, size):
+    """Track t on a size x size chip (Experiment 45: does the ranking depend on chip size?)."""
+    from dataclasses import replace
+    return replace(t, name=name, size=size, description=t.description + f" Chip {size} x {size}.")
+
+
+for _base in ("V-soft", "V-hard"):
+    for _n in (20, 45):
+        TRACKS[f"{_base}-s{_n}"] = _sized(TRACKS[_base], f"{_base}-s{_n}", _n)
+
 for _base in ("V-hard-elfar", "L-elfar"):
     for _b, _sfx in ((0, "exact"), (1, "b1"), (2, "b2")):
         TRACKS[f"{_base}-{_sfx}"] = _sensor(TRACKS[_base], f"{_base}-{_sfx}", _b)
@@ -159,7 +170,7 @@ def make_single(track: Track, level_index: int, i: int):
     shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
     seed = single_seed(level_index, i) + track.seed_offset
-    size = SIZE
+    size = track.size
     rng = np.random.default_rng(seed)
     blocked = rng.random((size, size)) < b
     if track.mode == "hard":

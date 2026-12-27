@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "router": "shiro2022",
+  "citation": "Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "A-invitro-3x-c20",
+  "quick": false,
+  "seconds": 10.4,
+  "commit": "2fdeb21",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3233.75,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 2879.6666666666665,
+   "success_curve": "11100000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 2960.6666666666665,
+   "success_curve": "11100000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3162.75,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3225.25,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 5,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3392.0,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 6,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3390.25,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 7,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3232.25,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 8,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3265.5,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 9,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 2865.3333333333335,
+   "success_curve": "11100000000000000000"
+  },
+  {
+   "chip": 10,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3383.0,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 11,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3281.25,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 12,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 2853.6666666666665,
+   "success_curve": "11100000000000000000"
+  },
+  {
+   "chip": 13,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3423.75,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 14,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3338.0,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 15,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3395.0,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 16,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3262.25,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 17,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3323.25,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 18,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 3476.0,
+   "success_curve": "11110000000000000000"
+  },
+  {
+   "chip": 19,
+   "runs": 20,
+   "ideal_time": 2272,
+   "limit": 6816,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 2957.0,
+   "success_curve": "11100000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 3.75,
+   "min": 3.0,
+   "max": 4.0
+  },
+  "runs_before_first_failure": {
+   "mean": 3.75
+  },
+  "ideal_time": 2272,
+  "limit": 6816
+ }
+}

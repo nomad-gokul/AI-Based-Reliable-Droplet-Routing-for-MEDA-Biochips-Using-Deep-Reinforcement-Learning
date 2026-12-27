@@ -199,6 +199,10 @@ for _base, _runs in (("A-pcr", 30), ("A-invitro", 10), ("A-protein", 10)):
     TRACKS[f"{_base}-c20"] = _replace(TRACKS[_base], name=f"{_base}-c20", chips=tuple(range(20)), runs=_runs,
                                       description=TRACKS[_base].description + f" 20 chips, {_runs} runs each (Experiment 66).")
 
+for _base, _runs in (("A-invitro", 20), ("A-protein", 20)):
+    TRACKS[f"{_base}-3x-c20"] = _replace(TRACKS[f"{_base}-3x"], name=f"{_base}-3x-c20", chips=tuple(range(20)), runs=_runs,
+                                         description=TRACKS[f"{_base}-3x"].description + f" 20 chips, {_runs} runs each (Experiment 66).")
+
 
 def get_track(name):
     try:

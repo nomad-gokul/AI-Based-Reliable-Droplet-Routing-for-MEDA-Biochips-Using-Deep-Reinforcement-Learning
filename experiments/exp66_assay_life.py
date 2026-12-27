@@ -1,8 +1,8 @@
 """
 Experiment 66: the bioassay track scored as chip life, with 20 chips.
 
-A-pcr-c20 (30 runs), A-invitro-c20 and A-protein-c20 (10 runs each): the v1.0 assays and deadline (1.5 x the
-ideal time) on 20 chips instead of 5, the schedule cut near the longest chip life of Exp 47. Metric: runs
+A-pcr-c20 (30 runs), A-invitro-c20 and A-protein-c20 (10 runs each), and A-invitro-3x-c20 / A-protein-3x-c20
+(3 x deadline, 20 runs): the v1.0 assays and deadline (1.5 x the ideal time, or 3 x) on 20 chips instead of 5, the schedule cut near the longest chip life of Exp 47. Metric: runs
 before the first late run per chip; paired bootstrap over chips of our router against health-aware A*.
 Chips 0-4 are the frozen A chips, so their numbers must equal the v1.0 board's.
 
@@ -30,7 +30,7 @@ def main():
     md = ["# Experiment 66: bioassay track as chip life (20 chips)", "",
           "| track | " + " | ".join(n for _, n in ROUTERS) + " | ours minus health-aware A* (runs, 95 % CI over chips) | ratio | chips 0-4 equal the v1.0 board |",
           "|---|" + "---|" * (len(ROUTERS) + 3)]
-    for t in ("A-pcr", "A-invitro", "A-protein"):
+    for t in ("A-pcr", "A-invitro", "A-protein", "A-invitro-3x", "A-protein-3x"):
         L = {r: life(np.load(os.path.join(RES, f"{t}-c20", f"{r}.npz"))["success"]) for r, _ in ROUTERS}
         d = L["hv-reshaping"] - L["health-astar"]
         boot = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(5000)]

@@ -3,6 +3,34 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (23): where the headroom is on the multi-droplet track (Experiment 60)
+
+Exact bounds per task of the headline settings of M (deadline 2 x, `experiments/exp60_multi_headroom.py`):
+the independence bound is the product over droplets of each droplet's deadline-aware optimum alone on the chip
+(other droplets only remove options and each droplet has its own dice, so no router can expect more); "ours
+alone" is the product of each droplet's own expected-time route, as if the others were absent.
+  | setting | bound | ours, each alone | joint planning (measured) | routing gap | interaction gap |
+  |---|---|---|---|---|---|
+  | 2 droplets, 40 % | 89.6 % | 88.7 % | 81.0 % | 0.8 | 7.7 |
+  | 2 droplets, 50 % | 58.2 % | 57.1 % | 42.5 % | 1.1 | 14.6 |
+  | 2 droplets, 60 % | 20.2 % | 19.3 % | 18.5 % | 0.9 | 0.8 |
+  | 3 droplets, 40 % | 91.3 % | 90.4 % | 75.5 % | 0.9 | 14.9 |
+  | 3 droplets, 50 % | 54.9 % | 53.6 % | 39.5 % | 1.3 | 14.1 |
+  | 3 droplets, 60 % | 14.9 % | 14.1 % | 13.5 % | 0.8 | 0.6 |
+  | headline | 54.9 % | 53.9 % | 45.1 % | 1.0 | 8.8 |
+
+What this says
+- On M almost all the headroom (8.8 of 9.8 points) is interaction between droplets: waiting, detours and spacing,
+  not the route of each droplet. Each droplet's own route is within 1 point of its optimum, as on V (Exp 56).
+- The interaction gap is largest at 40-50 % blocked (8-15 points) and small at 60 % (under 1 point), where each
+  droplet's own chance is already low.
+- The bound is not reachable in general (droplets that must cross pay something), so the true headroom is below
+  8.8 points; Exp 42's plan critic recovered 3.5-3.8 of it.
+- For the paper and benchmark: M measures coordination, which is where new methods (and learned multi-agent
+  policies) can still show gains; V measures single-droplet routing, which a planner now nearly solves.
+
+Files: `experiments/exp60_multi_headroom.py`, `results/multi_headroom/`.
+
 ## 2026-12-27 (22): the gap to the optimum at other deadlines (Experiment 59)
 
 Exact values as in Exp 56 at deadlines 1.25, 1.5 and 2 x the least time; headline levels = those whose optimum

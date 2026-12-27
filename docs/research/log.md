@@ -5,29 +5,34 @@ work, files, next step.
 
 ## 2026-12-27 (23): where the headroom is on the multi-droplet track (Experiment 60)
 
-Exact bounds per task of the headline settings of M (deadline 2 x, `experiments/exp60_multi_headroom.py`):
-the independence bound is the product over droplets of each droplet's deadline-aware optimum alone on the chip
-(other droplets only remove options and each droplet has its own dice, so no router can expect more); "ours
-alone" is the product of each droplet's own expected-time route, as if the others were absent.
-  | setting | bound | ours, each alone | joint planning (measured) | routing gap | interaction gap |
-  |---|---|---|---|---|---|
-  | 2 droplets, 40 % | 89.6 % | 88.7 % | 81.0 % | 0.8 | 7.7 |
-  | 2 droplets, 50 % | 58.2 % | 57.1 % | 42.5 % | 1.1 | 14.6 |
-  | 2 droplets, 60 % | 20.2 % | 19.3 % | 18.5 % | 0.9 | 0.8 |
-  | 3 droplets, 40 % | 91.3 % | 90.4 % | 75.5 % | 0.9 | 14.9 |
-  | 3 droplets, 50 % | 54.9 % | 53.6 % | 39.5 % | 1.3 | 14.1 |
-  | 3 droplets, 60 % | 14.9 % | 14.1 % | 13.5 % | 0.8 | 0.6 |
-  | headline | 54.9 % | 53.9 % | 45.1 % | 1.0 | 8.8 |
+Exact bounds per task of the headline settings of M (deadline 2 x, `experiments/exp60_multi_headroom.py`): the
+independence bound is the product over droplets of each droplet's deadline-aware optimum alone on the chip (other
+droplets only remove options and each droplet has its own dice, so no router can expect more); "ours alone" is
+the product of each droplet's own expected-time route as if the others were absent; "joint plan's routes" is the
+product of the exact on-time probabilities of the move sequences joint planning (CBS) gives each droplet,
+ignoring waiting at run time; joint planning is also measured with 5 dice per task (the frozen board uses one).
+  | setting | bound | ours alone | joint plan's routes | joint, 5 dice | joint, board (1 die) | routing | detours | execution |
+  |---|---|---|---|---|---|---|---|---|
+  | 2 droplets, 40 % | 89.6 % | 88.7 % | 85.9 % | 84.7 % | 81.0 % | 0.8 | 2.9 | 1.2 |
+  | 2 droplets, 50 % | 58.2 % | 57.1 % | 51.0 % | 47.8 % | 42.5 % | 1.1 | 6.0 | 3.2 |
+  | 2 droplets, 60 % | 20.2 % | 19.3 % | 16.7 % | 16.2 % | 18.5 % | 0.9 | 2.6 | 0.5 |
+  | 3 droplets, 40 % | 91.3 % | 90.4 % | 83.9 % | 77.8 % | 75.5 % | 0.9 | 6.5 | 6.1 |
+  | 3 droplets, 50 % | 54.9 % | 53.6 % | 42.6 % | 38.0 % | 39.5 % | 1.3 | 11.0 | 4.6 |
+  | 3 droplets, 60 % | 14.9 % | 14.1 % | 10.7 % | 9.6 % | 13.5 % | 0.8 | 3.4 | 1.1 |
+  | headline | 54.9 % | 53.9 % | 48.5 % | 45.7 % | 45.1 % | 1.0 | 5.4 | 2.8 |
 
 What this says
-- On M almost all the headroom (8.8 of 9.8 points) is interaction between droplets: waiting, detours and spacing,
-  not the route of each droplet. Each droplet's own route is within 1 point of its optimum, as on V (Exp 56).
-- The interaction gap is largest at 40-50 % blocked (8-15 points) and small at 60 % (under 1 point), where each
-  droplet's own chance is already low.
-- The bound is not reachable in general (droplets that must cross pay something), so the true headroom is below
-  8.8 points; Exp 42's plan critic recovered 3.5-3.8 of it.
-- For the paper and benchmark: M measures coordination, which is where new methods (and learned multi-agent
-  policies) can still show gains; V measures single-droplet routing, which a planner now nearly solves.
+- Of the 9.2 points between the bound and joint planning (5 dice), 1.0 is each droplet's own route, 5.4 is the
+  detours the joint plan takes to keep droplets apart, and 2.8 is lost while running the plan (waiting on the
+  planned order after failed moves). Coordination, not routing, is where M has headroom.
+- A probe on 2 droplets at 50 % found droplets wait on each other for only about 1 time step per task, so the
+  execution loss is mostly the planned order itself (a droplet that fails early delays those planned after it),
+  not idle waiting.
+- First pass of this entry used the board's single die and put the interaction gap at 8.8 points; with 5 dice
+  it is 8.2 (5.4 + 2.8). Single-die noise on M is as large as on V-soft (Exp 50).
+- The bound is not reachable in general (droplets that must cross pay something). Exp 42's plan critic recovered
+  3.5-3.8 points; the next step is to pick among joint plans by their exact on-time probability (the product of
+  the per-droplet values used here, cheap to compute) instead of by expected time.
 
 Files: `experiments/exp60_multi_headroom.py`, `results/multi_headroom/`.
 

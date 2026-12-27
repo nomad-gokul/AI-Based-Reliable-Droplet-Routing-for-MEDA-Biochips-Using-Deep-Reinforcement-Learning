@@ -1,0 +1,25 @@
+# Benchmark v1.1: proposals from the 27 Dec experiments
+
+Each proposal names the experiment behind it. Nothing here changes v1.0; the frozen task sets and the v1.0 scoring
+stay as they are.
+
+1. **Optimum rows (Exps 56-59).** Publish the deadline-aware DP value as an upper-bound row on every single-droplet
+   track with an exact sensor (V-soft, V-hard), and the independence bound on M (Exp 60). Ours is at 98-99 % of the
+   optimum on V, so V now measures single-droplet routing that a planner nearly solves; M, L and the sensing tracks
+   carry the open headroom.
+2. **Several dice per task (Exps 50, 60, 64, 68).** On V-soft 90 % of the per-task variance of a lead is the move
+   dice; 5 dice per task halve the CI width at no change to the tasks. Keep the one-die run as the reproducible
+   board, and add a 5-dice score (seeds seed + 1 + d x 10^7) for the paper's numbers.
+3. **Track A as chip life (Exps 47, 66).** Every router completes runs until the chip is worn out, then none, so
+   score A as runs before the first late run, over 20 chips, with the schedule capped near the longest life
+   (PCR 30 runs at 1.5 x; in vitro and protein 20 runs at 3 x, which they need to separate routers).
+4. **Keep the 1.5 x deadline on V (Exps 36, 59).** It separates the published routers best; tighter or looser
+   deadlines do not open headroom for ours (within 1.5 points of the optimum at 1.25, 1.5 and 2 x).
+5. **Expose the speed model, require routers to read it (Exp 62).** A router that assumes the wrong speed model
+   loses up to 8 points; ChipView.unit_speed already says which model a chip uses.
+6. **Robustness variants as optional tracks (Exps 41, 45, 54, 55).** Fresh task sets, chip sizes 20 and 45,
+   droplet volumes 6, 20, 24, sensor noise 0.05-0.2: all keep the ranking; publish them as checks, not as scored
+   tracks.
+7. **Portable fingerprints (Exp 51).** Done: rounded chip fingerprints in the manifest; keep both.
+8. **More droplets (Exps 63, 68).** M-k4 (4 droplets) separates joint from sequential planning by 32 points; worth a
+   scored setting in M.

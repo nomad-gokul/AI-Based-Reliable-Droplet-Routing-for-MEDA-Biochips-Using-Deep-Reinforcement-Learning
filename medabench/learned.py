@@ -236,12 +236,13 @@ class Elfar2023(_Sampler, Router):
     citation = "Elfar et al., Adaptive droplet routing for MEDA biochips via deep RL, IEEE TCAD 2023 (retrained here)"
     uses_health, reshapes = True, False
     learned = True
+    model_file = "elfar2023.pt"
     _policy = None
 
     @classmethod
     def policy(cls):
         if cls._policy is None:
-            cls._policy = Policy(os.path.join(MODEL_DIR, "elfar2023.pt"), 3)
+            cls._policy = Policy(os.path.join(MODEL_DIR, cls.model_file), 3)
         return cls._policy
 
     def route(self, chip, start, goal, act):
@@ -267,6 +268,59 @@ class Elfar2023(_Sampler, Router):
                     return
                 if not r:
                     break                            # a failed electrode move ends the action
+
+
+# ====================================================================== Elfar 2023, time-aware reward (Experiment 38)
+TIME_PENALTY = 0.01   # reward per time step of electrode moves, failed attempts included (chosen, not tuned)
+
+
+class ElfarTimeEnv(ElfarEnv):
+    """ElfarEnv with one change to the reward: every electrode move the action attempts costs
+    TIME_PENALTY x its duration (shape-dependent speed: a horizontal move of the 3x4 droplet takes
+    4 time steps, a vertical one 3, a diagonal one 4; a failed attempt costs its full duration).
+    Same chips, observation, action space and episode limit, so only the objective differs."""
+
+    def reset(self, seed=None, options=None):
+        self.t = 0
+        return super().reset(seed, options)
+
+    def step(self, a):
+        c, d = self.chip, DIRS[int(a)]
+        self.k += 1
+        r = 0.0
+        nxt = (self.st[0] + d[0], self.st[1] + d[1], self.st[2])
+        if not c.valid(nxt):
+            r += ELFAR_REWARD["act"]
+        else:
+            h, w = SHAPES[self.st[2]]
+            dur = w if d[0] == 0 else h if d[1] == 0 else max(h, w)
+            before = abs(self.goal[0] - self.st[0]) + abs(self.goal[1] - self.st[1])
+            for _ in range(elfar_reach(self.st, self.goal, d)):
+                nxt = (self.st[0] + d[0], self.st[1] + d[1], self.st[2])
+                if not c.valid(nxt):
+                    break
+                self.t += dur
+                r -= TIME_PENALTY * dur
+                if self.rng.random() >= c.step_prob(self.st, nxt):
+                    break
+                self.st = nxt
+            after = abs(self.goal[0] - self.st[0]) + abs(self.goal[1] - self.st[1])
+            r += ELFAR_REWARD["dis"] * (before - after)
+        done = self.st == self.goal
+        if done:
+            r += ELFAR_REWARD["ter"]
+        trunc = (not done) and self.k >= self.kmax
+        return elfar_obs(c.obs, self.mask, self.st, self.goal), r, done, trunc, {"is_success": done, "time": self.t}
+
+
+@register
+class Elfar2023Time(Elfar2023):
+    """Not a published router: Elfar 2023's network, observation and actions, trained with a reward
+    that counts time steps instead of only distance (Experiment 38)."""
+    name = "elfar2023-time"
+    citation = "ablation of Elfar et al. (TCAD 2023): time-aware reward, retrained here"
+    model_file = "elfar2023-time.pt"
+    _policy = None
 
 
 # ====================================================================== Liang 2021
@@ -361,11 +415,16 @@ class Liang2021(_Sampler, MultiRouter):
     learned = True
     _policy = None
 
+    model_file, n_channels = "liang2021.pt", 3
+
     @classmethod
     def policy(cls):
         if cls._policy is None:
-            cls._policy = Policy(os.path.join(MODEL_DIR, "liang2021.pt"), 3)
+            cls._policy = Policy(os.path.join(MODEL_DIR, cls.model_file), cls.n_channels)
         return cls._policy
+
+    def _obs(self, chip, k, others, i):
+        return liang_obs(chip.H, chip.W, k, others, self.goals, i, self.shapes)
 
     def begin(self, chip, starts, goals, budget):
         self.shapes = list(chip.shapes)
@@ -381,7 +440,7 @@ class Liang2021(_Sampler, MultiRouter):
             if act.busy(i) or act.pos[i] == self.goals[i]:
                 continue
             others = [[act.pos[j]] + ([act.target(j)] if act.busy(j) else []) for j in range(k)]
-            p = self.pol.probs(liang_obs(chip.H, chip.W, k, others, self.goals, i, self.shapes))
+            p = self.pol.probs(self._obs(chip, k, others, i))
             u = act.pos[i]
             ok = [a for a, d in enumerate(DIRS) if chip.valid((u[0] + d[0], u[1] + d[1], u[2]))]
             if not ok:
@@ -390,3 +449,59 @@ class Liang2021(_Sampler, MultiRouter):
             v = (u[0] + DIRS[a][0], u[1] + DIRS[a][1], u[2])
             if act.safe(i, v):                       # a move that would merge droplets waits instead
                 act.start(i, v)
+
+
+# ====================================================================== Liang 2021 with a health map (Experiment 39)
+def health_channel(health):
+    """1 x 30 x 30: the health the router sees, 0 outside the chip."""
+    H, W = health.shape
+    ch = np.zeros((1, CANVAS, CANVAS), np.float32)
+    ch[0, :H, :W] = health
+    return ch
+
+
+class LiangHealthEnv(LiangEnv):
+    """LiangEnv plus two changes, so that a health map can be learned and is worth reading: the policy
+    sees a fourth channel with the electrode health, and half the chips also have blocked electrodes
+    (health 0) on a random 10-50 % of the array. Not Liang et al.'s setting: an extension we test."""
+
+    def __init__(self, seed=0):
+        import gymnasium as gym
+        super().__init__(seed)
+        self.observation_space = gym.spaces.Box(0.0, 1.0, (4, CANVAS, CANVAS), np.float32)
+
+    def reset(self, seed=None, options=None):
+        from medaroute.multi import sample_task
+        if seed is not None:
+            self.rng = np.random.default_rng(seed)
+        rng, n = self.rng, CANVAS
+        tau = rng.uniform(0.6, 1.0, (n, n))
+        use = rng.integers(0, int(rng.integers(1, self.max_use + 1)), (n, n))
+        h = tau ** (use // 50)
+        if rng.random() < 0.5:
+            h = np.where(rng.random((n, n)) < rng.uniform(0.1, 0.5), 0.0, h)
+        self.chip = ShapeChip(h, SHAPES)
+        self.k = int(rng.integers(2, 4))
+        S, G = sample_task(rng, self.k, n, self.chip, BASE)
+        self.pos, self.goals = list(S), list(G)
+        self.turn, self.moves, self.i = 0, 0, 0
+        self.kmax = 2 * (n + n) * self.k
+        return self._obs(), {}
+
+    def _obs(self):
+        return np.concatenate([super()._obs(), health_channel(self.chip.h)])
+
+
+@register
+class Liang2021Health(Liang2021):
+    """Not a published router: Liang 2021's shared policy with a health-map channel, trained on chips
+    that also have blocked electrodes (Experiment 39)."""
+    name = "liang2021-health"
+    citation = "extension of Liang et al. (ICML 2021): health-map input, retrained here"
+    uses_health = True
+    model_file, n_channels = "liang2021-health.pt", 4
+    _policy = None
+
+    def _obs(self, chip, k, others, i):
+        return np.concatenate([super()._obs(chip, k, others, i), health_channel(chip.health)])
+

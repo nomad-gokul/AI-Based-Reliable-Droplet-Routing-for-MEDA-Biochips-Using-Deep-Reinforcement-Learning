@@ -34,13 +34,13 @@ import gymnasium as gym
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from medabench.learned import ElfarEnv, LiangEnv, policy_kwargs, MODEL_DIR  # noqa: E402
+from medabench.learned import ElfarEnv, ElfarTimeEnv, LiangEnv, LiangHealthEnv, policy_kwargs, MODEL_DIR  # noqa: E402
 
 from stable_baselines3 import PPO  # noqa: E402
 from stable_baselines3.common.callbacks import BaseCallback  # noqa: E402
 from stable_baselines3.common.vec_env import SubprocVecEnv  # noqa: E402
 
-ENVS = {"elfar2023": ElfarEnv, "liang2021": LiangEnv}
+ENVS = {"elfar2023": ElfarEnv, "elfar2023-time": ElfarTimeEnv, "liang2021": LiangEnv, "liang2021-health": LiangHealthEnv}
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 
@@ -61,7 +61,7 @@ class GymEnv(gym.Env):
 
 def validate(policy, router, n=200):
     """Success rate and mean actions on held-out episodes of the paper's own chips."""
-    rng, wins, acts = np.random.default_rng(1), 0, []
+    rng, wins, acts, times = np.random.default_rng(1), 0, [], []
     for j in range(n):
         env = ENVS[router]()
         obs, _ = env.reset(seed=10**6 + j)
@@ -69,12 +69,15 @@ def validate(policy, router, n=200):
         while True:
             with torch.no_grad():
                 p = policy.get_distribution(torch.as_tensor(obs[None])).distribution.probs[0].numpy()
-            obs, _, done, trunc, _ = env.step(int(rng.choice(8, p=p / p.sum())))
+            obs, _, done, trunc, info = env.step(int(rng.choice(8, p=p / p.sum())))
             k += 1
             if done or trunc:
                 break
         wins += done
         acts.append(k)
+        if done and "time" in info:
+            times.append(info["time"])
+    validate.mean_time = float(np.mean(times)) if times else None
     return wins / n, float(np.mean(acts))
 
 
@@ -121,7 +124,10 @@ class Schedule(BaseCallback):
         rate, acts = validate(self.model.policy, self.router)
         self.val_rows.append((self.num_timesteps, rate, round(acts, 2)))
         print(f"  held-out check at {self.num_timesteps}: success {rate:.3f}, {acts:.1f} actions", flush=True)
-        key = (rate, -acts)
+        t = validate.mean_time
+        if t is not None:                          # time-aware variant: keep the fastest at equal success
+            print(f"    mean time of the delivered episodes {t:.1f}", flush=True)
+        key = (rate, -(t if t is not None else acts))
         if self.best is None or key > self.best:
             self.best = key
             self.best_state = {k: v.detach().clone() for k, v in self.model.policy.state_dict().items()}

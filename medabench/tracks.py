@@ -49,6 +49,8 @@ class Track:
     assay: str = ""               # bioassay: which bioassay
     runs: int = 0                 # bioassay: runs per chip
     aspect: float = 3.0           # largest droplet aspect ratio (3: Exps 10-14; 2: Elfar's limit, v1.0)
+    bits: int = 3                 # frontier model: bits of the health sensor (0 = exact health)
+    seed_offset: int = 0          # single droplet: 0 = the frozen test tasks; others give fresh task sets
     quick: dict = field(default_factory=dict)
 
     @property
@@ -102,11 +104,35 @@ def _two_to_one(t, name):
                    description=t.description + " Droplet shapes limited to 2:1 (3x4, 4x3), Elfar et al. TCAD 2022.")
 
 
+def _sensor(t, name, bits):
+    """Track t with a health sensor of `bits` bits (0 = the router sees the exact health)."""
+    from dataclasses import replace
+    what = "exact health" if bits == 0 else f"a {bits}-bit health sensor"
+    return replace(t, name=name, bits=bits, description=t.description + f" Routers see {what} (Experiment 37).")
+
+
 for _old, _new in [("blockage-soft", "V-soft"), ("blockage-hard", "V-hard"),
                    ("blockage-soft-elfar", "V-soft-elfar"), ("blockage-hard-elfar", "V-hard-elfar"),
                    ("bioassay-invitro", "A-invitro"), ("bioassay-protein", "A-protein"),
-                   ("bioassay-pcr", "A-pcr"), ("lifetime", "L-simple"), ("lifetime-elfar", "L-elfar")]:
+                   ("bioassay-pcr", "A-pcr"), ("lifetime", "L-simple"), ("lifetime-elfar", "L-elfar"),
+                   ("multi-droplet", "M-2to1")]:
     TRACKS[_new] = _two_to_one(TRACKS[_old], _new)
+
+
+def _fresh(t, name, offset):
+    """Track t with a fresh task set drawn from the same generator (Experiment 41: is the ranking a
+    property of the frozen tasks or of the routers?). Not part of the scored benchmark."""
+    from dataclasses import replace
+    return replace(t, name=name, seed_offset=offset, description=t.description + f" Fresh task set (seed offset {offset}).")
+
+
+for _base in ("V-soft", "V-hard"):
+    for _j in (1, 2):
+        TRACKS[f"{_base}-alt{_j}"] = _fresh(TRACKS[_base], f"{_base}-alt{_j}", 1_000_000 * _j)
+
+for _base in ("V-hard-elfar", "L-elfar"):
+    for _b, _sfx in ((0, "exact"), (1, "b1"), (2, "b2")):
+        TRACKS[f"{_base}-{_sfx}"] = _sensor(TRACKS[_base], f"{_base}-{_sfx}", _b)
 
 
 def get_track(name):
@@ -132,7 +158,7 @@ def make_single(track: Track, level_index: int, i: int):
     """One task of a blockage track: (chip, start, goal, deadline budget, delivery budget, seed, fingerprint)."""
     shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
-    seed = single_seed(level_index, i)
+    seed = single_seed(level_index, i) + track.seed_offset
     size = SIZE
     rng = np.random.default_rng(seed)
     blocked = rng.random((size, size)) < b
@@ -152,8 +178,11 @@ def make_single(track: Track, level_index: int, i: int):
         for (y, x) in (s, g):
             blocked[y:y + hh, x:x + ww] = False
             health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
-    Chip = FrontierChip if track.model == "elfar" else ShapeChip
-    chip = Chip(health, shapes, walls=blocked if track.mode == "hard" else None)
+    walls = blocked if track.mode == "hard" else None
+    if track.model == "elfar":
+        chip = FrontierChip(health, shapes, walls=walls, bits=track.bits)
+    else:
+        chip = ShapeChip(health, shapes, walls=walls)
     start, goal = (*s, base), (*g, base)
     ref = plan(chip, start, goal, "time", True)  # least possible time, health ignored
     T = sum(d for _, d, _ in ref) if ref else 1
@@ -169,7 +198,7 @@ THRESH = 50                                       # actuations per decay event (
 class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
-    def __init__(self, seed, size, shapes, model):
+    def __init__(self, seed, size, shapes, model, bits=3):
         rng = np.random.default_rng(seed)
         self.model = model
         self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
@@ -179,7 +208,7 @@ class WearingChip:
         if model == "elfar":
             self.tau, self.c = elfar_degradation(rng, size, size)
             self.n = np.zeros((size, size))
-            self.chip = FrontierChip(self.health, shapes, bits=3)
+            self.chip = FrontierChip(self.health, shapes, bits=bits)
         else:
             self.chip = ShapeChip(self.health, shapes)
 
@@ -224,7 +253,7 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     shapes, base = shapes_and_base(track.aspect)
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
-    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model)
+    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits)
     ports = make_ports(rng, SIZE, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

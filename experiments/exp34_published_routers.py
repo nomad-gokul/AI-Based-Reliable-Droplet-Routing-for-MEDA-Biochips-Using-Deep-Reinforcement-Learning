@@ -30,14 +30,16 @@ from medaroute import scoring, seq_scoring                           # noqa: E40
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results", "benchmark")
 OUT = os.path.join(ROOT, "results", "published_v1")
-SINGLE = ["astar", "health-astar", "keszocze2017", "shiro2022", "elfar2023", "hv-reshaping"]
-MULTI = ["seq-health-astar", "seq-shiro2022", "seq-hv-reshaping", "joint-hv-reshaping", "liang2021"]
+SINGLE = ["astar", "health-astar", "keszocze2017", "shiro2022", "elfar2023", "hv-reshaping", "elfar2023-time"]
+MULTI = ["seq-health-astar", "seq-shiro2022", "seq-hv-reshaping", "joint-hv-reshaping", "liang2021", "liang2021-health"]
 NAMES = {"astar": "A*", "health-astar": "Health-aware A*", "keszocze2017": "Keszocze 2017",
          "shiro2022": "Shiro 2022", "elfar2023": "Elfar 2023 (deep RL, rebuilt)",
          "hv-reshaping": "Health- and velocity-aware reshaping (ours)",
          "seq-health-astar": "Health-aware A* (sequential)", "seq-shiro2022": "Shiro 2022 (sequential)",
          "seq-hv-reshaping": "Sequential reshaping (ours)", "joint-hv-reshaping": "Joint planning (ours)",
-         "liang2021": "Liang 2021 (multi-agent RL, rebuilt)"}
+         "liang2021": "Liang 2021 (multi-agent RL, rebuilt)",
+         "elfar2023-time": "Elfar 2023 + time-aware reward (ours, Exp 38)",
+         "liang2021-health": "Liang 2021 + health map (ours, Exp 39)"}
 
 
 def least_times_single(track):
@@ -56,11 +58,11 @@ def least_times_single(track):
     return T
 
 
-def least_times_multi():
-    path = os.path.join(OUT, "T_multi-droplet.npy")
+def least_times_multi(track="multi-droplet"):
+    path = os.path.join(OUT, f"T_{track}.npy")
     if os.path.exists(path):
         return np.load(path)
-    tr = TRACKS["multi-droplet"]
+    tr = TRACKS[track]
     T = np.zeros((len(tr.droplets), len(tr.levels), tr.n), int)
     for a, k in enumerate(tr.droplets):
         for li in range(len(tr.levels)):
@@ -97,12 +99,12 @@ def single_long(track, routers=SINGLE):
     return rows, check
 
 
-def multi_long():
-    tr = TRACKS["multi-droplet"]
-    T = least_times_multi()
+def multi_long(track="multi-droplet", routers=MULTI):
+    tr = TRACKS[track]
+    T = least_times_multi(track)
     rows = []
-    for r in MULTI:
-        f = os.path.join(RES, "multi-droplet", f"{r}.npz")
+    for r in routers:
+        f = os.path.join(RES, track, f"{r}.npz")
         if not os.path.exists(f):
             continue
         d = np.load(f)
@@ -167,13 +169,17 @@ def main():
         with open(os.path.join(OUT, f"{track}_per_setting.csv"), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(per[0]))
             w.writeheader(); w.writerows(per)
-    rows = multi_long()
-    if rows:
-        p = os.path.join(OUT, "M_long.csv")
+    for mtrack, label in (("multi-droplet", "M"), ("M-2to1", "M-2to1")):
+        rows = multi_long(mtrack)
+        names = {r[3] for r in rows}
+        if not rows or "Joint planning (ours)" not in names:
+            continue
+        p = os.path.join(OUT, f"{label}_long.csv")
         write_long(p, rows)
         data = scoring.load(p)
         ref, tiers, per, board = scoring.score(data, "Joint planning (ours)", 2.0)
-        md.append(fmt_board(ref, board, "Track M (2 and 3 droplets), medabench executor", 2.0))
+        md.append(fmt_board(ref, board, f"Track {label} (2 and 3 droplets{', 2:1 shapes' if label != 'M' else ''}), "
+                                        "medabench executor", 2.0))
         md.append("")
         md.append("Tiers: " + ", ".join(f"{s} {t}" for s, t in sorted(tiers.items())) +
                   ". A merge of two droplets fails the task.")

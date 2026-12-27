@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (30): what the bioassay track measures (from the stored A-* runs)
+
+Per chip, every router completes its runs on time until the chip is worn out, then none (the success sequence is
+monotone on 8 of the 9 track variants; one late success on A-pcr-3x). So track A measures chip life in runs:
+  | track | ours | health-aware A* | Shiro 2022 | ours / health-aware A* |
+  |---|---|---|---|---|
+  | A-pcr (1.5 x) | 13.8 | 12.2 | 9.2 | 1.13 |
+  | A-invitro | 3.0 | 2.8 | 2.6 | 1.07 |
+  | A-protein | 2.0 | 2.0 | 1.0 | 1.00 |
+  | A-pcr-2x | 20.8 | 18.8 | 13.8 | 1.11 |
+  | A-pcr-3x | 27.6 | 25.4 | 15.6 | 1.09 |
+  | A-invitro-3x | 8.0 | 7.2 | 3.6 | 1.11 |
+  | A-protein-3x | 4.0 | 3.4 | 1.8 | 1.18 |
+  (runs completed per chip, mean of 5 chips; ours >= health-aware A* on every chip of every variant)
+
+What this says
+- The 60 or 150 scheduled runs are mostly runs on a dead chip, which is why the on-time share is small (2-18 %) and
+  the leads look small (+1.5 points at most, Exp 47). In chip life the same results read as 7-18 % more runs for
+  our router than for health-aware A*, and 50-120 % more than Shiro 2022, which ignores health.
+- For v1.1: report track A as runs completed before the first late run (seq_scoring's life metric), use more
+  chips than 5 (every variant here has at most 2-3 distinct values across chips), and cap the schedule near the
+  longest life seen (about 30 runs for PCR at 3 x).
+
+Files: `results/assay_deadline/runs_per_chip.md`.
+
 ## 2026-12-27 (29): how the gap to the optimum is spread over tasks (Exp 56 values)
 
 Per task of the headline settings, optimum minus our router's exact on-time probability:

@@ -12,8 +12,9 @@ Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Healt
 | A* | 21.2 % | -16.3 [-19.0, -13.8] | 56.3 % | 1.221 [1.198, 1.247] |
 | Keszocze 2017 | 21.2 % | -16.3 [-19.0, -13.8] | 56.3 % | 1.221 [1.198, 1.247] |
 | Elfar 2023 (deep RL, rebuilt) | 5.8 % | -31.8 [-34.8, -28.8] | 48.8 % | 1.502 [1.469, 1.535] |
+| Elfar 2023 + time-aware reward (ours, Exp 38) | 3.9 % | -33.7 [-36.7, -30.7] | 35.2 % | 1.655 [1.599, 1.718] |
 
-Tiers: b0.10 easy, b0.20 easy, b0.30 medium, b0.40 medium, b0.50 hard, b0.60 stress, b0.70 stress, b0.80 stress, b0.90 stress. Stored on-time flags that differ from the v1.0 rule: 164.
+Tiers: b0.10 easy, b0.20 easy, b0.30 medium, b0.40 medium, b0.50 hard, b0.60 stress, b0.70 stress, b0.80 stress, b0.90 stress. Stored on-time flags that differ from the v1.0 rule: 319.
 
 ### Track V-hard
 
@@ -27,8 +28,9 @@ Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Healt
 | Keszocze 2017 | 37.9 % | -0.3 [-2.1, +1.5] | - | 1.024 [1.014, 1.034] |
 | A* | 31.1 % | -7.1 [-8.5, -5.7] | - | 1.045 [1.038, 1.052] |
 | Elfar 2023 (deep RL, rebuilt) | 6.7 % | -31.5 [-33.5, -29.5] | - | 1.384 [1.345, 1.428] |
+| Elfar 2023 + time-aware reward (ours, Exp 38) | 5.3 % | -32.8 [-34.9, -30.8] | - | 1.503 [1.455, 1.556] |
 
-Tiers: b0.02 medium, b0.04 medium, b0.06 medium, b0.08 medium, b0.10 hard, b0.12 hard, b0.15 excluded, b0.20 excluded. Stored on-time flags that differ from the v1.0 rule: 111.
+Tiers: b0.02 medium, b0.04 medium, b0.06 medium, b0.08 medium, b0.10 hard, b0.12 hard, b0.15 excluded, b0.20 excluded. Stored on-time flags that differ from the v1.0 rule: 206.
 
 ### Track V-soft-elfar
 
@@ -42,8 +44,9 @@ Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Healt
 | A* | 6.7 % | -30.6 [-33.6, -27.6] | 5.9 % | 1.773 [1.563, 1.996] |
 | Keszocze 2017 | 6.7 % | -30.6 [-33.6, -27.6] | 5.9 % | 1.773 [1.563, 1.996] |
 | Elfar 2023 (deep RL, rebuilt) | 6.7 % | -30.6 [-33.4, -27.7] | 20.2 % | 1.627 [1.568, 1.689] |
+| Elfar 2023 + time-aware reward (ours, Exp 38) | 4.7 % | -32.6 [-35.3, -29.8] | 18.9 % | 1.716 [1.634, 1.822] |
 
-Tiers: b0.10 easy, b0.20 medium, b0.30 medium, b0.40 hard, b0.50 stress, b0.60 stress, b0.70 stress, b0.80 excluded, b0.90 excluded. Stored on-time flags that differ from the v1.0 rule: 121.
+Tiers: b0.10 easy, b0.20 medium, b0.30 medium, b0.40 hard, b0.50 stress, b0.60 stress, b0.70 stress, b0.80 excluded, b0.90 excluded. Stored on-time flags that differ from the v1.0 rule: 224.
 
 ### Track V-hard-elfar
 
@@ -57,8 +60,9 @@ Deadline 1.5x; headline = on-time over the medium + hard tiers; reference: Healt
 | Keszocze 2017 | 8.7 % | -13.2 [-15.2, -11.3] | - | 1.337 [1.303, 1.371] |
 | A* | 7.1 % | -14.8 [-16.7, -13.0] | - | 1.372 [1.341, 1.405] |
 | Elfar 2023 (deep RL, rebuilt) | 4.2 % | -17.7 [-19.7, -15.7] | - | 1.429 [1.383, 1.477] |
+| Elfar 2023 + time-aware reward (ours, Exp 38) | 3.5 % | -18.5 [-20.5, -16.5] | - | 1.528 [1.476, 1.584] |
 
-Tiers: b0.02 medium, b0.04 hard, b0.06 hard, b0.08 hard, b0.10 hard, b0.12 excluded, b0.15 excluded, b0.20 excluded. Stored on-time flags that differ from the v1.0 rule: 73.
+Tiers: b0.02 medium, b0.04 hard, b0.06 hard, b0.08 hard, b0.10 hard, b0.12 excluded, b0.15 excluded, b0.20 excluded. Stored on-time flags that differ from the v1.0 rule: 138.
 
 ### Track blockage-soft
 

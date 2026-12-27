@@ -3,6 +3,39 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (4): time-aware reward for the Elfar 2023 policy (Experiment 38), a negative result
+
+What was done
+- `ElfarTimeEnv`: Elfar's training environment with one change, a reward of -0.01 per time step of electrode moves
+  (shape-dependent durations, failed attempts included). Same chips, observation, actions, network and PPO settings;
+  2 million steps; model selection on held-out chips by success, then mean routing time (held-out success 0.975,
+  about 30 actions per episode). Model `medabench/models/elfar2023-time.pt`, log `results/benchmark/training/`.
+- Part 1, benchmark (V tracks, 2:1): the time-aware policy is not better. Headline 3.9 % (V-soft), 5.3 % (V-hard),
+  4.7 % (V-soft-elfar), 3.5 % (V-hard-elfar) against 5.8, 6.7, 6.7, 4.2 % for the original rebuild; its routes are
+  slower relative to health-aware A* (1.66 against 1.50 on V-soft).
+- Part 2, on Elfar et al.'s own chip distribution (300 held-out chips never used in training or selection), same
+  executor and dice:
+
+  | router | on time (1.5 T) | delivered (10 T) | median time / T |
+  |---|---|---|---|
+  | elfar2023 (rebuilt) | 13.3 % | 96.7 % | 2.14 |
+  | elfar2023-time | 12.3 % | 96.0 % | 2.33 |
+  | health-aware A* | 37.0 % | 100.0 % | 1.72 |
+  | health + time, fixed shape | 36.0 % | 100.0 % | 1.73 |
+  | ours (health- and velocity-aware reshaping) | 42.0 % | 100.0 % | 1.63 |
+  | A* | 18.0 % | 85.7 % | 2.27 |
+
+Reading
+- The gap is not a distribution shift: on its own training chips the rebuilt policy delivers 96.7 % of droplets,
+  in line with the success the paper reports, but meets the 1.5 T deadline on only 13.3 %, a third of health-aware
+  A*. A success-only metric (delivered within the step limit) hides this; the benchmark's deadline shows it.
+- Rewarding time does not help with this action design (multi-step moves along one direction, the action ends at
+  the first failed electrode move). A stronger policy would need another action space or planning inside the
+  policy; we report the time-aware variant as a negative result and keep the paper-faithful rebuild on the board.
+
+Files: `medabench/learned.py` (ElfarTimeEnv, elfar2023-time), `experiments/exp38_time_reward.py`,
+`results/time_reward/SUMMARY.md`, `results/benchmark/V-*/elfar2023-time.*`.
+
 ## 2026-12-27 (3): multi-droplet under 2:1 (Exp 34 M-2to1), sensor precision (Exp 37), tasks per setting (Exp 40), fresh task sets (Exp 41)
 
 Track M with the 2:1 library (M-2to1, same tasks, deadline recomputed with 2:1; 2x slack)

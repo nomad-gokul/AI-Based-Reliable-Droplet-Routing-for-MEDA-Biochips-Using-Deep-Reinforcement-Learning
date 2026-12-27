@@ -1,0 +1,5 @@
+timesteps,seconds,success_rate_last_400_episodes,learning_rate
+8,28,nan,0.00035
+25000,109,0.0,0.00035
+50000,138,0.0,0.00035
+75000,183,0.0,0.00035

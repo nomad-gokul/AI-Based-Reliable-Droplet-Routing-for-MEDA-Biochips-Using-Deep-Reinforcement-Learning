@@ -276,3 +276,66 @@ class JointHVReshaping(MultiRouter):
                     self.cur[i] = b
                     started = True
         self.idle = 0 if (started or any(act.busy(i) for i in range(k))) else self.idle + 1
+
+
+# ------------------------------------------------------------------ deadline-aware plan choice (Experiment 61)
+def _plan_on_time(chip, S, paths, D):
+    """Exact probability that every droplet's move sequence of a joint plan ends within D time steps
+    (each failed step retried, planned waits added as fixed delay; droplets' dice independent)."""
+    tot = 1.0
+    for j, steps in enumerate(paths):
+        wait = sum(t1 - t0 for u, v, t0, t1 in steps if u == v)
+        dist = np.zeros(D + 1)
+        dist[0] = 1.0
+        for u, v, t0, t1 in steps:
+            if u == v:
+                continue
+            d, p = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False)), chip.step_prob(u, v)
+            new, kk, w = np.zeros(D + 1), 1, p
+            while kk * d <= D and w > 1e-12:
+                new[kk * d:] += w * dist[:D + 1 - kk * d]
+                kk += 1
+                w *= 1 - p
+            dist = new
+        left = int(D - wait)
+        tot *= float(dist[:left + 1].sum()) if left >= 0 else 0.0
+    return tot
+
+
+@register
+class JointOnTime(JointHVReshaping):
+    """Joint planning that chooses its plan for the deadline: candidates are the CBS plan and prioritised
+    space-time plans in every droplet order (all with the health- and velocity-aware step cost); it keeps the
+    one with the highest exact probability that every droplet arrives by the deadline, which it computes
+    from the public v1.0 rule (2 x the least time of the slowest droplet). Execution and re-planning as in
+    joint-hv-reshaping."""
+
+    name = "joint-on-time"
+    citation = "joint planning with deadline-aware plan choice (this repository, Experiment 61)"
+    slack = 2.0
+
+    def _cbs(self, chip, S, G):
+        import itertools
+        import math
+        k = len(S)
+        T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True) or []) for j in range(k))
+        D = math.ceil(self.slack * max(T, 1))
+        cands = []
+        paths, _, _ = _m.cbs(chip, S, G, self.cost, self.reshapes)
+        if paths is not None:
+            cands.append(paths)
+        ctgs = [_m.cost_to_go(chip, G[i], self.cost, self.reshapes) for i in range(k)]
+        for order in itertools.permutations(range(k)):
+            ps, cons = [None] * k, []
+            for i in order:
+                st, _ = _m.low_level(chip, S[i], G[i], self.cost, self.reshapes, cons, ctgs[i], max_exp=100_000)
+                if st is None:
+                    break
+                ps[i] = st
+                cons = cons + _m._segments(chip, S[i], st)
+            else:
+                cands.append(ps)
+        if not cands:
+            return None
+        self.last_choice = [_plan_on_time(chip, S, c, D) for c in cands]
+        return cands[int(np.argmax(self.last_choice))]

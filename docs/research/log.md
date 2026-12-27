@@ -3,6 +3,34 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (24): choosing the joint plan for the deadline (Experiment 61)
+
+New router `joint-on-time` (`medabench/multi.py`): candidate joint plans are the CBS plan and prioritised
+space-time plans in every droplet order (all with our step cost); it keeps the one with the highest exact
+probability that every droplet arrives by the deadline (computed by `_plan_on_time` from the public v1.0 rule,
+2 x the least time of the slowest droplet). Execution and re-planning unchanged. Same tasks and dice seeds as the
+5-dice joint planning numbers of Exp 60:
+  | setting | joint planning | joint-on-time | gain | chosen plan's exact value | CBS plan kept |
+  |---|---|---|---|---|---|
+  | 2 droplets, 40 % | 84.7 % | 85.9 % | +1.2 | 86.7 % | 82 % |
+  | 2 droplets, 50 % | 47.8 % | 48.9 % | +1.1 | 53.3 % | 82 % |
+  | 2 droplets, 60 % | 16.2 % | 16.9 % | +0.7 | 17.3 % | 90 % |
+  | 3 droplets, 40 % | 77.8 % | 81.7 % | +3.9 | 87.0 % | 62 % |
+  | 3 droplets, 50 % | 38.0 % | 41.3 % | +3.3 | 46.0 % | 67 % |
+  | 3 droplets, 60 % | 9.6 % | 9.2 % | -0.4 | 10.9 % | 78 % |
+  | headline | 45.7 % | 47.3 % | +1.6 [+1.0, +2.2] | | |
+
+What this says
+- Picking the plan by its on-time probability rather than its expected time gains +1.6 points on M (significant),
+  up to +3.9 with 3 droplets, where the order between droplets matters most. It needs no learning and a few
+  extra space-time searches per task.
+- It recovers about a third of the detour gap of Exp 60 (5.4 points). The chosen plans' exact values sit 1-5 points
+  above what is measured, which is the execution loss (failed moves delaying the droplets planned after them).
+- Next: put it on the dice board (frozen M, 1 die) and compare with the Exp 42 plan critic.
+
+Files: `medabench/multi.py` (JointOnTime, _plan_on_time), `experiments/exp61_joint_on_time.py`,
+`results/joint_on_time/`, test in `tests/test_benchmark.py`.
+
 ## 2026-12-27 (23): where the headroom is on the multi-droplet track (Experiment 60)
 
 Exact bounds per task of the headline settings of M (deadline 2 x, `experiments/exp60_multi_headroom.py`): the

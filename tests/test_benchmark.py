@@ -315,3 +315,21 @@ def test_deadline_dp_bounds_fixed_routes():
     out = e56.job(("_t", 3))
     assert np.all(out[:-1] <= out[-1] + 1e-9)
     assert out[-1].max() > 0
+
+
+def test_plan_on_time_matches_single_droplet_value():
+    """Experiment 61: the joint plan's exact on-time value for one droplet is the single-route value."""
+    import math
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    from exp56_deadline_optimum import on_time_prob
+    from medabench.multi import _plan_on_time
+    from medabench.api import step_duration as _sd
+    chip, s, g, (b_dl, _), seed, _ = make_single(get_track("V-soft"), 3, 0)
+    path = plan(chip, s, g, "health_time", True)
+    steps, t, cur = [], 0, s
+    for v, d, _ in path:
+        steps.append((cur, v, t, t + d))
+        t, cur = t + d, v
+    D = 40
+    assert _plan_on_time(chip, [s], [steps], D) == pytest.approx(on_time_prob(chip, s, path, D))

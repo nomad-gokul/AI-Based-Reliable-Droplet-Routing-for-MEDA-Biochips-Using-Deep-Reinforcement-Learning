@@ -3,6 +3,32 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (33): spreading actuations on wearing chips (Experiment 67, negative)
+
+`hv-wear-<lambda>` and `hv-wear-rel-<lambda>` (`medabench/routers.py`): our router with step cost
+x (1 + lambda x the router's own mean actuation time under the footprint / scale); scale = 50 steps, or the most-used
+electrode's usage (relative, penalty at most lambda). The router counts its own actuations per chip.
+  | track | router | on time | jobs before the first late job | lead over health-aware A* |
+  |---|---|---|---|---|
+  | L-simple | ours | 48.7 % | 105 | +9.8 [+8.9, +10.8] |
+  | L-simple | spreading, lambda 0.25 / 1 / 4 | 40.0 / 38.4 / 37.7 % | 87 / 60 / 34 | +1.1 / -0.4 / -1.2 |
+  | L-simple | relative spreading, lambda 0.25 / 1 | 48.5 / 47.0 % | 92 / 95 | +9.6 / +8.1 |
+  | L-elfar | ours | 27.1 % | 100 | +3.7 [+2.8, +4.5] |
+  | L-elfar | spreading, lambda 0.25 / 1 / 4 | 26.0 / 25.8 / 25.6 % | 82 / 52 / 20 | +2.5 / +2.3 / +2.1 |
+  | L-elfar | relative spreading, lambda 0.25 / 1 | 27.1 / 27.2 % | 104 / 108 | +3.6 / +3.7 |
+
+What this says
+- Spreading wear does not help on either wear model. The unbounded penalty grows with the chip's age and sends
+  droplets on long detours (up to -11 points on simple wear); bounded, it changes nothing measurable (within
+  0.2 points on L-elfar, -0.2 to -1.7 on L-simple).
+- Together with Exp 11's wear anticipation (also negative) and Exp 8 (life is lost at the fixed sites, which every
+  job must use), the evidence is that on these tracks routing cannot shift wear away from where it matters; the
+  health-aware route already avoids the worn electrodes. A lifetime gain would have to come from the sites (where
+  droplets wait and which shape they arrive in), not the routes between them.
+
+Files: `medabench/routers.py` (_HVWear), `experiments/exp67_usage_spreading.py`, `results/usage_spreading/`,
+`results/benchmark/L-*/hv-wear-*`.
+
 ## 2026-12-27 (32): a fair reading of the rebuilt Elfar 2023 policy (eventual delivery and time)
 
 Headline settings, 10 x budget run of the board: share delivered eventually and median time / least time of the

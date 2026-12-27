@@ -201,3 +201,47 @@ class HVReshapingShiroModel(_ShapePlanner):
         proxy = ShapeChip(chip.health, chip.shapes, walls=chip.walls)
         proxy.unit_speed = False
         return plan(proxy, start, goal, self.cost, self.reshapes)
+
+
+# ---------------------------------------------------------------- usage-spreading (Experiment 67)
+class _HVWear(Router):
+    """Our router plus a penalty on electrodes it has already actuated often on this chip: step cost
+    x (1 + lam x mean usage under the footprint / scale), scale = 50 actuation steps ("abs") or the most-used
+    electrode's usage so far ("rel", penalty at most lam). The router counts its own actuation time per
+    electrode (the executor does not tell it); usage resets with each chip. Not a reference router."""
+    cost, uses_health, reshapes = "health_time", True, True
+    lam, norm = 1.0, "abs"
+
+    def reset(self, track, chip_id):
+        self._use = None
+
+    def route(self, chip, start, goal, act):
+        from medabench.api import step_duration as _sd
+        if getattr(self, "_use", None) is None or self._use.shape != (chip.H, chip.W):
+            self._use = np.zeros((chip.H, chip.W))
+        scale = 50.0 if self.norm == "abs" else max(float(self._use.max()), 1.0)
+        c = np.pad(self._use / scale, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+        tabs = [(c[h:, w:] - c[:-h, w:] - c[h:, :-w] + c[:-h, :-w]) / (h * w) for h, w in chip.shapes]
+        path = plan(chip, start, goal, self.cost, self.reshapes,
+                    extra=lambda v: 1.0 + self.lam * tabs[v[2]][v[0], v[1]])
+        if path is None:
+            return
+        for v, _, _ in path:
+            while True:
+                u = act.state
+                r = act.attempt(v)
+                if r is None:
+                    return
+                ys, xs = chip.footprint(v if v[2] != u[2] else u)
+                self._use[ys, xs] += _sd(chip.shapes, u, v, chip.unit_speed)
+                if r:
+                    break
+
+
+for _lam in (0.25, 1.0, 4.0):
+    register(type(f"HVWear{str(_lam).replace('.', '_')}", (_HVWear,),
+                  {"name": f"hv-wear-{_lam:g}", "lam": _lam,
+                   "citation": f"ours with a usage-spreading penalty, lambda {_lam:g} (Experiment 67)"}))
+    register(type(f"HVWearRel{str(_lam).replace('.', '_')}", (_HVWear,),
+                  {"name": f"hv-wear-rel-{_lam:g}", "lam": _lam, "norm": "rel",
+                   "citation": f"ours with a relative usage-spreading penalty, lambda {_lam:g} (Experiment 67)"}))

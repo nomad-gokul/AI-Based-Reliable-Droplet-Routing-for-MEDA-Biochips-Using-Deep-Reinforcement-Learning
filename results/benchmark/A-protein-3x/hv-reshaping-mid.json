@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "hv-reshaping-mid",
+  "citation": "ours with a bin-midpoint health estimate for b-bit sensors (Experiment 49)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "A-protein-3x",
+  "quick": false,
+  "seconds": 16.0,
+  "commit": "883005c",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 5787.5,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 5911.25,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 5932.5,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 5896.25,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 6948.6,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 4.0,
+   "min": 4.0,
+   "max": 4.0
+  },
+  "runs_before_first_failure": {
+   "mean": 4.0
+  },
+  "ideal_time": 3635,
+  "limit": 10905
+ }
+}

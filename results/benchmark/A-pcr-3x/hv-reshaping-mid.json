@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "hv-reshaping-mid",
+  "citation": "ours with a bin-midpoint health estimate for b-bit sensors (Experiment 49)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "A-pcr-3x",
+  "quick": false,
+  "seconds": 20.9,
+  "commit": "883005c",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 150,
+   "ideal_time": 523,
+   "limit": 1569,
+   "successful_runs": 27,
+   "runs_before_first_failure": 27,
+   "mean_time_finished": 870.8148148148148,
+   "success_curve": "111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 150,
+   "ideal_time": 523,
+   "limit": 1569,
+   "successful_runs": 30,
+   "runs_before_first_failure": 29,
+   "mean_time_finished": 922.9677419354839,
+   "success_curve": "111111111111111111111111111110010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 150,
+   "ideal_time": 523,
+   "limit": 1569,
+   "successful_runs": 28,
+   "runs_before_first_failure": 27,
+   "mean_time_finished": 929.5,
+   "success_curve": "111111111111111111111111111000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 150,
+   "ideal_time": 523,
+   "limit": 1569,
+   "successful_runs": 25,
+   "runs_before_first_failure": 25,
+   "mean_time_finished": 895.5,
+   "success_curve": "111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 150,
+   "ideal_time": 523,
+   "limit": 1569,
+   "successful_runs": 30,
+   "runs_before_first_failure": 29,
+   "mean_time_finished": 914.6451612903226,
+   "success_curve": "111111111111111111111111111110100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 28.0,
+   "min": 25.0,
+   "max": 30.0
+  },
+  "runs_before_first_failure": {
+   "mean": 27.4
+  },
+  "ideal_time": 523,
+  "limit": 1569
+ }
+}

@@ -20,7 +20,8 @@ from medaroute import seq_scoring                                # noqa: E402
 import exp34_published_routers as e34                            # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "assay_deadline")
-ROUTERS = ["astar", "health-astar", "shiro2022", "hv-reshaping", "elfar2023"]
+e34.NAMES["hv-reshaping-mid"] = "ours + bin-midpoint estimate"
+ROUTERS = ["astar", "health-astar", "shiro2022", "hv-reshaping", "hv-reshaping-mid", "elfar2023"]
 
 
 def main():

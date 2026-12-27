@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (14): dice against tasks (Experiment 50); the bin-midpoint router on the bioassays
+
+Experiment 50 (our router and health-aware A*, 5 dice seeds per task, medium + hard settings of V-soft and V-hard)
+  | track | lead, 1 die | lead, mean of 5 dice | CI width 1 / 5 dice | per-task variance from dice |
+  |---|---|---|---|---|
+  | V-soft | +9.6 [+7.2, +11.9] | +8.4 [+7.1, +9.6] | 4.7 / 2.5 pts | 90 % |
+  | V-hard | +13.9 [+12.2, +15.7] | +14.5 [+13.2, +15.7] | 3.5 / 2.5 pts | 58 % |
+- On soft chips almost all of the per-task variance of the lead comes from the move-outcome dice, not from the
+  chips: 5 dice per task halve the CI width, which 300 more tasks would not do as cheaply (Exp 40). The lead with 5
+  dice (+8.4) lies inside the 1-die interval.
+- Benchmark recommendation for v1.1: score each task with several dice seeds (frozen per task, as now), at least on
+  the soft tracks; the scorer already pairs per task, so this only changes the runner.
+
+Bioassays with the bin-midpoint router (3-bit sensor, Elfar model): within 0.4 pts of the plain router at every
+deadline (PCR 8.8 / 13.7 / 18.7 % against 9.2 / 13.9 / 18.4 %), as expected at 3 bits (Exp 49).
+
+Files: `experiments/exp50_dice.py`, `results/dice/`, `results/assay_deadline/` (updated), `results/benchmark/A-*/hv-reshaping-mid.*`.
+
 ## 2026-12-27 (13): a health map for the Liang 2021 policy (Experiment 39), a negative result
 
 What was done

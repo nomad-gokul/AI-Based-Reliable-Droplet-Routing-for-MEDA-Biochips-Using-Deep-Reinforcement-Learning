@@ -9,3 +9,7 @@
 | 3 droplets, 50% | 38.0 % | 41.3 % | +3.3 | 46.0 % | 67 % |
 | 3 droplets, 60% | 9.6 % | 9.2 % | -0.4 | 10.9 % | 78 % |
 | headline | 45.7 % | 47.3 % | +1.6 [+1.0, +2.2] | | |
+
+## Frozen board (1 die, Exp 34 tiers)
+
+Headline on time: Joint planning, plan chosen for the deadline 46.7 %, Joint planning (ours) 45.1 %; difference +1.6 [+0.4, +2.7] pts.

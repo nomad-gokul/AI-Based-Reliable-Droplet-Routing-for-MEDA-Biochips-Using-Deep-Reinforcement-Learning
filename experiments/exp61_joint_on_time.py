@@ -76,5 +76,30 @@ def main():
     print("\n".join(md))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--board" not in sys.argv:
     main()
+
+
+def board():
+    """joint-on-time on the frozen M board (1 die, frozen Exp 34 tiers), paired with joint planning."""
+    import exp34_published_routers as e34
+    e34.NAMES["joint-on-time"] = "Joint planning, plan chosen for the deadline"
+    ref = scoring.load(os.path.join(e34.OUT, "M_long.csv"))
+    tiers = scoring.tiers_from_results(ref, 2.0)
+    rows = e34.multi_long(e60.TRACK, routers=["joint-hv-reshaping", "joint-on-time"])
+    p = os.path.join(OUT, "M_board_long.csv")
+    e34.write_long(p, rows)
+    data = scoring.load(p)
+    S = [s for s in sorted(data) if tiers[s] in scoring.HEADLINE_TIERS]
+    a, b = e34.NAMES["joint-on-time"], e34.NAMES["joint-hv-reshaping"]
+    d = scoring.bootstrap_diff([(scoring.on_time(data[s][a], 2.0), scoring.on_time(data[s][b], 2.0)) for s in S], n_boot=5000)
+    h = {n: float(np.mean([scoring.on_time(data[s][n], 2.0).mean() for s in S])) for n in (a, b)}
+    md = ["", "## Frozen board (1 die, Exp 34 tiers)", "",
+          f"Headline on time: {a} {100 * h[a]:.1f} %, {b} {100 * h[b]:.1f} %; difference {100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}] pts."]
+    with open(os.path.join(OUT, "SUMMARY.md"), "a") as f:
+        f.write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__" and "--board" in sys.argv:
+    board()

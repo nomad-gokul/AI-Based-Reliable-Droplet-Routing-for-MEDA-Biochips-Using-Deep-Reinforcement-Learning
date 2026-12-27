@@ -26,7 +26,9 @@ What this says
   extra space-time searches per task.
 - It recovers about a third of the detour gap of Exp 60 (5.4 points). The chosen plans' exact values sit 1-5 points
   above what is measured, which is the execution loss (failed moves delaying the droplets planned after them).
-- Next: put it on the dice board (frozen M, 1 die) and compare with the Exp 42 plan critic.
+- Frozen board (1 die, Exp 34 tiers): 46.7 % against 45.1 % for joint planning, +1.6 [+0.4, +2.7] points, the same
+  gain as with 5 dice. It is the new best router on M. Cost: about 4x the scoring time of joint planning (one
+  space-time search per droplet order).
 
 Files: `medabench/multi.py` (JointOnTime, _plan_on_time), `experiments/exp61_joint_on_time.py`,
 `results/joint_on_time/`, test in `tests/test_benchmark.py`.

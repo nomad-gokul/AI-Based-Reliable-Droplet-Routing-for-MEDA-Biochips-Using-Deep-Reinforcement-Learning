@@ -1,0 +1,287 @@
+{
+ "meta": {
+  "router": "seq-shiro2022",
+  "citation": "Shiro et al., IEEE Access 2022 (velocity-aware), prioritised planning as in Experiment 12",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "multi-droplet",
+  "quick": false,
+  "seconds": 186.9,
+  "commit": "ae9bb58",
+  "date": "2026-12-11"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.1,
+   "n": 200,
+   "on_time": 161,
+   "on_time_ci95": [
+    0.744558352034882,
+    0.8539455843549424
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 74.89,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.2,
+   "n": 200,
+   "on_time": 137,
+   "on_time_ci95": [
+    0.617649158589664,
+    0.7453778192205573
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 81.07,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.3,
+   "n": 200,
+   "on_time": 70,
+   "on_time_ci95": [
+    0.28728715939415395,
+    0.41836664238134236
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 92.975,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.4,
+   "n": 200,
+   "on_time": 27,
+   "on_time_ci95": [
+    0.09446507976920289,
+    0.18929250455117141
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 113.66,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.5,
+   "n": 200,
+   "on_time": 4,
+   "on_time_ci95": [
+    0.007804300176394188,
+    0.050287865505193874
+   ],
+   "delivered": 198,
+   "delivered_ci95": [
+    0.9642775148038205,
+    0.9972533993962251
+   ],
+   "mean_time_delivered": 143.13131313131314,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.6,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 185,
+   "delivered_ci95": [
+    0.8799554020266798,
+    0.9540254929427476
+   ],
+   "mean_time_delivered": 180.5837837837838,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.7,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 149,
+   "delivered_ci95": [
+    0.6803694869280502,
+    0.8003959701719726
+   ],
+   "mean_time_delivered": 241.36241610738256,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.8,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 35,
+   "delivered_ci95": [
+    0.12860441174608936,
+    0.23364549210081922
+   ],
+   "mean_time_delivered": 316.37142857142857,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.1,
+   "n": 200,
+   "on_time": 126,
+   "on_time_ci95": [
+    0.5612250134987606,
+    0.6938750249624759
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 90.52,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.2,
+   "n": 200,
+   "on_time": 82,
+   "on_time_ci95": [
+    0.34415559179081295,
+    0.4792366892744849
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 105.71,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.3,
+   "n": 200,
+   "on_time": 46,
+   "on_time_ci95": [
+    0.1770925624139232,
+    0.2930842807819702
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 120.38,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.4,
+   "n": 200,
+   "on_time": 16,
+   "on_time_ci95": [
+    0.04984015517626642,
+    0.12599048979512317
+   ],
+   "delivered": 200,
+   "delivered_ci95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "mean_time_delivered": 148.065,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.5,
+   "n": 200,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.005114145184492387,
+    0.043166480556278884
+   ],
+   "delivered": 198,
+   "delivered_ci95": [
+    0.9642775148038205,
+    0.9972533993962251
+   ],
+   "mean_time_delivered": 184.7929292929293,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.6,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 176,
+   "delivered_ci95": [
+    0.8276563857409517,
+    0.9180206497611246
+   ],
+   "mean_time_delivered": 224.92045454545453,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.7,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 104,
+   "delivered_ci95": [
+    0.4510366005581654,
+    0.5882095592051018
+   ],
+   "mean_time_delivered": 316.6826923076923,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.8,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 17,
+   "delivered_ci95": [
+    0.05374529946985246,
+    0.13189688544235392
+   ],
+   "mean_time_delivered": 393.0,
+   "merges": 0
+  }
+ ]
+}

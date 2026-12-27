@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "router": "shiro2022",
+  "citation": "Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "lifetime-elfar",
+  "quick": false,
+  "seconds": 508.5,
+  "commit": "c7ed0e5",
+  "date": "2026-12-11"
+ },
+ "chips": [
+  {
+   "chip": 2,
+   "tasks": 1000,
+   "success": 0.233,
+   "tasks_before_first_failure": 100,
+   "success_last_500": 0.006,
+   "dead_electrodes": 81,
+   "electrodes_used": 620,
+   "total_time": 75337
+  },
+  {
+   "chip": 3,
+   "tasks": 1000,
+   "success": 0.224,
+   "tasks_before_first_failure": 88,
+   "success_last_500": 0.006,
+   "dead_electrodes": 86,
+   "electrodes_used": 532,
+   "total_time": 68484
+  },
+  {
+   "chip": 4,
+   "tasks": 1000,
+   "success": 0.243,
+   "tasks_before_first_failure": 109,
+   "success_last_500": 0.0,
+   "dead_electrodes": 94,
+   "electrodes_used": 699,
+   "total_time": 81364
+  },
+  {
+   "chip": 5,
+   "tasks": 1000,
+   "success": 0.198,
+   "tasks_before_first_failure": 83,
+   "success_last_500": 0.002,
+   "dead_electrodes": 87,
+   "electrodes_used": 568,
+   "total_time": 71254
+  },
+  {
+   "chip": 6,
+   "tasks": 1000,
+   "success": 0.228,
+   "tasks_before_first_failure": 95,
+   "success_last_500": 0.01,
+   "dead_electrodes": 84,
+   "electrodes_used": 615,
+   "total_time": 77074
+  },
+  {
+   "chip": 7,
+   "tasks": 1000,
+   "success": 0.218,
+   "tasks_before_first_failure": 21,
+   "success_last_500": 0.002,
+   "dead_electrodes": 74,
+   "electrodes_used": 595,
+   "total_time": 75653
+  },
+  {
+   "chip": 8,
+   "tasks": 1000,
+   "success": 0.234,
+   "tasks_before_first_failure": 85,
+   "success_last_500": 0.006,
+   "dead_electrodes": 78,
+   "electrodes_used": 616,
+   "total_time": 72177
+  },
+  {
+   "chip": 9,
+   "tasks": 1000,
+   "success": 0.198,
+   "tasks_before_first_failure": 74,
+   "success_last_500": 0.004,
+   "dead_electrodes": 80,
+   "electrodes_used": 447,
+   "total_time": 65542
+  },
+  {
+   "chip": 10,
+   "tasks": 1000,
+   "success": 0.241,
+   "tasks_before_first_failure": 83,
+   "success_last_500": 0.002,
+   "dead_electrodes": 87,
+   "electrodes_used": 637,
+   "total_time": 78037
+  },
+  {
+   "chip": 11,
+   "tasks": 1000,
+   "success": 0.224,
+   "tasks_before_first_failure": 108,
+   "success_last_500": 0.008,
+   "dead_electrodes": 75,
+   "electrodes_used": 502,
+   "total_time": 67706
+  }
+ ],
+ "summary": {
+  "success": {
+   "mean": 0.22410000000000005,
+   "ci95": [
+    0.21433293980315019,
+    0.2338670601968499
+   ]
+  },
+  "tasks_before_first_failure": {
+   "mean": 84.6,
+   "ci95": [
+    69.05341200706012,
+    100.14658799293987
+   ]
+  },
+  "success_last_500": {
+   "mean": 0.0046,
+   "ci95": [
+    0.0026575003503503817,
+    0.006542499649649618
+   ]
+  },
+  "dead_electrodes": {
+   "mean": 82.6,
+   "ci95": [
+    78.76587393704031,
+    86.43412606295968
+   ]
+  }
+ }
+}

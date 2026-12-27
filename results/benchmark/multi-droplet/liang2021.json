@@ -1,0 +1,287 @@
+{
+ "meta": {
+  "router": "liang2021",
+  "citation": "Liang et al., Parallel droplet control in MEDA biochips using multi-agent RL, ICML 2021 (retrained here)",
+  "uses_health": false,
+  "reshapes": false,
+  "track": "multi-droplet",
+  "quick": false,
+  "seconds": 191.7,
+  "commit": "1db601f",
+  "date": "2026-12-11"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.1,
+   "n": 200,
+   "on_time": 62,
+   "on_time_ci95": [
+    0.24998842733633997,
+    0.377173054912622
+   ],
+   "delivered": 196,
+   "delivered_ci95": [
+    0.9497121344948062,
+    0.9921956998236058
+   ],
+   "mean_time_delivered": 101.93367346938776,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.2,
+   "n": 200,
+   "on_time": 28,
+   "on_time_ci95": [
+    0.09866918625271481,
+    0.19489993800847627
+   ],
+   "delivered": 196,
+   "delivered_ci95": [
+    0.9497121344948062,
+    0.9921956998236058
+   ],
+   "mean_time_delivered": 112.95408163265306,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.3,
+   "n": 200,
+   "on_time": 8,
+   "on_time_ci95": [
+    0.02040538715065641,
+    0.07693293829419882
+   ],
+   "delivered": 198,
+   "delivered_ci95": [
+    0.9642775148038205,
+    0.9972533993962251
+   ],
+   "mean_time_delivered": 133.23232323232324,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.4,
+   "n": 200,
+   "on_time": 4,
+   "on_time_ci95": [
+    0.007804300176394188,
+    0.050287865505193874
+   ],
+   "delivered": 195,
+   "delivered_ci95": [
+    0.9428208558483829,
+    0.9892754385292123
+   ],
+   "mean_time_delivered": 159.1948717948718,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.5,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 194,
+   "delivered_ci95": [
+    0.9361048802675267,
+    0.9861798741692518
+   ],
+   "mean_time_delivered": 200.96391752577318,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.6,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 178,
+   "delivered_ci95": [
+    0.8390720169908702,
+    0.9262280983928396
+   ],
+   "mean_time_delivered": 254.3876404494382,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.7,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 124,
+   "delivered_ci95": [
+    0.5510658951919951,
+    0.6844110633876079
+   ],
+   "mean_time_delivered": 312.5967741935484,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.8,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 25,
+   "delivered_ci95": [
+    0.0861191515921568,
+    0.1780153528465839
+   ],
+   "mean_time_delivered": 394.04,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.1,
+   "n": 200,
+   "on_time": 30,
+   "on_time_ci95": [
+    0.107135265876273,
+    0.20605693826655166
+   ],
+   "delivered": 186,
+   "delivered_ci95": [
+    0.8859442178331628,
+    0.9578482170770813
+   ],
+   "mean_time_delivered": 134.94086021505376,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.2,
+   "n": 200,
+   "on_time": 9,
+   "on_time_ci95": [
+    0.023852271724704166,
+    0.08329759366096785
+   ],
+   "delivered": 190,
+   "delivered_ci95": [
+    0.9104209437021562,
+    0.9726176509713551
+   ],
+   "mean_time_delivered": 165.6157894736842,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.3,
+   "n": 200,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.0027466006037749346,
+    0.03572248519617954
+   ],
+   "delivered": 185,
+   "delivered_ci95": [
+    0.8799554020266798,
+    0.9540254929427476
+   ],
+   "mean_time_delivered": 178.47027027027028,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.4,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 185,
+   "delivered_ci95": [
+    0.8799554020266798,
+    0.9540254929427476
+   ],
+   "mean_time_delivered": 208.57297297297296,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.5,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 183,
+   "delivered_ci95": [
+    0.8681031145576462,
+    0.9462547005301477
+   ],
+   "mean_time_delivered": 262.41530054644807,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.6,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 157,
+   "delivered_ci95": [
+    0.7229757022632792,
+    0.836282074363278
+   ],
+   "mean_time_delivered": 319.73248407643314,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.7,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 91,
+   "delivered_ci95": [
+    0.38748099090226035,
+    0.5242151496303886
+   ],
+   "mean_time_delivered": 410.4945054945055,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.8,
+   "n": 200,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "delivered": 9,
+   "delivered_ci95": [
+    0.023852271724704166,
+    0.08329759366096785
+   ],
+   "mean_time_delivered": 419.55555555555554,
+   "merges": 0
+  }
+ ]
+}

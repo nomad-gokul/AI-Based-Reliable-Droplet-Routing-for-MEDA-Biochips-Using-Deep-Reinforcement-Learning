@@ -1,0 +1,180 @@
+"""Bioassay tracks: published bioassays run again and again on one degrading chip.
+
+The bioassays are the sequencing graphs distributed with the UCR DMFB static
+synthesis simulator (MFSimStatic, github.com/UCRMicrofluidics), the standard
+benchmarks of DMFB and MEDA synthesis papers. They are downloaded into
+data/assays/ on first use (academic non-commercial licence; not redistributed).
+
+Synthesis is fixed and the same for every router (Experiment 14): one reservoir
+per fluid on the chip edge, 4 mixer and 2 detector sites inside, one output port;
+operations run in graph order, one droplet transport at a time. Mixing and
+detecting take 5 time steps and wear the module electrodes. Every transport is
+one single-droplet routing task for the router under test, on Elfar et al.'s
+degradation model with a 3-bit health sensor; the chip wears with every attempt.
+
+A run succeeds if it finishes within 1.5x its ideal time (every transport at its
+least possible time on a fresh chip, plus operation times); a transport that
+cannot finish within 10x its least time aborts the run.
+"""
+from __future__ import annotations
+
+import os
+import re
+import urllib.request
+
+import numpy as np
+
+from medaroute.shapes import FrontierChip, elfar_degradation, plan
+
+from .api import run_task
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSAYS = {
+    "invitro": "B2/InVitro_Ex5_4s_4r.txt",
+    "protein": "B3/MixSplit/Protein.txt",
+    "pcr": "B1/MixSplit/PCR.txt",
+}
+URL = "https://raw.githubusercontent.com/UCRMicrofluidics/MFSimStatic/master/MFSimStatic/Assays/"
+OP_TIME = 5
+ASSAY_SIZE = 24
+
+
+def assay_file(name):
+    path = os.path.join(ROOT, "data", "assays", os.path.basename(ASSAYS[name]))
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(URL + ASSAYS[name], path)
+    return path
+
+
+def load_dag(name):
+    """Parse an MFSimStatic DAG file: NODE (id, TYPE, ...) and EDGE (from, to)."""
+    nodes, preds = {}, {}
+    for line in open(assay_file(name), encoding="utf-8", errors="replace"):
+        m = re.match(r"\s*NODE\s*\((.*)\)", line)
+        if m:
+            f = [x.strip() for x in m.group(1).split(",")]
+            nodes[int(f[0])] = (f[1].upper(), f[2])
+            preds.setdefault(int(f[0]), [])
+        m = re.match(r"\s*EDGE\s*\((\d+)\s*,\s*(\d+)\)", line)
+        if m:
+            preds.setdefault(int(m.group(2)), []).append(int(m.group(1)))
+    order, seen = [], set()
+
+    def visit(n):                                   # topological order, by node id
+        if n in seen:
+            return
+        seen.add(n)
+        for q in sorted(preds.get(n, [])):
+            visit(q)
+        order.append(n)
+    for n in sorted(nodes):
+        visit(n)
+    return nodes, preds, order
+
+
+def layout(fluids, size, shapes, base):
+    """Reservoirs spread along the chip edge, modules on an inner grid."""
+    h, w = shapes[base]
+    edge = [int(round(t * (size - w))) for t in np.linspace(0, 1, len(fluids) + 2)[1:-1]]
+    res = {f: ((0 if i % 2 == 0 else size - h), edge[i], base) for i, f in enumerate(fluids)}
+    inner = [(int(size * a), int(size * b)) for a in (0.28, 0.6) for b in (0.12, 0.38, 0.62)]
+    sites = [(min(y, size - h), min(x, size - w), base) for y, x in inner]
+    return res, sites[:4], sites[4:6], (size // 2 - h // 2, size - w, base)
+
+
+class ElfarChip:
+    """A chip on Elfar et al.'s degradation model that wears with use."""
+
+    def __init__(self, seed, size, shapes):
+        rng = np.random.default_rng(seed)
+        self.tau, self.c = elfar_degradation(rng, size, size)
+        self.n = np.zeros((size, size))
+        self.health = np.ones((size, size))
+        self.chip = FrontierChip(self.health, shapes, bits=3)
+
+    def wear(self, cur, v, dur):
+        ys, xs = self.chip.footprint(v)
+        self.n[ys, xs] += dur
+        self.health[ys, xs] = self.tau[ys, xs] ** (self.n[ys, xs] / self.c[ys, xs])
+
+
+def run_assay(transport_fn, chip, wear, dag, shapes, base):
+    """Execute the bioassay once. transport_fn(src, dst, T) routes one droplet
+    with budget 10 T and returns (success, time). Returns (finished, total time,
+    per-transport least times)."""
+    nodes, preds, order = dag
+    fluids = sorted({v[1] for v in nodes.values() if v[0] == "DISPENSE"})
+    res, mixers, detectors, output = layout(fluids, chip.H, shapes, base)
+    where, parts = {}, []
+    total, mix_i, det_i = 0, 0, 0
+
+    def transport(src, dst):
+        nonlocal total
+        if src == dst:
+            return True
+        ref = plan(chip, src, dst, "time", True)
+        if ref is None:
+            return False
+        T = sum(d for _, d, _ in ref)
+        parts.append(T)
+        ok, t = transport_fn(src, dst, T)
+        total += t
+        chip.refresh()
+        return ok
+
+    def hold(site):
+        nonlocal total
+        wear(site, site, OP_TIME)
+        total += OP_TIME
+        chip.refresh()
+
+    for n in order:
+        typ, arg = nodes[n]
+        ins = [where[q].pop() for q in preds.get(n, []) if where.get(q)]
+        if typ == "DISPENSE":
+            where[n] = [res[arg]]
+        elif typ in ("MIX", "DETECT"):
+            if typ == "MIX":
+                site = mixers[mix_i % len(mixers)]; mix_i += 1
+            else:
+                site = detectors[det_i % len(detectors)]; det_i += 1
+            for d in ins:
+                if not transport(d, site):
+                    return False, total, parts
+            hold(site)
+            where[n] = [site]
+        elif typ == "SPLIT":
+            site = ins[0] if ins else mixers[0]
+            where[n] = [site, site]
+        elif typ == "OUTPUT":
+            for d in ins:
+                if not transport(d, output):
+                    return False, total, parts
+            where[n] = []
+        else:
+            where[n] = ins
+    return True, total, parts
+
+
+def ideal_time(dag, shapes, base, size=ASSAY_SIZE):
+    """Least possible time of one run on a fresh chip: transports at their least
+    time plus operation times."""
+    fresh = ElfarChip(0, size, shapes)
+
+    def tr(src, dst, T):
+        path = plan(fresh.chip, src, dst, "time", True)
+        return path is not None, T
+
+    _, _, parts = run_assay(tr, fresh.chip, lambda *a: None, dag, shapes, base)
+    n_ops = sum(1 for v in dag[0].values() if v[0] in ("MIX", "DETECT"))
+    return sum(parts) + n_ops * OP_TIME
+
+
+def run_router_assay(router, E, rng, dag, shapes, base):
+    """One run of the bioassay with `router` doing every transport."""
+    def tr(src, dst, T):
+        r = run_task(router, E.chip, src, dst, 10 * T, rng, wear=E.wear)
+        return r.success, r.time
+    fin, t, _ = run_assay(tr, E.chip, E.wear, dag, shapes, base)
+    return fin, t

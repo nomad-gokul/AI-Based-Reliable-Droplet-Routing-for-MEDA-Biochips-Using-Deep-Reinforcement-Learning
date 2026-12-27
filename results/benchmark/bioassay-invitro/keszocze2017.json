@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "keszocze2017",
+  "citation": "Keszocze et al., Exact routing for MEDA biochips, ASP-DAC 2017",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "bioassay-invitro",
+  "quick": false,
+  "seconds": 21.2,
+  "commit": "ae9bb58",
+  "date": "2026-12-11"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 3391.3333333333335,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 3464.6666666666665,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 3735.0,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4267.0,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 2238,
+   "limit": 3357,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 3164.0,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "runs_before_first_failure": {
+   "mean": 2.0
+  },
+  "ideal_time": 2238,
+  "limit": 3357
+ }
+}

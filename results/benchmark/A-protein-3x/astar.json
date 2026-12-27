@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "astar",
+  "citation": "",
+  "uses_health": false,
+  "reshapes": false,
+  "track": "A-protein-3x",
+  "quick": false,
+  "seconds": 4.9,
+  "commit": "183b1a8",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5984.0,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 4558.0,
+   "success_curve": "100000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 4643.0,
+   "success_curve": "100000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 4490.0,
+   "success_curve": "100000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 3635,
+   "limit": 10905,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 4381.0,
+   "success_curve": "100000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 1.2,
+   "min": 1.0,
+   "max": 2.0
+  },
+  "runs_before_first_failure": {
+   "mean": 1.2
+  },
+  "ideal_time": 3635,
+  "limit": 10905
+ }
+}

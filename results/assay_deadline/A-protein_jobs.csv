@@ -1,0 +1,1501 @@
+track,setting,chip,router,job,ok,got,t,reads
+A,A-protein,0,A*,0,1,1,4560,0
+A,A-protein,0,A*,1,0,0,,0
+A,A-protein,0,A*,2,0,0,,0
+A,A-protein,0,A*,3,0,0,,0
+A,A-protein,0,A*,4,0,0,,0
+A,A-protein,0,A*,5,0,0,,0
+A,A-protein,0,A*,6,0,0,,0
+A,A-protein,0,A*,7,0,0,,0
+A,A-protein,0,A*,8,0,0,,0
+A,A-protein,0,A*,9,0,0,,0
+A,A-protein,0,A*,10,0,0,,0
+A,A-protein,0,A*,11,0,0,,0
+A,A-protein,0,A*,12,0,0,,0
+A,A-protein,0,A*,13,0,0,,0
+A,A-protein,0,A*,14,0,0,,0
+A,A-protein,0,A*,15,0,0,,0
+A,A-protein,0,A*,16,0,0,,0
+A,A-protein,0,A*,17,0,0,,0
+A,A-protein,0,A*,18,0,0,,0
+A,A-protein,0,A*,19,0,0,,0
+A,A-protein,0,A*,20,0,0,,0
+A,A-protein,0,A*,21,0,0,,0
+A,A-protein,0,A*,22,0,0,,0
+A,A-protein,0,A*,23,0,0,,0
+A,A-protein,0,A*,24,0,0,,0
+A,A-protein,0,A*,25,0,0,,0
+A,A-protein,0,A*,26,0,0,,0
+A,A-protein,0,A*,27,0,0,,0
+A,A-protein,0,A*,28,0,0,,0
+A,A-protein,0,A*,29,0,0,,0
+A,A-protein,0,A*,30,0,0,,0
+A,A-protein,0,A*,31,0,0,,0
+A,A-protein,0,A*,32,0,0,,0
+A,A-protein,0,A*,33,0,0,,0
+A,A-protein,0,A*,34,0,0,,0
+A,A-protein,0,A*,35,0,0,,0
+A,A-protein,0,A*,36,0,0,,0
+A,A-protein,0,A*,37,0,0,,0
+A,A-protein,0,A*,38,0,0,,0
+A,A-protein,0,A*,39,0,0,,0
+A,A-protein,0,A*,40,0,0,,0
+A,A-protein,0,A*,41,0,0,,0
+A,A-protein,0,A*,42,0,0,,0
+A,A-protein,0,A*,43,0,0,,0
+A,A-protein,0,A*,44,0,0,,0
+A,A-protein,0,A*,45,0,0,,0
+A,A-protein,0,A*,46,0,0,,0
+A,A-protein,0,A*,47,0,0,,0
+A,A-protein,0,A*,48,0,0,,0
+A,A-protein,0,A*,49,0,0,,0
+A,A-protein,0,A*,50,0,0,,0
+A,A-protein,0,A*,51,0,0,,0
+A,A-protein,0,A*,52,0,0,,0
+A,A-protein,0,A*,53,0,0,,0
+A,A-protein,0,A*,54,0,0,,0
+A,A-protein,0,A*,55,0,0,,0
+A,A-protein,0,A*,56,0,0,,0
+A,A-protein,0,A*,57,0,0,,0
+A,A-protein,0,A*,58,0,0,,0
+A,A-protein,0,A*,59,0,0,,0
+A,A-protein,1,A*,0,1,1,4558,0
+A,A-protein,1,A*,1,0,0,,0
+A,A-protein,1,A*,2,0,0,,0
+A,A-protein,1,A*,3,0,0,,0
+A,A-protein,1,A*,4,0,0,,0
+A,A-protein,1,A*,5,0,0,,0
+A,A-protein,1,A*,6,0,0,,0
+A,A-protein,1,A*,7,0,0,,0
+A,A-protein,1,A*,8,0,0,,0
+A,A-protein,1,A*,9,0,0,,0
+A,A-protein,1,A*,10,0,0,,0
+A,A-protein,1,A*,11,0,0,,0
+A,A-protein,1,A*,12,0,0,,0
+A,A-protein,1,A*,13,0,0,,0
+A,A-protein,1,A*,14,0,0,,0
+A,A-protein,1,A*,15,0,0,,0
+A,A-protein,1,A*,16,0,0,,0
+A,A-protein,1,A*,17,0,0,,0
+A,A-protein,1,A*,18,0,0,,0
+A,A-protein,1,A*,19,0,0,,0
+A,A-protein,1,A*,20,0,0,,0
+A,A-protein,1,A*,21,0,0,,0
+A,A-protein,1,A*,22,0,0,,0
+A,A-protein,1,A*,23,0,0,,0
+A,A-protein,1,A*,24,0,0,,0
+A,A-protein,1,A*,25,0,0,,0
+A,A-protein,1,A*,26,0,0,,0
+A,A-protein,1,A*,27,0,0,,0
+A,A-protein,1,A*,28,0,0,,0
+A,A-protein,1,A*,29,0,0,,0
+A,A-protein,1,A*,30,0,0,,0
+A,A-protein,1,A*,31,0,0,,0
+A,A-protein,1,A*,32,0,0,,0
+A,A-protein,1,A*,33,0,0,,0
+A,A-protein,1,A*,34,0,0,,0
+A,A-protein,1,A*,35,0,0,,0
+A,A-protein,1,A*,36,0,0,,0
+A,A-protein,1,A*,37,0,0,,0
+A,A-protein,1,A*,38,0,0,,0
+A,A-protein,1,A*,39,0,0,,0
+A,A-protein,1,A*,40,0,0,,0
+A,A-protein,1,A*,41,0,0,,0
+A,A-protein,1,A*,42,0,0,,0
+A,A-protein,1,A*,43,0,0,,0
+A,A-protein,1,A*,44,0,0,,0
+A,A-protein,1,A*,45,0,0,,0
+A,A-protein,1,A*,46,0,0,,0
+A,A-protein,1,A*,47,0,0,,0
+A,A-protein,1,A*,48,0,0,,0
+A,A-protein,1,A*,49,0,0,,0
+A,A-protein,1,A*,50,0,0,,0
+A,A-protein,1,A*,51,0,0,,0
+A,A-protein,1,A*,52,0,0,,0
+A,A-protein,1,A*,53,0,0,,0
+A,A-protein,1,A*,54,0,0,,0
+A,A-protein,1,A*,55,0,0,,0
+A,A-protein,1,A*,56,0,0,,0
+A,A-protein,1,A*,57,0,0,,0
+A,A-protein,1,A*,58,0,0,,0
+A,A-protein,1,A*,59,0,0,,0
+A,A-protein,2,A*,0,1,1,4643,0
+A,A-protein,2,A*,1,0,0,,0
+A,A-protein,2,A*,2,0,0,,0
+A,A-protein,2,A*,3,0,0,,0
+A,A-protein,2,A*,4,0,0,,0
+A,A-protein,2,A*,5,0,0,,0
+A,A-protein,2,A*,6,0,0,,0
+A,A-protein,2,A*,7,0,0,,0
+A,A-protein,2,A*,8,0,0,,0
+A,A-protein,2,A*,9,0,0,,0
+A,A-protein,2,A*,10,0,0,,0
+A,A-protein,2,A*,11,0,0,,0
+A,A-protein,2,A*,12,0,0,,0
+A,A-protein,2,A*,13,0,0,,0
+A,A-protein,2,A*,14,0,0,,0
+A,A-protein,2,A*,15,0,0,,0
+A,A-protein,2,A*,16,0,0,,0
+A,A-protein,2,A*,17,0,0,,0
+A,A-protein,2,A*,18,0,0,,0
+A,A-protein,2,A*,19,0,0,,0
+A,A-protein,2,A*,20,0,0,,0
+A,A-protein,2,A*,21,0,0,,0
+A,A-protein,2,A*,22,0,0,,0
+A,A-protein,2,A*,23,0,0,,0
+A,A-protein,2,A*,24,0,0,,0
+A,A-protein,2,A*,25,0,0,,0
+A,A-protein,2,A*,26,0,0,,0
+A,A-protein,2,A*,27,0,0,,0
+A,A-protein,2,A*,28,0,0,,0
+A,A-protein,2,A*,29,0,0,,0
+A,A-protein,2,A*,30,0,0,,0
+A,A-protein,2,A*,31,0,0,,0
+A,A-protein,2,A*,32,0,0,,0
+A,A-protein,2,A*,33,0,0,,0
+A,A-protein,2,A*,34,0,0,,0
+A,A-protein,2,A*,35,0,0,,0
+A,A-protein,2,A*,36,0,0,,0
+A,A-protein,2,A*,37,0,0,,0
+A,A-protein,2,A*,38,0,0,,0
+A,A-protein,2,A*,39,0,0,,0
+A,A-protein,2,A*,40,0,0,,0
+A,A-protein,2,A*,41,0,0,,0
+A,A-protein,2,A*,42,0,0,,0
+A,A-protein,2,A*,43,0,0,,0
+A,A-protein,2,A*,44,0,0,,0
+A,A-protein,2,A*,45,0,0,,0
+A,A-protein,2,A*,46,0,0,,0
+A,A-protein,2,A*,47,0,0,,0
+A,A-protein,2,A*,48,0,0,,0
+A,A-protein,2,A*,49,0,0,,0
+A,A-protein,2,A*,50,0,0,,0
+A,A-protein,2,A*,51,0,0,,0
+A,A-protein,2,A*,52,0,0,,0
+A,A-protein,2,A*,53,0,0,,0
+A,A-protein,2,A*,54,0,0,,0
+A,A-protein,2,A*,55,0,0,,0
+A,A-protein,2,A*,56,0,0,,0
+A,A-protein,2,A*,57,0,0,,0
+A,A-protein,2,A*,58,0,0,,0
+A,A-protein,2,A*,59,0,0,,0
+A,A-protein,3,A*,0,1,1,4490,0
+A,A-protein,3,A*,1,0,0,,0
+A,A-protein,3,A*,2,0,0,,0
+A,A-protein,3,A*,3,0,0,,0
+A,A-protein,3,A*,4,0,0,,0
+A,A-protein,3,A*,5,0,0,,0
+A,A-protein,3,A*,6,0,0,,0
+A,A-protein,3,A*,7,0,0,,0
+A,A-protein,3,A*,8,0,0,,0
+A,A-protein,3,A*,9,0,0,,0
+A,A-protein,3,A*,10,0,0,,0
+A,A-protein,3,A*,11,0,0,,0
+A,A-protein,3,A*,12,0,0,,0
+A,A-protein,3,A*,13,0,0,,0
+A,A-protein,3,A*,14,0,0,,0
+A,A-protein,3,A*,15,0,0,,0
+A,A-protein,3,A*,16,0,0,,0
+A,A-protein,3,A*,17,0,0,,0
+A,A-protein,3,A*,18,0,0,,0
+A,A-protein,3,A*,19,0,0,,0
+A,A-protein,3,A*,20,0,0,,0
+A,A-protein,3,A*,21,0,0,,0
+A,A-protein,3,A*,22,0,0,,0
+A,A-protein,3,A*,23,0,0,,0
+A,A-protein,3,A*,24,0,0,,0
+A,A-protein,3,A*,25,0,0,,0
+A,A-protein,3,A*,26,0,0,,0
+A,A-protein,3,A*,27,0,0,,0
+A,A-protein,3,A*,28,0,0,,0
+A,A-protein,3,A*,29,0,0,,0
+A,A-protein,3,A*,30,0,0,,0
+A,A-protein,3,A*,31,0,0,,0
+A,A-protein,3,A*,32,0,0,,0
+A,A-protein,3,A*,33,0,0,,0
+A,A-protein,3,A*,34,0,0,,0
+A,A-protein,3,A*,35,0,0,,0
+A,A-protein,3,A*,36,0,0,,0
+A,A-protein,3,A*,37,0,0,,0
+A,A-protein,3,A*,38,0,0,,0
+A,A-protein,3,A*,39,0,0,,0
+A,A-protein,3,A*,40,0,0,,0
+A,A-protein,3,A*,41,0,0,,0
+A,A-protein,3,A*,42,0,0,,0
+A,A-protein,3,A*,43,0,0,,0
+A,A-protein,3,A*,44,0,0,,0
+A,A-protein,3,A*,45,0,0,,0
+A,A-protein,3,A*,46,0,0,,0
+A,A-protein,3,A*,47,0,0,,0
+A,A-protein,3,A*,48,0,0,,0
+A,A-protein,3,A*,49,0,0,,0
+A,A-protein,3,A*,50,0,0,,0
+A,A-protein,3,A*,51,0,0,,0
+A,A-protein,3,A*,52,0,0,,0
+A,A-protein,3,A*,53,0,0,,0
+A,A-protein,3,A*,54,0,0,,0
+A,A-protein,3,A*,55,0,0,,0
+A,A-protein,3,A*,56,0,0,,0
+A,A-protein,3,A*,57,0,0,,0
+A,A-protein,3,A*,58,0,0,,0
+A,A-protein,3,A*,59,0,0,,0
+A,A-protein,4,A*,0,1,1,4381,0
+A,A-protein,4,A*,1,0,0,,0
+A,A-protein,4,A*,2,0,0,,0
+A,A-protein,4,A*,3,0,0,,0
+A,A-protein,4,A*,4,0,0,,0
+A,A-protein,4,A*,5,0,0,,0
+A,A-protein,4,A*,6,0,0,,0
+A,A-protein,4,A*,7,0,0,,0
+A,A-protein,4,A*,8,0,0,,0
+A,A-protein,4,A*,9,0,0,,0
+A,A-protein,4,A*,10,0,0,,0
+A,A-protein,4,A*,11,0,0,,0
+A,A-protein,4,A*,12,0,0,,0
+A,A-protein,4,A*,13,0,0,,0
+A,A-protein,4,A*,14,0,0,,0
+A,A-protein,4,A*,15,0,0,,0
+A,A-protein,4,A*,16,0,0,,0
+A,A-protein,4,A*,17,0,0,,0
+A,A-protein,4,A*,18,0,0,,0
+A,A-protein,4,A*,19,0,0,,0
+A,A-protein,4,A*,20,0,0,,0
+A,A-protein,4,A*,21,0,0,,0
+A,A-protein,4,A*,22,0,0,,0
+A,A-protein,4,A*,23,0,0,,0
+A,A-protein,4,A*,24,0,0,,0
+A,A-protein,4,A*,25,0,0,,0
+A,A-protein,4,A*,26,0,0,,0
+A,A-protein,4,A*,27,0,0,,0
+A,A-protein,4,A*,28,0,0,,0
+A,A-protein,4,A*,29,0,0,,0
+A,A-protein,4,A*,30,0,0,,0
+A,A-protein,4,A*,31,0,0,,0
+A,A-protein,4,A*,32,0,0,,0
+A,A-protein,4,A*,33,0,0,,0
+A,A-protein,4,A*,34,0,0,,0
+A,A-protein,4,A*,35,0,0,,0
+A,A-protein,4,A*,36,0,0,,0
+A,A-protein,4,A*,37,0,0,,0
+A,A-protein,4,A*,38,0,0,,0
+A,A-protein,4,A*,39,0,0,,0
+A,A-protein,4,A*,40,0,0,,0
+A,A-protein,4,A*,41,0,0,,0
+A,A-protein,4,A*,42,0,0,,0
+A,A-protein,4,A*,43,0,0,,0
+A,A-protein,4,A*,44,0,0,,0
+A,A-protein,4,A*,45,0,0,,0
+A,A-protein,4,A*,46,0,0,,0
+A,A-protein,4,A*,47,0,0,,0
+A,A-protein,4,A*,48,0,0,,0
+A,A-protein,4,A*,49,0,0,,0
+A,A-protein,4,A*,50,0,0,,0
+A,A-protein,4,A*,51,0,0,,0
+A,A-protein,4,A*,52,0,0,,0
+A,A-protein,4,A*,53,0,0,,0
+A,A-protein,4,A*,54,0,0,,0
+A,A-protein,4,A*,55,0,0,,0
+A,A-protein,4,A*,56,0,0,,0
+A,A-protein,4,A*,57,0,0,,0
+A,A-protein,4,A*,58,0,0,,0
+A,A-protein,4,A*,59,0,0,,0
+A,A-protein,0,Health-aware A*,0,1,1,4072,0
+A,A-protein,0,Health-aware A*,1,1,1,5232,0
+A,A-protein,0,Health-aware A*,2,0,0,,0
+A,A-protein,0,Health-aware A*,3,0,0,,0
+A,A-protein,0,Health-aware A*,4,0,0,,0
+A,A-protein,0,Health-aware A*,5,0,0,,0
+A,A-protein,0,Health-aware A*,6,0,0,,0
+A,A-protein,0,Health-aware A*,7,0,0,,0
+A,A-protein,0,Health-aware A*,8,0,0,,0
+A,A-protein,0,Health-aware A*,9,0,0,,0
+A,A-protein,0,Health-aware A*,10,0,0,,0
+A,A-protein,0,Health-aware A*,11,0,0,,0
+A,A-protein,0,Health-aware A*,12,0,0,,0
+A,A-protein,0,Health-aware A*,13,0,0,,0
+A,A-protein,0,Health-aware A*,14,0,0,,0
+A,A-protein,0,Health-aware A*,15,0,0,,0
+A,A-protein,0,Health-aware A*,16,0,0,,0
+A,A-protein,0,Health-aware A*,17,0,0,,0
+A,A-protein,0,Health-aware A*,18,0,0,,0
+A,A-protein,0,Health-aware A*,19,0,0,,0
+A,A-protein,0,Health-aware A*,20,0,0,,0
+A,A-protein,0,Health-aware A*,21,0,0,,0
+A,A-protein,0,Health-aware A*,22,0,0,,0
+A,A-protein,0,Health-aware A*,23,0,0,,0
+A,A-protein,0,Health-aware A*,24,0,0,,0
+A,A-protein,0,Health-aware A*,25,0,0,,0
+A,A-protein,0,Health-aware A*,26,0,0,,0
+A,A-protein,0,Health-aware A*,27,0,0,,0
+A,A-protein,0,Health-aware A*,28,0,0,,0
+A,A-protein,0,Health-aware A*,29,0,0,,0
+A,A-protein,0,Health-aware A*,30,0,0,,0
+A,A-protein,0,Health-aware A*,31,0,0,,0
+A,A-protein,0,Health-aware A*,32,0,0,,0
+A,A-protein,0,Health-aware A*,33,0,0,,0
+A,A-protein,0,Health-aware A*,34,0,0,,0
+A,A-protein,0,Health-aware A*,35,0,0,,0
+A,A-protein,0,Health-aware A*,36,0,0,,0
+A,A-protein,0,Health-aware A*,37,0,0,,0
+A,A-protein,0,Health-aware A*,38,0,0,,0
+A,A-protein,0,Health-aware A*,39,0,0,,0
+A,A-protein,0,Health-aware A*,40,0,0,,0
+A,A-protein,0,Health-aware A*,41,0,0,,0
+A,A-protein,0,Health-aware A*,42,0,0,,0
+A,A-protein,0,Health-aware A*,43,0,0,,0
+A,A-protein,0,Health-aware A*,44,0,0,,0
+A,A-protein,0,Health-aware A*,45,0,0,,0
+A,A-protein,0,Health-aware A*,46,0,0,,0
+A,A-protein,0,Health-aware A*,47,0,0,,0
+A,A-protein,0,Health-aware A*,48,0,0,,0
+A,A-protein,0,Health-aware A*,49,0,0,,0
+A,A-protein,0,Health-aware A*,50,0,0,,0
+A,A-protein,0,Health-aware A*,51,0,0,,0
+A,A-protein,0,Health-aware A*,52,0,0,,0
+A,A-protein,0,Health-aware A*,53,0,0,,0
+A,A-protein,0,Health-aware A*,54,0,0,,0
+A,A-protein,0,Health-aware A*,55,0,0,,0
+A,A-protein,0,Health-aware A*,56,0,0,,0
+A,A-protein,0,Health-aware A*,57,0,0,,0
+A,A-protein,0,Health-aware A*,58,0,0,,0
+A,A-protein,0,Health-aware A*,59,0,0,,0
+A,A-protein,1,Health-aware A*,0,1,1,4065,0
+A,A-protein,1,Health-aware A*,1,1,1,5109,0
+A,A-protein,1,Health-aware A*,2,0,0,,0
+A,A-protein,1,Health-aware A*,3,0,0,,0
+A,A-protein,1,Health-aware A*,4,0,0,,0
+A,A-protein,1,Health-aware A*,5,0,0,,0
+A,A-protein,1,Health-aware A*,6,0,0,,0
+A,A-protein,1,Health-aware A*,7,0,0,,0
+A,A-protein,1,Health-aware A*,8,0,0,,0
+A,A-protein,1,Health-aware A*,9,0,0,,0
+A,A-protein,1,Health-aware A*,10,0,0,,0
+A,A-protein,1,Health-aware A*,11,0,0,,0
+A,A-protein,1,Health-aware A*,12,0,0,,0
+A,A-protein,1,Health-aware A*,13,0,0,,0
+A,A-protein,1,Health-aware A*,14,0,0,,0
+A,A-protein,1,Health-aware A*,15,0,0,,0
+A,A-protein,1,Health-aware A*,16,0,0,,0
+A,A-protein,1,Health-aware A*,17,0,0,,0
+A,A-protein,1,Health-aware A*,18,0,0,,0
+A,A-protein,1,Health-aware A*,19,0,0,,0
+A,A-protein,1,Health-aware A*,20,0,0,,0
+A,A-protein,1,Health-aware A*,21,0,0,,0
+A,A-protein,1,Health-aware A*,22,0,0,,0
+A,A-protein,1,Health-aware A*,23,0,0,,0
+A,A-protein,1,Health-aware A*,24,0,0,,0
+A,A-protein,1,Health-aware A*,25,0,0,,0
+A,A-protein,1,Health-aware A*,26,0,0,,0
+A,A-protein,1,Health-aware A*,27,0,0,,0
+A,A-protein,1,Health-aware A*,28,0,0,,0
+A,A-protein,1,Health-aware A*,29,0,0,,0
+A,A-protein,1,Health-aware A*,30,0,0,,0
+A,A-protein,1,Health-aware A*,31,0,0,,0
+A,A-protein,1,Health-aware A*,32,0,0,,0
+A,A-protein,1,Health-aware A*,33,0,0,,0
+A,A-protein,1,Health-aware A*,34,0,0,,0
+A,A-protein,1,Health-aware A*,35,0,0,,0
+A,A-protein,1,Health-aware A*,36,0,0,,0
+A,A-protein,1,Health-aware A*,37,0,0,,0
+A,A-protein,1,Health-aware A*,38,0,0,,0
+A,A-protein,1,Health-aware A*,39,0,0,,0
+A,A-protein,1,Health-aware A*,40,0,0,,0
+A,A-protein,1,Health-aware A*,41,0,0,,0
+A,A-protein,1,Health-aware A*,42,0,0,,0
+A,A-protein,1,Health-aware A*,43,0,0,,0
+A,A-protein,1,Health-aware A*,44,0,0,,0
+A,A-protein,1,Health-aware A*,45,0,0,,0
+A,A-protein,1,Health-aware A*,46,0,0,,0
+A,A-protein,1,Health-aware A*,47,0,0,,0
+A,A-protein,1,Health-aware A*,48,0,0,,0
+A,A-protein,1,Health-aware A*,49,0,0,,0
+A,A-protein,1,Health-aware A*,50,0,0,,0
+A,A-protein,1,Health-aware A*,51,0,0,,0
+A,A-protein,1,Health-aware A*,52,0,0,,0
+A,A-protein,1,Health-aware A*,53,0,0,,0
+A,A-protein,1,Health-aware A*,54,0,0,,0
+A,A-protein,1,Health-aware A*,55,0,0,,0
+A,A-protein,1,Health-aware A*,56,0,0,,0
+A,A-protein,1,Health-aware A*,57,0,0,,0
+A,A-protein,1,Health-aware A*,58,0,0,,0
+A,A-protein,1,Health-aware A*,59,0,0,,0
+A,A-protein,2,Health-aware A*,0,1,1,4074,0
+A,A-protein,2,Health-aware A*,1,1,1,5265,0
+A,A-protein,2,Health-aware A*,2,0,0,,0
+A,A-protein,2,Health-aware A*,3,0,0,,0
+A,A-protein,2,Health-aware A*,4,0,0,,0
+A,A-protein,2,Health-aware A*,5,0,0,,0
+A,A-protein,2,Health-aware A*,6,0,0,,0
+A,A-protein,2,Health-aware A*,7,0,0,,0
+A,A-protein,2,Health-aware A*,8,0,0,,0
+A,A-protein,2,Health-aware A*,9,0,0,,0
+A,A-protein,2,Health-aware A*,10,0,0,,0
+A,A-protein,2,Health-aware A*,11,0,0,,0
+A,A-protein,2,Health-aware A*,12,0,0,,0
+A,A-protein,2,Health-aware A*,13,0,0,,0
+A,A-protein,2,Health-aware A*,14,0,0,,0
+A,A-protein,2,Health-aware A*,15,0,0,,0
+A,A-protein,2,Health-aware A*,16,0,0,,0
+A,A-protein,2,Health-aware A*,17,0,0,,0
+A,A-protein,2,Health-aware A*,18,0,0,,0
+A,A-protein,2,Health-aware A*,19,0,0,,0
+A,A-protein,2,Health-aware A*,20,0,0,,0
+A,A-protein,2,Health-aware A*,21,0,0,,0
+A,A-protein,2,Health-aware A*,22,0,0,,0
+A,A-protein,2,Health-aware A*,23,0,0,,0
+A,A-protein,2,Health-aware A*,24,0,0,,0
+A,A-protein,2,Health-aware A*,25,0,0,,0
+A,A-protein,2,Health-aware A*,26,0,0,,0
+A,A-protein,2,Health-aware A*,27,0,0,,0
+A,A-protein,2,Health-aware A*,28,0,0,,0
+A,A-protein,2,Health-aware A*,29,0,0,,0
+A,A-protein,2,Health-aware A*,30,0,0,,0
+A,A-protein,2,Health-aware A*,31,0,0,,0
+A,A-protein,2,Health-aware A*,32,0,0,,0
+A,A-protein,2,Health-aware A*,33,0,0,,0
+A,A-protein,2,Health-aware A*,34,0,0,,0
+A,A-protein,2,Health-aware A*,35,0,0,,0
+A,A-protein,2,Health-aware A*,36,0,0,,0
+A,A-protein,2,Health-aware A*,37,0,0,,0
+A,A-protein,2,Health-aware A*,38,0,0,,0
+A,A-protein,2,Health-aware A*,39,0,0,,0
+A,A-protein,2,Health-aware A*,40,0,0,,0
+A,A-protein,2,Health-aware A*,41,0,0,,0
+A,A-protein,2,Health-aware A*,42,0,0,,0
+A,A-protein,2,Health-aware A*,43,0,0,,0
+A,A-protein,2,Health-aware A*,44,0,0,,0
+A,A-protein,2,Health-aware A*,45,0,0,,0
+A,A-protein,2,Health-aware A*,46,0,0,,0
+A,A-protein,2,Health-aware A*,47,0,0,,0
+A,A-protein,2,Health-aware A*,48,0,0,,0
+A,A-protein,2,Health-aware A*,49,0,0,,0
+A,A-protein,2,Health-aware A*,50,0,0,,0
+A,A-protein,2,Health-aware A*,51,0,0,,0
+A,A-protein,2,Health-aware A*,52,0,0,,0
+A,A-protein,2,Health-aware A*,53,0,0,,0
+A,A-protein,2,Health-aware A*,54,0,0,,0
+A,A-protein,2,Health-aware A*,55,0,0,,0
+A,A-protein,2,Health-aware A*,56,0,0,,0
+A,A-protein,2,Health-aware A*,57,0,0,,0
+A,A-protein,2,Health-aware A*,58,0,0,,0
+A,A-protein,2,Health-aware A*,59,0,0,,0
+A,A-protein,3,Health-aware A*,0,1,1,4056,0
+A,A-protein,3,Health-aware A*,1,1,1,5104,0
+A,A-protein,3,Health-aware A*,2,0,0,,0
+A,A-protein,3,Health-aware A*,3,0,0,,0
+A,A-protein,3,Health-aware A*,4,0,0,,0
+A,A-protein,3,Health-aware A*,5,0,0,,0
+A,A-protein,3,Health-aware A*,6,0,0,,0
+A,A-protein,3,Health-aware A*,7,0,0,,0
+A,A-protein,3,Health-aware A*,8,0,0,,0
+A,A-protein,3,Health-aware A*,9,0,0,,0
+A,A-protein,3,Health-aware A*,10,0,0,,0
+A,A-protein,3,Health-aware A*,11,0,0,,0
+A,A-protein,3,Health-aware A*,12,0,0,,0
+A,A-protein,3,Health-aware A*,13,0,0,,0
+A,A-protein,3,Health-aware A*,14,0,0,,0
+A,A-protein,3,Health-aware A*,15,0,0,,0
+A,A-protein,3,Health-aware A*,16,0,0,,0
+A,A-protein,3,Health-aware A*,17,0,0,,0
+A,A-protein,3,Health-aware A*,18,0,0,,0
+A,A-protein,3,Health-aware A*,19,0,0,,0
+A,A-protein,3,Health-aware A*,20,0,0,,0
+A,A-protein,3,Health-aware A*,21,0,0,,0
+A,A-protein,3,Health-aware A*,22,0,0,,0
+A,A-protein,3,Health-aware A*,23,0,0,,0
+A,A-protein,3,Health-aware A*,24,0,0,,0
+A,A-protein,3,Health-aware A*,25,0,0,,0
+A,A-protein,3,Health-aware A*,26,0,0,,0
+A,A-protein,3,Health-aware A*,27,0,0,,0
+A,A-protein,3,Health-aware A*,28,0,0,,0
+A,A-protein,3,Health-aware A*,29,0,0,,0
+A,A-protein,3,Health-aware A*,30,0,0,,0
+A,A-protein,3,Health-aware A*,31,0,0,,0
+A,A-protein,3,Health-aware A*,32,0,0,,0
+A,A-protein,3,Health-aware A*,33,0,0,,0
+A,A-protein,3,Health-aware A*,34,0,0,,0
+A,A-protein,3,Health-aware A*,35,0,0,,0
+A,A-protein,3,Health-aware A*,36,0,0,,0
+A,A-protein,3,Health-aware A*,37,0,0,,0
+A,A-protein,3,Health-aware A*,38,0,0,,0
+A,A-protein,3,Health-aware A*,39,0,0,,0
+A,A-protein,3,Health-aware A*,40,0,0,,0
+A,A-protein,3,Health-aware A*,41,0,0,,0
+A,A-protein,3,Health-aware A*,42,0,0,,0
+A,A-protein,3,Health-aware A*,43,0,0,,0
+A,A-protein,3,Health-aware A*,44,0,0,,0
+A,A-protein,3,Health-aware A*,45,0,0,,0
+A,A-protein,3,Health-aware A*,46,0,0,,0
+A,A-protein,3,Health-aware A*,47,0,0,,0
+A,A-protein,3,Health-aware A*,48,0,0,,0
+A,A-protein,3,Health-aware A*,49,0,0,,0
+A,A-protein,3,Health-aware A*,50,0,0,,0
+A,A-protein,3,Health-aware A*,51,0,0,,0
+A,A-protein,3,Health-aware A*,52,0,0,,0
+A,A-protein,3,Health-aware A*,53,0,0,,0
+A,A-protein,3,Health-aware A*,54,0,0,,0
+A,A-protein,3,Health-aware A*,55,0,0,,0
+A,A-protein,3,Health-aware A*,56,0,0,,0
+A,A-protein,3,Health-aware A*,57,0,0,,0
+A,A-protein,3,Health-aware A*,58,0,0,,0
+A,A-protein,3,Health-aware A*,59,0,0,,0
+A,A-protein,4,Health-aware A*,0,1,1,4025,0
+A,A-protein,4,Health-aware A*,1,1,1,4907,0
+A,A-protein,4,Health-aware A*,2,0,0,,0
+A,A-protein,4,Health-aware A*,3,0,0,,0
+A,A-protein,4,Health-aware A*,4,0,0,,0
+A,A-protein,4,Health-aware A*,5,0,0,,0
+A,A-protein,4,Health-aware A*,6,0,0,,0
+A,A-protein,4,Health-aware A*,7,0,0,,0
+A,A-protein,4,Health-aware A*,8,0,0,,0
+A,A-protein,4,Health-aware A*,9,0,0,,0
+A,A-protein,4,Health-aware A*,10,0,0,,0
+A,A-protein,4,Health-aware A*,11,0,0,,0
+A,A-protein,4,Health-aware A*,12,0,0,,0
+A,A-protein,4,Health-aware A*,13,0,0,,0
+A,A-protein,4,Health-aware A*,14,0,0,,0
+A,A-protein,4,Health-aware A*,15,0,0,,0
+A,A-protein,4,Health-aware A*,16,0,0,,0
+A,A-protein,4,Health-aware A*,17,0,0,,0
+A,A-protein,4,Health-aware A*,18,0,0,,0
+A,A-protein,4,Health-aware A*,19,0,0,,0
+A,A-protein,4,Health-aware A*,20,0,0,,0
+A,A-protein,4,Health-aware A*,21,0,0,,0
+A,A-protein,4,Health-aware A*,22,0,0,,0
+A,A-protein,4,Health-aware A*,23,0,0,,0
+A,A-protein,4,Health-aware A*,24,0,0,,0
+A,A-protein,4,Health-aware A*,25,0,0,,0
+A,A-protein,4,Health-aware A*,26,0,0,,0
+A,A-protein,4,Health-aware A*,27,0,0,,0
+A,A-protein,4,Health-aware A*,28,0,0,,0
+A,A-protein,4,Health-aware A*,29,0,0,,0
+A,A-protein,4,Health-aware A*,30,0,0,,0
+A,A-protein,4,Health-aware A*,31,0,0,,0
+A,A-protein,4,Health-aware A*,32,0,0,,0
+A,A-protein,4,Health-aware A*,33,0,0,,0
+A,A-protein,4,Health-aware A*,34,0,0,,0
+A,A-protein,4,Health-aware A*,35,0,0,,0
+A,A-protein,4,Health-aware A*,36,0,0,,0
+A,A-protein,4,Health-aware A*,37,0,0,,0
+A,A-protein,4,Health-aware A*,38,0,0,,0
+A,A-protein,4,Health-aware A*,39,0,0,,0
+A,A-protein,4,Health-aware A*,40,0,0,,0
+A,A-protein,4,Health-aware A*,41,0,0,,0
+A,A-protein,4,Health-aware A*,42,0,0,,0
+A,A-protein,4,Health-aware A*,43,0,0,,0
+A,A-protein,4,Health-aware A*,44,0,0,,0
+A,A-protein,4,Health-aware A*,45,0,0,,0
+A,A-protein,4,Health-aware A*,46,0,0,,0
+A,A-protein,4,Health-aware A*,47,0,0,,0
+A,A-protein,4,Health-aware A*,48,0,0,,0
+A,A-protein,4,Health-aware A*,49,0,0,,0
+A,A-protein,4,Health-aware A*,50,0,0,,0
+A,A-protein,4,Health-aware A*,51,0,0,,0
+A,A-protein,4,Health-aware A*,52,0,0,,0
+A,A-protein,4,Health-aware A*,53,0,0,,0
+A,A-protein,4,Health-aware A*,54,0,0,,0
+A,A-protein,4,Health-aware A*,55,0,0,,0
+A,A-protein,4,Health-aware A*,56,0,0,,0
+A,A-protein,4,Health-aware A*,57,0,0,,0
+A,A-protein,4,Health-aware A*,58,0,0,,0
+A,A-protein,4,Health-aware A*,59,0,0,,0
+A,A-protein,0,Shiro 2022,0,1,1,4056,0
+A,A-protein,0,Shiro 2022,1,0,0,,0
+A,A-protein,0,Shiro 2022,2,0,0,,0
+A,A-protein,0,Shiro 2022,3,0,0,,0
+A,A-protein,0,Shiro 2022,4,0,0,,0
+A,A-protein,0,Shiro 2022,5,0,0,,0
+A,A-protein,0,Shiro 2022,6,0,0,,0
+A,A-protein,0,Shiro 2022,7,0,0,,0
+A,A-protein,0,Shiro 2022,8,0,0,,0
+A,A-protein,0,Shiro 2022,9,0,0,,0
+A,A-protein,0,Shiro 2022,10,0,0,,0
+A,A-protein,0,Shiro 2022,11,0,0,,0
+A,A-protein,0,Shiro 2022,12,0,0,,0
+A,A-protein,0,Shiro 2022,13,0,0,,0
+A,A-protein,0,Shiro 2022,14,0,0,,0
+A,A-protein,0,Shiro 2022,15,0,0,,0
+A,A-protein,0,Shiro 2022,16,0,0,,0
+A,A-protein,0,Shiro 2022,17,0,0,,0
+A,A-protein,0,Shiro 2022,18,0,0,,0
+A,A-protein,0,Shiro 2022,19,0,0,,0
+A,A-protein,0,Shiro 2022,20,0,0,,0
+A,A-protein,0,Shiro 2022,21,0,0,,0
+A,A-protein,0,Shiro 2022,22,0,0,,0
+A,A-protein,0,Shiro 2022,23,0,0,,0
+A,A-protein,0,Shiro 2022,24,0,0,,0
+A,A-protein,0,Shiro 2022,25,0,0,,0
+A,A-protein,0,Shiro 2022,26,0,0,,0
+A,A-protein,0,Shiro 2022,27,0,0,,0
+A,A-protein,0,Shiro 2022,28,0,0,,0
+A,A-protein,0,Shiro 2022,29,0,0,,0
+A,A-protein,0,Shiro 2022,30,0,0,,0
+A,A-protein,0,Shiro 2022,31,0,0,,0
+A,A-protein,0,Shiro 2022,32,0,0,,0
+A,A-protein,0,Shiro 2022,33,0,0,,0
+A,A-protein,0,Shiro 2022,34,0,0,,0
+A,A-protein,0,Shiro 2022,35,0,0,,0
+A,A-protein,0,Shiro 2022,36,0,0,,0
+A,A-protein,0,Shiro 2022,37,0,0,,0
+A,A-protein,0,Shiro 2022,38,0,0,,0
+A,A-protein,0,Shiro 2022,39,0,0,,0
+A,A-protein,0,Shiro 2022,40,0,0,,0
+A,A-protein,0,Shiro 2022,41,0,0,,0
+A,A-protein,0,Shiro 2022,42,0,0,,0
+A,A-protein,0,Shiro 2022,43,0,0,,0
+A,A-protein,0,Shiro 2022,44,0,0,,0
+A,A-protein,0,Shiro 2022,45,0,0,,0
+A,A-protein,0,Shiro 2022,46,0,0,,0
+A,A-protein,0,Shiro 2022,47,0,0,,0
+A,A-protein,0,Shiro 2022,48,0,0,,0
+A,A-protein,0,Shiro 2022,49,0,0,,0
+A,A-protein,0,Shiro 2022,50,0,0,,0
+A,A-protein,0,Shiro 2022,51,0,0,,0
+A,A-protein,0,Shiro 2022,52,0,0,,0
+A,A-protein,0,Shiro 2022,53,0,0,,0
+A,A-protein,0,Shiro 2022,54,0,0,,0
+A,A-protein,0,Shiro 2022,55,0,0,,0
+A,A-protein,0,Shiro 2022,56,0,0,,0
+A,A-protein,0,Shiro 2022,57,0,0,,0
+A,A-protein,0,Shiro 2022,58,0,0,,0
+A,A-protein,0,Shiro 2022,59,0,0,,0
+A,A-protein,1,Shiro 2022,0,1,1,4131,0
+A,A-protein,1,Shiro 2022,1,0,0,,0
+A,A-protein,1,Shiro 2022,2,0,0,,0
+A,A-protein,1,Shiro 2022,3,0,0,,0
+A,A-protein,1,Shiro 2022,4,0,0,,0
+A,A-protein,1,Shiro 2022,5,0,0,,0
+A,A-protein,1,Shiro 2022,6,0,0,,0
+A,A-protein,1,Shiro 2022,7,0,0,,0
+A,A-protein,1,Shiro 2022,8,0,0,,0
+A,A-protein,1,Shiro 2022,9,0,0,,0
+A,A-protein,1,Shiro 2022,10,0,0,,0
+A,A-protein,1,Shiro 2022,11,0,0,,0
+A,A-protein,1,Shiro 2022,12,0,0,,0
+A,A-protein,1,Shiro 2022,13,0,0,,0
+A,A-protein,1,Shiro 2022,14,0,0,,0
+A,A-protein,1,Shiro 2022,15,0,0,,0
+A,A-protein,1,Shiro 2022,16,0,0,,0
+A,A-protein,1,Shiro 2022,17,0,0,,0
+A,A-protein,1,Shiro 2022,18,0,0,,0
+A,A-protein,1,Shiro 2022,19,0,0,,0
+A,A-protein,1,Shiro 2022,20,0,0,,0
+A,A-protein,1,Shiro 2022,21,0,0,,0
+A,A-protein,1,Shiro 2022,22,0,0,,0
+A,A-protein,1,Shiro 2022,23,0,0,,0
+A,A-protein,1,Shiro 2022,24,0,0,,0
+A,A-protein,1,Shiro 2022,25,0,0,,0
+A,A-protein,1,Shiro 2022,26,0,0,,0
+A,A-protein,1,Shiro 2022,27,0,0,,0
+A,A-protein,1,Shiro 2022,28,0,0,,0
+A,A-protein,1,Shiro 2022,29,0,0,,0
+A,A-protein,1,Shiro 2022,30,0,0,,0
+A,A-protein,1,Shiro 2022,31,0,0,,0
+A,A-protein,1,Shiro 2022,32,0,0,,0
+A,A-protein,1,Shiro 2022,33,0,0,,0
+A,A-protein,1,Shiro 2022,34,0,0,,0
+A,A-protein,1,Shiro 2022,35,0,0,,0
+A,A-protein,1,Shiro 2022,36,0,0,,0
+A,A-protein,1,Shiro 2022,37,0,0,,0
+A,A-protein,1,Shiro 2022,38,0,0,,0
+A,A-protein,1,Shiro 2022,39,0,0,,0
+A,A-protein,1,Shiro 2022,40,0,0,,0
+A,A-protein,1,Shiro 2022,41,0,0,,0
+A,A-protein,1,Shiro 2022,42,0,0,,0
+A,A-protein,1,Shiro 2022,43,0,0,,0
+A,A-protein,1,Shiro 2022,44,0,0,,0
+A,A-protein,1,Shiro 2022,45,0,0,,0
+A,A-protein,1,Shiro 2022,46,0,0,,0
+A,A-protein,1,Shiro 2022,47,0,0,,0
+A,A-protein,1,Shiro 2022,48,0,0,,0
+A,A-protein,1,Shiro 2022,49,0,0,,0
+A,A-protein,1,Shiro 2022,50,0,0,,0
+A,A-protein,1,Shiro 2022,51,0,0,,0
+A,A-protein,1,Shiro 2022,52,0,0,,0
+A,A-protein,1,Shiro 2022,53,0,0,,0
+A,A-protein,1,Shiro 2022,54,0,0,,0
+A,A-protein,1,Shiro 2022,55,0,0,,0
+A,A-protein,1,Shiro 2022,56,0,0,,0
+A,A-protein,1,Shiro 2022,57,0,0,,0
+A,A-protein,1,Shiro 2022,58,0,0,,0
+A,A-protein,1,Shiro 2022,59,0,0,,0
+A,A-protein,2,Shiro 2022,0,1,1,4062,0
+A,A-protein,2,Shiro 2022,1,0,0,,0
+A,A-protein,2,Shiro 2022,2,0,0,,0
+A,A-protein,2,Shiro 2022,3,0,0,,0
+A,A-protein,2,Shiro 2022,4,0,0,,0
+A,A-protein,2,Shiro 2022,5,0,0,,0
+A,A-protein,2,Shiro 2022,6,0,0,,0
+A,A-protein,2,Shiro 2022,7,0,0,,0
+A,A-protein,2,Shiro 2022,8,0,0,,0
+A,A-protein,2,Shiro 2022,9,0,0,,0
+A,A-protein,2,Shiro 2022,10,0,0,,0
+A,A-protein,2,Shiro 2022,11,0,0,,0
+A,A-protein,2,Shiro 2022,12,0,0,,0
+A,A-protein,2,Shiro 2022,13,0,0,,0
+A,A-protein,2,Shiro 2022,14,0,0,,0
+A,A-protein,2,Shiro 2022,15,0,0,,0
+A,A-protein,2,Shiro 2022,16,0,0,,0
+A,A-protein,2,Shiro 2022,17,0,0,,0
+A,A-protein,2,Shiro 2022,18,0,0,,0
+A,A-protein,2,Shiro 2022,19,0,0,,0
+A,A-protein,2,Shiro 2022,20,0,0,,0
+A,A-protein,2,Shiro 2022,21,0,0,,0
+A,A-protein,2,Shiro 2022,22,0,0,,0
+A,A-protein,2,Shiro 2022,23,0,0,,0
+A,A-protein,2,Shiro 2022,24,0,0,,0
+A,A-protein,2,Shiro 2022,25,0,0,,0
+A,A-protein,2,Shiro 2022,26,0,0,,0
+A,A-protein,2,Shiro 2022,27,0,0,,0
+A,A-protein,2,Shiro 2022,28,0,0,,0
+A,A-protein,2,Shiro 2022,29,0,0,,0
+A,A-protein,2,Shiro 2022,30,0,0,,0
+A,A-protein,2,Shiro 2022,31,0,0,,0
+A,A-protein,2,Shiro 2022,32,0,0,,0
+A,A-protein,2,Shiro 2022,33,0,0,,0
+A,A-protein,2,Shiro 2022,34,0,0,,0
+A,A-protein,2,Shiro 2022,35,0,0,,0
+A,A-protein,2,Shiro 2022,36,0,0,,0
+A,A-protein,2,Shiro 2022,37,0,0,,0
+A,A-protein,2,Shiro 2022,38,0,0,,0
+A,A-protein,2,Shiro 2022,39,0,0,,0
+A,A-protein,2,Shiro 2022,40,0,0,,0
+A,A-protein,2,Shiro 2022,41,0,0,,0
+A,A-protein,2,Shiro 2022,42,0,0,,0
+A,A-protein,2,Shiro 2022,43,0,0,,0
+A,A-protein,2,Shiro 2022,44,0,0,,0
+A,A-protein,2,Shiro 2022,45,0,0,,0
+A,A-protein,2,Shiro 2022,46,0,0,,0
+A,A-protein,2,Shiro 2022,47,0,0,,0
+A,A-protein,2,Shiro 2022,48,0,0,,0
+A,A-protein,2,Shiro 2022,49,0,0,,0
+A,A-protein,2,Shiro 2022,50,0,0,,0
+A,A-protein,2,Shiro 2022,51,0,0,,0
+A,A-protein,2,Shiro 2022,52,0,0,,0
+A,A-protein,2,Shiro 2022,53,0,0,,0
+A,A-protein,2,Shiro 2022,54,0,0,,0
+A,A-protein,2,Shiro 2022,55,0,0,,0
+A,A-protein,2,Shiro 2022,56,0,0,,0
+A,A-protein,2,Shiro 2022,57,0,0,,0
+A,A-protein,2,Shiro 2022,58,0,0,,0
+A,A-protein,2,Shiro 2022,59,0,0,,0
+A,A-protein,3,Shiro 2022,0,1,1,4166,0
+A,A-protein,3,Shiro 2022,1,0,0,,0
+A,A-protein,3,Shiro 2022,2,0,0,,0
+A,A-protein,3,Shiro 2022,3,0,0,,0
+A,A-protein,3,Shiro 2022,4,0,0,,0
+A,A-protein,3,Shiro 2022,5,0,0,,0
+A,A-protein,3,Shiro 2022,6,0,0,,0
+A,A-protein,3,Shiro 2022,7,0,0,,0
+A,A-protein,3,Shiro 2022,8,0,0,,0
+A,A-protein,3,Shiro 2022,9,0,0,,0
+A,A-protein,3,Shiro 2022,10,0,0,,0
+A,A-protein,3,Shiro 2022,11,0,0,,0
+A,A-protein,3,Shiro 2022,12,0,0,,0
+A,A-protein,3,Shiro 2022,13,0,0,,0
+A,A-protein,3,Shiro 2022,14,0,0,,0
+A,A-protein,3,Shiro 2022,15,0,0,,0
+A,A-protein,3,Shiro 2022,16,0,0,,0
+A,A-protein,3,Shiro 2022,17,0,0,,0
+A,A-protein,3,Shiro 2022,18,0,0,,0
+A,A-protein,3,Shiro 2022,19,0,0,,0
+A,A-protein,3,Shiro 2022,20,0,0,,0
+A,A-protein,3,Shiro 2022,21,0,0,,0
+A,A-protein,3,Shiro 2022,22,0,0,,0
+A,A-protein,3,Shiro 2022,23,0,0,,0
+A,A-protein,3,Shiro 2022,24,0,0,,0
+A,A-protein,3,Shiro 2022,25,0,0,,0
+A,A-protein,3,Shiro 2022,26,0,0,,0
+A,A-protein,3,Shiro 2022,27,0,0,,0
+A,A-protein,3,Shiro 2022,28,0,0,,0
+A,A-protein,3,Shiro 2022,29,0,0,,0
+A,A-protein,3,Shiro 2022,30,0,0,,0
+A,A-protein,3,Shiro 2022,31,0,0,,0
+A,A-protein,3,Shiro 2022,32,0,0,,0
+A,A-protein,3,Shiro 2022,33,0,0,,0
+A,A-protein,3,Shiro 2022,34,0,0,,0
+A,A-protein,3,Shiro 2022,35,0,0,,0
+A,A-protein,3,Shiro 2022,36,0,0,,0
+A,A-protein,3,Shiro 2022,37,0,0,,0
+A,A-protein,3,Shiro 2022,38,0,0,,0
+A,A-protein,3,Shiro 2022,39,0,0,,0
+A,A-protein,3,Shiro 2022,40,0,0,,0
+A,A-protein,3,Shiro 2022,41,0,0,,0
+A,A-protein,3,Shiro 2022,42,0,0,,0
+A,A-protein,3,Shiro 2022,43,0,0,,0
+A,A-protein,3,Shiro 2022,44,0,0,,0
+A,A-protein,3,Shiro 2022,45,0,0,,0
+A,A-protein,3,Shiro 2022,46,0,0,,0
+A,A-protein,3,Shiro 2022,47,0,0,,0
+A,A-protein,3,Shiro 2022,48,0,0,,0
+A,A-protein,3,Shiro 2022,49,0,0,,0
+A,A-protein,3,Shiro 2022,50,0,0,,0
+A,A-protein,3,Shiro 2022,51,0,0,,0
+A,A-protein,3,Shiro 2022,52,0,0,,0
+A,A-protein,3,Shiro 2022,53,0,0,,0
+A,A-protein,3,Shiro 2022,54,0,0,,0
+A,A-protein,3,Shiro 2022,55,0,0,,0
+A,A-protein,3,Shiro 2022,56,0,0,,0
+A,A-protein,3,Shiro 2022,57,0,0,,0
+A,A-protein,3,Shiro 2022,58,0,0,,0
+A,A-protein,3,Shiro 2022,59,0,0,,0
+A,A-protein,4,Shiro 2022,0,1,1,3968,0
+A,A-protein,4,Shiro 2022,1,0,0,,0
+A,A-protein,4,Shiro 2022,2,0,0,,0
+A,A-protein,4,Shiro 2022,3,0,0,,0
+A,A-protein,4,Shiro 2022,4,0,0,,0
+A,A-protein,4,Shiro 2022,5,0,0,,0
+A,A-protein,4,Shiro 2022,6,0,0,,0
+A,A-protein,4,Shiro 2022,7,0,0,,0
+A,A-protein,4,Shiro 2022,8,0,0,,0
+A,A-protein,4,Shiro 2022,9,0,0,,0
+A,A-protein,4,Shiro 2022,10,0,0,,0
+A,A-protein,4,Shiro 2022,11,0,0,,0
+A,A-protein,4,Shiro 2022,12,0,0,,0
+A,A-protein,4,Shiro 2022,13,0,0,,0
+A,A-protein,4,Shiro 2022,14,0,0,,0
+A,A-protein,4,Shiro 2022,15,0,0,,0
+A,A-protein,4,Shiro 2022,16,0,0,,0
+A,A-protein,4,Shiro 2022,17,0,0,,0
+A,A-protein,4,Shiro 2022,18,0,0,,0
+A,A-protein,4,Shiro 2022,19,0,0,,0
+A,A-protein,4,Shiro 2022,20,0,0,,0
+A,A-protein,4,Shiro 2022,21,0,0,,0
+A,A-protein,4,Shiro 2022,22,0,0,,0
+A,A-protein,4,Shiro 2022,23,0,0,,0
+A,A-protein,4,Shiro 2022,24,0,0,,0
+A,A-protein,4,Shiro 2022,25,0,0,,0
+A,A-protein,4,Shiro 2022,26,0,0,,0
+A,A-protein,4,Shiro 2022,27,0,0,,0
+A,A-protein,4,Shiro 2022,28,0,0,,0
+A,A-protein,4,Shiro 2022,29,0,0,,0
+A,A-protein,4,Shiro 2022,30,0,0,,0
+A,A-protein,4,Shiro 2022,31,0,0,,0
+A,A-protein,4,Shiro 2022,32,0,0,,0
+A,A-protein,4,Shiro 2022,33,0,0,,0
+A,A-protein,4,Shiro 2022,34,0,0,,0
+A,A-protein,4,Shiro 2022,35,0,0,,0
+A,A-protein,4,Shiro 2022,36,0,0,,0
+A,A-protein,4,Shiro 2022,37,0,0,,0
+A,A-protein,4,Shiro 2022,38,0,0,,0
+A,A-protein,4,Shiro 2022,39,0,0,,0
+A,A-protein,4,Shiro 2022,40,0,0,,0
+A,A-protein,4,Shiro 2022,41,0,0,,0
+A,A-protein,4,Shiro 2022,42,0,0,,0
+A,A-protein,4,Shiro 2022,43,0,0,,0
+A,A-protein,4,Shiro 2022,44,0,0,,0
+A,A-protein,4,Shiro 2022,45,0,0,,0
+A,A-protein,4,Shiro 2022,46,0,0,,0
+A,A-protein,4,Shiro 2022,47,0,0,,0
+A,A-protein,4,Shiro 2022,48,0,0,,0
+A,A-protein,4,Shiro 2022,49,0,0,,0
+A,A-protein,4,Shiro 2022,50,0,0,,0
+A,A-protein,4,Shiro 2022,51,0,0,,0
+A,A-protein,4,Shiro 2022,52,0,0,,0
+A,A-protein,4,Shiro 2022,53,0,0,,0
+A,A-protein,4,Shiro 2022,54,0,0,,0
+A,A-protein,4,Shiro 2022,55,0,0,,0
+A,A-protein,4,Shiro 2022,56,0,0,,0
+A,A-protein,4,Shiro 2022,57,0,0,,0
+A,A-protein,4,Shiro 2022,58,0,0,,0
+A,A-protein,4,Shiro 2022,59,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),0,1,1,3874,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),1,1,1,4962,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),2,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),3,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),4,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),5,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),6,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),7,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),8,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),9,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),10,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),11,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),12,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),13,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),14,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),15,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),16,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),17,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),18,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),19,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),20,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),21,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),22,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),23,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),24,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),25,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),26,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-protein,0,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),0,1,1,3931,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),1,1,1,4956,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),2,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),3,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),4,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),5,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),6,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),7,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),8,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),9,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),10,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),11,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),12,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),13,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),14,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),15,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),16,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),17,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),18,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),19,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),20,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),21,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),22,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),23,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),24,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),25,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),26,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-protein,1,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),0,1,1,3993,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),1,1,1,5032,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),2,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),3,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),4,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),5,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),6,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),7,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),8,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),9,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),10,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),11,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),12,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),13,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),14,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),15,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),16,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),17,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),18,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),19,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),20,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),21,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),22,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),23,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),24,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),25,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),26,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-protein,2,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),0,1,1,3934,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),1,1,1,4862,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),2,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),3,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),4,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),5,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),6,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),7,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),8,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),9,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),10,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),11,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),12,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),13,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),14,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),15,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),16,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),17,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),18,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),19,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),20,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),21,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),22,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),23,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),24,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),25,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),26,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-protein,3,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),0,1,1,3893,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),1,1,1,4736,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),2,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),3,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),4,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),5,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),6,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),7,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),8,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),9,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),10,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),11,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),12,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),13,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),14,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),15,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),16,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),17,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),18,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),19,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),20,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),21,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),22,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),23,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),24,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),25,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),26,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-protein,4,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",0,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",1,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",2,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",3,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",4,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",5,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",6,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",7,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",8,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",9,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",10,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",11,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",12,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",13,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",14,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",15,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-protein,0,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",0,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",1,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",2,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",3,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",4,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",5,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",6,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",7,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",8,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",9,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",10,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",11,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",12,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",13,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",14,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",15,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-protein,1,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",0,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",1,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",2,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",3,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",4,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",5,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",6,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",7,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",8,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",9,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",10,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",11,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",12,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",13,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",14,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",15,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-protein,2,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",0,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",1,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",2,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",3,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",4,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",5,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",6,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",7,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",8,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",9,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",10,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",11,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",12,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",13,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",14,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",15,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-protein,3,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",0,1,1,5409,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",1,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",2,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",3,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",4,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",5,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",6,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",7,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",8,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",9,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",10,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",11,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",12,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",13,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",14,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",15,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-protein,4,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0

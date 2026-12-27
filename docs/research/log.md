@@ -3,6 +3,22 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (9): bioassay run deadline (Experiment 47)
+
+The three assays again with 2x and 3x run deadlines (tracks A-*-2x, A-*-3x; `Track.slack`), 5 routers, 5 chips.
+- PCR: on-time runs rise with the deadline for every router (ours 9.2 / 13.9 / 18.4 %; health-aware A* 8.1 / 12.5 /
+  16.9 %), and our lead stays small but significant at every deadline (+1.1, +1.3, +1.5 pts; runs before the first
+  late run 13.8 / 20.8 / 27.2 against 11.8 / 18.6 / 25.2).
+- In-vitro and protein: few runs succeed even at 3x (ours 13.3 % and 6.7 %); our lead is significant only at 3x
+  (+1.3, +1.0). Shiro 2022 and A* fall further behind as the deadline grows (-6.0 to -7.3 at 3x), since a longer
+  deadline lets health-aware routers save worn chips that shape-only routing cannot.
+- Reading: track A is limited by chip wear, not by the deadline. With Elfar et al.'s degradation parameters
+  (tau 0.5-0.7, c 500-800) a 24 x 24 chip carries only about 3 to 27 runs before the first late one for any router.
+  For the benchmark, track A should be scored on runs before the first failure (a lifetime measure), with the 1.5x
+  on-time share reported alongside; the deadline itself barely changes the order.
+
+Files: `medabench/tracks.py` (Track.slack), `experiments/exp47_assay_deadline.py`, `results/assay_deadline/`.
+
 ## 2026-12-27 (8): unit speed (Experiment 46): how much of the gain rests on the speed model
 
 Same tasks with every move and reshape taking one time step (tracks V-soft-unit, V-hard-unit, V-hard-elfar-unit;

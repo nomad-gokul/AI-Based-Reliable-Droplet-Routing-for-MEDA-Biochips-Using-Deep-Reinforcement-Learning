@@ -53,6 +53,7 @@ class Track:
     seed_offset: int = 0          # single droplet: 0 = the frozen test tasks; others give fresh task sets
     size: int = SIZE              # single droplet: chip width and height
     unit_speed: bool = False      # True: every move takes one time step (no shape-dependent speed)
+    slack: float = SLACK          # bioassay: time limit of a run = slack x its ideal time
     quick: dict = field(default_factory=dict)
 
     @property
@@ -151,6 +152,16 @@ def _unit(t, name):
 
 for _base in ("V-soft", "V-hard", "V-hard-elfar"):
     TRACKS[f"{_base}-unit"] = _unit(TRACKS[_base], f"{_base}-unit")
+
+def _slack(t, name, slack):
+    """Bioassay track t with another run deadline (Experiment 47: which deadline makes track A discriminate?)."""
+    from dataclasses import replace
+    return replace(t, name=name, slack=slack, description=t.description + f" Run deadline {slack:g} x the ideal time.")
+
+
+for _base in ("A-pcr", "A-invitro", "A-protein"):
+    for _s in (2.0, 3.0):
+        TRACKS[f"{_base}-{_s:g}x"] = _slack(TRACKS[_base], f"{_base}-{_s:g}x", _s)
 
 for _base in ("V-hard-elfar", "L-elfar"):
     for _b, _sfx in ((0, "exact"), (1, "b1"), (2, "b2")):
@@ -314,7 +325,7 @@ def make_bioassay(track: Track, chip_id: int):
     shapes, base = shapes_and_base(track.aspect)
     dag = load_dag(track.assay)
     ideal = ideal_time(dag, shapes, base)
-    limit = math.ceil(SLACK * ideal)
+    limit = math.ceil(track.slack * ideal)
     E = ElfarChip(50_000 + chip_id, ASSAY_SIZE, shapes)
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:

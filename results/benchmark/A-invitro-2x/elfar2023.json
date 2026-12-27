@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "elfar2023",
+  "citation": "Elfar et al., Adaptive droplet routing for MEDA biochips via deep RL, IEEE TCAD 2023 (retrained here)",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "A-invitro-2x",
+  "quick": false,
+  "seconds": 43.8,
+  "commit": "183b1a8",
+  "date": "2026-12-27"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 2272,
+   "limit": 4544,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4555.5,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 2272,
+   "limit": 4544,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4465.0,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 2272,
+   "limit": 4544,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4514.75,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 2272,
+   "limit": 4544,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 4276.5,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 2272,
+   "limit": 4544,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4421.5,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 2.2,
+   "min": 2.0,
+   "max": 3.0
+  },
+  "runs_before_first_failure": {
+   "mean": 2.2
+  },
+  "ideal_time": 2272,
+  "limit": 4544
+ }
+}

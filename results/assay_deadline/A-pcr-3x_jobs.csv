@@ -1,0 +1,3751 @@
+track,setting,chip,router,job,ok,got,t,reads
+A,A-pcr-3x,0,A*,0,1,1,566,0
+A,A-pcr-3x,0,A*,1,1,1,570,0
+A,A-pcr-3x,0,A*,2,1,1,601,0
+A,A-pcr-3x,0,A*,3,1,1,642,0
+A,A-pcr-3x,0,A*,4,1,1,659,0
+A,A-pcr-3x,0,A*,5,1,1,697,0
+A,A-pcr-3x,0,A*,6,1,1,779,0
+A,A-pcr-3x,0,A*,7,1,1,811,0
+A,A-pcr-3x,0,A*,8,1,1,832,0
+A,A-pcr-3x,0,A*,9,1,1,931,0
+A,A-pcr-3x,0,A*,10,1,1,900,0
+A,A-pcr-3x,0,A*,11,1,1,1035,0
+A,A-pcr-3x,0,A*,12,1,1,1087,0
+A,A-pcr-3x,0,A*,13,1,1,1188,0
+A,A-pcr-3x,0,A*,14,1,1,1498,0
+A,A-pcr-3x,0,A*,15,0,0,,0
+A,A-pcr-3x,0,A*,16,0,0,,0
+A,A-pcr-3x,0,A*,17,0,0,,0
+A,A-pcr-3x,0,A*,18,0,0,,0
+A,A-pcr-3x,0,A*,19,0,0,,0
+A,A-pcr-3x,0,A*,20,0,0,,0
+A,A-pcr-3x,0,A*,21,0,0,,0
+A,A-pcr-3x,0,A*,22,0,0,,0
+A,A-pcr-3x,0,A*,23,0,0,,0
+A,A-pcr-3x,0,A*,24,0,0,,0
+A,A-pcr-3x,0,A*,25,0,0,,0
+A,A-pcr-3x,0,A*,26,0,0,,0
+A,A-pcr-3x,0,A*,27,0,0,,0
+A,A-pcr-3x,0,A*,28,0,0,,0
+A,A-pcr-3x,0,A*,29,0,0,,0
+A,A-pcr-3x,0,A*,30,0,0,,0
+A,A-pcr-3x,0,A*,31,0,0,,0
+A,A-pcr-3x,0,A*,32,0,0,,0
+A,A-pcr-3x,0,A*,33,0,0,,0
+A,A-pcr-3x,0,A*,34,0,0,,0
+A,A-pcr-3x,0,A*,35,0,0,,0
+A,A-pcr-3x,0,A*,36,0,0,,0
+A,A-pcr-3x,0,A*,37,0,0,,0
+A,A-pcr-3x,0,A*,38,0,0,,0
+A,A-pcr-3x,0,A*,39,0,0,,0
+A,A-pcr-3x,0,A*,40,0,0,,0
+A,A-pcr-3x,0,A*,41,0,0,,0
+A,A-pcr-3x,0,A*,42,0,0,,0
+A,A-pcr-3x,0,A*,43,0,0,,0
+A,A-pcr-3x,0,A*,44,0,0,,0
+A,A-pcr-3x,0,A*,45,0,0,,0
+A,A-pcr-3x,0,A*,46,0,0,,0
+A,A-pcr-3x,0,A*,47,0,0,,0
+A,A-pcr-3x,0,A*,48,0,0,,0
+A,A-pcr-3x,0,A*,49,0,0,,0
+A,A-pcr-3x,0,A*,50,0,0,,0
+A,A-pcr-3x,0,A*,51,0,0,,0
+A,A-pcr-3x,0,A*,52,0,0,,0
+A,A-pcr-3x,0,A*,53,0,0,,0
+A,A-pcr-3x,0,A*,54,0,0,,0
+A,A-pcr-3x,0,A*,55,0,0,,0
+A,A-pcr-3x,0,A*,56,0,0,,0
+A,A-pcr-3x,0,A*,57,0,0,,0
+A,A-pcr-3x,0,A*,58,0,0,,0
+A,A-pcr-3x,0,A*,59,0,0,,0
+A,A-pcr-3x,0,A*,60,0,0,,0
+A,A-pcr-3x,0,A*,61,0,0,,0
+A,A-pcr-3x,0,A*,62,0,0,,0
+A,A-pcr-3x,0,A*,63,0,0,,0
+A,A-pcr-3x,0,A*,64,0,0,,0
+A,A-pcr-3x,0,A*,65,0,0,,0
+A,A-pcr-3x,0,A*,66,0,0,,0
+A,A-pcr-3x,0,A*,67,0,0,,0
+A,A-pcr-3x,0,A*,68,0,0,,0
+A,A-pcr-3x,0,A*,69,0,0,,0
+A,A-pcr-3x,0,A*,70,0,0,,0
+A,A-pcr-3x,0,A*,71,0,0,,0
+A,A-pcr-3x,0,A*,72,0,0,,0
+A,A-pcr-3x,0,A*,73,0,0,,0
+A,A-pcr-3x,0,A*,74,0,0,,0
+A,A-pcr-3x,0,A*,75,0,0,,0
+A,A-pcr-3x,0,A*,76,0,0,,0
+A,A-pcr-3x,0,A*,77,0,0,,0
+A,A-pcr-3x,0,A*,78,0,0,,0
+A,A-pcr-3x,0,A*,79,0,0,,0
+A,A-pcr-3x,0,A*,80,0,0,,0
+A,A-pcr-3x,0,A*,81,0,0,,0
+A,A-pcr-3x,0,A*,82,0,0,,0
+A,A-pcr-3x,0,A*,83,0,0,,0
+A,A-pcr-3x,0,A*,84,0,0,,0
+A,A-pcr-3x,0,A*,85,0,0,,0
+A,A-pcr-3x,0,A*,86,0,0,,0
+A,A-pcr-3x,0,A*,87,0,0,,0
+A,A-pcr-3x,0,A*,88,0,0,,0
+A,A-pcr-3x,0,A*,89,0,0,,0
+A,A-pcr-3x,0,A*,90,0,0,,0
+A,A-pcr-3x,0,A*,91,0,0,,0
+A,A-pcr-3x,0,A*,92,0,0,,0
+A,A-pcr-3x,0,A*,93,0,0,,0
+A,A-pcr-3x,0,A*,94,0,0,,0
+A,A-pcr-3x,0,A*,95,0,0,,0
+A,A-pcr-3x,0,A*,96,0,0,,0
+A,A-pcr-3x,0,A*,97,0,0,,0
+A,A-pcr-3x,0,A*,98,0,0,,0
+A,A-pcr-3x,0,A*,99,0,0,,0
+A,A-pcr-3x,0,A*,100,0,0,,0
+A,A-pcr-3x,0,A*,101,0,0,,0
+A,A-pcr-3x,0,A*,102,0,0,,0
+A,A-pcr-3x,0,A*,103,0,0,,0
+A,A-pcr-3x,0,A*,104,0,0,,0
+A,A-pcr-3x,0,A*,105,0,0,,0
+A,A-pcr-3x,0,A*,106,0,0,,0
+A,A-pcr-3x,0,A*,107,0,0,,0
+A,A-pcr-3x,0,A*,108,0,0,,0
+A,A-pcr-3x,0,A*,109,0,0,,0
+A,A-pcr-3x,0,A*,110,0,0,,0
+A,A-pcr-3x,0,A*,111,0,0,,0
+A,A-pcr-3x,0,A*,112,0,0,,0
+A,A-pcr-3x,0,A*,113,0,0,,0
+A,A-pcr-3x,0,A*,114,0,0,,0
+A,A-pcr-3x,0,A*,115,0,0,,0
+A,A-pcr-3x,0,A*,116,0,0,,0
+A,A-pcr-3x,0,A*,117,0,0,,0
+A,A-pcr-3x,0,A*,118,0,0,,0
+A,A-pcr-3x,0,A*,119,0,0,,0
+A,A-pcr-3x,0,A*,120,0,0,,0
+A,A-pcr-3x,0,A*,121,0,0,,0
+A,A-pcr-3x,0,A*,122,0,0,,0
+A,A-pcr-3x,0,A*,123,0,0,,0
+A,A-pcr-3x,0,A*,124,0,0,,0
+A,A-pcr-3x,0,A*,125,0,0,,0
+A,A-pcr-3x,0,A*,126,0,0,,0
+A,A-pcr-3x,0,A*,127,0,0,,0
+A,A-pcr-3x,0,A*,128,0,0,,0
+A,A-pcr-3x,0,A*,129,0,0,,0
+A,A-pcr-3x,0,A*,130,0,0,,0
+A,A-pcr-3x,0,A*,131,0,0,,0
+A,A-pcr-3x,0,A*,132,0,0,,0
+A,A-pcr-3x,0,A*,133,0,0,,0
+A,A-pcr-3x,0,A*,134,0,0,,0
+A,A-pcr-3x,0,A*,135,0,0,,0
+A,A-pcr-3x,0,A*,136,0,0,,0
+A,A-pcr-3x,0,A*,137,0,0,,0
+A,A-pcr-3x,0,A*,138,0,0,,0
+A,A-pcr-3x,0,A*,139,0,0,,0
+A,A-pcr-3x,0,A*,140,0,0,,0
+A,A-pcr-3x,0,A*,141,0,0,,0
+A,A-pcr-3x,0,A*,142,0,0,,0
+A,A-pcr-3x,0,A*,143,0,0,,0
+A,A-pcr-3x,0,A*,144,0,0,,0
+A,A-pcr-3x,0,A*,145,0,0,,0
+A,A-pcr-3x,0,A*,146,0,0,,0
+A,A-pcr-3x,0,A*,147,0,0,,0
+A,A-pcr-3x,0,A*,148,0,0,,0
+A,A-pcr-3x,0,A*,149,0,0,,0
+A,A-pcr-3x,1,A*,0,1,1,570,0
+A,A-pcr-3x,1,A*,1,1,1,578,0
+A,A-pcr-3x,1,A*,2,1,1,614,0
+A,A-pcr-3x,1,A*,3,1,1,652,0
+A,A-pcr-3x,1,A*,4,1,1,720,0
+A,A-pcr-3x,1,A*,5,1,1,733,0
+A,A-pcr-3x,1,A*,6,1,1,670,0
+A,A-pcr-3x,1,A*,7,1,1,756,0
+A,A-pcr-3x,1,A*,8,1,1,864,0
+A,A-pcr-3x,1,A*,9,1,1,952,0
+A,A-pcr-3x,1,A*,10,1,1,944,0
+A,A-pcr-3x,1,A*,11,1,1,966,0
+A,A-pcr-3x,1,A*,12,1,1,1074,0
+A,A-pcr-3x,1,A*,13,1,1,1336,0
+A,A-pcr-3x,1,A*,14,0,0,,0
+A,A-pcr-3x,1,A*,15,0,0,,0
+A,A-pcr-3x,1,A*,16,0,0,,0
+A,A-pcr-3x,1,A*,17,0,0,,0
+A,A-pcr-3x,1,A*,18,0,0,,0
+A,A-pcr-3x,1,A*,19,0,0,,0
+A,A-pcr-3x,1,A*,20,0,0,,0
+A,A-pcr-3x,1,A*,21,0,0,,0
+A,A-pcr-3x,1,A*,22,0,0,,0
+A,A-pcr-3x,1,A*,23,0,0,,0
+A,A-pcr-3x,1,A*,24,0,0,,0
+A,A-pcr-3x,1,A*,25,0,0,,0
+A,A-pcr-3x,1,A*,26,0,0,,0
+A,A-pcr-3x,1,A*,27,0,0,,0
+A,A-pcr-3x,1,A*,28,0,0,,0
+A,A-pcr-3x,1,A*,29,0,0,,0
+A,A-pcr-3x,1,A*,30,0,0,,0
+A,A-pcr-3x,1,A*,31,0,0,,0
+A,A-pcr-3x,1,A*,32,0,0,,0
+A,A-pcr-3x,1,A*,33,0,0,,0
+A,A-pcr-3x,1,A*,34,0,0,,0
+A,A-pcr-3x,1,A*,35,0,0,,0
+A,A-pcr-3x,1,A*,36,0,0,,0
+A,A-pcr-3x,1,A*,37,0,0,,0
+A,A-pcr-3x,1,A*,38,0,0,,0
+A,A-pcr-3x,1,A*,39,0,0,,0
+A,A-pcr-3x,1,A*,40,0,0,,0
+A,A-pcr-3x,1,A*,41,0,0,,0
+A,A-pcr-3x,1,A*,42,0,0,,0
+A,A-pcr-3x,1,A*,43,0,0,,0
+A,A-pcr-3x,1,A*,44,0,0,,0
+A,A-pcr-3x,1,A*,45,0,0,,0
+A,A-pcr-3x,1,A*,46,0,0,,0
+A,A-pcr-3x,1,A*,47,0,0,,0
+A,A-pcr-3x,1,A*,48,0,0,,0
+A,A-pcr-3x,1,A*,49,0,0,,0
+A,A-pcr-3x,1,A*,50,0,0,,0
+A,A-pcr-3x,1,A*,51,0,0,,0
+A,A-pcr-3x,1,A*,52,0,0,,0
+A,A-pcr-3x,1,A*,53,0,0,,0
+A,A-pcr-3x,1,A*,54,0,0,,0
+A,A-pcr-3x,1,A*,55,0,0,,0
+A,A-pcr-3x,1,A*,56,0,0,,0
+A,A-pcr-3x,1,A*,57,0,0,,0
+A,A-pcr-3x,1,A*,58,0,0,,0
+A,A-pcr-3x,1,A*,59,0,0,,0
+A,A-pcr-3x,1,A*,60,0,0,,0
+A,A-pcr-3x,1,A*,61,0,0,,0
+A,A-pcr-3x,1,A*,62,0,0,,0
+A,A-pcr-3x,1,A*,63,0,0,,0
+A,A-pcr-3x,1,A*,64,0,0,,0
+A,A-pcr-3x,1,A*,65,0,0,,0
+A,A-pcr-3x,1,A*,66,0,0,,0
+A,A-pcr-3x,1,A*,67,0,0,,0
+A,A-pcr-3x,1,A*,68,0,0,,0
+A,A-pcr-3x,1,A*,69,0,0,,0
+A,A-pcr-3x,1,A*,70,0,0,,0
+A,A-pcr-3x,1,A*,71,0,0,,0
+A,A-pcr-3x,1,A*,72,0,0,,0
+A,A-pcr-3x,1,A*,73,0,0,,0
+A,A-pcr-3x,1,A*,74,0,0,,0
+A,A-pcr-3x,1,A*,75,0,0,,0
+A,A-pcr-3x,1,A*,76,0,0,,0
+A,A-pcr-3x,1,A*,77,0,0,,0
+A,A-pcr-3x,1,A*,78,0,0,,0
+A,A-pcr-3x,1,A*,79,0,0,,0
+A,A-pcr-3x,1,A*,80,0,0,,0
+A,A-pcr-3x,1,A*,81,0,0,,0
+A,A-pcr-3x,1,A*,82,0,0,,0
+A,A-pcr-3x,1,A*,83,0,0,,0
+A,A-pcr-3x,1,A*,84,0,0,,0
+A,A-pcr-3x,1,A*,85,0,0,,0
+A,A-pcr-3x,1,A*,86,0,0,,0
+A,A-pcr-3x,1,A*,87,0,0,,0
+A,A-pcr-3x,1,A*,88,0,0,,0
+A,A-pcr-3x,1,A*,89,0,0,,0
+A,A-pcr-3x,1,A*,90,0,0,,0
+A,A-pcr-3x,1,A*,91,0,0,,0
+A,A-pcr-3x,1,A*,92,0,0,,0
+A,A-pcr-3x,1,A*,93,0,0,,0
+A,A-pcr-3x,1,A*,94,0,0,,0
+A,A-pcr-3x,1,A*,95,0,0,,0
+A,A-pcr-3x,1,A*,96,0,0,,0
+A,A-pcr-3x,1,A*,97,0,0,,0
+A,A-pcr-3x,1,A*,98,0,0,,0
+A,A-pcr-3x,1,A*,99,0,0,,0
+A,A-pcr-3x,1,A*,100,0,0,,0
+A,A-pcr-3x,1,A*,101,0,0,,0
+A,A-pcr-3x,1,A*,102,0,0,,0
+A,A-pcr-3x,1,A*,103,0,0,,0
+A,A-pcr-3x,1,A*,104,0,0,,0
+A,A-pcr-3x,1,A*,105,0,0,,0
+A,A-pcr-3x,1,A*,106,0,0,,0
+A,A-pcr-3x,1,A*,107,0,0,,0
+A,A-pcr-3x,1,A*,108,0,0,,0
+A,A-pcr-3x,1,A*,109,0,0,,0
+A,A-pcr-3x,1,A*,110,0,0,,0
+A,A-pcr-3x,1,A*,111,0,0,,0
+A,A-pcr-3x,1,A*,112,0,0,,0
+A,A-pcr-3x,1,A*,113,0,0,,0
+A,A-pcr-3x,1,A*,114,0,0,,0
+A,A-pcr-3x,1,A*,115,0,0,,0
+A,A-pcr-3x,1,A*,116,0,0,,0
+A,A-pcr-3x,1,A*,117,0,0,,0
+A,A-pcr-3x,1,A*,118,0,0,,0
+A,A-pcr-3x,1,A*,119,0,0,,0
+A,A-pcr-3x,1,A*,120,0,0,,0
+A,A-pcr-3x,1,A*,121,0,0,,0
+A,A-pcr-3x,1,A*,122,0,0,,0
+A,A-pcr-3x,1,A*,123,0,0,,0
+A,A-pcr-3x,1,A*,124,0,0,,0
+A,A-pcr-3x,1,A*,125,0,0,,0
+A,A-pcr-3x,1,A*,126,0,0,,0
+A,A-pcr-3x,1,A*,127,0,0,,0
+A,A-pcr-3x,1,A*,128,0,0,,0
+A,A-pcr-3x,1,A*,129,0,0,,0
+A,A-pcr-3x,1,A*,130,0,0,,0
+A,A-pcr-3x,1,A*,131,0,0,,0
+A,A-pcr-3x,1,A*,132,0,0,,0
+A,A-pcr-3x,1,A*,133,0,0,,0
+A,A-pcr-3x,1,A*,134,0,0,,0
+A,A-pcr-3x,1,A*,135,0,0,,0
+A,A-pcr-3x,1,A*,136,0,0,,0
+A,A-pcr-3x,1,A*,137,0,0,,0
+A,A-pcr-3x,1,A*,138,0,0,,0
+A,A-pcr-3x,1,A*,139,0,0,,0
+A,A-pcr-3x,1,A*,140,0,0,,0
+A,A-pcr-3x,1,A*,141,0,0,,0
+A,A-pcr-3x,1,A*,142,0,0,,0
+A,A-pcr-3x,1,A*,143,0,0,,0
+A,A-pcr-3x,1,A*,144,0,0,,0
+A,A-pcr-3x,1,A*,145,0,0,,0
+A,A-pcr-3x,1,A*,146,0,0,,0
+A,A-pcr-3x,1,A*,147,0,0,,0
+A,A-pcr-3x,1,A*,148,0,0,,0
+A,A-pcr-3x,1,A*,149,0,0,,0
+A,A-pcr-3x,2,A*,0,1,1,578,0
+A,A-pcr-3x,2,A*,1,1,1,594,0
+A,A-pcr-3x,2,A*,2,1,1,629,0
+A,A-pcr-3x,2,A*,3,1,1,638,0
+A,A-pcr-3x,2,A*,4,1,1,721,0
+A,A-pcr-3x,2,A*,5,1,1,733,0
+A,A-pcr-3x,2,A*,6,1,1,722,0
+A,A-pcr-3x,2,A*,7,1,1,782,0
+A,A-pcr-3x,2,A*,8,1,1,872,0
+A,A-pcr-3x,2,A*,9,1,1,961,0
+A,A-pcr-3x,2,A*,10,1,1,1086,0
+A,A-pcr-3x,2,A*,11,1,1,1063,0
+A,A-pcr-3x,2,A*,12,1,1,1336,0
+A,A-pcr-3x,2,A*,13,1,1,1551,0
+A,A-pcr-3x,2,A*,14,0,0,,0
+A,A-pcr-3x,2,A*,15,0,0,,0
+A,A-pcr-3x,2,A*,16,0,0,,0
+A,A-pcr-3x,2,A*,17,0,0,,0
+A,A-pcr-3x,2,A*,18,0,0,,0
+A,A-pcr-3x,2,A*,19,0,0,,0
+A,A-pcr-3x,2,A*,20,0,0,,0
+A,A-pcr-3x,2,A*,21,0,0,,0
+A,A-pcr-3x,2,A*,22,0,0,,0
+A,A-pcr-3x,2,A*,23,0,0,,0
+A,A-pcr-3x,2,A*,24,0,0,,0
+A,A-pcr-3x,2,A*,25,0,0,,0
+A,A-pcr-3x,2,A*,26,0,0,,0
+A,A-pcr-3x,2,A*,27,0,0,,0
+A,A-pcr-3x,2,A*,28,0,0,,0
+A,A-pcr-3x,2,A*,29,0,0,,0
+A,A-pcr-3x,2,A*,30,0,0,,0
+A,A-pcr-3x,2,A*,31,0,0,,0
+A,A-pcr-3x,2,A*,32,0,0,,0
+A,A-pcr-3x,2,A*,33,0,0,,0
+A,A-pcr-3x,2,A*,34,0,0,,0
+A,A-pcr-3x,2,A*,35,0,0,,0
+A,A-pcr-3x,2,A*,36,0,0,,0
+A,A-pcr-3x,2,A*,37,0,0,,0
+A,A-pcr-3x,2,A*,38,0,0,,0
+A,A-pcr-3x,2,A*,39,0,0,,0
+A,A-pcr-3x,2,A*,40,0,0,,0
+A,A-pcr-3x,2,A*,41,0,0,,0
+A,A-pcr-3x,2,A*,42,0,0,,0
+A,A-pcr-3x,2,A*,43,0,0,,0
+A,A-pcr-3x,2,A*,44,0,0,,0
+A,A-pcr-3x,2,A*,45,0,0,,0
+A,A-pcr-3x,2,A*,46,0,0,,0
+A,A-pcr-3x,2,A*,47,0,0,,0
+A,A-pcr-3x,2,A*,48,0,0,,0
+A,A-pcr-3x,2,A*,49,0,0,,0
+A,A-pcr-3x,2,A*,50,0,0,,0
+A,A-pcr-3x,2,A*,51,0,0,,0
+A,A-pcr-3x,2,A*,52,0,0,,0
+A,A-pcr-3x,2,A*,53,0,0,,0
+A,A-pcr-3x,2,A*,54,0,0,,0
+A,A-pcr-3x,2,A*,55,0,0,,0
+A,A-pcr-3x,2,A*,56,0,0,,0
+A,A-pcr-3x,2,A*,57,0,0,,0
+A,A-pcr-3x,2,A*,58,0,0,,0
+A,A-pcr-3x,2,A*,59,0,0,,0
+A,A-pcr-3x,2,A*,60,0,0,,0
+A,A-pcr-3x,2,A*,61,0,0,,0
+A,A-pcr-3x,2,A*,62,0,0,,0
+A,A-pcr-3x,2,A*,63,0,0,,0
+A,A-pcr-3x,2,A*,64,0,0,,0
+A,A-pcr-3x,2,A*,65,0,0,,0
+A,A-pcr-3x,2,A*,66,0,0,,0
+A,A-pcr-3x,2,A*,67,0,0,,0
+A,A-pcr-3x,2,A*,68,0,0,,0
+A,A-pcr-3x,2,A*,69,0,0,,0
+A,A-pcr-3x,2,A*,70,0,0,,0
+A,A-pcr-3x,2,A*,71,0,0,,0
+A,A-pcr-3x,2,A*,72,0,0,,0
+A,A-pcr-3x,2,A*,73,0,0,,0
+A,A-pcr-3x,2,A*,74,0,0,,0
+A,A-pcr-3x,2,A*,75,0,0,,0
+A,A-pcr-3x,2,A*,76,0,0,,0
+A,A-pcr-3x,2,A*,77,0,0,,0
+A,A-pcr-3x,2,A*,78,0,0,,0
+A,A-pcr-3x,2,A*,79,0,0,,0
+A,A-pcr-3x,2,A*,80,0,0,,0
+A,A-pcr-3x,2,A*,81,0,0,,0
+A,A-pcr-3x,2,A*,82,0,0,,0
+A,A-pcr-3x,2,A*,83,0,0,,0
+A,A-pcr-3x,2,A*,84,0,0,,0
+A,A-pcr-3x,2,A*,85,0,0,,0
+A,A-pcr-3x,2,A*,86,0,0,,0
+A,A-pcr-3x,2,A*,87,0,0,,0
+A,A-pcr-3x,2,A*,88,0,0,,0
+A,A-pcr-3x,2,A*,89,0,0,,0
+A,A-pcr-3x,2,A*,90,0,0,,0
+A,A-pcr-3x,2,A*,91,0,0,,0
+A,A-pcr-3x,2,A*,92,0,0,,0
+A,A-pcr-3x,2,A*,93,0,0,,0
+A,A-pcr-3x,2,A*,94,0,0,,0
+A,A-pcr-3x,2,A*,95,0,0,,0
+A,A-pcr-3x,2,A*,96,0,0,,0
+A,A-pcr-3x,2,A*,97,0,0,,0
+A,A-pcr-3x,2,A*,98,0,0,,0
+A,A-pcr-3x,2,A*,99,0,0,,0
+A,A-pcr-3x,2,A*,100,0,0,,0
+A,A-pcr-3x,2,A*,101,0,0,,0
+A,A-pcr-3x,2,A*,102,0,0,,0
+A,A-pcr-3x,2,A*,103,0,0,,0
+A,A-pcr-3x,2,A*,104,0,0,,0
+A,A-pcr-3x,2,A*,105,0,0,,0
+A,A-pcr-3x,2,A*,106,0,0,,0
+A,A-pcr-3x,2,A*,107,0,0,,0
+A,A-pcr-3x,2,A*,108,0,0,,0
+A,A-pcr-3x,2,A*,109,0,0,,0
+A,A-pcr-3x,2,A*,110,0,0,,0
+A,A-pcr-3x,2,A*,111,0,0,,0
+A,A-pcr-3x,2,A*,112,0,0,,0
+A,A-pcr-3x,2,A*,113,0,0,,0
+A,A-pcr-3x,2,A*,114,0,0,,0
+A,A-pcr-3x,2,A*,115,0,0,,0
+A,A-pcr-3x,2,A*,116,0,0,,0
+A,A-pcr-3x,2,A*,117,0,0,,0
+A,A-pcr-3x,2,A*,118,0,0,,0
+A,A-pcr-3x,2,A*,119,0,0,,0
+A,A-pcr-3x,2,A*,120,0,0,,0
+A,A-pcr-3x,2,A*,121,0,0,,0
+A,A-pcr-3x,2,A*,122,0,0,,0
+A,A-pcr-3x,2,A*,123,0,0,,0
+A,A-pcr-3x,2,A*,124,0,0,,0
+A,A-pcr-3x,2,A*,125,0,0,,0
+A,A-pcr-3x,2,A*,126,0,0,,0
+A,A-pcr-3x,2,A*,127,0,0,,0
+A,A-pcr-3x,2,A*,128,0,0,,0
+A,A-pcr-3x,2,A*,129,0,0,,0
+A,A-pcr-3x,2,A*,130,0,0,,0
+A,A-pcr-3x,2,A*,131,0,0,,0
+A,A-pcr-3x,2,A*,132,0,0,,0
+A,A-pcr-3x,2,A*,133,0,0,,0
+A,A-pcr-3x,2,A*,134,0,0,,0
+A,A-pcr-3x,2,A*,135,0,0,,0
+A,A-pcr-3x,2,A*,136,0,0,,0
+A,A-pcr-3x,2,A*,137,0,0,,0
+A,A-pcr-3x,2,A*,138,0,0,,0
+A,A-pcr-3x,2,A*,139,0,0,,0
+A,A-pcr-3x,2,A*,140,0,0,,0
+A,A-pcr-3x,2,A*,141,0,0,,0
+A,A-pcr-3x,2,A*,142,0,0,,0
+A,A-pcr-3x,2,A*,143,0,0,,0
+A,A-pcr-3x,2,A*,144,0,0,,0
+A,A-pcr-3x,2,A*,145,0,0,,0
+A,A-pcr-3x,2,A*,146,0,0,,0
+A,A-pcr-3x,2,A*,147,0,0,,0
+A,A-pcr-3x,2,A*,148,0,0,,0
+A,A-pcr-3x,2,A*,149,0,0,,0
+A,A-pcr-3x,3,A*,0,1,1,566,0
+A,A-pcr-3x,3,A*,1,1,1,586,0
+A,A-pcr-3x,3,A*,2,1,1,625,0
+A,A-pcr-3x,3,A*,3,1,1,642,0
+A,A-pcr-3x,3,A*,4,1,1,673,0
+A,A-pcr-3x,3,A*,5,1,1,681,0
+A,A-pcr-3x,3,A*,6,1,1,693,0
+A,A-pcr-3x,3,A*,7,1,1,754,0
+A,A-pcr-3x,3,A*,8,1,1,790,0
+A,A-pcr-3x,3,A*,9,1,1,915,0
+A,A-pcr-3x,3,A*,10,1,1,1011,0
+A,A-pcr-3x,3,A*,11,1,1,981,0
+A,A-pcr-3x,3,A*,12,1,1,1217,0
+A,A-pcr-3x,3,A*,13,1,1,1230,0
+A,A-pcr-3x,3,A*,14,1,1,1277,0
+A,A-pcr-3x,3,A*,15,0,0,,0
+A,A-pcr-3x,3,A*,16,0,0,,0
+A,A-pcr-3x,3,A*,17,0,0,,0
+A,A-pcr-3x,3,A*,18,0,0,,0
+A,A-pcr-3x,3,A*,19,0,0,,0
+A,A-pcr-3x,3,A*,20,0,0,,0
+A,A-pcr-3x,3,A*,21,0,0,,0
+A,A-pcr-3x,3,A*,22,0,0,,0
+A,A-pcr-3x,3,A*,23,0,0,,0
+A,A-pcr-3x,3,A*,24,0,0,,0
+A,A-pcr-3x,3,A*,25,0,0,,0
+A,A-pcr-3x,3,A*,26,0,0,,0
+A,A-pcr-3x,3,A*,27,0,0,,0
+A,A-pcr-3x,3,A*,28,0,0,,0
+A,A-pcr-3x,3,A*,29,0,0,,0
+A,A-pcr-3x,3,A*,30,0,0,,0
+A,A-pcr-3x,3,A*,31,0,0,,0
+A,A-pcr-3x,3,A*,32,0,0,,0
+A,A-pcr-3x,3,A*,33,0,0,,0
+A,A-pcr-3x,3,A*,34,0,0,,0
+A,A-pcr-3x,3,A*,35,0,0,,0
+A,A-pcr-3x,3,A*,36,0,0,,0
+A,A-pcr-3x,3,A*,37,0,0,,0
+A,A-pcr-3x,3,A*,38,0,0,,0
+A,A-pcr-3x,3,A*,39,0,0,,0
+A,A-pcr-3x,3,A*,40,0,0,,0
+A,A-pcr-3x,3,A*,41,0,0,,0
+A,A-pcr-3x,3,A*,42,0,0,,0
+A,A-pcr-3x,3,A*,43,0,0,,0
+A,A-pcr-3x,3,A*,44,0,0,,0
+A,A-pcr-3x,3,A*,45,0,0,,0
+A,A-pcr-3x,3,A*,46,0,0,,0
+A,A-pcr-3x,3,A*,47,0,0,,0
+A,A-pcr-3x,3,A*,48,0,0,,0
+A,A-pcr-3x,3,A*,49,0,0,,0
+A,A-pcr-3x,3,A*,50,0,0,,0
+A,A-pcr-3x,3,A*,51,0,0,,0
+A,A-pcr-3x,3,A*,52,0,0,,0
+A,A-pcr-3x,3,A*,53,0,0,,0
+A,A-pcr-3x,3,A*,54,0,0,,0
+A,A-pcr-3x,3,A*,55,0,0,,0
+A,A-pcr-3x,3,A*,56,0,0,,0
+A,A-pcr-3x,3,A*,57,0,0,,0
+A,A-pcr-3x,3,A*,58,0,0,,0
+A,A-pcr-3x,3,A*,59,0,0,,0
+A,A-pcr-3x,3,A*,60,0,0,,0
+A,A-pcr-3x,3,A*,61,0,0,,0
+A,A-pcr-3x,3,A*,62,0,0,,0
+A,A-pcr-3x,3,A*,63,0,0,,0
+A,A-pcr-3x,3,A*,64,0,0,,0
+A,A-pcr-3x,3,A*,65,0,0,,0
+A,A-pcr-3x,3,A*,66,0,0,,0
+A,A-pcr-3x,3,A*,67,0,0,,0
+A,A-pcr-3x,3,A*,68,0,0,,0
+A,A-pcr-3x,3,A*,69,0,0,,0
+A,A-pcr-3x,3,A*,70,0,0,,0
+A,A-pcr-3x,3,A*,71,0,0,,0
+A,A-pcr-3x,3,A*,72,0,0,,0
+A,A-pcr-3x,3,A*,73,0,0,,0
+A,A-pcr-3x,3,A*,74,0,0,,0
+A,A-pcr-3x,3,A*,75,0,0,,0
+A,A-pcr-3x,3,A*,76,0,0,,0
+A,A-pcr-3x,3,A*,77,0,0,,0
+A,A-pcr-3x,3,A*,78,0,0,,0
+A,A-pcr-3x,3,A*,79,0,0,,0
+A,A-pcr-3x,3,A*,80,0,0,,0
+A,A-pcr-3x,3,A*,81,0,0,,0
+A,A-pcr-3x,3,A*,82,0,0,,0
+A,A-pcr-3x,3,A*,83,0,0,,0
+A,A-pcr-3x,3,A*,84,0,0,,0
+A,A-pcr-3x,3,A*,85,0,0,,0
+A,A-pcr-3x,3,A*,86,0,0,,0
+A,A-pcr-3x,3,A*,87,0,0,,0
+A,A-pcr-3x,3,A*,88,0,0,,0
+A,A-pcr-3x,3,A*,89,0,0,,0
+A,A-pcr-3x,3,A*,90,0,0,,0
+A,A-pcr-3x,3,A*,91,0,0,,0
+A,A-pcr-3x,3,A*,92,0,0,,0
+A,A-pcr-3x,3,A*,93,0,0,,0
+A,A-pcr-3x,3,A*,94,0,0,,0
+A,A-pcr-3x,3,A*,95,0,0,,0
+A,A-pcr-3x,3,A*,96,0,0,,0
+A,A-pcr-3x,3,A*,97,0,0,,0
+A,A-pcr-3x,3,A*,98,0,0,,0
+A,A-pcr-3x,3,A*,99,0,0,,0
+A,A-pcr-3x,3,A*,100,0,0,,0
+A,A-pcr-3x,3,A*,101,0,0,,0
+A,A-pcr-3x,3,A*,102,0,0,,0
+A,A-pcr-3x,3,A*,103,0,0,,0
+A,A-pcr-3x,3,A*,104,0,0,,0
+A,A-pcr-3x,3,A*,105,0,0,,0
+A,A-pcr-3x,3,A*,106,0,0,,0
+A,A-pcr-3x,3,A*,107,0,0,,0
+A,A-pcr-3x,3,A*,108,0,0,,0
+A,A-pcr-3x,3,A*,109,0,0,,0
+A,A-pcr-3x,3,A*,110,0,0,,0
+A,A-pcr-3x,3,A*,111,0,0,,0
+A,A-pcr-3x,3,A*,112,0,0,,0
+A,A-pcr-3x,3,A*,113,0,0,,0
+A,A-pcr-3x,3,A*,114,0,0,,0
+A,A-pcr-3x,3,A*,115,0,0,,0
+A,A-pcr-3x,3,A*,116,0,0,,0
+A,A-pcr-3x,3,A*,117,0,0,,0
+A,A-pcr-3x,3,A*,118,0,0,,0
+A,A-pcr-3x,3,A*,119,0,0,,0
+A,A-pcr-3x,3,A*,120,0,0,,0
+A,A-pcr-3x,3,A*,121,0,0,,0
+A,A-pcr-3x,3,A*,122,0,0,,0
+A,A-pcr-3x,3,A*,123,0,0,,0
+A,A-pcr-3x,3,A*,124,0,0,,0
+A,A-pcr-3x,3,A*,125,0,0,,0
+A,A-pcr-3x,3,A*,126,0,0,,0
+A,A-pcr-3x,3,A*,127,0,0,,0
+A,A-pcr-3x,3,A*,128,0,0,,0
+A,A-pcr-3x,3,A*,129,0,0,,0
+A,A-pcr-3x,3,A*,130,0,0,,0
+A,A-pcr-3x,3,A*,131,0,0,,0
+A,A-pcr-3x,3,A*,132,0,0,,0
+A,A-pcr-3x,3,A*,133,0,0,,0
+A,A-pcr-3x,3,A*,134,0,0,,0
+A,A-pcr-3x,3,A*,135,0,0,,0
+A,A-pcr-3x,3,A*,136,0,0,,0
+A,A-pcr-3x,3,A*,137,0,0,,0
+A,A-pcr-3x,3,A*,138,0,0,,0
+A,A-pcr-3x,3,A*,139,0,0,,0
+A,A-pcr-3x,3,A*,140,0,0,,0
+A,A-pcr-3x,3,A*,141,0,0,,0
+A,A-pcr-3x,3,A*,142,0,0,,0
+A,A-pcr-3x,3,A*,143,0,0,,0
+A,A-pcr-3x,3,A*,144,0,0,,0
+A,A-pcr-3x,3,A*,145,0,0,,0
+A,A-pcr-3x,3,A*,146,0,0,,0
+A,A-pcr-3x,3,A*,147,0,0,,0
+A,A-pcr-3x,3,A*,148,0,0,,0
+A,A-pcr-3x,3,A*,149,0,0,,0
+A,A-pcr-3x,4,A*,0,1,1,562,0
+A,A-pcr-3x,4,A*,1,1,1,592,0
+A,A-pcr-3x,4,A*,2,1,1,586,0
+A,A-pcr-3x,4,A*,3,1,1,650,0
+A,A-pcr-3x,4,A*,4,1,1,648,0
+A,A-pcr-3x,4,A*,5,1,1,698,0
+A,A-pcr-3x,4,A*,6,1,1,677,0
+A,A-pcr-3x,4,A*,7,1,1,769,0
+A,A-pcr-3x,4,A*,8,1,1,855,0
+A,A-pcr-3x,4,A*,9,1,1,858,0
+A,A-pcr-3x,4,A*,10,1,1,872,0
+A,A-pcr-3x,4,A*,11,1,1,979,0
+A,A-pcr-3x,4,A*,12,1,1,1024,0
+A,A-pcr-3x,4,A*,13,1,1,1506,0
+A,A-pcr-3x,4,A*,14,0,0,,0
+A,A-pcr-3x,4,A*,15,0,0,,0
+A,A-pcr-3x,4,A*,16,0,0,,0
+A,A-pcr-3x,4,A*,17,0,0,,0
+A,A-pcr-3x,4,A*,18,0,0,,0
+A,A-pcr-3x,4,A*,19,0,0,,0
+A,A-pcr-3x,4,A*,20,0,0,,0
+A,A-pcr-3x,4,A*,21,0,0,,0
+A,A-pcr-3x,4,A*,22,0,0,,0
+A,A-pcr-3x,4,A*,23,0,0,,0
+A,A-pcr-3x,4,A*,24,0,0,,0
+A,A-pcr-3x,4,A*,25,0,0,,0
+A,A-pcr-3x,4,A*,26,0,0,,0
+A,A-pcr-3x,4,A*,27,0,0,,0
+A,A-pcr-3x,4,A*,28,0,0,,0
+A,A-pcr-3x,4,A*,29,0,0,,0
+A,A-pcr-3x,4,A*,30,0,0,,0
+A,A-pcr-3x,4,A*,31,0,0,,0
+A,A-pcr-3x,4,A*,32,0,0,,0
+A,A-pcr-3x,4,A*,33,0,0,,0
+A,A-pcr-3x,4,A*,34,0,0,,0
+A,A-pcr-3x,4,A*,35,0,0,,0
+A,A-pcr-3x,4,A*,36,0,0,,0
+A,A-pcr-3x,4,A*,37,0,0,,0
+A,A-pcr-3x,4,A*,38,0,0,,0
+A,A-pcr-3x,4,A*,39,0,0,,0
+A,A-pcr-3x,4,A*,40,0,0,,0
+A,A-pcr-3x,4,A*,41,0,0,,0
+A,A-pcr-3x,4,A*,42,0,0,,0
+A,A-pcr-3x,4,A*,43,0,0,,0
+A,A-pcr-3x,4,A*,44,0,0,,0
+A,A-pcr-3x,4,A*,45,0,0,,0
+A,A-pcr-3x,4,A*,46,0,0,,0
+A,A-pcr-3x,4,A*,47,0,0,,0
+A,A-pcr-3x,4,A*,48,0,0,,0
+A,A-pcr-3x,4,A*,49,0,0,,0
+A,A-pcr-3x,4,A*,50,0,0,,0
+A,A-pcr-3x,4,A*,51,0,0,,0
+A,A-pcr-3x,4,A*,52,0,0,,0
+A,A-pcr-3x,4,A*,53,0,0,,0
+A,A-pcr-3x,4,A*,54,0,0,,0
+A,A-pcr-3x,4,A*,55,0,0,,0
+A,A-pcr-3x,4,A*,56,0,0,,0
+A,A-pcr-3x,4,A*,57,0,0,,0
+A,A-pcr-3x,4,A*,58,0,0,,0
+A,A-pcr-3x,4,A*,59,0,0,,0
+A,A-pcr-3x,4,A*,60,0,0,,0
+A,A-pcr-3x,4,A*,61,0,0,,0
+A,A-pcr-3x,4,A*,62,0,0,,0
+A,A-pcr-3x,4,A*,63,0,0,,0
+A,A-pcr-3x,4,A*,64,0,0,,0
+A,A-pcr-3x,4,A*,65,0,0,,0
+A,A-pcr-3x,4,A*,66,0,0,,0
+A,A-pcr-3x,4,A*,67,0,0,,0
+A,A-pcr-3x,4,A*,68,0,0,,0
+A,A-pcr-3x,4,A*,69,0,0,,0
+A,A-pcr-3x,4,A*,70,0,0,,0
+A,A-pcr-3x,4,A*,71,0,0,,0
+A,A-pcr-3x,4,A*,72,0,0,,0
+A,A-pcr-3x,4,A*,73,0,0,,0
+A,A-pcr-3x,4,A*,74,0,0,,0
+A,A-pcr-3x,4,A*,75,0,0,,0
+A,A-pcr-3x,4,A*,76,0,0,,0
+A,A-pcr-3x,4,A*,77,0,0,,0
+A,A-pcr-3x,4,A*,78,0,0,,0
+A,A-pcr-3x,4,A*,79,0,0,,0
+A,A-pcr-3x,4,A*,80,0,0,,0
+A,A-pcr-3x,4,A*,81,0,0,,0
+A,A-pcr-3x,4,A*,82,0,0,,0
+A,A-pcr-3x,4,A*,83,0,0,,0
+A,A-pcr-3x,4,A*,84,0,0,,0
+A,A-pcr-3x,4,A*,85,0,0,,0
+A,A-pcr-3x,4,A*,86,0,0,,0
+A,A-pcr-3x,4,A*,87,0,0,,0
+A,A-pcr-3x,4,A*,88,0,0,,0
+A,A-pcr-3x,4,A*,89,0,0,,0
+A,A-pcr-3x,4,A*,90,0,0,,0
+A,A-pcr-3x,4,A*,91,0,0,,0
+A,A-pcr-3x,4,A*,92,0,0,,0
+A,A-pcr-3x,4,A*,93,0,0,,0
+A,A-pcr-3x,4,A*,94,0,0,,0
+A,A-pcr-3x,4,A*,95,0,0,,0
+A,A-pcr-3x,4,A*,96,0,0,,0
+A,A-pcr-3x,4,A*,97,0,0,,0
+A,A-pcr-3x,4,A*,98,0,0,,0
+A,A-pcr-3x,4,A*,99,0,0,,0
+A,A-pcr-3x,4,A*,100,0,0,,0
+A,A-pcr-3x,4,A*,101,0,0,,0
+A,A-pcr-3x,4,A*,102,0,0,,0
+A,A-pcr-3x,4,A*,103,0,0,,0
+A,A-pcr-3x,4,A*,104,0,0,,0
+A,A-pcr-3x,4,A*,105,0,0,,0
+A,A-pcr-3x,4,A*,106,0,0,,0
+A,A-pcr-3x,4,A*,107,0,0,,0
+A,A-pcr-3x,4,A*,108,0,0,,0
+A,A-pcr-3x,4,A*,109,0,0,,0
+A,A-pcr-3x,4,A*,110,0,0,,0
+A,A-pcr-3x,4,A*,111,0,0,,0
+A,A-pcr-3x,4,A*,112,0,0,,0
+A,A-pcr-3x,4,A*,113,0,0,,0
+A,A-pcr-3x,4,A*,114,0,0,,0
+A,A-pcr-3x,4,A*,115,0,0,,0
+A,A-pcr-3x,4,A*,116,0,0,,0
+A,A-pcr-3x,4,A*,117,0,0,,0
+A,A-pcr-3x,4,A*,118,0,0,,0
+A,A-pcr-3x,4,A*,119,0,0,,0
+A,A-pcr-3x,4,A*,120,0,0,,0
+A,A-pcr-3x,4,A*,121,0,0,,0
+A,A-pcr-3x,4,A*,122,0,0,,0
+A,A-pcr-3x,4,A*,123,0,0,,0
+A,A-pcr-3x,4,A*,124,0,0,,0
+A,A-pcr-3x,4,A*,125,0,0,,0
+A,A-pcr-3x,4,A*,126,0,0,,0
+A,A-pcr-3x,4,A*,127,0,0,,0
+A,A-pcr-3x,4,A*,128,0,0,,0
+A,A-pcr-3x,4,A*,129,0,0,,0
+A,A-pcr-3x,4,A*,130,0,0,,0
+A,A-pcr-3x,4,A*,131,0,0,,0
+A,A-pcr-3x,4,A*,132,0,0,,0
+A,A-pcr-3x,4,A*,133,0,0,,0
+A,A-pcr-3x,4,A*,134,0,0,,0
+A,A-pcr-3x,4,A*,135,0,0,,0
+A,A-pcr-3x,4,A*,136,0,0,,0
+A,A-pcr-3x,4,A*,137,0,0,,0
+A,A-pcr-3x,4,A*,138,0,0,,0
+A,A-pcr-3x,4,A*,139,0,0,,0
+A,A-pcr-3x,4,A*,140,0,0,,0
+A,A-pcr-3x,4,A*,141,0,0,,0
+A,A-pcr-3x,4,A*,142,0,0,,0
+A,A-pcr-3x,4,A*,143,0,0,,0
+A,A-pcr-3x,4,A*,144,0,0,,0
+A,A-pcr-3x,4,A*,145,0,0,,0
+A,A-pcr-3x,4,A*,146,0,0,,0
+A,A-pcr-3x,4,A*,147,0,0,,0
+A,A-pcr-3x,4,A*,148,0,0,,0
+A,A-pcr-3x,4,A*,149,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,0,1,1,544,0
+A,A-pcr-3x,0,Health-aware A*,1,1,1,535,0
+A,A-pcr-3x,0,Health-aware A*,2,1,1,567,0
+A,A-pcr-3x,0,Health-aware A*,3,1,1,566,0
+A,A-pcr-3x,0,Health-aware A*,4,1,1,587,0
+A,A-pcr-3x,0,Health-aware A*,5,1,1,637,0
+A,A-pcr-3x,0,Health-aware A*,6,1,1,673,0
+A,A-pcr-3x,0,Health-aware A*,7,1,1,719,0
+A,A-pcr-3x,0,Health-aware A*,8,1,1,743,0
+A,A-pcr-3x,0,Health-aware A*,9,1,1,712,0
+A,A-pcr-3x,0,Health-aware A*,10,1,1,768,0
+A,A-pcr-3x,0,Health-aware A*,11,1,1,693,0
+A,A-pcr-3x,0,Health-aware A*,12,1,1,845,0
+A,A-pcr-3x,0,Health-aware A*,13,1,1,882,0
+A,A-pcr-3x,0,Health-aware A*,14,1,1,832,0
+A,A-pcr-3x,0,Health-aware A*,15,1,1,914,0
+A,A-pcr-3x,0,Health-aware A*,16,1,1,920,0
+A,A-pcr-3x,0,Health-aware A*,17,1,1,966,0
+A,A-pcr-3x,0,Health-aware A*,18,1,1,1026,0
+A,A-pcr-3x,0,Health-aware A*,19,1,1,1116,0
+A,A-pcr-3x,0,Health-aware A*,20,1,1,1083,0
+A,A-pcr-3x,0,Health-aware A*,21,1,1,1290,0
+A,A-pcr-3x,0,Health-aware A*,22,1,1,1501,0
+A,A-pcr-3x,0,Health-aware A*,23,1,1,1379,0
+A,A-pcr-3x,0,Health-aware A*,24,1,1,1522,0
+A,A-pcr-3x,0,Health-aware A*,25,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,26,1,1,1480,0
+A,A-pcr-3x,0,Health-aware A*,27,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,28,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,29,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,30,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,31,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,32,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,33,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,34,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,35,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,36,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,37,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,38,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,39,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,40,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,41,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,42,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,43,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,44,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,45,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,46,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,47,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,48,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,49,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,50,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,51,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,52,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,53,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,54,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,55,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,56,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,57,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,58,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,59,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,60,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,61,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,62,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,63,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,64,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,65,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,66,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,67,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,68,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,69,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,70,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,71,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,72,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,73,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,74,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,75,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,76,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,77,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,78,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,79,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,80,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,81,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,82,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,83,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,84,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,85,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,86,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,87,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,88,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,89,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,90,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,91,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,92,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,93,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,94,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,95,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,96,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,97,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,98,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,99,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,100,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,101,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,102,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,103,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,104,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,105,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,106,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,107,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,108,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,109,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,110,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,111,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,112,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,113,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,114,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,115,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,116,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,117,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,118,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,119,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,120,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,121,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,122,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,123,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,124,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,125,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,126,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,127,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,128,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,129,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,130,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,131,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,132,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,133,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,134,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,135,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,136,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,137,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,138,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,139,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,140,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,141,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,142,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,143,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,144,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,145,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,146,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,147,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,148,0,0,,0
+A,A-pcr-3x,0,Health-aware A*,149,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,0,1,1,552,0
+A,A-pcr-3x,1,Health-aware A*,1,1,1,551,0
+A,A-pcr-3x,1,Health-aware A*,2,1,1,575,0
+A,A-pcr-3x,1,Health-aware A*,3,1,1,601,0
+A,A-pcr-3x,1,Health-aware A*,4,1,1,625,0
+A,A-pcr-3x,1,Health-aware A*,5,1,1,622,0
+A,A-pcr-3x,1,Health-aware A*,6,1,1,650,0
+A,A-pcr-3x,1,Health-aware A*,7,1,1,708,0
+A,A-pcr-3x,1,Health-aware A*,8,1,1,674,0
+A,A-pcr-3x,1,Health-aware A*,9,1,1,758,0
+A,A-pcr-3x,1,Health-aware A*,10,1,1,724,0
+A,A-pcr-3x,1,Health-aware A*,11,1,1,741,0
+A,A-pcr-3x,1,Health-aware A*,12,1,1,844,0
+A,A-pcr-3x,1,Health-aware A*,13,1,1,776,0
+A,A-pcr-3x,1,Health-aware A*,14,1,1,911,0
+A,A-pcr-3x,1,Health-aware A*,15,1,1,972,0
+A,A-pcr-3x,1,Health-aware A*,16,1,1,965,0
+A,A-pcr-3x,1,Health-aware A*,17,1,1,1026,0
+A,A-pcr-3x,1,Health-aware A*,18,1,1,1090,0
+A,A-pcr-3x,1,Health-aware A*,19,1,1,1115,0
+A,A-pcr-3x,1,Health-aware A*,20,1,1,1090,0
+A,A-pcr-3x,1,Health-aware A*,21,1,1,1229,0
+A,A-pcr-3x,1,Health-aware A*,22,1,1,1375,0
+A,A-pcr-3x,1,Health-aware A*,23,1,1,1363,0
+A,A-pcr-3x,1,Health-aware A*,24,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,25,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,26,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,27,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,28,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,29,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,30,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,31,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,32,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,33,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,34,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,35,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,36,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,37,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,38,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,39,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,40,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,41,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,42,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,43,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,44,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,45,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,46,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,47,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,48,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,49,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,50,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,51,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,52,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,53,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,54,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,55,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,56,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,57,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,58,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,59,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,60,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,61,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,62,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,63,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,64,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,65,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,66,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,67,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,68,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,69,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,70,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,71,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,72,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,73,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,74,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,75,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,76,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,77,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,78,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,79,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,80,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,81,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,82,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,83,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,84,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,85,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,86,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,87,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,88,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,89,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,90,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,91,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,92,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,93,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,94,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,95,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,96,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,97,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,98,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,99,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,100,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,101,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,102,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,103,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,104,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,105,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,106,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,107,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,108,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,109,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,110,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,111,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,112,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,113,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,114,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,115,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,116,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,117,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,118,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,119,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,120,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,121,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,122,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,123,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,124,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,125,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,126,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,127,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,128,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,129,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,130,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,131,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,132,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,133,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,134,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,135,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,136,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,137,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,138,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,139,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,140,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,141,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,142,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,143,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,144,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,145,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,146,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,147,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,148,0,0,,0
+A,A-pcr-3x,1,Health-aware A*,149,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,0,1,1,560,0
+A,A-pcr-3x,2,Health-aware A*,1,1,1,548,0
+A,A-pcr-3x,2,Health-aware A*,2,1,1,597,0
+A,A-pcr-3x,2,Health-aware A*,3,1,1,577,0
+A,A-pcr-3x,2,Health-aware A*,4,1,1,620,0
+A,A-pcr-3x,2,Health-aware A*,5,1,1,657,0
+A,A-pcr-3x,2,Health-aware A*,6,1,1,629,0
+A,A-pcr-3x,2,Health-aware A*,7,1,1,680,0
+A,A-pcr-3x,2,Health-aware A*,8,1,1,749,0
+A,A-pcr-3x,2,Health-aware A*,9,1,1,726,0
+A,A-pcr-3x,2,Health-aware A*,10,1,1,815,0
+A,A-pcr-3x,2,Health-aware A*,11,1,1,760,0
+A,A-pcr-3x,2,Health-aware A*,12,1,1,908,0
+A,A-pcr-3x,2,Health-aware A*,13,1,1,800,0
+A,A-pcr-3x,2,Health-aware A*,14,1,1,896,0
+A,A-pcr-3x,2,Health-aware A*,15,1,1,915,0
+A,A-pcr-3x,2,Health-aware A*,16,1,1,1001,0
+A,A-pcr-3x,2,Health-aware A*,17,1,1,984,0
+A,A-pcr-3x,2,Health-aware A*,18,1,1,1027,0
+A,A-pcr-3x,2,Health-aware A*,19,1,1,1165,0
+A,A-pcr-3x,2,Health-aware A*,20,1,1,1082,0
+A,A-pcr-3x,2,Health-aware A*,21,1,1,1248,0
+A,A-pcr-3x,2,Health-aware A*,22,1,1,1257,0
+A,A-pcr-3x,2,Health-aware A*,23,1,1,1312,0
+A,A-pcr-3x,2,Health-aware A*,24,1,1,1462,0
+A,A-pcr-3x,2,Health-aware A*,25,1,1,1512,0
+A,A-pcr-3x,2,Health-aware A*,26,1,1,1544,0
+A,A-pcr-3x,2,Health-aware A*,27,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,28,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,29,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,30,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,31,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,32,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,33,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,34,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,35,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,36,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,37,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,38,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,39,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,40,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,41,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,42,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,43,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,44,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,45,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,46,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,47,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,48,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,49,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,50,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,51,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,52,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,53,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,54,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,55,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,56,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,57,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,58,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,59,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,60,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,61,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,62,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,63,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,64,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,65,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,66,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,67,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,68,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,69,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,70,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,71,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,72,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,73,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,74,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,75,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,76,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,77,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,78,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,79,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,80,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,81,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,82,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,83,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,84,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,85,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,86,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,87,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,88,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,89,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,90,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,91,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,92,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,93,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,94,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,95,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,96,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,97,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,98,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,99,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,100,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,101,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,102,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,103,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,104,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,105,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,106,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,107,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,108,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,109,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,110,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,111,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,112,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,113,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,114,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,115,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,116,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,117,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,118,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,119,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,120,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,121,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,122,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,123,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,124,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,125,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,126,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,127,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,128,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,129,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,130,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,131,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,132,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,133,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,134,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,135,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,136,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,137,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,138,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,139,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,140,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,141,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,142,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,143,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,144,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,145,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,146,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,147,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,148,0,0,,0
+A,A-pcr-3x,2,Health-aware A*,149,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,0,1,1,548,0
+A,A-pcr-3x,3,Health-aware A*,1,1,1,548,0
+A,A-pcr-3x,3,Health-aware A*,2,1,1,579,0
+A,A-pcr-3x,3,Health-aware A*,3,1,1,578,0
+A,A-pcr-3x,3,Health-aware A*,4,1,1,604,0
+A,A-pcr-3x,3,Health-aware A*,5,1,1,602,0
+A,A-pcr-3x,3,Health-aware A*,6,1,1,649,0
+A,A-pcr-3x,3,Health-aware A*,7,1,1,642,0
+A,A-pcr-3x,3,Health-aware A*,8,1,1,701,0
+A,A-pcr-3x,3,Health-aware A*,9,1,1,695,0
+A,A-pcr-3x,3,Health-aware A*,10,1,1,744,0
+A,A-pcr-3x,3,Health-aware A*,11,1,1,753,0
+A,A-pcr-3x,3,Health-aware A*,12,1,1,804,0
+A,A-pcr-3x,3,Health-aware A*,13,1,1,788,0
+A,A-pcr-3x,3,Health-aware A*,14,1,1,900,0
+A,A-pcr-3x,3,Health-aware A*,15,1,1,925,0
+A,A-pcr-3x,3,Health-aware A*,16,1,1,882,0
+A,A-pcr-3x,3,Health-aware A*,17,1,1,1043,0
+A,A-pcr-3x,3,Health-aware A*,18,1,1,976,0
+A,A-pcr-3x,3,Health-aware A*,19,1,1,1219,0
+A,A-pcr-3x,3,Health-aware A*,20,1,1,1191,0
+A,A-pcr-3x,3,Health-aware A*,21,1,1,1168,0
+A,A-pcr-3x,3,Health-aware A*,22,1,1,1236,0
+A,A-pcr-3x,3,Health-aware A*,23,1,1,1312,0
+A,A-pcr-3x,3,Health-aware A*,24,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,25,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,26,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,27,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,28,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,29,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,30,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,31,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,32,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,33,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,34,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,35,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,36,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,37,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,38,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,39,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,40,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,41,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,42,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,43,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,44,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,45,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,46,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,47,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,48,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,49,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,50,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,51,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,52,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,53,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,54,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,55,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,56,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,57,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,58,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,59,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,60,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,61,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,62,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,63,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,64,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,65,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,66,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,67,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,68,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,69,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,70,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,71,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,72,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,73,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,74,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,75,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,76,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,77,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,78,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,79,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,80,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,81,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,82,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,83,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,84,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,85,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,86,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,87,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,88,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,89,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,90,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,91,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,92,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,93,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,94,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,95,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,96,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,97,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,98,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,99,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,100,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,101,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,102,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,103,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,104,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,105,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,106,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,107,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,108,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,109,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,110,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,111,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,112,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,113,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,114,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,115,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,116,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,117,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,118,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,119,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,120,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,121,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,122,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,123,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,124,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,125,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,126,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,127,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,128,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,129,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,130,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,131,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,132,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,133,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,134,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,135,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,136,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,137,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,138,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,139,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,140,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,141,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,142,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,143,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,144,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,145,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,146,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,147,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,148,0,0,,0
+A,A-pcr-3x,3,Health-aware A*,149,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,0,1,1,544,0
+A,A-pcr-3x,4,Health-aware A*,1,1,1,550,0
+A,A-pcr-3x,4,Health-aware A*,2,1,1,540,0
+A,A-pcr-3x,4,Health-aware A*,3,1,1,596,0
+A,A-pcr-3x,4,Health-aware A*,4,1,1,620,0
+A,A-pcr-3x,4,Health-aware A*,5,1,1,590,0
+A,A-pcr-3x,4,Health-aware A*,6,1,1,633,0
+A,A-pcr-3x,4,Health-aware A*,7,1,1,649,0
+A,A-pcr-3x,4,Health-aware A*,8,1,1,704,0
+A,A-pcr-3x,4,Health-aware A*,9,1,1,659,0
+A,A-pcr-3x,4,Health-aware A*,10,1,1,678,0
+A,A-pcr-3x,4,Health-aware A*,11,1,1,728,0
+A,A-pcr-3x,4,Health-aware A*,12,1,1,732,0
+A,A-pcr-3x,4,Health-aware A*,13,1,1,793,0
+A,A-pcr-3x,4,Health-aware A*,14,1,1,876,0
+A,A-pcr-3x,4,Health-aware A*,15,1,1,991,0
+A,A-pcr-3x,4,Health-aware A*,16,1,1,945,0
+A,A-pcr-3x,4,Health-aware A*,17,1,1,894,0
+A,A-pcr-3x,4,Health-aware A*,18,1,1,1049,0
+A,A-pcr-3x,4,Health-aware A*,19,1,1,1080,0
+A,A-pcr-3x,4,Health-aware A*,20,1,1,1038,0
+A,A-pcr-3x,4,Health-aware A*,21,1,1,1086,0
+A,A-pcr-3x,4,Health-aware A*,22,1,1,1260,0
+A,A-pcr-3x,4,Health-aware A*,23,1,1,1238,0
+A,A-pcr-3x,4,Health-aware A*,24,1,1,1287,0
+A,A-pcr-3x,4,Health-aware A*,25,1,1,1413,0
+A,A-pcr-3x,4,Health-aware A*,26,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,27,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,28,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,29,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,30,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,31,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,32,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,33,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,34,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,35,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,36,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,37,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,38,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,39,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,40,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,41,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,42,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,43,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,44,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,45,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,46,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,47,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,48,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,49,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,50,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,51,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,52,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,53,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,54,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,55,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,56,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,57,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,58,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,59,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,60,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,61,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,62,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,63,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,64,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,65,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,66,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,67,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,68,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,69,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,70,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,71,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,72,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,73,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,74,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,75,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,76,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,77,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,78,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,79,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,80,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,81,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,82,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,83,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,84,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,85,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,86,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,87,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,88,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,89,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,90,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,91,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,92,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,93,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,94,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,95,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,96,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,97,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,98,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,99,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,100,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,101,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,102,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,103,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,104,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,105,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,106,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,107,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,108,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,109,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,110,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,111,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,112,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,113,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,114,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,115,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,116,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,117,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,118,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,119,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,120,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,121,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,122,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,123,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,124,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,125,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,126,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,127,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,128,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,129,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,130,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,131,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,132,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,133,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,134,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,135,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,136,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,137,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,138,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,139,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,140,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,141,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,142,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,143,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,144,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,145,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,146,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,147,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,148,0,0,,0
+A,A-pcr-3x,4,Health-aware A*,149,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,0,1,1,523,0
+A,A-pcr-3x,0,Shiro 2022,1,1,1,530,0
+A,A-pcr-3x,0,Shiro 2022,2,1,1,552,0
+A,A-pcr-3x,0,Shiro 2022,3,1,1,587,0
+A,A-pcr-3x,0,Shiro 2022,4,1,1,602,0
+A,A-pcr-3x,0,Shiro 2022,5,1,1,633,0
+A,A-pcr-3x,0,Shiro 2022,6,1,1,678,0
+A,A-pcr-3x,0,Shiro 2022,7,1,1,689,0
+A,A-pcr-3x,0,Shiro 2022,8,1,1,771,0
+A,A-pcr-3x,0,Shiro 2022,9,1,1,798,0
+A,A-pcr-3x,0,Shiro 2022,10,1,1,798,0
+A,A-pcr-3x,0,Shiro 2022,11,1,1,854,0
+A,A-pcr-3x,0,Shiro 2022,12,1,1,880,0
+A,A-pcr-3x,0,Shiro 2022,13,1,1,848,0
+A,A-pcr-3x,0,Shiro 2022,14,1,1,1132,0
+A,A-pcr-3x,0,Shiro 2022,15,1,1,1041,0
+A,A-pcr-3x,0,Shiro 2022,16,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,17,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,18,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,19,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,20,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,21,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,22,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,23,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,24,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,25,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,26,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,27,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,28,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,29,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,30,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,31,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,32,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,33,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,34,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,35,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,36,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,37,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,38,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,39,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,40,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,41,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,42,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,43,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,44,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,45,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,46,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,47,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,48,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,49,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,50,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,51,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,52,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,53,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,54,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,55,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,56,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,57,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,58,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,59,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,60,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,61,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,62,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,63,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,64,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,65,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,66,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,67,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,68,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,69,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,70,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,71,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,72,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,73,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,74,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,75,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,76,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,77,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,78,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,79,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,80,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,81,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,82,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,83,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,84,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,85,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,86,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,87,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,88,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,89,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,90,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,91,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,92,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,93,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,94,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,95,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,96,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,97,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,98,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,99,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,100,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,101,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,102,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,103,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,104,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,105,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,106,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,107,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,108,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,109,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,110,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,111,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,112,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,113,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,114,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,115,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,116,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,117,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,118,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,119,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,120,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,121,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,122,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,123,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,124,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,125,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,126,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,127,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,128,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,129,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,130,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,131,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,132,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,133,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,134,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,135,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,136,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,137,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,138,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,139,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,140,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,141,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,142,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,143,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,144,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,145,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,146,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,147,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,148,0,0,,0
+A,A-pcr-3x,0,Shiro 2022,149,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,0,1,1,527,0
+A,A-pcr-3x,1,Shiro 2022,1,1,1,538,0
+A,A-pcr-3x,1,Shiro 2022,2,1,1,568,0
+A,A-pcr-3x,1,Shiro 2022,3,1,1,601,0
+A,A-pcr-3x,1,Shiro 2022,4,1,1,609,0
+A,A-pcr-3x,1,Shiro 2022,5,1,1,679,0
+A,A-pcr-3x,1,Shiro 2022,6,1,1,643,0
+A,A-pcr-3x,1,Shiro 2022,7,1,1,680,0
+A,A-pcr-3x,1,Shiro 2022,8,1,1,799,0
+A,A-pcr-3x,1,Shiro 2022,9,1,1,824,0
+A,A-pcr-3x,1,Shiro 2022,10,1,1,802,0
+A,A-pcr-3x,1,Shiro 2022,11,1,1,831,0
+A,A-pcr-3x,1,Shiro 2022,12,1,1,894,0
+A,A-pcr-3x,1,Shiro 2022,13,1,1,1063,0
+A,A-pcr-3x,1,Shiro 2022,14,1,1,1303,0
+A,A-pcr-3x,1,Shiro 2022,15,1,1,1490,0
+A,A-pcr-3x,1,Shiro 2022,16,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,17,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,18,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,19,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,20,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,21,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,22,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,23,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,24,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,25,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,26,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,27,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,28,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,29,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,30,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,31,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,32,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,33,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,34,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,35,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,36,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,37,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,38,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,39,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,40,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,41,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,42,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,43,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,44,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,45,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,46,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,47,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,48,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,49,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,50,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,51,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,52,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,53,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,54,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,55,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,56,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,57,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,58,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,59,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,60,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,61,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,62,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,63,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,64,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,65,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,66,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,67,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,68,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,69,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,70,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,71,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,72,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,73,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,74,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,75,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,76,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,77,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,78,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,79,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,80,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,81,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,82,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,83,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,84,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,85,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,86,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,87,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,88,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,89,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,90,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,91,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,92,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,93,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,94,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,95,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,96,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,97,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,98,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,99,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,100,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,101,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,102,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,103,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,104,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,105,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,106,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,107,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,108,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,109,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,110,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,111,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,112,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,113,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,114,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,115,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,116,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,117,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,118,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,119,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,120,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,121,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,122,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,123,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,124,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,125,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,126,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,127,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,128,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,129,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,130,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,131,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,132,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,133,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,134,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,135,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,136,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,137,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,138,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,139,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,140,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,141,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,142,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,143,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,144,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,145,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,146,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,147,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,148,0,0,,0
+A,A-pcr-3x,1,Shiro 2022,149,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,0,1,1,531,0
+A,A-pcr-3x,2,Shiro 2022,1,1,1,552,0
+A,A-pcr-3x,2,Shiro 2022,2,1,1,583,0
+A,A-pcr-3x,2,Shiro 2022,3,1,1,596,0
+A,A-pcr-3x,2,Shiro 2022,4,1,1,631,0
+A,A-pcr-3x,2,Shiro 2022,5,1,1,677,0
+A,A-pcr-3x,2,Shiro 2022,6,1,1,631,0
+A,A-pcr-3x,2,Shiro 2022,7,1,1,716,0
+A,A-pcr-3x,2,Shiro 2022,8,1,1,756,0
+A,A-pcr-3x,2,Shiro 2022,9,1,1,786,0
+A,A-pcr-3x,2,Shiro 2022,10,1,1,879,0
+A,A-pcr-3x,2,Shiro 2022,11,1,1,864,0
+A,A-pcr-3x,2,Shiro 2022,12,1,1,1013,0
+A,A-pcr-3x,2,Shiro 2022,13,1,1,983,0
+A,A-pcr-3x,2,Shiro 2022,14,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,15,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,16,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,17,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,18,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,19,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,20,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,21,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,22,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,23,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,24,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,25,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,26,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,27,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,28,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,29,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,30,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,31,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,32,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,33,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,34,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,35,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,36,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,37,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,38,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,39,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,40,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,41,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,42,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,43,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,44,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,45,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,46,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,47,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,48,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,49,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,50,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,51,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,52,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,53,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,54,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,55,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,56,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,57,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,58,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,59,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,60,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,61,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,62,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,63,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,64,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,65,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,66,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,67,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,68,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,69,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,70,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,71,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,72,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,73,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,74,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,75,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,76,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,77,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,78,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,79,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,80,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,81,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,82,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,83,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,84,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,85,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,86,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,87,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,88,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,89,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,90,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,91,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,92,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,93,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,94,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,95,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,96,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,97,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,98,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,99,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,100,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,101,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,102,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,103,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,104,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,105,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,106,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,107,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,108,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,109,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,110,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,111,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,112,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,113,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,114,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,115,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,116,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,117,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,118,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,119,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,120,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,121,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,122,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,123,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,124,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,125,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,126,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,127,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,128,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,129,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,130,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,131,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,132,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,133,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,134,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,135,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,136,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,137,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,138,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,139,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,140,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,141,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,142,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,143,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,144,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,145,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,146,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,147,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,148,0,0,,0
+A,A-pcr-3x,2,Shiro 2022,149,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,0,1,1,523,0
+A,A-pcr-3x,3,Shiro 2022,1,1,1,536,0
+A,A-pcr-3x,3,Shiro 2022,2,1,1,562,0
+A,A-pcr-3x,3,Shiro 2022,3,1,1,574,0
+A,A-pcr-3x,3,Shiro 2022,4,1,1,627,0
+A,A-pcr-3x,3,Shiro 2022,5,1,1,646,0
+A,A-pcr-3x,3,Shiro 2022,6,1,1,654,0
+A,A-pcr-3x,3,Shiro 2022,7,1,1,711,0
+A,A-pcr-3x,3,Shiro 2022,8,1,1,700,0
+A,A-pcr-3x,3,Shiro 2022,9,1,1,754,0
+A,A-pcr-3x,3,Shiro 2022,10,1,1,860,0
+A,A-pcr-3x,3,Shiro 2022,11,1,1,818,0
+A,A-pcr-3x,3,Shiro 2022,12,1,1,929,0
+A,A-pcr-3x,3,Shiro 2022,13,1,1,1272,0
+A,A-pcr-3x,3,Shiro 2022,14,1,1,1250,0
+A,A-pcr-3x,3,Shiro 2022,15,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,16,1,1,1380,0
+A,A-pcr-3x,3,Shiro 2022,17,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,18,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,19,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,20,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,21,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,22,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,23,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,24,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,25,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,26,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,27,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,28,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,29,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,30,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,31,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,32,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,33,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,34,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,35,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,36,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,37,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,38,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,39,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,40,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,41,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,42,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,43,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,44,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,45,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,46,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,47,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,48,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,49,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,50,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,51,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,52,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,53,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,54,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,55,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,56,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,57,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,58,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,59,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,60,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,61,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,62,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,63,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,64,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,65,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,66,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,67,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,68,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,69,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,70,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,71,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,72,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,73,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,74,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,75,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,76,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,77,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,78,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,79,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,80,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,81,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,82,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,83,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,84,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,85,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,86,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,87,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,88,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,89,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,90,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,91,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,92,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,93,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,94,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,95,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,96,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,97,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,98,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,99,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,100,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,101,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,102,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,103,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,104,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,105,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,106,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,107,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,108,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,109,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,110,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,111,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,112,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,113,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,114,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,115,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,116,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,117,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,118,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,119,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,120,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,121,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,122,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,123,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,124,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,125,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,126,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,127,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,128,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,129,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,130,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,131,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,132,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,133,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,134,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,135,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,136,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,137,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,138,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,139,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,140,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,141,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,142,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,143,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,144,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,145,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,146,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,147,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,148,0,0,,0
+A,A-pcr-3x,3,Shiro 2022,149,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,0,1,1,527,0
+A,A-pcr-3x,4,Shiro 2022,1,1,1,542,0
+A,A-pcr-3x,4,Shiro 2022,2,1,1,556,0
+A,A-pcr-3x,4,Shiro 2022,3,1,1,600,0
+A,A-pcr-3x,4,Shiro 2022,4,1,1,611,0
+A,A-pcr-3x,4,Shiro 2022,5,1,1,617,0
+A,A-pcr-3x,4,Shiro 2022,6,1,1,635,0
+A,A-pcr-3x,4,Shiro 2022,7,1,1,666,0
+A,A-pcr-3x,4,Shiro 2022,8,1,1,741,0
+A,A-pcr-3x,4,Shiro 2022,9,1,1,691,0
+A,A-pcr-3x,4,Shiro 2022,10,1,1,825,0
+A,A-pcr-3x,4,Shiro 2022,11,1,1,886,0
+A,A-pcr-3x,4,Shiro 2022,12,1,1,921,0
+A,A-pcr-3x,4,Shiro 2022,13,1,1,1019,0
+A,A-pcr-3x,4,Shiro 2022,14,1,1,1094,0
+A,A-pcr-3x,4,Shiro 2022,15,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,16,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,17,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,18,1,1,1401,0
+A,A-pcr-3x,4,Shiro 2022,19,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,20,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,21,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,22,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,23,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,24,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,25,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,26,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,27,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,28,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,29,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,30,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,31,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,32,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,33,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,34,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,35,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,36,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,37,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,38,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,39,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,40,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,41,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,42,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,43,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,44,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,45,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,46,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,47,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,48,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,49,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,50,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,51,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,52,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,53,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,54,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,55,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,56,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,57,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,58,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,59,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,60,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,61,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,62,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,63,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,64,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,65,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,66,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,67,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,68,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,69,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,70,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,71,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,72,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,73,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,74,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,75,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,76,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,77,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,78,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,79,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,80,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,81,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,82,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,83,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,84,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,85,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,86,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,87,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,88,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,89,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,90,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,91,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,92,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,93,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,94,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,95,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,96,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,97,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,98,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,99,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,100,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,101,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,102,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,103,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,104,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,105,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,106,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,107,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,108,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,109,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,110,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,111,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,112,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,113,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,114,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,115,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,116,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,117,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,118,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,119,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,120,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,121,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,122,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,123,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,124,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,125,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,126,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,127,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,128,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,129,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,130,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,131,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,132,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,133,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,134,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,135,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,136,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,137,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,138,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,139,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,140,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,141,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,142,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,143,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,144,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,145,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,146,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,147,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,148,0,0,,0
+A,A-pcr-3x,4,Shiro 2022,149,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),0,1,1,526,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),1,1,1,526,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),2,1,1,553,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),3,1,1,570,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),4,1,1,573,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),5,1,1,620,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),6,1,1,654,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),7,1,1,651,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),8,1,1,718,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),9,1,1,700,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),10,1,1,700,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),11,1,1,684,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),12,1,1,783,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),13,1,1,769,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),14,1,1,860,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),15,1,1,877,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),16,1,1,844,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),17,1,1,879,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),18,1,1,942,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),19,1,1,976,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),20,1,1,1138,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),21,1,1,1270,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),22,1,1,1247,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),23,1,1,1206,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),24,1,1,1344,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),25,1,1,1336,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),26,1,1,1323,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),60,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),61,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),62,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),63,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),64,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),65,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),66,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),67,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),68,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),69,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),70,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),71,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),72,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),73,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),74,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),75,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),76,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),77,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),78,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),79,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),80,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),81,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),82,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),83,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),84,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),85,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),86,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),87,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),88,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),89,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),90,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),91,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),92,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),93,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),94,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),95,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),96,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),97,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),98,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),99,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),100,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),101,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),102,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),103,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),104,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),105,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),106,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),107,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),108,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),109,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),110,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),111,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),112,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),113,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),114,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),115,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),116,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),117,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),118,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),119,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),120,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),121,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),122,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),123,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),124,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),125,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),126,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),127,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),128,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),129,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),130,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),131,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),132,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),133,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),134,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),135,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),136,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),137,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),138,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),139,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),140,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),141,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),142,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),143,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),144,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),145,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),146,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),147,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),148,0,0,,0
+A,A-pcr-3x,0,Health- and velocity-aware reshaping (ours),149,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),0,1,1,523,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),1,1,1,530,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),2,1,1,560,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),3,1,1,579,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),4,1,1,616,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),5,1,1,622,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),6,1,1,592,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),7,1,1,667,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),8,1,1,666,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),9,1,1,690,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),10,1,1,709,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),11,1,1,746,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),12,1,1,771,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),13,1,1,754,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),14,1,1,855,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),15,1,1,918,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),16,1,1,878,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),17,1,1,950,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),18,1,1,955,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),19,1,1,931,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),20,1,1,1077,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),21,1,1,1148,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),22,1,1,1301,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),23,1,1,1213,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),24,1,1,1178,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),25,1,1,1367,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),26,1,1,1407,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),27,1,1,1539,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),60,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),61,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),62,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),63,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),64,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),65,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),66,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),67,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),68,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),69,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),70,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),71,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),72,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),73,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),74,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),75,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),76,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),77,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),78,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),79,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),80,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),81,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),82,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),83,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),84,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),85,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),86,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),87,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),88,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),89,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),90,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),91,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),92,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),93,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),94,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),95,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),96,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),97,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),98,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),99,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),100,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),101,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),102,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),103,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),104,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),105,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),106,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),107,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),108,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),109,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),110,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),111,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),112,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),113,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),114,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),115,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),116,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),117,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),118,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),119,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),120,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),121,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),122,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),123,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),124,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),125,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),126,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),127,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),128,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),129,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),130,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),131,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),132,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),133,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),134,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),135,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),136,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),137,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),138,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),139,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),140,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),141,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),142,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),143,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),144,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),145,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),146,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),147,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),148,0,0,,0
+A,A-pcr-3x,1,Health- and velocity-aware reshaping (ours),149,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),0,1,1,534,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),1,1,1,552,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),2,1,1,560,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),3,1,1,567,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),4,1,1,598,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),5,1,1,622,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),6,1,1,613,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),7,1,1,655,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),8,1,1,655,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),9,1,1,759,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),10,1,1,720,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),11,1,1,739,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),12,1,1,738,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),13,1,1,774,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),14,1,1,819,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),15,1,1,855,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),16,1,1,901,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),17,1,1,844,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),18,1,1,1016,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),19,1,1,976,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),20,1,1,1015,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),21,1,1,1124,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),22,1,1,1063,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),23,1,1,1185,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),24,1,1,1315,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),25,1,1,1257,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),26,1,1,1253,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),27,1,1,1462,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),29,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),60,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),61,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),62,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),63,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),64,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),65,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),66,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),67,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),68,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),69,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),70,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),71,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),72,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),73,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),74,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),75,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),76,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),77,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),78,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),79,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),80,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),81,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),82,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),83,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),84,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),85,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),86,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),87,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),88,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),89,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),90,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),91,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),92,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),93,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),94,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),95,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),96,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),97,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),98,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),99,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),100,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),101,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),102,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),103,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),104,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),105,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),106,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),107,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),108,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),109,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),110,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),111,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),112,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),113,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),114,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),115,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),116,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),117,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),118,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),119,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),120,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),121,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),122,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),123,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),124,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),125,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),126,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),127,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),128,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),129,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),130,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),131,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),132,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),133,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),134,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),135,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),136,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),137,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),138,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),139,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),140,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),141,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),142,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),143,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),144,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),145,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),146,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),147,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),148,0,0,,0
+A,A-pcr-3x,2,Health- and velocity-aware reshaping (ours),149,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),0,1,1,523,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),1,1,1,542,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),2,1,1,572,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),3,1,1,567,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),4,1,1,606,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),5,1,1,588,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),6,1,1,605,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),7,1,1,634,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),8,1,1,651,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),9,1,1,669,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),10,1,1,735,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),11,1,1,751,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),12,1,1,744,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),13,1,1,777,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),14,1,1,808,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),15,1,1,829,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),16,1,1,921,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),17,1,1,860,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),18,1,1,969,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),19,1,1,977,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),20,1,1,1012,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),21,1,1,1040,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),22,1,1,1078,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),23,1,1,1202,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),24,1,1,1477,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),25,1,1,1519,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),26,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),29,1,1,1554,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),60,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),61,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),62,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),63,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),64,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),65,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),66,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),67,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),68,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),69,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),70,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),71,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),72,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),73,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),74,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),75,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),76,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),77,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),78,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),79,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),80,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),81,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),82,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),83,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),84,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),85,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),86,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),87,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),88,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),89,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),90,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),91,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),92,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),93,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),94,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),95,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),96,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),97,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),98,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),99,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),100,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),101,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),102,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),103,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),104,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),105,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),106,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),107,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),108,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),109,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),110,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),111,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),112,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),113,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),114,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),115,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),116,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),117,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),118,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),119,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),120,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),121,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),122,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),123,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),124,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),125,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),126,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),127,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),128,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),129,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),130,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),131,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),132,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),133,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),134,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),135,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),136,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),137,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),138,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),139,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),140,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),141,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),142,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),143,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),144,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),145,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),146,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),147,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),148,0,0,,0
+A,A-pcr-3x,3,Health- and velocity-aware reshaping (ours),149,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),0,1,1,523,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),1,1,1,538,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),2,1,1,550,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),3,1,1,584,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),4,1,1,567,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),5,1,1,590,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),6,1,1,585,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),7,1,1,663,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),8,1,1,665,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),9,1,1,631,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),10,1,1,688,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),11,1,1,701,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),12,1,1,759,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),13,1,1,798,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),14,1,1,824,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),15,1,1,817,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),16,1,1,872,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),17,1,1,889,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),18,1,1,1001,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),19,1,1,960,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),20,1,1,997,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),21,1,1,1048,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),22,1,1,1187,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),23,1,1,1285,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),24,1,1,1170,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),25,1,1,1336,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),26,1,1,1303,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),27,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),28,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),29,1,1,1425,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),30,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),31,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),32,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),33,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),34,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),35,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),36,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),37,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),38,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),39,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),40,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),41,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),42,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),43,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),44,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),45,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),46,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),47,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),48,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),49,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),50,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),51,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),52,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),53,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),54,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),55,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),56,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),57,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),58,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),59,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),60,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),61,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),62,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),63,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),64,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),65,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),66,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),67,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),68,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),69,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),70,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),71,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),72,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),73,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),74,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),75,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),76,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),77,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),78,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),79,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),80,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),81,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),82,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),83,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),84,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),85,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),86,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),87,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),88,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),89,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),90,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),91,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),92,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),93,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),94,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),95,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),96,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),97,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),98,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),99,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),100,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),101,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),102,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),103,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),104,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),105,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),106,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),107,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),108,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),109,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),110,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),111,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),112,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),113,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),114,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),115,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),116,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),117,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),118,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),119,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),120,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),121,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),122,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),123,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),124,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),125,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),126,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),127,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),128,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),129,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),130,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),131,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),132,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),133,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),134,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),135,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),136,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),137,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),138,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),139,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),140,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),141,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),142,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),143,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),144,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),145,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),146,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),147,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),148,0,0,,0
+A,A-pcr-3x,4,Health- and velocity-aware reshaping (ours),149,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",0,1,1,729,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",1,1,1,715,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",2,1,1,755,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",3,1,1,746,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",4,1,1,802,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",5,1,1,860,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",6,1,1,900,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",7,1,1,858,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",8,1,1,927,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",9,1,1,1070,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",10,1,1,1025,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",11,1,1,1126,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",12,1,1,1174,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",13,1,1,1289,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",14,1,1,1475,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",15,1,1,1531,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",60,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",61,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",62,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",63,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",64,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",65,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",66,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",67,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",68,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",69,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",70,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",71,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",72,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",73,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",74,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",75,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",76,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",77,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",78,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",79,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",80,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",81,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",82,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",83,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",84,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",85,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",86,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",87,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",88,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",89,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",90,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",91,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",92,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",93,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",94,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",95,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",96,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",97,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",98,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",99,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",100,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",101,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",102,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",103,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",104,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",105,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",106,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",107,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",108,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",109,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",110,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",111,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",112,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",113,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",114,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",115,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",116,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",117,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",118,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",119,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",120,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",121,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",122,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",123,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",124,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",125,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",126,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",127,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",128,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",129,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",130,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",131,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",132,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",133,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",134,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",135,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",136,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",137,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",138,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",139,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",140,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",141,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",142,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",143,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",144,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",145,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",146,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",147,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",148,0,0,,0
+A,A-pcr-3x,0,"Elfar 2023 (deep RL, rebuilt)",149,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",0,1,1,706,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",1,1,1,725,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",2,1,1,725,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",3,1,1,836,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",4,1,1,766,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",5,1,1,805,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",6,1,1,814,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",7,1,1,890,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",8,1,1,925,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",9,1,1,963,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",10,1,1,1014,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",11,1,1,1232,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",12,1,1,1156,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",13,1,1,1298,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",14,1,1,1368,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",15,1,1,1517,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",60,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",61,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",62,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",63,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",64,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",65,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",66,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",67,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",68,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",69,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",70,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",71,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",72,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",73,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",74,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",75,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",76,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",77,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",78,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",79,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",80,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",81,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",82,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",83,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",84,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",85,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",86,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",87,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",88,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",89,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",90,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",91,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",92,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",93,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",94,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",95,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",96,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",97,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",98,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",99,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",100,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",101,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",102,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",103,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",104,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",105,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",106,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",107,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",108,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",109,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",110,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",111,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",112,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",113,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",114,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",115,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",116,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",117,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",118,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",119,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",120,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",121,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",122,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",123,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",124,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",125,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",126,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",127,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",128,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",129,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",130,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",131,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",132,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",133,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",134,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",135,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",136,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",137,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",138,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",139,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",140,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",141,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",142,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",143,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",144,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",145,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",146,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",147,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",148,0,0,,0
+A,A-pcr-3x,1,"Elfar 2023 (deep RL, rebuilt)",149,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",0,1,1,719,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",1,1,1,770,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",2,1,1,768,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",3,1,1,765,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",4,1,1,810,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",5,1,1,802,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",6,1,1,920,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",7,1,1,927,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",8,1,1,1063,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",9,1,1,996,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",10,1,1,1053,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",11,1,1,1076,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",12,1,1,1191,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",13,1,1,1220,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",14,1,1,1389,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",15,1,1,1376,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",16,1,1,1402,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",60,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",61,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",62,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",63,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",64,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",65,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",66,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",67,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",68,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",69,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",70,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",71,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",72,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",73,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",74,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",75,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",76,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",77,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",78,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",79,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",80,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",81,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",82,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",83,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",84,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",85,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",86,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",87,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",88,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",89,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",90,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",91,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",92,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",93,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",94,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",95,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",96,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",97,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",98,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",99,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",100,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",101,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",102,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",103,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",104,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",105,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",106,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",107,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",108,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",109,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",110,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",111,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",112,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",113,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",114,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",115,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",116,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",117,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",118,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",119,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",120,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",121,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",122,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",123,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",124,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",125,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",126,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",127,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",128,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",129,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",130,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",131,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",132,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",133,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",134,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",135,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",136,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",137,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",138,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",139,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",140,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",141,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",142,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",143,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",144,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",145,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",146,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",147,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",148,0,0,,0
+A,A-pcr-3x,2,"Elfar 2023 (deep RL, rebuilt)",149,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",0,1,1,679,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",1,1,1,714,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",2,1,1,763,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",3,1,1,777,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",4,1,1,765,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",5,1,1,791,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",6,1,1,886,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",7,1,1,875,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",8,1,1,958,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",9,1,1,950,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",10,1,1,992,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",11,1,1,1090,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",12,1,1,1093,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",13,1,1,1282,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",14,1,1,1385,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",15,1,1,1492,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",16,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",60,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",61,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",62,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",63,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",64,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",65,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",66,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",67,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",68,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",69,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",70,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",71,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",72,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",73,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",74,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",75,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",76,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",77,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",78,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",79,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",80,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",81,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",82,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",83,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",84,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",85,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",86,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",87,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",88,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",89,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",90,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",91,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",92,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",93,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",94,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",95,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",96,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",97,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",98,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",99,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",100,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",101,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",102,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",103,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",104,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",105,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",106,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",107,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",108,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",109,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",110,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",111,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",112,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",113,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",114,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",115,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",116,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",117,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",118,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",119,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",120,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",121,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",122,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",123,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",124,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",125,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",126,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",127,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",128,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",129,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",130,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",131,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",132,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",133,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",134,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",135,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",136,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",137,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",138,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",139,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",140,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",141,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",142,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",143,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",144,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",145,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",146,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",147,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",148,0,0,,0
+A,A-pcr-3x,3,"Elfar 2023 (deep RL, rebuilt)",149,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",0,1,1,695,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",1,1,1,706,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",2,1,1,740,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",3,1,1,761,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",4,1,1,744,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",5,1,1,836,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",6,1,1,876,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",7,1,1,875,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",8,1,1,895,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",9,1,1,929,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",10,1,1,1060,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",11,1,1,1121,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",12,1,1,1145,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",13,1,1,1106,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",14,1,1,1307,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",15,1,1,1198,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",16,1,1,1378,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",17,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",18,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",19,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",20,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",21,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",22,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",23,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",24,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",25,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",26,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",27,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",28,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",29,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",30,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",31,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",32,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",33,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",34,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",35,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",36,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",37,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",38,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",39,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",40,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",41,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",42,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",43,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",44,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",45,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",46,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",47,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",48,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",49,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",50,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",51,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",52,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",53,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",54,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",55,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",56,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",57,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",58,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",59,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",60,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",61,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",62,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",63,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",64,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",65,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",66,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",67,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",68,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",69,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",70,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",71,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",72,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",73,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",74,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",75,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",76,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",77,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",78,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",79,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",80,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",81,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",82,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",83,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",84,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",85,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",86,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",87,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",88,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",89,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",90,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",91,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",92,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",93,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",94,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",95,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",96,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",97,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",98,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",99,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",100,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",101,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",102,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",103,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",104,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",105,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",106,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",107,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",108,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",109,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",110,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",111,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",112,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",113,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",114,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",115,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",116,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",117,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",118,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",119,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",120,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",121,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",122,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",123,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",124,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",125,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",126,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",127,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",128,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",129,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",130,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",131,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",132,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",133,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",134,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",135,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",136,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",137,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",138,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",139,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",140,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",141,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",142,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",143,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",144,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",145,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",146,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",147,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",148,0,0,,0
+A,A-pcr-3x,4,"Elfar 2023 (deep RL, rebuilt)",149,0,0,,0

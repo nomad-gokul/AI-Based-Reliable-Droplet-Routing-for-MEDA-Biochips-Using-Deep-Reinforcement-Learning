@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (5): the learned plan critic on track ML with paired CIs (Experiment 42); what the published claims look like on the benchmark
+
+Experiment 42 (stored Exp 20 test results, 600 ML tasks x 8 dice, 1.5 T, Exp 20 executor; paired bootstrap over
+tasks, stratified by setting)
+- Learned plan critic vs the joint plan of Exp 13: +3.8 [+2.5, +5.1] (seed 0), +3.5 [+2.2, +4.9] (seed 1),
+  +3.8 [+2.4, +5.2] (seed 2) points of tasks with every droplet on time; simulation pick with 40 runs per plan +4.2
+  [+3.1, +5.6]; best plan for the dice (an upper bound) +7.1. Decision time 0.1 ms for the critic against 1.4 s for
+  40 simulations per plan.
+- With Exp 38 this gives a consistent picture: learning does not pay for step-level control of one droplet (the
+  rebuilt DRL policy, with or without a time reward, and the PPO agents of Exp 7 stay below the planners), and it
+  does pay for choosing among joint plans of several droplets, where it matches 40 simulations per plan at a
+  10,000th of the cost.
+
+Published claims on the benchmark (from Exps 34 and 38, no new runs)
+- Elfar et al. report that their DRL router delivers more droplets than a shortest-path baseline: reproduced on their
+  own chips (96.7 % against 85.7 % for A*), but at the 1.5 T deadline it meets 13.3 % against 18.0 % for A* and
+  37.0 % for health-aware A*.
+- Shiro et al. report faster routes than shape-agnostic routing: reproduced (time relative to health-aware A* 1.11
+  against 1.22 for A* = Keszocze on V-soft), and Shiro 2022 is second on chips with walls.
+- Each paper's claim holds on its own metric; the benchmark's fixed deadline, health model and 2:1 shapes change the
+  ranking. This is the case for a shared benchmark in one paragraph.
+
+Files: `experiments/exp42_critic_ml.py`, `results/critic_ml/SUMMARY.md`.
+
 ## 2026-12-27 (4): time-aware reward for the Elfar 2023 policy (Experiment 38), a negative result
 
 What was done

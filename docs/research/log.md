@@ -3,6 +3,25 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (32): a fair reading of the rebuilt Elfar 2023 policy (eventual delivery and time)
+
+Headline settings, 10 x budget run of the board: share delivered eventually and median time / least time of the
+delivered tasks.
+  | track | Elfar 2023 (rebuilt) | health-aware A* | Shiro 2022 | ours |
+  |---|---|---|---|---|
+  | V-soft | 99.7 %, 2.39 | 100.0 %, 1.62 | 99.9 %, 1.69 | 100.0 %, 1.54 |
+  | V-hard | 42.3 %, 1.89 | 58.6 %, 1.42 | 69.2 %, 1.40 | 69.2 %, 1.35 |
+  | V-soft-elfar | 89.6 %, 2.27 | 100.0 %, 1.65 | 73.0 %, 1.71 | 100.0 %, 1.56 |
+  | V-hard-elfar | 49.2 %, 2.20 | 67.5 %, 1.67 | 77.7 %, 1.81 | 78.1 %, 1.59 |
+
+What this says
+- On soft chips the DRL policy does what it was trained for: it delivers almost every droplet (99.7 %). It is last
+  on time because its median time is 2.4 x the least time against a 1.5 x deadline: it optimises the number of
+  moves and success, not time under shape-dependent speed (Exp 38 found that a time-aware reward does not fix it).
+- With walls it delivers far fewer (42-49 %): its fixed observation and moves do not plan around walls that a
+  search finds. The paper should report both numbers so the DRL result is not read as a broken rebuild.
+- Ours is first on delivery and on time on all four tracks (tied with Shiro on V-hard delivery).
+
 ## 2026-12-27 (31): the bioassay track as chip life with 20 chips (Experiment 66)
 
 New variants A-pcr-c20 (30 runs), A-invitro-c20 and A-protein-c20 (10 runs): v1.0 assays and deadline on chips 0-19

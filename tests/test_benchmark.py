@@ -273,3 +273,29 @@ def test_learned_routers_run_on_two_to_one_tracks():
         chip, s, g, (b_dl, _), seed, _ = make_single(get_track(name), 0, 0)
         r = run_task(router, chip, s, g, b_dl, np.random.default_rng(seed + 1))
         assert 0 < r.time <= b_dl and r.reshapes == 0
+
+
+# ---------------------------------------------------------------- research variants (Experiments 37-49)
+def test_midpoint_router_equals_plain_with_exact_health():
+    """With exact health (mean model, or a frontier chip with an exact sensor) the bin-midpoint router
+    plans exactly as our router."""
+    for name in ("V-soft", "V-hard-elfar-exact"):
+        chip, s, g, (b_dl, _), seed, _ = make_single(get_track(name), 2, 3)
+        a = get_router("hv-reshaping").plan(ChipView(chip), s, g, b_dl)
+        b = get_router("hv-reshaping-mid").plan(ChipView(chip), s, g, b_dl)
+        assert a == b
+
+
+def test_unit_speed_track_has_unit_durations():
+    t = get_track("V-soft-unit")
+    chip, s, g, (b_dl, b_nd), seed, _ = make_single(t, 0, 0)
+    assert all(d == 1 for _, d, _ in chip.transitions(s, True))
+    r = run_task(get_router("astar"), chip, s, g, b_nd, np.random.default_rng(seed + 1))
+    assert r.success and r.time <= b_nd
+
+
+def test_sensor_bits_and_slack_variants():
+    assert get_track("V-hard-elfar-b1").bits == 1 and get_track("V-hard-elfar").bits == 3
+    assert get_track("A-pcr-2x").slack == 2.0 and get_track("A-pcr").slack == 1.5
+    a = make_single(get_track("V-hard-elfar-b1"), 0, 0)[0]
+    assert set(np.unique(a.obs)) <= {0.0, 0.5, 1.0}

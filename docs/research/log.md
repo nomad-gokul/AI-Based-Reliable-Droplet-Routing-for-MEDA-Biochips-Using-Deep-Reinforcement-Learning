@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (22): the gap to the optimum at other deadlines (Experiment 59)
+
+Exact values as in Exp 56 at deadlines 1.25, 1.5 and 2 x the least time; headline levels = those whose optimum
+lies between 10 % and 85 % at that deadline.
+  | track | deadline | optimum | ours | gap | next best (its gap) |
+  |---|---|---|---|---|---|
+  | V-soft | 1.25 x | 41.2 % | 39.7 % | 1.5 | Shiro 2022 (12.0) |
+  | V-soft | 1.5 x | 47.8 % | 46.7 % | 1.1 | health-aware A* (9.4) |
+  | V-soft | 2 x | 47.6 % | 46.7 % | 0.9 | health-aware A* (7.1) |
+  | V-hard | 1.25 x | 25.4 % | 24.6 % | 0.8 | Shiro 2022 (5.5) |
+  | V-hard | 1.5 x | 52.4 % | 51.9 % | 0.5 | Shiro 2022 (5.6) |
+  | V-hard | 2 x | 34.6 % | 34.6 % | 0.0 | Shiro 2022 (0.3) |
+
+What this says
+- Our router stays within 1.5 points of the optimum at every deadline; a tighter deadline does not open headroom on
+  V. The other routers' gaps change a lot with the deadline (Shiro: 12.0 at 1.25 x on soft chips, 0.3 at 2 x on
+  walled chips), so 1.5 x remains a good choice: it separates the published routers on both tracks.
+- With a generous deadline on walled chips (2 x, 8-15 % walls) health hardly matters: Shiro's time-only router is
+  0.3 points from the optimum. The 1.5 x deadline is what makes health count there.
+
+Files: `experiments/exp59_optimum_by_deadline.py`, `experiments/exp56_deadline_optimum.py` (slack argument),
+`results/optimum_by_deadline/`.
+
 ## 2026-12-27 (21): the deadline-aware optimum on the dice-based board, lifetime included (Experiment 58)
 
   | track | deadline-aware DP | ours | ours + midpoint | health-aware A* | DP minus ours |

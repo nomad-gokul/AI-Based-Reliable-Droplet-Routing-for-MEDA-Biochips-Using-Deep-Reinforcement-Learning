@@ -54,8 +54,12 @@ def on_time_prob(chip, start, path, D):
     return float(dist.sum())
 
 
+SLACK = 1.5
+
+
 def job(arg):
-    track, li = arg
+    track, li = arg[:2]
+    slack = arg[2] if len(arg) > 2 else SLACK
     tr = TRACKS[track]
     dp = get_router("deadline-dp")
     out = np.zeros((len(PLANNERS) + 1, tr.n))
@@ -64,7 +68,7 @@ def job(arg):
         view = ChipView(chip)
         ref = plan(chip, s, g, "time", True)
         T = sum(d for _, d, _ in ref) if ref else 1
-        D = math.ceil(1.5 * T)
+        D = math.ceil(slack * T)
         for a, r in enumerate(PLANNERS):
             path = get_router(r).plan(view, s, g, b_dl)
             out[a, i] = on_time_prob(chip, s, path, D) if path else 0.0

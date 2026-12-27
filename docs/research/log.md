@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (15): portable chip fingerprints (Experiment 51), fixing the six failing task-set tests
+
+Cause found
+- 28 of the 90 frozen task sets fail their exact chip-fingerprint check on this machine (Linux, numpy 2.5.3,
+  AVX-512): every B hard_worn and soft_worn level, every R hard level, S pcb and S sim. All of them, and only they,
+  have health computed as a float power (decay ** k, tau ** (n / c)); every start, goal and least time matches.
+- numpy's vectorised float power (SIMD code chosen at run time by CPU features) differs from the C library's pow in
+  the last bit on 4,714 of 100,000 test values here (largest difference 1.1e-16); rounded to 9 decimals, none
+  differ. The fingerprint hashes raw float bytes, so it depends on the CPU and numpy build.
+
+Fix
+- `tasksets._sha_rounded` (floats rounded to 9 decimals) and a second fingerprint `chip_sha256_r9` for every task
+  set in the manifest, written by `experiments/exp51_portable_fingerprints.py --write`; `tasksets.load` accepts a
+  set when either fingerprint matches. The task files and the exact fingerprints are unchanged.
+- The whole test suite now passes here: 139 passed, 4 skipped (before: 6 failed).
+- To confirm on the laptop: `python -m pytest tests/test_tasksets.py` should still pass there (the exact
+  fingerprints match on the machine that froze them; the rounded ones should match everywhere).
+
+Files: `medaroute/tasksets.py` (regenerate_chips, _sha_rounded), `benchmark/tasks/v1.0/manifest.json`,
+`experiments/exp51_portable_fingerprints.py`, `results/portable_fingerprints/SUMMARY.md`.
+
 ## 2026-12-27 (14): dice against tasks (Experiment 50); the bin-midpoint router on the bioassays
 
 Experiment 50 (our router and health-aware A*, 5 dice seeds per task, medium + hard settings of V-soft and V-hard)

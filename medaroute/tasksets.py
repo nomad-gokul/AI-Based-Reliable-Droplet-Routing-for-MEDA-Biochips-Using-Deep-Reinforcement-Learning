@@ -80,6 +80,17 @@ def _sha(*arrays):
     return h.hexdigest()
 
 
+def _sha_rounded(*arrays, decimals=9):
+    """Fingerprint of the arrays with floats rounded to `decimals` places. Raw float bytes can differ in
+    the last bit between platforms (a C pow() in numpy differs between libm builds), which makes the exact
+    fingerprint fail on some machines although the chips are the same (Experiment 51); rounded values agree."""
+    out = []
+    for a in arrays:
+        a = np.asarray(a)
+        out.append(np.round(a, decimals) if np.issubdtype(a.dtype, np.floating) else a)
+    return _sha(*out)
+
+
 def _file_sha(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -475,6 +486,31 @@ def manifest():
         return json.load(f)
 
 
+def regenerate_chips(track, name, d):
+    """The chip arrays of a task set, regenerated from its seeds (d = the loaded file)."""
+    kw = next(kw for t, n, kw in settings() if t == track and n == name)
+    if track == "B":
+        arr = chips_B(kw["sub"], kw["li"], len(d["seed"]))
+    elif track == "R":
+        arr = chips_R(kw["mode"], kw["li"], len(d["seed"]))
+    elif track == "M":
+        arr = chips_M(kw["k"], kw["b"], len(d["seed"]))
+    elif track == "ML":
+        arr = chips_ML(d["size"], d["blockage"], d["seed"])
+    elif track == "LG":
+        arr = chips_LG(d["droplets"], d["degrade"], d["chip"])
+    elif track == "S":
+        arr = chips_S(d["params"], d["chip"])
+    elif track == "L":
+        arr = chips_L(d["model"], d["chip"])
+    else:
+        from .hidden_faults import HiddenChip
+        arr = (np.array([HiddenChip(30, np.random.default_rng(20_000 + int(c)), hidden=d["hidden"],
+                                    cluster=d["cluster"], fault_rate=d["fault_rate"]).hidden
+                         for c in d["chip"]]),)
+    return arr
+
+
 def load(track, name, chips=False):
     """The task set as a dict; checks the file against the manifest and, with chips=True,
     regenerates the chip arrays and checks them against the stored fingerprint."""
@@ -486,27 +522,8 @@ def load(track, name, chips=False):
     d = {k: z[k] for k in z.files if k != "meta"}
     d.update(json.loads(str(z["meta"])))
     if chips:
-        kw = next(kw for t, n, kw in settings() if t == track and n == name)
-        if track == "B":
-            arr = chips_B(kw["sub"], kw["li"], len(d["seed"]))
-        elif track == "R":
-            arr = chips_R(kw["mode"], kw["li"], len(d["seed"]))
-        elif track == "M":
-            arr = chips_M(kw["k"], kw["b"], len(d["seed"]))
-        elif track == "ML":
-            arr = chips_ML(d["size"], d["blockage"], d["seed"])
-        elif track == "LG":
-            arr = chips_LG(d["droplets"], d["degrade"], d["chip"])
-        elif track == "S":
-            arr = chips_S(d["params"], d["chip"])
-        elif track == "L":
-            arr = chips_L(d["model"], d["chip"])
-        else:
-            from .hidden_faults import HiddenChip
-            arr = (np.array([HiddenChip(30, np.random.default_rng(20_000 + int(c)), hidden=d["hidden"],
-                                        cluster=d["cluster"], fault_rate=d["fault_rate"]).hidden
-                             for c in d["chip"]]),)
-        if _sha(*arr) != d["chip_sha"]:
+        arr = regenerate_chips(track, name, d)
+        if _sha(*arr) != d["chip_sha"] and _sha_rounded(*arr) != entry.get("chip_sha256_r9"):
             raise ValueError(f"{track}/{name}: regenerated chips differ from v{VERSION}")
         d["chips"] = arr
     return d

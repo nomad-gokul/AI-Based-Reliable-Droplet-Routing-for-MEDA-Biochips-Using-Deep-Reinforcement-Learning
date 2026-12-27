@@ -3,6 +3,20 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (10): where the lead comes from, level by level (Experiment 48)
+
+Per blockage level, on-time difference with 95 % paired bootstrap over 300 tasks (stored Exp 34 results).
+- V-soft: the on-time lead over health-aware A* is largest at 20-40 % blocked (+12 to +14 pts) and not significant
+  from 50 % on, where no router meets the deadline; there the lead moves to delivery (eventual +4.0 at 80 %, +17.0
+  at 90 %).
+- V-hard (walls): over health-aware A* the lead peaks at 4-8 % walls (+17.7 to +19.7), matching the reachability
+  gap of Exp 44; over Shiro 2022 it is significant only at 2-6 % walls (+3.7 to +9.0) and vanishes from 8 % on.
+  Where walls are dense, reachability decides and both shape-changing routers reach the same goals; health matters
+  where most of the chip is usable but worn.
+- V-soft-elfar and V-hard-elfar show the same pattern under Elfar's move model.
+
+Files: `experiments/exp48_gain_by_level.py`, `results/gain_by_level/SUMMARY.md`.
+
 ## 2026-12-27 (9): bioassay run deadline (Experiment 47)
 
 The three assays again with 2x and 3x run deadlines (tracks A-*-2x, A-*-3x; `Track.slack`), 5 routers, 5 chips.

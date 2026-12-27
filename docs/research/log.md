@@ -29,6 +29,8 @@ What this says
 - Frozen board (1 die, Exp 34 tiers): 46.7 % against 45.1 % for joint planning, +1.6 [+0.4, +2.7] points, the same
   gain as with 5 dice. It is the new best router on M. Cost: about 4x the scoring time of joint planning (one
   space-time search per droplet order).
+- M-2to1 (Elfar's 2:1 shapes, frozen board, 1 die): 50.9 % against 48.9 %, +2.0 [+0.7, +3.3] points. The gain holds
+  with either shape library.
 
 Files: `medabench/multi.py` (JointOnTime, _plan_on_time), `experiments/exp61_joint_on_time.py`,
 `results/joint_on_time/`, test in `tests/test_benchmark.py`.

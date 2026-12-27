@@ -13,3 +13,5 @@
 ## Frozen board (1 die, Exp 34 tiers)
 
 Headline on time: Joint planning, plan chosen for the deadline 46.7 %, Joint planning (ours) 45.1 %; difference +1.6 [+0.4, +2.7] pts.
+
+M-2to1 (frozen board, 1 die): Joint planning, plan chosen for the deadline 50.9 %, Joint planning (ours) 48.9 %; difference +2.0 [+0.7, +3.3] pts. Headline settings: k2_b0.40, k2_b0.50, k2_b0.60, k3_b0.40, k3_b0.50, k3_b0.60.

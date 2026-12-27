@@ -162,6 +162,8 @@ What this says
 - No collapse at 4 droplets for joint planning (the collapse in the backlog, S4, was in Liang et al.'s simulator
   with a greedy planner).
 - The deadline-aware plan choice keeps its sign (+2.7) but is not significant on 300 tasks with one die.
+- With 5 dice per task (Experiment 68, `experiments/exp68_four_droplets_dice.py`): joint planning 65.3 %, plan chosen
+  for the deadline 67.7 %, +2.4 [+0.6, +4.1] points: significant, and the same size as on M (Exp 61).
 
 Files: `medabench/tracks.py` (M-k4), `medabench/tasks/M-k4.json`, `medabench/multi.py` (order list for k > 3),
 `experiments/exp63_four_droplets.py`, `results/four_droplets/`, `results/benchmark/M-k4/`.

@@ -12,3 +12,14 @@ Mean over the three settings, and difference from joint planning (pts, 95 % pair
 - Sequential reshaping (ours): 34.0 %, -32.7 [-38.7, -26.7]
 - Joint planning (ours): 66.7 %, +0.0 [+0.0, +0.0]
 - Joint planning, plan chosen for the deadline: 69.3 %, +2.7 [-0.3, +5.7]
+
+## 5 dice per task (Experiment 68)
+
+| setting | joint planning | plan chosen for the deadline |
+|---|---|---|
+| 30% | 92.0 % | 94.6 % |
+| 40% | 72.0 % | 76.8 % |
+| 50% | 31.8 % | 31.6 % |
+| mean | 65.3 % | 67.7 % |
+
+Difference: +2.4 [+0.6, +4.1] pts.

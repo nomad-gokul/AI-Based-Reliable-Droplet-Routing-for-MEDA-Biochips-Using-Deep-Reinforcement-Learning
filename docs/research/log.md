@@ -3,6 +3,33 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (19): a noisy health sensor (Experiment 55)
+
+New: `FrontierChip(noise=sigma, noise_seed)`: the sensor reads health plus N(0, sigma) per electrode, fresh at
+every reading (each refresh on the lifetime track), clipped to [0, 1], then rounded down to the 3 bits of v1.0.
+`Track.noise`; frozen variants V-hard-elfar-n05 / n10 / n20 and L-elfar-n05 / n10 / n20 (sigma 0.05, 0.1, 0.2).
+Default noise 0 leaves every existing track and fingerprint unchanged.
+
+  | router | V-hard-elfar: none / 0.05 / 0.1 / 0.2 | L-elfar on time: none / 0.05 / 0.1 / 0.2 |
+  |---|---|---|
+  | ours + bin-midpoint estimate | 31.2 / 30.9 / 30.7 / 29.2 % | 27.8 / 27.8 / 27.5 / 26.3 % |
+  | ours | 30.9 / 30.4 / 30.2 / 27.9 % | 27.1 / 27.1 / 26.6 / 26.0 % |
+  | health-aware A* | 21.9 / 22.1 / 21.5 / 20.3 % | 23.4 / 23.8 / 23.4 / 22.4 % |
+  | Shiro 2022 (ignores health) | 19.5 % at every sigma | 21.7 % at every sigma |
+  | Elfar 2023 (rebuilt) | 4.2 / 3.6 / 3.8 / 4.4 % | 9.0 / 8.9 / 9.1 / 8.8 % |
+  | lead of ours over health-aware A* | +8.9 / +8.3 / +8.7 / +7.6 pts | +3.7 / +3.3 / +3.2 / +3.6 pts |
+All leads significant (95 % CIs in `results/sensor_noise/SUMMARY.md`).
+
+What this says
+- The ranking and the lead survive sensor noise up to sigma 0.2 (a fifth of the health range): ours loses
+  3 points on walled chips at sigma 0.2 and 1 point on wearing chips; health-aware A* loses about as much, so
+  the lead stays at 7.6-8.9 (walls) and 3.2-3.7 (wear).
+- The bin-midpoint estimate (Exp 49) keeps helping under noise (+1.3 pts at sigma 0.2 on walled chips).
+- Routers that ignore health (A*, Shiro) are unaffected by construction, and still trail.
+
+Files: `medaroute/shapes.py` (FrontierChip noise), `medabench/tracks.py`, `medabench/tasks/*-n*.json`,
+`experiments/exp55_sensor_noise.py`, `results/sensor_noise/`, `results/benchmark/*-n*/`.
+
 ## 2026-12-27 (18): how far from the best possible on-time rate? (Experiment 56)
 
 New router `deadline-dp` (`medabench/routers.py`): it computes the v1.0 deadline itself (ceil(1.5 x least time,

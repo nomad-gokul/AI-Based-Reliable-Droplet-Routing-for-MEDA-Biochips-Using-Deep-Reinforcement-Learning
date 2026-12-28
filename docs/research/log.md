@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (74): a 60 x 60 chip with 8 droplets (Experiment 109)
+
+`make_multi` now takes the chip side from the track (`size`, 30 for every frozen multi-droplet track; their
+fingerprints are unchanged). M-k4's construction on a 60 x 60 chip with 8 droplets, 30 and 50 % blocked, 15 tasks
+each, one die, on time at 2 x the least time:
+  | router | on time | vs joint planning (limit 5) | s per task, median | max |
+  |---|---|---|---|---|
+  | sequential health-aware A* | 20.0 % | -46.7 [-63.3, -30.0] | 0.2 | 1 |
+  | sequential reshaping (ours) | 33.3 % | -33.3 [-50.0, -16.7] | 1.7 | 5 |
+  | joint planning, limit 5 | 66.7 % | +0.0 | 11.8 | 866 |
+Two joint-planning tasks (50 % blocked, tasks 13 and 14) had not finished after 40 minutes each and were stopped;
+they count as failures above. Without them: joint planning 69.2 %, sequential reshaping -35.4, health-aware A* -48.7.
+A first run with 30 tasks per level was stopped after 2.5 hours for the same reason.
+
+What this says
+- On a chip four times larger with 8 droplets the joint planning lead is as large as with 4-5 droplets on the small
+  chip (+33 over sequential reshaping), so the multi-droplet result is not an artefact of the 30 x 30 chip.
+- The cost is planning time: the median joint task takes 12 s on one core, but the tail is long (one task 14 min,
+  two over 40 min), from repeated joint re-plans. A real-time controller on large chips needs a planning time limit
+  with a sequential fallback; that is the open engineering problem these runs show.
+- joint-on-time-fast was left out: about 200 s per task on this chip.
+
+Files: `medabench/tracks.py` (make_multi uses track.size), `experiments/exp109_large_chip.py`,
+`experiments/exp109_summary.py`, `results/large_chip/`.
+
 ## 2026-12-28 (73): the midpoint reading of a 1-bit sensor with several droplets (Experiment 108)
 
 `joint-hv-nodes-5-mid` (`medabench/multi.py`): joint planning with a 5-node CBS limit that plans on the bin-midpoint

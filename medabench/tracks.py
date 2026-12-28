@@ -370,22 +370,23 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
     shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
     seed = multi_seed(k, b, i)
+    N = track.size                               # chip side (30 for every frozen multi-droplet track)
     if track.mode == "hard":                     # walls and graded health, as V-hard (Experiment 81)
         seed += 500_000
     rng = np.random.default_rng(seed)
     if track.mode != "hard":
-        health = np.where(rng.random((SIZE, SIZE)) < b, 0.0, 1.0)
+        health = np.where(rng.random((N, N)) < b, 0.0, 1.0)
         chip = ShapeChip(health, shapes)
-        S, G = sample_task(rng, k, SIZE, chip, base)
+        S, G = sample_task(rng, k, N, chip, base)
         T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True)) for j in range(k))
         budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
         fp = _digest(health, S, G, budgets)
         return chip, S, G, budgets, seed, fp
-    blocked = rng.random((SIZE, SIZE)) < b
-    degr = rng.random((SIZE, SIZE)) < 0.5
-    decay = np.where(degr, rng.uniform(0.6, 1.0, (SIZE, SIZE)), 1.0)
-    health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (SIZE, SIZE)))
-    S, G = sample_task(rng, k, SIZE, ShapeChip(np.ones((SIZE, SIZE)), shapes), base)
+    blocked = rng.random((N, N)) < b
+    degr = rng.random((N, N)) < 0.5
+    decay = np.where(degr, rng.uniform(0.6, 1.0, (N, N)), 1.0)
+    health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (N, N)))
+    S, G = sample_task(rng, k, N, ShapeChip(np.ones((N, N)), shapes), base)
     hh, ww = shapes[base]
     for (y, x, _) in list(S) + list(G):           # start and goal electrodes are usable
         blocked[y:y + hh, x:x + ww] = False

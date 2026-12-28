@@ -10,6 +10,9 @@ fixed. M-hard, same tiers as Exp 81: 37.0 % against 50.3 % for joint planning wi
 Fixed-shape joint planning is still ahead of sequential fixed-shape planning (14.3 %), so with walls both ingredients
 add roughly equally: coordination +22.7 points (14.3 -> 37.0) and reshaping +13.3 (37.0 -> 50.3), then the
 deadline-aware plan choice +2.7.
+- On the frozen M track (no walls, 3:1 shapes, 1 die): fixed-shape joint planning 37.7 % against 45.1 %
+  (-7.4 [-9.8, -5.2]); sequential health-aware A* 27.9 %, sequential reshaping 33.7 %. Without walls coordination
+  adds +9.8 (27.9 -> 37.7) and reshaping +7.4 (37.7 -> 45.1); with walls both are larger (+22.7 and +13.3).
 
 Files: `medabench/multi.py` (JointFixedShape), `experiments/exp81_m_hard.py`, `results/m_hard/`.
 

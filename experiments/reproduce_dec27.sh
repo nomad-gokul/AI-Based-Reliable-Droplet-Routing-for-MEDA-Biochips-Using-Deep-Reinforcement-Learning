@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-100 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-101 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -70,3 +70,4 @@ run experiments/exp97_five_droplets.py             # runs, ~45 min
 run experiments/exp98_on_time_fast.py
 run experiments/exp99_five_droplets_dice.py        # runs, ~25 min
 run experiments/exp100_holm.py
+run experiments/exp101_per_setting.py

@@ -3,6 +3,21 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (66): ours wins setting by setting, not only on average (Experiment 101)
+
+On the six boards of Exp 100, ours against every other router in each headline setting separately (95 % paired
+bootstrap CI per setting, one die): 162 setting comparisons, ours clearly ahead in 156, level in 6, behind in none.
+The 6 level settings: V-soft 50 % against health-aware A* (worst +2.0), V-hard 2-6 % against Shiro 2022 (three
+settings; worst +0.3 at 10 %), and the lowest-blockage 2-droplet setting of M and M-2to1 against our sequential
+reshaping (+1.0, +0.0). No published router is ahead of ours in any headline setting of any board.
+
+What this says
+- The leaderboard gains are not an average over wins and losses: ours is never behind in any setting, and the only
+  ties are where a strong baseline nearly matches it (Shiro 2022 on lightly walled chips, health-aware A* on the
+  most blocked soft chips, sequential routing where droplets rarely meet).
+
+Files: `experiments/exp101_per_setting.py`, `results/holm/SUMMARY_per_setting.md`.
+
 ## 2026-12-28 (65): family-wise error control for the leaderboard claims (Experiment 100)
 
 One-sided paired stratified bootstrap tests (20,000 resamples, tasks resampled within each headline setting, settings

@@ -6,7 +6,8 @@ wait action; too-close steps are contamination events), 2 / 3 / 4 droplets, degr
 row per chip (each method wears its own copy of the chip). Reported: all droplets arrived, clean (arrived with no
 too-close step), steps; mean over chips with a t interval (4 df).
 
-    python experiments/exp74_liang_windowed.py
+    python experiments/exp74_liang_windowed.py              # degrade 0.5
+    DEGRADE=1.0 python experiments/exp74_liang_windowed.py  # every electrode degradable
 """
 import csv
 import os
@@ -22,12 +23,13 @@ from medaroute import liang_env as le                            # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "liang_windowed")
 GAMES = 2000
+DEGRADE = float(os.environ.get("DEGRADE", "0.5"))
 
 
 def job(arg):
     n, chip, method = arg
     t0 = time.time()
-    env = le.make_env(30, 60, n, 0.5, seed=chip)
+    env = le.make_env(30, 60, n, DEGRADE, seed=chip)
     tasks = le.task_list(env, GAMES, chip)
     pol = le.WindowedPlanner() if method == "windowed" else le.PlannerAgent(health_aware=True)
     rows = [le.run_episode(env, t, pol) for t in tasks]
@@ -43,10 +45,11 @@ def main():
     jobs = [(n, c, m) for n in (4, 3, 2) for c in range(5) for m in ("windowed", "planner")]
     with Pool(4) as pool:
         rows = pool.map(job, jobs)
-    with open(os.path.join(OUT, "per_chip.csv"), "w", newline="") as f:
+    sfx = "" if DEGRADE == 0.5 else f"_degrade{DEGRADE:g}"
+    with open(os.path.join(OUT, f"per_chip{sfx}.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, list(rows[0].keys()))
         w.writeheader(); w.writerows(rows)
-    md = ["# Experiment 74: windowed space-time planning in Liang et al.'s simulator (degrade 0.5, 5 chips x 2,000 games)", "",
+    md = [f"# Experiment 74: windowed space-time planning in Liang et al.'s simulator (degrade {DEGRADE:g}, 5 chips x 2,000 games)", "",
           "| droplets | planner arrived | windowed arrived | gain | planner clean | windowed clean | gain | steps planner / windowed |",
           "|---|---|---|---|---|---|---|---|"]
     for n in (2, 3, 4):
@@ -60,7 +63,7 @@ def main():
             line += f" {100 * a.mean():.1f} % | {100 * b.mean():.1f} % | {100 * d.mean():+.1f} +- {100 * ci:.1f} |"
         line += f" {np.mean([r['steps'] for r in P['planner']]):.1f} / {np.mean([r['steps'] for r in P['windowed']]):.1f} |"
         md.append(line)
-    open(os.path.join(OUT, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(OUT, f"SUMMARY{sfx}.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

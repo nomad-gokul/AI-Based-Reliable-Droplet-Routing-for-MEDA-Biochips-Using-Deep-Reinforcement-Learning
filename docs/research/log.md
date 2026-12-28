@@ -21,6 +21,9 @@ that must give way steps aside and back). Degrade 0.5, chips 0-4, 2,000 games in
 What this says
 - Coordinating in space and time removes much of the "4-droplet collapse" of Exp 73: +9.3 points of games where
   every droplet arrives and +9.4 of clean games with 4 droplets, with gains growing with the number of droplets.
+- Degrade 1.0 (every electrode degradable; `DEGRADE=1.0`): arrived 43.6 / 46.3 % (+2.7 +- 1.2), 19.1 / 21.3 % (+2.1 +- 0.6),
+  9.2 / 11.2 % (+2.1 +- 0.4) with 2 / 3 / 4 droplets; clean +3.3, +3.0, +2.3. Smaller but significant gains: here the
+  chips wear out within a few hundred games and wear, not coordination, limits every planner.
 - It confirms on a second, independent simulator what M showed (Exps 60, 61): with several droplets the headroom
   is coordination. It also gives the LG compatibility track (backlog Q4) a stronger reference router than Exp 21's.
 

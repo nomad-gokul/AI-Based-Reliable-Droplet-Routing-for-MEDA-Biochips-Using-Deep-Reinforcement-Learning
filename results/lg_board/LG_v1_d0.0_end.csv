@@ -1,0 +1,61 @@
+track,setting,chip,router,dead
+LG,n2_d0.0,0,Health-aware planner,0
+LG,n2_d0.0,1,Health-aware planner,0
+LG,n2_d0.0,2,Health-aware planner,0
+LG,n2_d0.0,3,Health-aware planner,0
+LG,n2_d0.0,4,Health-aware planner,0
+LG,n2_d0.0,0,Planner (health-blind),0
+LG,n2_d0.0,1,Planner (health-blind),0
+LG,n2_d0.0,2,Planner (health-blind),0
+LG,n2_d0.0,3,Planner (health-blind),0
+LG,n2_d0.0,4,Planner (health-blind),0
+LG,n2_d0.0,0,Static router (Liang baseline),0
+LG,n2_d0.0,1,Static router (Liang baseline),0
+LG,n2_d0.0,2,Static router (Liang baseline),0
+LG,n2_d0.0,3,Static router (Liang baseline),0
+LG,n2_d0.0,4,Static router (Liang baseline),0
+LG,n2_d0.0,0,Windowed space-time planner,0
+LG,n2_d0.0,1,Windowed space-time planner,0
+LG,n2_d0.0,2,Windowed space-time planner,0
+LG,n2_d0.0,3,Windowed space-time planner,0
+LG,n2_d0.0,4,Windowed space-time planner,0
+LG,n3_d0.0,0,Health-aware planner,0
+LG,n3_d0.0,1,Health-aware planner,0
+LG,n3_d0.0,2,Health-aware planner,0
+LG,n3_d0.0,3,Health-aware planner,0
+LG,n3_d0.0,4,Health-aware planner,0
+LG,n3_d0.0,0,Planner (health-blind),0
+LG,n3_d0.0,1,Planner (health-blind),0
+LG,n3_d0.0,2,Planner (health-blind),0
+LG,n3_d0.0,3,Planner (health-blind),0
+LG,n3_d0.0,4,Planner (health-blind),0
+LG,n3_d0.0,0,Static router (Liang baseline),0
+LG,n3_d0.0,1,Static router (Liang baseline),0
+LG,n3_d0.0,2,Static router (Liang baseline),0
+LG,n3_d0.0,3,Static router (Liang baseline),0
+LG,n3_d0.0,4,Static router (Liang baseline),0
+LG,n3_d0.0,0,Windowed space-time planner,0
+LG,n3_d0.0,1,Windowed space-time planner,0
+LG,n3_d0.0,2,Windowed space-time planner,0
+LG,n3_d0.0,3,Windowed space-time planner,0
+LG,n3_d0.0,4,Windowed space-time planner,0
+LG,n4_d0.0,0,Health-aware planner,0
+LG,n4_d0.0,1,Health-aware planner,0
+LG,n4_d0.0,2,Health-aware planner,0
+LG,n4_d0.0,3,Health-aware planner,0
+LG,n4_d0.0,4,Health-aware planner,0
+LG,n4_d0.0,0,Planner (health-blind),0
+LG,n4_d0.0,1,Planner (health-blind),0
+LG,n4_d0.0,2,Planner (health-blind),0
+LG,n4_d0.0,3,Planner (health-blind),0
+LG,n4_d0.0,4,Planner (health-blind),0
+LG,n4_d0.0,0,Static router (Liang baseline),0
+LG,n4_d0.0,1,Static router (Liang baseline),0
+LG,n4_d0.0,2,Static router (Liang baseline),0
+LG,n4_d0.0,3,Static router (Liang baseline),0
+LG,n4_d0.0,4,Static router (Liang baseline),0
+LG,n4_d0.0,0,Windowed space-time planner,0
+LG,n4_d0.0,1,Windowed space-time planner,0
+LG,n4_d0.0,2,Windowed space-time planner,0
+LG,n4_d0.0,3,Windowed space-time planner,0
+LG,n4_d0.0,4,Windowed space-time planner,0

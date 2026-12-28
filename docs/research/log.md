@@ -18,6 +18,11 @@ leaderboard exactly (67.9 / 66.8 / 32.0 %). Pooled over the three settings:
 What this says
 - The windowed planner is the new best router on LG: +7.0 points of clean games and 223 more games of usable chip
   life. The extra dead electrodes at the end (613 against 571) come from the extra games it completes.
+- The other two frozen LG wear settings (`DEGRADE=0.0` / `1.0`), pooled over 2-4 droplets:
+  degrade 0.0 (no wear): 79.9 % against 69.3 %, +10.7 [+10.2, +11.1] clean games, +477 games of life;
+  degrade 1.0 (every electrode wears): 22.9 % against 20.1 %, +2.9 [+2.6, +3.2], +62 games of life.
+  The less the wear, the more coordination decides, and the larger the gain. With every electrode wearing,
+  health-blind planning falls 4.2 points behind; health and coordination both matter there.
 - Per setting (`results/lg_board/SUMMARY.md` and `LG_n*_pooled.csv`): the gain grows with the number of droplets, as in Exp 74.
 
 Files: `medaroute/runner.py` (LG_EXTRA), `experiments/exp75_lg_board.py`, `results/lg_board/`.

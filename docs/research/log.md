@@ -3,6 +3,25 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (83): a fresh task set for the dense-wall routable track (Experiment 118)
+
+Track `M-hard-r2-alt1` (frozen): M-hard-r2 with a seed offset of 1,000,000,000 (`Track.seed_offset` now applies to
+multi-droplet tracks; 0 for every frozen one). Same tiers (3-droplet settings are the headline), one die:
+  | router | headline on time | vs joint planning (limit 5) | M-hard-r2 (Exp 116) |
+  |---|---|---|---|
+  | joint-on-time-fast | 76.0 % | +4.5 [+2.0, +7.5] | 73.5 % |
+  | joint planning, limit 5 | 71.5 % | +0.0 | 70.0 % |
+  | sequential reshaping (ours) | 35.5 % | -36.0 [-43.5, -28.5] | 34.5 % |
+  | health-aware A* (sequential) | 6.5 % | -65.0 [-72.0, -58.0] | 10.5 % |
+
+What this says
+- A fresh draw reproduces the board within a few points for every router and the same ordering; the proposed track
+  is not tied to its task draw.
+
+Files: `medabench/tracks.py` (seed_offset for multi tracks, M-hard-r2-alt1), `medabench/tasks/M-hard-r2-alt1.json`,
+`experiments/exp118_m_hard_r2_fresh.py`, `results/m_hard/SUMMARY_M-hard-r2-alt1.md`,
+`results/benchmark/M-hard-r2-alt1/`.
+
 ## 2026-12-28 (82): M-hard-r2's headline with 3 dice (Experiment 117)
 
 3 droplets at 10 and 12 % walls, routable-only tasks, 3 dice per task, against joint planning with a 5-node limit:

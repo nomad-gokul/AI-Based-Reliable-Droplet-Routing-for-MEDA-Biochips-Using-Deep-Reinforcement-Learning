@@ -1,0 +1,1601 @@
+track,setting,task,router,ok,t,T
+M,k2_b0.10,0,Health-aware A* (sequential),0,,84
+M,k2_b0.10,1,Health-aware A* (sequential),0,,93
+M,k2_b0.10,2,Health-aware A* (sequential),0,,151
+M,k2_b0.10,3,Health-aware A* (sequential),0,,66
+M,k2_b0.10,4,Health-aware A* (sequential),1,158,95
+M,k2_b0.10,5,Health-aware A* (sequential),0,,52
+M,k2_b0.10,6,Health-aware A* (sequential),0,,163
+M,k2_b0.10,7,Health-aware A* (sequential),1,142,85
+M,k2_b0.10,8,Health-aware A* (sequential),0,,54
+M,k2_b0.10,9,Health-aware A* (sequential),0,,120
+M,k2_b0.10,10,Health-aware A* (sequential),0,,64
+M,k2_b0.10,11,Health-aware A* (sequential),0,,196
+M,k2_b0.10,12,Health-aware A* (sequential),0,,108
+M,k2_b0.10,13,Health-aware A* (sequential),0,,132
+M,k2_b0.10,14,Health-aware A* (sequential),0,,197
+M,k2_b0.10,15,Health-aware A* (sequential),0,,85
+M,k2_b0.10,16,Health-aware A* (sequential),1,87,51
+M,k2_b0.10,17,Health-aware A* (sequential),0,,76
+M,k2_b0.10,18,Health-aware A* (sequential),0,,120
+M,k2_b0.10,19,Health-aware A* (sequential),0,,79
+M,k2_b0.10,20,Health-aware A* (sequential),0,,143
+M,k2_b0.10,21,Health-aware A* (sequential),0,,103
+M,k2_b0.10,22,Health-aware A* (sequential),0,,96
+M,k2_b0.10,23,Health-aware A* (sequential),0,,65
+M,k2_b0.10,24,Health-aware A* (sequential),1,78,43
+M,k2_b0.10,25,Health-aware A* (sequential),1,68,41
+M,k2_b0.10,26,Health-aware A* (sequential),1,112,75
+M,k2_b0.10,27,Health-aware A* (sequential),0,,105
+M,k2_b0.10,28,Health-aware A* (sequential),0,,130
+M,k2_b0.10,29,Health-aware A* (sequential),0,,117
+M,k2_b0.10,30,Health-aware A* (sequential),0,,79
+M,k2_b0.10,31,Health-aware A* (sequential),1,82,57
+M,k2_b0.10,32,Health-aware A* (sequential),1,124,51
+M,k2_b0.10,33,Health-aware A* (sequential),1,142,97
+M,k2_b0.10,34,Health-aware A* (sequential),1,180,102
+M,k2_b0.10,35,Health-aware A* (sequential),0,,67
+M,k2_b0.10,36,Health-aware A* (sequential),1,149,67
+M,k2_b0.10,37,Health-aware A* (sequential),0,,74
+M,k2_b0.10,38,Health-aware A* (sequential),1,86,66
+M,k2_b0.10,39,Health-aware A* (sequential),0,,115
+M,k2_b0.10,40,Health-aware A* (sequential),0,,210
+M,k2_b0.10,41,Health-aware A* (sequential),0,,86
+M,k2_b0.10,42,Health-aware A* (sequential),0,,35
+M,k2_b0.10,43,Health-aware A* (sequential),1,194,58
+M,k2_b0.10,44,Health-aware A* (sequential),0,,148
+M,k2_b0.10,45,Health-aware A* (sequential),0,,78
+M,k2_b0.10,46,Health-aware A* (sequential),0,,79
+M,k2_b0.10,47,Health-aware A* (sequential),0,,114
+M,k2_b0.10,48,Health-aware A* (sequential),0,,50
+M,k2_b0.10,49,Health-aware A* (sequential),0,,57
+M,k2_b0.10,50,Health-aware A* (sequential),0,,92
+M,k2_b0.10,51,Health-aware A* (sequential),0,,111
+M,k2_b0.10,52,Health-aware A* (sequential),1,76,51
+M,k2_b0.10,53,Health-aware A* (sequential),1,83,61
+M,k2_b0.10,54,Health-aware A* (sequential),0,,72
+M,k2_b0.10,55,Health-aware A* (sequential),0,,192
+M,k2_b0.10,56,Health-aware A* (sequential),0,,51
+M,k2_b0.10,57,Health-aware A* (sequential),1,34,29
+M,k2_b0.10,58,Health-aware A* (sequential),1,125,70
+M,k2_b0.10,59,Health-aware A* (sequential),1,137,91
+M,k2_b0.10,60,Health-aware A* (sequential),1,122,83
+M,k2_b0.10,61,Health-aware A* (sequential),0,,68
+M,k2_b0.10,62,Health-aware A* (sequential),0,,155
+M,k2_b0.10,63,Health-aware A* (sequential),0,,95
+M,k2_b0.10,64,Health-aware A* (sequential),0,,40
+M,k2_b0.10,65,Health-aware A* (sequential),0,,83
+M,k2_b0.10,66,Health-aware A* (sequential),0,,107
+M,k2_b0.10,67,Health-aware A* (sequential),0,,43
+M,k2_b0.10,68,Health-aware A* (sequential),0,,63
+M,k2_b0.10,69,Health-aware A* (sequential),0,,80
+M,k2_b0.10,70,Health-aware A* (sequential),0,,114
+M,k2_b0.10,71,Health-aware A* (sequential),0,,75
+M,k2_b0.10,72,Health-aware A* (sequential),0,,89
+M,k2_b0.10,73,Health-aware A* (sequential),0,,122
+M,k2_b0.10,74,Health-aware A* (sequential),0,,91
+M,k2_b0.10,75,Health-aware A* (sequential),1,128,84
+M,k2_b0.10,76,Health-aware A* (sequential),1,51,29
+M,k2_b0.10,77,Health-aware A* (sequential),0,,87
+M,k2_b0.10,78,Health-aware A* (sequential),1,56,35
+M,k2_b0.10,79,Health-aware A* (sequential),0,,92
+M,k2_b0.10,80,Health-aware A* (sequential),0,,64
+M,k2_b0.10,81,Health-aware A* (sequential),0,,82
+M,k2_b0.10,82,Health-aware A* (sequential),0,,91
+M,k2_b0.10,83,Health-aware A* (sequential),0,,78
+M,k2_b0.10,84,Health-aware A* (sequential),0,,96
+M,k2_b0.10,85,Health-aware A* (sequential),1,275,57
+M,k2_b0.10,86,Health-aware A* (sequential),0,,83
+M,k2_b0.10,87,Health-aware A* (sequential),0,,64
+M,k2_b0.10,88,Health-aware A* (sequential),0,,88
+M,k2_b0.10,89,Health-aware A* (sequential),0,,72
+M,k2_b0.10,90,Health-aware A* (sequential),0,,105
+M,k2_b0.10,91,Health-aware A* (sequential),0,,71
+M,k2_b0.10,92,Health-aware A* (sequential),0,,50
+M,k2_b0.10,93,Health-aware A* (sequential),0,,63
+M,k2_b0.10,94,Health-aware A* (sequential),0,,115
+M,k2_b0.10,95,Health-aware A* (sequential),0,,89
+M,k2_b0.10,96,Health-aware A* (sequential),0,,70
+M,k2_b0.10,97,Health-aware A* (sequential),0,,86
+M,k2_b0.10,98,Health-aware A* (sequential),0,,123
+M,k2_b0.10,99,Health-aware A* (sequential),1,61,53
+M,k2_b0.12,0,Health-aware A* (sequential),0,,112
+M,k2_b0.12,1,Health-aware A* (sequential),0,,176
+M,k2_b0.12,2,Health-aware A* (sequential),0,,48
+M,k2_b0.12,3,Health-aware A* (sequential),0,,148
+M,k2_b0.12,4,Health-aware A* (sequential),0,,82
+M,k2_b0.12,5,Health-aware A* (sequential),0,,78
+M,k2_b0.12,6,Health-aware A* (sequential),1,35,31
+M,k2_b0.12,7,Health-aware A* (sequential),0,,108
+M,k2_b0.12,8,Health-aware A* (sequential),1,112,74
+M,k2_b0.12,9,Health-aware A* (sequential),0,,93
+M,k2_b0.12,10,Health-aware A* (sequential),1,176,87
+M,k2_b0.12,11,Health-aware A* (sequential),0,,99
+M,k2_b0.12,12,Health-aware A* (sequential),1,128,71
+M,k2_b0.12,13,Health-aware A* (sequential),0,,62
+M,k2_b0.12,14,Health-aware A* (sequential),0,,86
+M,k2_b0.12,15,Health-aware A* (sequential),0,,36
+M,k2_b0.12,16,Health-aware A* (sequential),0,,78
+M,k2_b0.12,17,Health-aware A* (sequential),1,82,60
+M,k2_b0.12,18,Health-aware A* (sequential),0,,39
+M,k2_b0.12,19,Health-aware A* (sequential),0,,119
+M,k2_b0.12,20,Health-aware A* (sequential),0,,93
+M,k2_b0.12,21,Health-aware A* (sequential),1,105,73
+M,k2_b0.12,22,Health-aware A* (sequential),0,,108
+M,k2_b0.12,23,Health-aware A* (sequential),1,112,67
+M,k2_b0.12,24,Health-aware A* (sequential),1,88,49
+M,k2_b0.12,25,Health-aware A* (sequential),0,,95
+M,k2_b0.12,26,Health-aware A* (sequential),0,,80
+M,k2_b0.12,27,Health-aware A* (sequential),0,,49
+M,k2_b0.12,28,Health-aware A* (sequential),0,,188
+M,k2_b0.12,29,Health-aware A* (sequential),0,,77
+M,k2_b0.12,30,Health-aware A* (sequential),0,,60
+M,k2_b0.12,31,Health-aware A* (sequential),0,,75
+M,k2_b0.12,32,Health-aware A* (sequential),0,,39
+M,k2_b0.12,33,Health-aware A* (sequential),1,46,38
+M,k2_b0.12,34,Health-aware A* (sequential),0,,67
+M,k2_b0.12,35,Health-aware A* (sequential),0,,136
+M,k2_b0.12,36,Health-aware A* (sequential),0,,86
+M,k2_b0.12,37,Health-aware A* (sequential),0,,47
+M,k2_b0.12,38,Health-aware A* (sequential),0,,67
+M,k2_b0.12,39,Health-aware A* (sequential),0,,101
+M,k2_b0.12,40,Health-aware A* (sequential),0,,44
+M,k2_b0.12,41,Health-aware A* (sequential),0,,103
+M,k2_b0.12,42,Health-aware A* (sequential),0,,124
+M,k2_b0.12,43,Health-aware A* (sequential),0,,143
+M,k2_b0.12,44,Health-aware A* (sequential),0,,88
+M,k2_b0.12,45,Health-aware A* (sequential),1,61,47
+M,k2_b0.12,46,Health-aware A* (sequential),0,,96
+M,k2_b0.12,47,Health-aware A* (sequential),0,,56
+M,k2_b0.12,48,Health-aware A* (sequential),0,,85
+M,k2_b0.12,49,Health-aware A* (sequential),0,,77
+M,k2_b0.12,50,Health-aware A* (sequential),0,,76
+M,k2_b0.12,51,Health-aware A* (sequential),1,65,50
+M,k2_b0.12,52,Health-aware A* (sequential),0,,106
+M,k2_b0.12,53,Health-aware A* (sequential),0,,121
+M,k2_b0.12,54,Health-aware A* (sequential),0,,102
+M,k2_b0.12,55,Health-aware A* (sequential),0,,105
+M,k2_b0.12,56,Health-aware A* (sequential),0,,72
+M,k2_b0.12,57,Health-aware A* (sequential),0,,54
+M,k2_b0.12,58,Health-aware A* (sequential),1,79,43
+M,k2_b0.12,59,Health-aware A* (sequential),1,77,61
+M,k2_b0.12,60,Health-aware A* (sequential),0,,134
+M,k2_b0.12,61,Health-aware A* (sequential),0,,50
+M,k2_b0.12,62,Health-aware A* (sequential),0,,150
+M,k2_b0.12,63,Health-aware A* (sequential),1,58,36
+M,k2_b0.12,64,Health-aware A* (sequential),0,,78
+M,k2_b0.12,65,Health-aware A* (sequential),1,60,34
+M,k2_b0.12,66,Health-aware A* (sequential),0,,113
+M,k2_b0.12,67,Health-aware A* (sequential),1,48,32
+M,k2_b0.12,68,Health-aware A* (sequential),0,,97
+M,k2_b0.12,69,Health-aware A* (sequential),1,113,84
+M,k2_b0.12,70,Health-aware A* (sequential),1,151,110
+M,k2_b0.12,71,Health-aware A* (sequential),0,,55
+M,k2_b0.12,72,Health-aware A* (sequential),0,,72
+M,k2_b0.12,73,Health-aware A* (sequential),0,,57
+M,k2_b0.12,74,Health-aware A* (sequential),0,,106
+M,k2_b0.12,75,Health-aware A* (sequential),0,,87
+M,k2_b0.12,76,Health-aware A* (sequential),0,,91
+M,k2_b0.12,77,Health-aware A* (sequential),0,,104
+M,k2_b0.12,78,Health-aware A* (sequential),1,111,71
+M,k2_b0.12,79,Health-aware A* (sequential),0,,77
+M,k2_b0.12,80,Health-aware A* (sequential),1,83,58
+M,k2_b0.12,81,Health-aware A* (sequential),0,,60
+M,k2_b0.12,82,Health-aware A* (sequential),1,100,71
+M,k2_b0.12,83,Health-aware A* (sequential),0,,108
+M,k2_b0.12,84,Health-aware A* (sequential),0,,95
+M,k2_b0.12,85,Health-aware A* (sequential),0,,92
+M,k2_b0.12,86,Health-aware A* (sequential),0,,83
+M,k2_b0.12,87,Health-aware A* (sequential),0,,76
+M,k2_b0.12,88,Health-aware A* (sequential),0,,26
+M,k2_b0.12,89,Health-aware A* (sequential),0,,98
+M,k2_b0.12,90,Health-aware A* (sequential),0,,69
+M,k2_b0.12,91,Health-aware A* (sequential),1,143,69
+M,k2_b0.12,92,Health-aware A* (sequential),1,48,28
+M,k2_b0.12,93,Health-aware A* (sequential),0,,48
+M,k2_b0.12,94,Health-aware A* (sequential),0,,36
+M,k2_b0.12,95,Health-aware A* (sequential),0,,135
+M,k2_b0.12,96,Health-aware A* (sequential),0,,79
+M,k2_b0.12,97,Health-aware A* (sequential),1,102,72
+M,k2_b0.12,98,Health-aware A* (sequential),0,,89
+M,k2_b0.12,99,Health-aware A* (sequential),0,,72
+M,k3_b0.10,0,Health-aware A* (sequential),0,,122
+M,k3_b0.10,1,Health-aware A* (sequential),0,,166
+M,k3_b0.10,2,Health-aware A* (sequential),1,88,51
+M,k3_b0.10,3,Health-aware A* (sequential),0,,54
+M,k3_b0.10,4,Health-aware A* (sequential),0,,112
+M,k3_b0.10,5,Health-aware A* (sequential),1,196,91
+M,k3_b0.10,6,Health-aware A* (sequential),0,,138
+M,k3_b0.10,7,Health-aware A* (sequential),0,,150
+M,k3_b0.10,8,Health-aware A* (sequential),0,,108
+M,k3_b0.10,9,Health-aware A* (sequential),0,,102
+M,k3_b0.10,10,Health-aware A* (sequential),0,,75
+M,k3_b0.10,11,Health-aware A* (sequential),0,,99
+M,k3_b0.10,12,Health-aware A* (sequential),0,,56
+M,k3_b0.10,13,Health-aware A* (sequential),0,,121
+M,k3_b0.10,14,Health-aware A* (sequential),0,,83
+M,k3_b0.10,15,Health-aware A* (sequential),0,,99
+M,k3_b0.10,16,Health-aware A* (sequential),0,,82
+M,k3_b0.10,17,Health-aware A* (sequential),1,183,92
+M,k3_b0.10,18,Health-aware A* (sequential),0,,86
+M,k3_b0.10,19,Health-aware A* (sequential),0,,158
+M,k3_b0.10,20,Health-aware A* (sequential),0,,79
+M,k3_b0.10,21,Health-aware A* (sequential),0,,186
+M,k3_b0.10,22,Health-aware A* (sequential),0,,74
+M,k3_b0.10,23,Health-aware A* (sequential),0,,209
+M,k3_b0.10,24,Health-aware A* (sequential),0,,143
+M,k3_b0.10,25,Health-aware A* (sequential),0,,193
+M,k3_b0.10,26,Health-aware A* (sequential),0,,87
+M,k3_b0.10,27,Health-aware A* (sequential),0,,75
+M,k3_b0.10,28,Health-aware A* (sequential),0,,161
+M,k3_b0.10,29,Health-aware A* (sequential),0,,112
+M,k3_b0.10,30,Health-aware A* (sequential),1,261,57
+M,k3_b0.10,31,Health-aware A* (sequential),0,,108
+M,k3_b0.10,32,Health-aware A* (sequential),0,,71
+M,k3_b0.10,33,Health-aware A* (sequential),0,,141
+M,k3_b0.10,34,Health-aware A* (sequential),0,,80
+M,k3_b0.10,35,Health-aware A* (sequential),0,,93
+M,k3_b0.10,36,Health-aware A* (sequential),0,,142
+M,k3_b0.10,37,Health-aware A* (sequential),0,,113
+M,k3_b0.10,38,Health-aware A* (sequential),0,,162
+M,k3_b0.10,39,Health-aware A* (sequential),0,,120
+M,k3_b0.10,40,Health-aware A* (sequential),0,,97
+M,k3_b0.10,41,Health-aware A* (sequential),0,,44
+M,k3_b0.10,42,Health-aware A* (sequential),0,,46
+M,k3_b0.10,43,Health-aware A* (sequential),0,,101
+M,k3_b0.10,44,Health-aware A* (sequential),0,,134
+M,k3_b0.10,45,Health-aware A* (sequential),0,,107
+M,k3_b0.10,46,Health-aware A* (sequential),0,,107
+M,k3_b0.10,47,Health-aware A* (sequential),0,,127
+M,k3_b0.10,48,Health-aware A* (sequential),0,,76
+M,k3_b0.10,49,Health-aware A* (sequential),0,,185
+M,k3_b0.10,50,Health-aware A* (sequential),0,,87
+M,k3_b0.10,51,Health-aware A* (sequential),0,,119
+M,k3_b0.10,52,Health-aware A* (sequential),0,,74
+M,k3_b0.10,53,Health-aware A* (sequential),0,,164
+M,k3_b0.10,54,Health-aware A* (sequential),0,,89
+M,k3_b0.10,55,Health-aware A* (sequential),0,,152
+M,k3_b0.10,56,Health-aware A* (sequential),0,,95
+M,k3_b0.10,57,Health-aware A* (sequential),0,,82
+M,k3_b0.10,58,Health-aware A* (sequential),0,,60
+M,k3_b0.10,59,Health-aware A* (sequential),0,,192
+M,k3_b0.10,60,Health-aware A* (sequential),0,,153
+M,k3_b0.10,61,Health-aware A* (sequential),1,218,118
+M,k3_b0.10,62,Health-aware A* (sequential),0,,97
+M,k3_b0.10,63,Health-aware A* (sequential),0,,210
+M,k3_b0.10,64,Health-aware A* (sequential),0,,83
+M,k3_b0.10,65,Health-aware A* (sequential),0,,76
+M,k3_b0.10,66,Health-aware A* (sequential),0,,76
+M,k3_b0.10,67,Health-aware A* (sequential),0,,87
+M,k3_b0.10,68,Health-aware A* (sequential),0,,102
+M,k3_b0.10,69,Health-aware A* (sequential),0,,153
+M,k3_b0.10,70,Health-aware A* (sequential),0,,105
+M,k3_b0.10,71,Health-aware A* (sequential),0,,118
+M,k3_b0.10,72,Health-aware A* (sequential),1,99,63
+M,k3_b0.10,73,Health-aware A* (sequential),0,,89
+M,k3_b0.10,74,Health-aware A* (sequential),0,,158
+M,k3_b0.10,75,Health-aware A* (sequential),0,,76
+M,k3_b0.10,76,Health-aware A* (sequential),0,,135
+M,k3_b0.10,77,Health-aware A* (sequential),0,,76
+M,k3_b0.10,78,Health-aware A* (sequential),0,,84
+M,k3_b0.10,79,Health-aware A* (sequential),0,,80
+M,k3_b0.10,80,Health-aware A* (sequential),0,,91
+M,k3_b0.10,81,Health-aware A* (sequential),1,67,51
+M,k3_b0.10,82,Health-aware A* (sequential),0,,73
+M,k3_b0.10,83,Health-aware A* (sequential),0,,169
+M,k3_b0.10,84,Health-aware A* (sequential),0,,151
+M,k3_b0.10,85,Health-aware A* (sequential),0,,88
+M,k3_b0.10,86,Health-aware A* (sequential),0,,118
+M,k3_b0.10,87,Health-aware A* (sequential),0,,49
+M,k3_b0.10,88,Health-aware A* (sequential),1,158,100
+M,k3_b0.10,89,Health-aware A* (sequential),0,,83
+M,k3_b0.10,90,Health-aware A* (sequential),0,,140
+M,k3_b0.10,91,Health-aware A* (sequential),0,,189
+M,k3_b0.10,92,Health-aware A* (sequential),0,,80
+M,k3_b0.10,93,Health-aware A* (sequential),0,,180
+M,k3_b0.10,94,Health-aware A* (sequential),0,,83
+M,k3_b0.10,95,Health-aware A* (sequential),0,,146
+M,k3_b0.10,96,Health-aware A* (sequential),0,,128
+M,k3_b0.10,97,Health-aware A* (sequential),0,,118
+M,k3_b0.10,98,Health-aware A* (sequential),0,,47
+M,k3_b0.10,99,Health-aware A* (sequential),0,,87
+M,k3_b0.12,0,Health-aware A* (sequential),0,,108
+M,k3_b0.12,1,Health-aware A* (sequential),0,,58
+M,k3_b0.12,2,Health-aware A* (sequential),0,,139
+M,k3_b0.12,3,Health-aware A* (sequential),0,,110
+M,k3_b0.12,4,Health-aware A* (sequential),0,,96
+M,k3_b0.12,5,Health-aware A* (sequential),0,,115
+M,k3_b0.12,6,Health-aware A* (sequential),0,,84
+M,k3_b0.12,7,Health-aware A* (sequential),0,,147
+M,k3_b0.12,8,Health-aware A* (sequential),1,155,71
+M,k3_b0.12,9,Health-aware A* (sequential),0,,147
+M,k3_b0.12,10,Health-aware A* (sequential),0,,94
+M,k3_b0.12,11,Health-aware A* (sequential),0,,103
+M,k3_b0.12,12,Health-aware A* (sequential),0,,89
+M,k3_b0.12,13,Health-aware A* (sequential),0,,54
+M,k3_b0.12,14,Health-aware A* (sequential),0,,107
+M,k3_b0.12,15,Health-aware A* (sequential),0,,113
+M,k3_b0.12,16,Health-aware A* (sequential),0,,83
+M,k3_b0.12,17,Health-aware A* (sequential),0,,99
+M,k3_b0.12,18,Health-aware A* (sequential),0,,35
+M,k3_b0.12,19,Health-aware A* (sequential),0,,29
+M,k3_b0.12,20,Health-aware A* (sequential),0,,69
+M,k3_b0.12,21,Health-aware A* (sequential),1,136,87
+M,k3_b0.12,22,Health-aware A* (sequential),0,,86
+M,k3_b0.12,23,Health-aware A* (sequential),0,,152
+M,k3_b0.12,24,Health-aware A* (sequential),0,,113
+M,k3_b0.12,25,Health-aware A* (sequential),0,,104
+M,k3_b0.12,26,Health-aware A* (sequential),1,56,44
+M,k3_b0.12,27,Health-aware A* (sequential),0,,105
+M,k3_b0.12,28,Health-aware A* (sequential),0,,144
+M,k3_b0.12,29,Health-aware A* (sequential),0,,113
+M,k3_b0.12,30,Health-aware A* (sequential),0,,58
+M,k3_b0.12,31,Health-aware A* (sequential),0,,84
+M,k3_b0.12,32,Health-aware A* (sequential),0,,67
+M,k3_b0.12,33,Health-aware A* (sequential),0,,68
+M,k3_b0.12,34,Health-aware A* (sequential),0,,89
+M,k3_b0.12,35,Health-aware A* (sequential),0,,105
+M,k3_b0.12,36,Health-aware A* (sequential),0,,185
+M,k3_b0.12,37,Health-aware A* (sequential),0,,110
+M,k3_b0.12,38,Health-aware A* (sequential),0,,93
+M,k3_b0.12,39,Health-aware A* (sequential),0,,81
+M,k3_b0.12,40,Health-aware A* (sequential),0,,100
+M,k3_b0.12,41,Health-aware A* (sequential),0,,56
+M,k3_b0.12,42,Health-aware A* (sequential),0,,125
+M,k3_b0.12,43,Health-aware A* (sequential),1,76,55
+M,k3_b0.12,44,Health-aware A* (sequential),0,,62
+M,k3_b0.12,45,Health-aware A* (sequential),1,75,37
+M,k3_b0.12,46,Health-aware A* (sequential),0,,115
+M,k3_b0.12,47,Health-aware A* (sequential),0,,81
+M,k3_b0.12,48,Health-aware A* (sequential),0,,98
+M,k3_b0.12,49,Health-aware A* (sequential),0,,86
+M,k3_b0.12,50,Health-aware A* (sequential),0,,80
+M,k3_b0.12,51,Health-aware A* (sequential),1,96,40
+M,k3_b0.12,52,Health-aware A* (sequential),0,,109
+M,k3_b0.12,53,Health-aware A* (sequential),1,116,55
+M,k3_b0.12,54,Health-aware A* (sequential),0,,80
+M,k3_b0.12,55,Health-aware A* (sequential),0,,104
+M,k3_b0.12,56,Health-aware A* (sequential),0,,82
+M,k3_b0.12,57,Health-aware A* (sequential),0,,75
+M,k3_b0.12,58,Health-aware A* (sequential),0,,88
+M,k3_b0.12,59,Health-aware A* (sequential),0,,106
+M,k3_b0.12,60,Health-aware A* (sequential),0,,82
+M,k3_b0.12,61,Health-aware A* (sequential),0,,64
+M,k3_b0.12,62,Health-aware A* (sequential),0,,66
+M,k3_b0.12,63,Health-aware A* (sequential),0,,83
+M,k3_b0.12,64,Health-aware A* (sequential),1,80,52
+M,k3_b0.12,65,Health-aware A* (sequential),0,,105
+M,k3_b0.12,66,Health-aware A* (sequential),0,,98
+M,k3_b0.12,67,Health-aware A* (sequential),0,,96
+M,k3_b0.12,68,Health-aware A* (sequential),0,,139
+M,k3_b0.12,69,Health-aware A* (sequential),0,,73
+M,k3_b0.12,70,Health-aware A* (sequential),0,,43
+M,k3_b0.12,71,Health-aware A* (sequential),0,,67
+M,k3_b0.12,72,Health-aware A* (sequential),0,,65
+M,k3_b0.12,73,Health-aware A* (sequential),0,,51
+M,k3_b0.12,74,Health-aware A* (sequential),0,,114
+M,k3_b0.12,75,Health-aware A* (sequential),0,,100
+M,k3_b0.12,76,Health-aware A* (sequential),0,,72
+M,k3_b0.12,77,Health-aware A* (sequential),0,,161
+M,k3_b0.12,78,Health-aware A* (sequential),0,,100
+M,k3_b0.12,79,Health-aware A* (sequential),1,40,30
+M,k3_b0.12,80,Health-aware A* (sequential),0,,80
+M,k3_b0.12,81,Health-aware A* (sequential),0,,89
+M,k3_b0.12,82,Health-aware A* (sequential),0,,108
+M,k3_b0.12,83,Health-aware A* (sequential),0,,50
+M,k3_b0.12,84,Health-aware A* (sequential),0,,109
+M,k3_b0.12,85,Health-aware A* (sequential),0,,120
+M,k3_b0.12,86,Health-aware A* (sequential),0,,118
+M,k3_b0.12,87,Health-aware A* (sequential),0,,133
+M,k3_b0.12,88,Health-aware A* (sequential),0,,94
+M,k3_b0.12,89,Health-aware A* (sequential),0,,136
+M,k3_b0.12,90,Health-aware A* (sequential),1,60,44
+M,k3_b0.12,91,Health-aware A* (sequential),0,,88
+M,k3_b0.12,92,Health-aware A* (sequential),0,,62
+M,k3_b0.12,93,Health-aware A* (sequential),1,38,27
+M,k3_b0.12,94,Health-aware A* (sequential),0,,158
+M,k3_b0.12,95,Health-aware A* (sequential),0,,112
+M,k3_b0.12,96,Health-aware A* (sequential),0,,115
+M,k3_b0.12,97,Health-aware A* (sequential),0,,146
+M,k3_b0.12,98,Health-aware A* (sequential),0,,56
+M,k3_b0.12,99,Health-aware A* (sequential),0,,109
+M,k2_b0.10,0,Sequential reshaping (ours),1,104,84
+M,k2_b0.10,1,Sequential reshaping (ours),0,,93
+M,k2_b0.10,2,Sequential reshaping (ours),0,,151
+M,k2_b0.10,3,Sequential reshaping (ours),1,87,66
+M,k2_b0.10,4,Sequential reshaping (ours),1,156,95
+M,k2_b0.10,5,Sequential reshaping (ours),0,,52
+M,k2_b0.10,6,Sequential reshaping (ours),0,,163
+M,k2_b0.10,7,Sequential reshaping (ours),1,181,85
+M,k2_b0.10,8,Sequential reshaping (ours),0,,54
+M,k2_b0.10,9,Sequential reshaping (ours),0,,120
+M,k2_b0.10,10,Sequential reshaping (ours),1,86,64
+M,k2_b0.10,11,Sequential reshaping (ours),1,221,196
+M,k2_b0.10,12,Sequential reshaping (ours),1,475,108
+M,k2_b0.10,13,Sequential reshaping (ours),0,,132
+M,k2_b0.10,14,Sequential reshaping (ours),0,,197
+M,k2_b0.10,15,Sequential reshaping (ours),1,115,85
+M,k2_b0.10,16,Sequential reshaping (ours),1,87,51
+M,k2_b0.10,17,Sequential reshaping (ours),1,106,76
+M,k2_b0.10,18,Sequential reshaping (ours),0,,120
+M,k2_b0.10,19,Sequential reshaping (ours),1,137,79
+M,k2_b0.10,20,Sequential reshaping (ours),0,,143
+M,k2_b0.10,21,Sequential reshaping (ours),1,137,103
+M,k2_b0.10,22,Sequential reshaping (ours),0,,96
+M,k2_b0.10,23,Sequential reshaping (ours),1,89,65
+M,k2_b0.10,24,Sequential reshaping (ours),1,69,43
+M,k2_b0.10,25,Sequential reshaping (ours),1,59,41
+M,k2_b0.10,26,Sequential reshaping (ours),1,106,75
+M,k2_b0.10,27,Sequential reshaping (ours),1,257,105
+M,k2_b0.10,28,Sequential reshaping (ours),0,,130
+M,k2_b0.10,29,Sequential reshaping (ours),1,203,117
+M,k2_b0.10,30,Sequential reshaping (ours),1,119,79
+M,k2_b0.10,31,Sequential reshaping (ours),1,86,57
+M,k2_b0.10,32,Sequential reshaping (ours),1,68,51
+M,k2_b0.10,33,Sequential reshaping (ours),1,154,97
+M,k2_b0.10,34,Sequential reshaping (ours),1,163,102
+M,k2_b0.10,35,Sequential reshaping (ours),1,97,67
+M,k2_b0.10,36,Sequential reshaping (ours),1,123,67
+M,k2_b0.10,37,Sequential reshaping (ours),0,,74
+M,k2_b0.10,38,Sequential reshaping (ours),1,74,66
+M,k2_b0.10,39,Sequential reshaping (ours),0,,115
+M,k2_b0.10,40,Sequential reshaping (ours),0,,210
+M,k2_b0.10,41,Sequential reshaping (ours),1,113,86
+M,k2_b0.10,42,Sequential reshaping (ours),1,48,35
+M,k2_b0.10,43,Sequential reshaping (ours),1,127,58
+M,k2_b0.10,44,Sequential reshaping (ours),0,,148
+M,k2_b0.10,45,Sequential reshaping (ours),1,117,78
+M,k2_b0.10,46,Sequential reshaping (ours),1,115,79
+M,k2_b0.10,47,Sequential reshaping (ours),1,142,114
+M,k2_b0.10,48,Sequential reshaping (ours),0,,50
+M,k2_b0.10,49,Sequential reshaping (ours),1,72,57
+M,k2_b0.10,50,Sequential reshaping (ours),1,187,92
+M,k2_b0.10,51,Sequential reshaping (ours),1,156,111
+M,k2_b0.10,52,Sequential reshaping (ours),1,72,51
+M,k2_b0.10,53,Sequential reshaping (ours),1,72,61
+M,k2_b0.10,54,Sequential reshaping (ours),1,98,72
+M,k2_b0.10,55,Sequential reshaping (ours),1,298,192
+M,k2_b0.10,56,Sequential reshaping (ours),1,59,51
+M,k2_b0.10,57,Sequential reshaping (ours),1,32,29
+M,k2_b0.10,58,Sequential reshaping (ours),1,110,70
+M,k2_b0.10,59,Sequential reshaping (ours),1,131,91
+M,k2_b0.10,60,Sequential reshaping (ours),1,113,83
+M,k2_b0.10,61,Sequential reshaping (ours),1,124,68
+M,k2_b0.10,62,Sequential reshaping (ours),0,,155
+M,k2_b0.10,63,Sequential reshaping (ours),1,167,95
+M,k2_b0.10,64,Sequential reshaping (ours),1,53,40
+M,k2_b0.10,65,Sequential reshaping (ours),0,,83
+M,k2_b0.10,66,Sequential reshaping (ours),1,154,107
+M,k2_b0.10,67,Sequential reshaping (ours),1,62,43
+M,k2_b0.10,68,Sequential reshaping (ours),0,,63
+M,k2_b0.10,69,Sequential reshaping (ours),0,,80
+M,k2_b0.10,70,Sequential reshaping (ours),1,146,114
+M,k2_b0.10,71,Sequential reshaping (ours),0,,75
+M,k2_b0.10,72,Sequential reshaping (ours),1,112,89
+M,k2_b0.10,73,Sequential reshaping (ours),1,179,122
+M,k2_b0.10,74,Sequential reshaping (ours),1,139,91
+M,k2_b0.10,75,Sequential reshaping (ours),1,125,84
+M,k2_b0.10,76,Sequential reshaping (ours),1,37,29
+M,k2_b0.10,77,Sequential reshaping (ours),0,,87
+M,k2_b0.10,78,Sequential reshaping (ours),1,58,35
+M,k2_b0.10,79,Sequential reshaping (ours),1,182,92
+M,k2_b0.10,80,Sequential reshaping (ours),1,107,64
+M,k2_b0.10,81,Sequential reshaping (ours),1,107,82
+M,k2_b0.10,82,Sequential reshaping (ours),1,209,91
+M,k2_b0.10,83,Sequential reshaping (ours),1,99,78
+M,k2_b0.10,84,Sequential reshaping (ours),1,147,96
+M,k2_b0.10,85,Sequential reshaping (ours),1,244,57
+M,k2_b0.10,86,Sequential reshaping (ours),1,161,83
+M,k2_b0.10,87,Sequential reshaping (ours),0,,64
+M,k2_b0.10,88,Sequential reshaping (ours),0,,88
+M,k2_b0.10,89,Sequential reshaping (ours),0,,72
+M,k2_b0.10,90,Sequential reshaping (ours),1,147,105
+M,k2_b0.10,91,Sequential reshaping (ours),0,,71
+M,k2_b0.10,92,Sequential reshaping (ours),1,78,50
+M,k2_b0.10,93,Sequential reshaping (ours),1,224,63
+M,k2_b0.10,94,Sequential reshaping (ours),1,182,115
+M,k2_b0.10,95,Sequential reshaping (ours),0,,89
+M,k2_b0.10,96,Sequential reshaping (ours),1,105,70
+M,k2_b0.10,97,Sequential reshaping (ours),1,108,86
+M,k2_b0.10,98,Sequential reshaping (ours),1,243,123
+M,k2_b0.10,99,Sequential reshaping (ours),1,67,53
+M,k2_b0.12,0,Sequential reshaping (ours),1,232,112
+M,k2_b0.12,1,Sequential reshaping (ours),1,251,176
+M,k2_b0.12,2,Sequential reshaping (ours),1,84,48
+M,k2_b0.12,3,Sequential reshaping (ours),0,,148
+M,k2_b0.12,4,Sequential reshaping (ours),0,,82
+M,k2_b0.12,5,Sequential reshaping (ours),0,,78
+M,k2_b0.12,6,Sequential reshaping (ours),1,35,31
+M,k2_b0.12,7,Sequential reshaping (ours),1,114,108
+M,k2_b0.12,8,Sequential reshaping (ours),1,102,74
+M,k2_b0.12,9,Sequential reshaping (ours),1,151,93
+M,k2_b0.12,10,Sequential reshaping (ours),0,,87
+M,k2_b0.12,11,Sequential reshaping (ours),0,,99
+M,k2_b0.12,12,Sequential reshaping (ours),1,107,71
+M,k2_b0.12,13,Sequential reshaping (ours),1,86,62
+M,k2_b0.12,14,Sequential reshaping (ours),1,128,86
+M,k2_b0.12,15,Sequential reshaping (ours),1,45,36
+M,k2_b0.12,16,Sequential reshaping (ours),1,90,78
+M,k2_b0.12,17,Sequential reshaping (ours),1,75,60
+M,k2_b0.12,18,Sequential reshaping (ours),1,47,39
+M,k2_b0.12,19,Sequential reshaping (ours),1,202,119
+M,k2_b0.12,20,Sequential reshaping (ours),0,,93
+M,k2_b0.12,21,Sequential reshaping (ours),1,105,73
+M,k2_b0.12,22,Sequential reshaping (ours),0,,108
+M,k2_b0.12,23,Sequential reshaping (ours),1,110,67
+M,k2_b0.12,24,Sequential reshaping (ours),1,73,49
+M,k2_b0.12,25,Sequential reshaping (ours),0,,95
+M,k2_b0.12,26,Sequential reshaping (ours),1,187,80
+M,k2_b0.12,27,Sequential reshaping (ours),1,61,49
+M,k2_b0.12,28,Sequential reshaping (ours),0,,188
+M,k2_b0.12,29,Sequential reshaping (ours),1,146,77
+M,k2_b0.12,30,Sequential reshaping (ours),1,101,60
+M,k2_b0.12,31,Sequential reshaping (ours),1,142,75
+M,k2_b0.12,32,Sequential reshaping (ours),1,55,39
+M,k2_b0.12,33,Sequential reshaping (ours),1,51,38
+M,k2_b0.12,34,Sequential reshaping (ours),0,,67
+M,k2_b0.12,35,Sequential reshaping (ours),1,237,136
+M,k2_b0.12,36,Sequential reshaping (ours),0,,86
+M,k2_b0.12,37,Sequential reshaping (ours),1,56,47
+M,k2_b0.12,38,Sequential reshaping (ours),1,92,67
+M,k2_b0.12,39,Sequential reshaping (ours),0,,101
+M,k2_b0.12,40,Sequential reshaping (ours),1,64,44
+M,k2_b0.12,41,Sequential reshaping (ours),1,171,103
+M,k2_b0.12,42,Sequential reshaping (ours),0,,124
+M,k2_b0.12,43,Sequential reshaping (ours),0,,143
+M,k2_b0.12,44,Sequential reshaping (ours),1,133,88
+M,k2_b0.12,45,Sequential reshaping (ours),1,63,47
+M,k2_b0.12,46,Sequential reshaping (ours),0,,96
+M,k2_b0.12,47,Sequential reshaping (ours),1,75,56
+M,k2_b0.12,48,Sequential reshaping (ours),1,146,85
+M,k2_b0.12,49,Sequential reshaping (ours),1,100,77
+M,k2_b0.12,50,Sequential reshaping (ours),1,128,76
+M,k2_b0.12,51,Sequential reshaping (ours),1,65,50
+M,k2_b0.12,52,Sequential reshaping (ours),1,143,106
+M,k2_b0.12,53,Sequential reshaping (ours),0,,121
+M,k2_b0.12,54,Sequential reshaping (ours),0,,102
+M,k2_b0.12,55,Sequential reshaping (ours),1,129,105
+M,k2_b0.12,56,Sequential reshaping (ours),0,,72
+M,k2_b0.12,57,Sequential reshaping (ours),1,89,54
+M,k2_b0.12,58,Sequential reshaping (ours),1,75,43
+M,k2_b0.12,59,Sequential reshaping (ours),1,71,61
+M,k2_b0.12,60,Sequential reshaping (ours),1,183,134
+M,k2_b0.12,61,Sequential reshaping (ours),1,63,50
+M,k2_b0.12,62,Sequential reshaping (ours),1,233,150
+M,k2_b0.12,63,Sequential reshaping (ours),1,59,36
+M,k2_b0.12,64,Sequential reshaping (ours),1,127,78
+M,k2_b0.12,65,Sequential reshaping (ours),1,64,34
+M,k2_b0.12,66,Sequential reshaping (ours),0,,113
+M,k2_b0.12,67,Sequential reshaping (ours),1,48,32
+M,k2_b0.12,68,Sequential reshaping (ours),0,,97
+M,k2_b0.12,69,Sequential reshaping (ours),1,113,84
+M,k2_b0.12,70,Sequential reshaping (ours),1,146,110
+M,k2_b0.12,71,Sequential reshaping (ours),1,82,55
+M,k2_b0.12,72,Sequential reshaping (ours),1,161,72
+M,k2_b0.12,73,Sequential reshaping (ours),1,85,57
+M,k2_b0.12,74,Sequential reshaping (ours),1,150,106
+M,k2_b0.12,75,Sequential reshaping (ours),0,,87
+M,k2_b0.12,76,Sequential reshaping (ours),0,,91
+M,k2_b0.12,77,Sequential reshaping (ours),0,,104
+M,k2_b0.12,78,Sequential reshaping (ours),1,111,71
+M,k2_b0.12,79,Sequential reshaping (ours),0,,77
+M,k2_b0.12,80,Sequential reshaping (ours),1,81,58
+M,k2_b0.12,81,Sequential reshaping (ours),1,85,60
+M,k2_b0.12,82,Sequential reshaping (ours),1,98,71
+M,k2_b0.12,83,Sequential reshaping (ours),1,140,108
+M,k2_b0.12,84,Sequential reshaping (ours),1,259,95
+M,k2_b0.12,85,Sequential reshaping (ours),1,121,92
+M,k2_b0.12,86,Sequential reshaping (ours),0,,83
+M,k2_b0.12,87,Sequential reshaping (ours),1,91,76
+M,k2_b0.12,88,Sequential reshaping (ours),1,45,26
+M,k2_b0.12,89,Sequential reshaping (ours),0,,98
+M,k2_b0.12,90,Sequential reshaping (ours),1,114,69
+M,k2_b0.12,91,Sequential reshaping (ours),1,141,69
+M,k2_b0.12,92,Sequential reshaping (ours),1,48,28
+M,k2_b0.12,93,Sequential reshaping (ours),1,64,48
+M,k2_b0.12,94,Sequential reshaping (ours),1,64,36
+M,k2_b0.12,95,Sequential reshaping (ours),0,,135
+M,k2_b0.12,96,Sequential reshaping (ours),0,,79
+M,k2_b0.12,97,Sequential reshaping (ours),1,98,72
+M,k2_b0.12,98,Sequential reshaping (ours),1,124,89
+M,k2_b0.12,99,Sequential reshaping (ours),1,107,72
+M,k3_b0.10,0,Sequential reshaping (ours),0,,122
+M,k3_b0.10,1,Sequential reshaping (ours),0,,166
+M,k3_b0.10,2,Sequential reshaping (ours),1,100,51
+M,k3_b0.10,3,Sequential reshaping (ours),1,70,54
+M,k3_b0.10,4,Sequential reshaping (ours),1,193,112
+M,k3_b0.10,5,Sequential reshaping (ours),1,186,91
+M,k3_b0.10,6,Sequential reshaping (ours),0,,138
+M,k3_b0.10,7,Sequential reshaping (ours),0,,150
+M,k3_b0.10,8,Sequential reshaping (ours),1,145,108
+M,k3_b0.10,9,Sequential reshaping (ours),1,265,102
+M,k3_b0.10,10,Sequential reshaping (ours),0,,75
+M,k3_b0.10,11,Sequential reshaping (ours),1,128,99
+M,k3_b0.10,12,Sequential reshaping (ours),0,,56
+M,k3_b0.10,13,Sequential reshaping (ours),0,,121
+M,k3_b0.10,14,Sequential reshaping (ours),0,,83
+M,k3_b0.10,15,Sequential reshaping (ours),1,173,99
+M,k3_b0.10,16,Sequential reshaping (ours),0,,82
+M,k3_b0.10,17,Sequential reshaping (ours),1,178,92
+M,k3_b0.10,18,Sequential reshaping (ours),1,227,86
+M,k3_b0.10,19,Sequential reshaping (ours),0,,158
+M,k3_b0.10,20,Sequential reshaping (ours),1,113,79
+M,k3_b0.10,21,Sequential reshaping (ours),0,,186
+M,k3_b0.10,22,Sequential reshaping (ours),1,145,74
+M,k3_b0.10,23,Sequential reshaping (ours),0,,209
+M,k3_b0.10,24,Sequential reshaping (ours),0,,143
+M,k3_b0.10,25,Sequential reshaping (ours),0,,193
+M,k3_b0.10,26,Sequential reshaping (ours),1,142,87
+M,k3_b0.10,27,Sequential reshaping (ours),1,101,75
+M,k3_b0.10,28,Sequential reshaping (ours),1,251,161
+M,k3_b0.10,29,Sequential reshaping (ours),1,171,112
+M,k3_b0.10,30,Sequential reshaping (ours),1,139,57
+M,k3_b0.10,31,Sequential reshaping (ours),0,,108
+M,k3_b0.10,32,Sequential reshaping (ours),1,138,71
+M,k3_b0.10,33,Sequential reshaping (ours),0,,141
+M,k3_b0.10,34,Sequential reshaping (ours),0,,80
+M,k3_b0.10,35,Sequential reshaping (ours),1,130,93
+M,k3_b0.10,36,Sequential reshaping (ours),0,,142
+M,k3_b0.10,37,Sequential reshaping (ours),0,,113
+M,k3_b0.10,38,Sequential reshaping (ours),1,244,162
+M,k3_b0.10,39,Sequential reshaping (ours),0,,120
+M,k3_b0.10,40,Sequential reshaping (ours),1,154,97
+M,k3_b0.10,41,Sequential reshaping (ours),1,96,44
+M,k3_b0.10,42,Sequential reshaping (ours),1,67,46
+M,k3_b0.10,43,Sequential reshaping (ours),0,,101
+M,k3_b0.10,44,Sequential reshaping (ours),0,,134
+M,k3_b0.10,45,Sequential reshaping (ours),1,214,107
+M,k3_b0.10,46,Sequential reshaping (ours),1,169,107
+M,k3_b0.10,47,Sequential reshaping (ours),0,,127
+M,k3_b0.10,48,Sequential reshaping (ours),1,105,76
+M,k3_b0.10,49,Sequential reshaping (ours),0,,185
+M,k3_b0.10,50,Sequential reshaping (ours),1,160,87
+M,k3_b0.10,51,Sequential reshaping (ours),1,172,119
+M,k3_b0.10,52,Sequential reshaping (ours),1,189,74
+M,k3_b0.10,53,Sequential reshaping (ours),0,,164
+M,k3_b0.10,54,Sequential reshaping (ours),0,,89
+M,k3_b0.10,55,Sequential reshaping (ours),0,,152
+M,k3_b0.10,56,Sequential reshaping (ours),0,,95
+M,k3_b0.10,57,Sequential reshaping (ours),1,114,82
+M,k3_b0.10,58,Sequential reshaping (ours),0,,60
+M,k3_b0.10,59,Sequential reshaping (ours),1,347,192
+M,k3_b0.10,60,Sequential reshaping (ours),0,,153
+M,k3_b0.10,61,Sequential reshaping (ours),1,177,118
+M,k3_b0.10,62,Sequential reshaping (ours),0,,97
+M,k3_b0.10,63,Sequential reshaping (ours),0,,210
+M,k3_b0.10,64,Sequential reshaping (ours),0,,83
+M,k3_b0.10,65,Sequential reshaping (ours),0,,76
+M,k3_b0.10,66,Sequential reshaping (ours),1,173,76
+M,k3_b0.10,67,Sequential reshaping (ours),0,,87
+M,k3_b0.10,68,Sequential reshaping (ours),0,,102
+M,k3_b0.10,69,Sequential reshaping (ours),0,,153
+M,k3_b0.10,70,Sequential reshaping (ours),0,,105
+M,k3_b0.10,71,Sequential reshaping (ours),0,,118
+M,k3_b0.10,72,Sequential reshaping (ours),1,94,63
+M,k3_b0.10,73,Sequential reshaping (ours),1,266,89
+M,k3_b0.10,74,Sequential reshaping (ours),0,,158
+M,k3_b0.10,75,Sequential reshaping (ours),0,,76
+M,k3_b0.10,76,Sequential reshaping (ours),0,,135
+M,k3_b0.10,77,Sequential reshaping (ours),1,124,76
+M,k3_b0.10,78,Sequential reshaping (ours),1,145,84
+M,k3_b0.10,79,Sequential reshaping (ours),1,161,80
+M,k3_b0.10,80,Sequential reshaping (ours),1,148,91
+M,k3_b0.10,81,Sequential reshaping (ours),1,67,51
+M,k3_b0.10,82,Sequential reshaping (ours),1,151,73
+M,k3_b0.10,83,Sequential reshaping (ours),0,,169
+M,k3_b0.10,84,Sequential reshaping (ours),0,,151
+M,k3_b0.10,85,Sequential reshaping (ours),0,,88
+M,k3_b0.10,86,Sequential reshaping (ours),0,,118
+M,k3_b0.10,87,Sequential reshaping (ours),1,94,49
+M,k3_b0.10,88,Sequential reshaping (ours),1,136,100
+M,k3_b0.10,89,Sequential reshaping (ours),0,,83
+M,k3_b0.10,90,Sequential reshaping (ours),1,187,140
+M,k3_b0.10,91,Sequential reshaping (ours),0,,189
+M,k3_b0.10,92,Sequential reshaping (ours),1,133,80
+M,k3_b0.10,93,Sequential reshaping (ours),0,,180
+M,k3_b0.10,94,Sequential reshaping (ours),0,,83
+M,k3_b0.10,95,Sequential reshaping (ours),1,306,146
+M,k3_b0.10,96,Sequential reshaping (ours),1,267,128
+M,k3_b0.10,97,Sequential reshaping (ours),1,165,118
+M,k3_b0.10,98,Sequential reshaping (ours),1,83,47
+M,k3_b0.10,99,Sequential reshaping (ours),1,119,87
+M,k3_b0.12,0,Sequential reshaping (ours),0,,108
+M,k3_b0.12,1,Sequential reshaping (ours),1,125,58
+M,k3_b0.12,2,Sequential reshaping (ours),0,,139
+M,k3_b0.12,3,Sequential reshaping (ours),0,,110
+M,k3_b0.12,4,Sequential reshaping (ours),1,161,96
+M,k3_b0.12,5,Sequential reshaping (ours),0,,115
+M,k3_b0.12,6,Sequential reshaping (ours),0,,84
+M,k3_b0.12,7,Sequential reshaping (ours),0,,147
+M,k3_b0.12,8,Sequential reshaping (ours),1,213,71
+M,k3_b0.12,9,Sequential reshaping (ours),0,,147
+M,k3_b0.12,10,Sequential reshaping (ours),1,211,94
+M,k3_b0.12,11,Sequential reshaping (ours),1,159,103
+M,k3_b0.12,12,Sequential reshaping (ours),1,112,89
+M,k3_b0.12,13,Sequential reshaping (ours),0,,54
+M,k3_b0.12,14,Sequential reshaping (ours),0,,107
+M,k3_b0.12,15,Sequential reshaping (ours),0,,113
+M,k3_b0.12,16,Sequential reshaping (ours),1,185,83
+M,k3_b0.12,17,Sequential reshaping (ours),0,,99
+M,k3_b0.12,18,Sequential reshaping (ours),1,63,35
+M,k3_b0.12,19,Sequential reshaping (ours),1,40,29
+M,k3_b0.12,20,Sequential reshaping (ours),1,131,69
+M,k3_b0.12,21,Sequential reshaping (ours),1,130,87
+M,k3_b0.12,22,Sequential reshaping (ours),0,,86
+M,k3_b0.12,23,Sequential reshaping (ours),0,,152
+M,k3_b0.12,24,Sequential reshaping (ours),0,,113
+M,k3_b0.12,25,Sequential reshaping (ours),0,,104
+M,k3_b0.12,26,Sequential reshaping (ours),1,56,44
+M,k3_b0.12,27,Sequential reshaping (ours),0,,105
+M,k3_b0.12,28,Sequential reshaping (ours),0,,144
+M,k3_b0.12,29,Sequential reshaping (ours),0,,113
+M,k3_b0.12,30,Sequential reshaping (ours),1,96,58
+M,k3_b0.12,31,Sequential reshaping (ours),0,,84
+M,k3_b0.12,32,Sequential reshaping (ours),0,,67
+M,k3_b0.12,33,Sequential reshaping (ours),1,146,68
+M,k3_b0.12,34,Sequential reshaping (ours),1,173,89
+M,k3_b0.12,35,Sequential reshaping (ours),0,,105
+M,k3_b0.12,36,Sequential reshaping (ours),0,,185
+M,k3_b0.12,37,Sequential reshaping (ours),0,,110
+M,k3_b0.12,38,Sequential reshaping (ours),0,,93
+M,k3_b0.12,39,Sequential reshaping (ours),1,156,81
+M,k3_b0.12,40,Sequential reshaping (ours),0,,100
+M,k3_b0.12,41,Sequential reshaping (ours),0,,56
+M,k3_b0.12,42,Sequential reshaping (ours),0,,125
+M,k3_b0.12,43,Sequential reshaping (ours),1,88,55
+M,k3_b0.12,44,Sequential reshaping (ours),0,,62
+M,k3_b0.12,45,Sequential reshaping (ours),1,86,37
+M,k3_b0.12,46,Sequential reshaping (ours),0,,115
+M,k3_b0.12,47,Sequential reshaping (ours),0,,81
+M,k3_b0.12,48,Sequential reshaping (ours),0,,98
+M,k3_b0.12,49,Sequential reshaping (ours),0,,86
+M,k3_b0.12,50,Sequential reshaping (ours),0,,80
+M,k3_b0.12,51,Sequential reshaping (ours),1,52,40
+M,k3_b0.12,52,Sequential reshaping (ours),1,137,109
+M,k3_b0.12,53,Sequential reshaping (ours),1,102,55
+M,k3_b0.12,54,Sequential reshaping (ours),0,,80
+M,k3_b0.12,55,Sequential reshaping (ours),0,,104
+M,k3_b0.12,56,Sequential reshaping (ours),1,111,82
+M,k3_b0.12,57,Sequential reshaping (ours),1,107,75
+M,k3_b0.12,58,Sequential reshaping (ours),0,,88
+M,k3_b0.12,59,Sequential reshaping (ours),0,,106
+M,k3_b0.12,60,Sequential reshaping (ours),0,,82
+M,k3_b0.12,61,Sequential reshaping (ours),1,95,64
+M,k3_b0.12,62,Sequential reshaping (ours),0,,66
+M,k3_b0.12,63,Sequential reshaping (ours),0,,83
+M,k3_b0.12,64,Sequential reshaping (ours),1,64,52
+M,k3_b0.12,65,Sequential reshaping (ours),0,,105
+M,k3_b0.12,66,Sequential reshaping (ours),0,,98
+M,k3_b0.12,67,Sequential reshaping (ours),1,134,96
+M,k3_b0.12,68,Sequential reshaping (ours),1,244,139
+M,k3_b0.12,69,Sequential reshaping (ours),0,,73
+M,k3_b0.12,70,Sequential reshaping (ours),0,,43
+M,k3_b0.12,71,Sequential reshaping (ours),1,133,67
+M,k3_b0.12,72,Sequential reshaping (ours),1,93,65
+M,k3_b0.12,73,Sequential reshaping (ours),1,119,51
+M,k3_b0.12,74,Sequential reshaping (ours),0,,114
+M,k3_b0.12,75,Sequential reshaping (ours),0,,100
+M,k3_b0.12,76,Sequential reshaping (ours),0,,72
+M,k3_b0.12,77,Sequential reshaping (ours),0,,161
+M,k3_b0.12,78,Sequential reshaping (ours),1,138,100
+M,k3_b0.12,79,Sequential reshaping (ours),1,48,30
+M,k3_b0.12,80,Sequential reshaping (ours),0,,80
+M,k3_b0.12,81,Sequential reshaping (ours),0,,89
+M,k3_b0.12,82,Sequential reshaping (ours),0,,108
+M,k3_b0.12,83,Sequential reshaping (ours),1,66,50
+M,k3_b0.12,84,Sequential reshaping (ours),0,,109
+M,k3_b0.12,85,Sequential reshaping (ours),0,,120
+M,k3_b0.12,86,Sequential reshaping (ours),1,235,118
+M,k3_b0.12,87,Sequential reshaping (ours),0,,133
+M,k3_b0.12,88,Sequential reshaping (ours),1,125,94
+M,k3_b0.12,89,Sequential reshaping (ours),0,,136
+M,k3_b0.12,90,Sequential reshaping (ours),1,69,44
+M,k3_b0.12,91,Sequential reshaping (ours),1,141,88
+M,k3_b0.12,92,Sequential reshaping (ours),1,146,62
+M,k3_b0.12,93,Sequential reshaping (ours),1,41,27
+M,k3_b0.12,94,Sequential reshaping (ours),0,,158
+M,k3_b0.12,95,Sequential reshaping (ours),0,,112
+M,k3_b0.12,96,Sequential reshaping (ours),1,168,115
+M,k3_b0.12,97,Sequential reshaping (ours),0,,146
+M,k3_b0.12,98,Sequential reshaping (ours),1,93,56
+M,k3_b0.12,99,Sequential reshaping (ours),0,,109
+M,k2_b0.10,0,"Joint planning, CBS limit 5",1,104,84
+M,k2_b0.10,1,"Joint planning, CBS limit 5",1,153,93
+M,k2_b0.10,2,"Joint planning, CBS limit 5",1,252,151
+M,k2_b0.10,3,"Joint planning, CBS limit 5",1,87,66
+M,k2_b0.10,4,"Joint planning, CBS limit 5",1,142,95
+M,k2_b0.10,5,"Joint planning, CBS limit 5",1,117,52
+M,k2_b0.10,6,"Joint planning, CBS limit 5",1,236,163
+M,k2_b0.10,7,"Joint planning, CBS limit 5",1,193,85
+M,k2_b0.10,8,"Joint planning, CBS limit 5",1,168,54
+M,k2_b0.10,9,"Joint planning, CBS limit 5",1,188,120
+M,k2_b0.10,10,"Joint planning, CBS limit 5",1,95,64
+M,k2_b0.10,11,"Joint planning, CBS limit 5",1,221,196
+M,k2_b0.10,12,"Joint planning, CBS limit 5",1,170,108
+M,k2_b0.10,13,"Joint planning, CBS limit 5",1,249,132
+M,k2_b0.10,14,"Joint planning, CBS limit 5",1,274,197
+M,k2_b0.10,15,"Joint planning, CBS limit 5",1,115,85
+M,k2_b0.10,16,"Joint planning, CBS limit 5",1,87,51
+M,k2_b0.10,17,"Joint planning, CBS limit 5",1,106,76
+M,k2_b0.10,18,"Joint planning, CBS limit 5",1,193,120
+M,k2_b0.10,19,"Joint planning, CBS limit 5",1,183,79
+M,k2_b0.10,20,"Joint planning, CBS limit 5",1,209,143
+M,k2_b0.10,21,"Joint planning, CBS limit 5",1,137,103
+M,k2_b0.10,22,"Joint planning, CBS limit 5",1,194,96
+M,k2_b0.10,23,"Joint planning, CBS limit 5",1,89,65
+M,k2_b0.10,24,"Joint planning, CBS limit 5",1,79,43
+M,k2_b0.10,25,"Joint planning, CBS limit 5",1,59,41
+M,k2_b0.10,26,"Joint planning, CBS limit 5",1,106,75
+M,k2_b0.10,27,"Joint planning, CBS limit 5",1,205,105
+M,k2_b0.10,28,"Joint planning, CBS limit 5",1,231,130
+M,k2_b0.10,29,"Joint planning, CBS limit 5",1,172,117
+M,k2_b0.10,30,"Joint planning, CBS limit 5",1,112,79
+M,k2_b0.10,31,"Joint planning, CBS limit 5",1,66,57
+M,k2_b0.10,32,"Joint planning, CBS limit 5",1,68,51
+M,k2_b0.10,33,"Joint planning, CBS limit 5",1,161,97
+M,k2_b0.10,34,"Joint planning, CBS limit 5",1,132,102
+M,k2_b0.10,35,"Joint planning, CBS limit 5",1,97,67
+M,k2_b0.10,36,"Joint planning, CBS limit 5",1,123,67
+M,k2_b0.10,37,"Joint planning, CBS limit 5",1,176,74
+M,k2_b0.10,38,"Joint planning, CBS limit 5",1,74,66
+M,k2_b0.10,39,"Joint planning, CBS limit 5",1,225,115
+M,k2_b0.10,40,"Joint planning, CBS limit 5",1,441,210
+M,k2_b0.10,41,"Joint planning, CBS limit 5",1,113,86
+M,k2_b0.10,42,"Joint planning, CBS limit 5",1,48,35
+M,k2_b0.10,43,"Joint planning, CBS limit 5",1,100,58
+M,k2_b0.10,44,"Joint planning, CBS limit 5",1,200,148
+M,k2_b0.10,45,"Joint planning, CBS limit 5",1,117,78
+M,k2_b0.10,46,"Joint planning, CBS limit 5",1,115,79
+M,k2_b0.10,47,"Joint planning, CBS limit 5",1,142,114
+M,k2_b0.10,48,"Joint planning, CBS limit 5",1,119,50
+M,k2_b0.10,49,"Joint planning, CBS limit 5",1,70,57
+M,k2_b0.10,50,"Joint planning, CBS limit 5",1,137,92
+M,k2_b0.10,51,"Joint planning, CBS limit 5",1,152,111
+M,k2_b0.10,52,"Joint planning, CBS limit 5",1,93,51
+M,k2_b0.10,53,"Joint planning, CBS limit 5",1,72,61
+M,k2_b0.10,54,"Joint planning, CBS limit 5",1,107,72
+M,k2_b0.10,55,"Joint planning, CBS limit 5",1,276,192
+M,k2_b0.10,56,"Joint planning, CBS limit 5",1,59,51
+M,k2_b0.10,57,"Joint planning, CBS limit 5",1,32,29
+M,k2_b0.10,58,"Joint planning, CBS limit 5",1,110,70
+M,k2_b0.10,59,"Joint planning, CBS limit 5",1,131,91
+M,k2_b0.10,60,"Joint planning, CBS limit 5",1,113,83
+M,k2_b0.10,61,"Joint planning, CBS limit 5",1,124,68
+M,k2_b0.10,62,"Joint planning, CBS limit 5",1,226,155
+M,k2_b0.10,63,"Joint planning, CBS limit 5",1,167,95
+M,k2_b0.10,64,"Joint planning, CBS limit 5",1,53,40
+M,k2_b0.10,65,"Joint planning, CBS limit 5",1,141,83
+M,k2_b0.10,66,"Joint planning, CBS limit 5",1,154,107
+M,k2_b0.10,67,"Joint planning, CBS limit 5",1,62,43
+M,k2_b0.10,68,"Joint planning, CBS limit 5",1,106,63
+M,k2_b0.10,69,"Joint planning, CBS limit 5",1,106,80
+M,k2_b0.10,70,"Joint planning, CBS limit 5",1,152,114
+M,k2_b0.10,71,"Joint planning, CBS limit 5",1,103,75
+M,k2_b0.10,72,"Joint planning, CBS limit 5",1,112,89
+M,k2_b0.10,73,"Joint planning, CBS limit 5",1,155,122
+M,k2_b0.10,74,"Joint planning, CBS limit 5",1,130,91
+M,k2_b0.10,75,"Joint planning, CBS limit 5",1,126,84
+M,k2_b0.10,76,"Joint planning, CBS limit 5",1,37,29
+M,k2_b0.10,77,"Joint planning, CBS limit 5",1,142,87
+M,k2_b0.10,78,"Joint planning, CBS limit 5",1,58,35
+M,k2_b0.10,79,"Joint planning, CBS limit 5",1,151,92
+M,k2_b0.10,80,"Joint planning, CBS limit 5",1,107,64
+M,k2_b0.10,81,"Joint planning, CBS limit 5",1,101,82
+M,k2_b0.10,82,"Joint planning, CBS limit 5",1,135,91
+M,k2_b0.10,83,"Joint planning, CBS limit 5",1,99,78
+M,k2_b0.10,84,"Joint planning, CBS limit 5",1,142,96
+M,k2_b0.10,85,"Joint planning, CBS limit 5",1,86,57
+M,k2_b0.10,86,"Joint planning, CBS limit 5",1,161,83
+M,k2_b0.10,87,"Joint planning, CBS limit 5",1,108,64
+M,k2_b0.10,88,"Joint planning, CBS limit 5",1,139,88
+M,k2_b0.10,89,"Joint planning, CBS limit 5",1,104,72
+M,k2_b0.10,90,"Joint planning, CBS limit 5",1,121,105
+M,k2_b0.10,91,"Joint planning, CBS limit 5",1,170,71
+M,k2_b0.10,92,"Joint planning, CBS limit 5",1,78,50
+M,k2_b0.10,93,"Joint planning, CBS limit 5",1,108,63
+M,k2_b0.10,94,"Joint planning, CBS limit 5",1,166,115
+M,k2_b0.10,95,"Joint planning, CBS limit 5",1,155,89
+M,k2_b0.10,96,"Joint planning, CBS limit 5",1,105,70
+M,k2_b0.10,97,"Joint planning, CBS limit 5",1,108,86
+M,k2_b0.10,98,"Joint planning, CBS limit 5",1,237,123
+M,k2_b0.10,99,"Joint planning, CBS limit 5",1,67,53
+M,k2_b0.12,0,"Joint planning, CBS limit 5",1,180,112
+M,k2_b0.12,1,"Joint planning, CBS limit 5",1,240,176
+M,k2_b0.12,2,"Joint planning, CBS limit 5",1,84,48
+M,k2_b0.12,3,"Joint planning, CBS limit 5",1,204,148
+M,k2_b0.12,4,"Joint planning, CBS limit 5",1,179,82
+M,k2_b0.12,5,"Joint planning, CBS limit 5",1,119,78
+M,k2_b0.12,6,"Joint planning, CBS limit 5",1,35,31
+M,k2_b0.12,7,"Joint planning, CBS limit 5",1,114,108
+M,k2_b0.12,8,"Joint planning, CBS limit 5",1,102,74
+M,k2_b0.12,9,"Joint planning, CBS limit 5",1,151,93
+M,k2_b0.12,10,"Joint planning, CBS limit 5",1,191,87
+M,k2_b0.12,11,"Joint planning, CBS limit 5",0,,99
+M,k2_b0.12,12,"Joint planning, CBS limit 5",1,126,71
+M,k2_b0.12,13,"Joint planning, CBS limit 5",1,86,62
+M,k2_b0.12,14,"Joint planning, CBS limit 5",1,135,86
+M,k2_b0.12,15,"Joint planning, CBS limit 5",1,45,36
+M,k2_b0.12,16,"Joint planning, CBS limit 5",1,90,78
+M,k2_b0.12,17,"Joint planning, CBS limit 5",1,75,60
+M,k2_b0.12,18,"Joint planning, CBS limit 5",1,47,39
+M,k2_b0.12,19,"Joint planning, CBS limit 5",1,202,119
+M,k2_b0.12,20,"Joint planning, CBS limit 5",0,,93
+M,k2_b0.12,21,"Joint planning, CBS limit 5",1,105,73
+M,k2_b0.12,22,"Joint planning, CBS limit 5",1,145,108
+M,k2_b0.12,23,"Joint planning, CBS limit 5",1,118,67
+M,k2_b0.12,24,"Joint planning, CBS limit 5",1,73,49
+M,k2_b0.12,25,"Joint planning, CBS limit 5",1,163,95
+M,k2_b0.12,26,"Joint planning, CBS limit 5",1,132,80
+M,k2_b0.12,27,"Joint planning, CBS limit 5",1,61,49
+M,k2_b0.12,28,"Joint planning, CBS limit 5",1,266,188
+M,k2_b0.12,29,"Joint planning, CBS limit 5",1,145,77
+M,k2_b0.12,30,"Joint planning, CBS limit 5",1,133,60
+M,k2_b0.12,31,"Joint planning, CBS limit 5",1,118,75
+M,k2_b0.12,32,"Joint planning, CBS limit 5",1,55,39
+M,k2_b0.12,33,"Joint planning, CBS limit 5",1,51,38
+M,k2_b0.12,34,"Joint planning, CBS limit 5",0,,67
+M,k2_b0.12,35,"Joint planning, CBS limit 5",1,233,136
+M,k2_b0.12,36,"Joint planning, CBS limit 5",1,159,86
+M,k2_b0.12,37,"Joint planning, CBS limit 5",1,56,47
+M,k2_b0.12,38,"Joint planning, CBS limit 5",1,92,67
+M,k2_b0.12,39,"Joint planning, CBS limit 5",1,129,101
+M,k2_b0.12,40,"Joint planning, CBS limit 5",1,64,44
+M,k2_b0.12,41,"Joint planning, CBS limit 5",1,183,103
+M,k2_b0.12,42,"Joint planning, CBS limit 5",1,202,124
+M,k2_b0.12,43,"Joint planning, CBS limit 5",1,222,143
+M,k2_b0.12,44,"Joint planning, CBS limit 5",1,132,88
+M,k2_b0.12,45,"Joint planning, CBS limit 5",1,63,47
+M,k2_b0.12,46,"Joint planning, CBS limit 5",1,179,96
+M,k2_b0.12,47,"Joint planning, CBS limit 5",1,75,56
+M,k2_b0.12,48,"Joint planning, CBS limit 5",1,145,85
+M,k2_b0.12,49,"Joint planning, CBS limit 5",1,100,77
+M,k2_b0.12,50,"Joint planning, CBS limit 5",1,128,76
+M,k2_b0.12,51,"Joint planning, CBS limit 5",1,65,50
+M,k2_b0.12,52,"Joint planning, CBS limit 5",1,143,106
+M,k2_b0.12,53,"Joint planning, CBS limit 5",1,295,121
+M,k2_b0.12,54,"Joint planning, CBS limit 5",1,114,102
+M,k2_b0.12,55,"Joint planning, CBS limit 5",1,129,105
+M,k2_b0.12,56,"Joint planning, CBS limit 5",0,,72
+M,k2_b0.12,57,"Joint planning, CBS limit 5",1,104,54
+M,k2_b0.12,58,"Joint planning, CBS limit 5",1,75,43
+M,k2_b0.12,59,"Joint planning, CBS limit 5",1,78,61
+M,k2_b0.12,60,"Joint planning, CBS limit 5",1,191,134
+M,k2_b0.12,61,"Joint planning, CBS limit 5",1,63,50
+M,k2_b0.12,62,"Joint planning, CBS limit 5",1,233,150
+M,k2_b0.12,63,"Joint planning, CBS limit 5",1,59,36
+M,k2_b0.12,64,"Joint planning, CBS limit 5",1,127,78
+M,k2_b0.12,65,"Joint planning, CBS limit 5",1,64,34
+M,k2_b0.12,66,"Joint planning, CBS limit 5",1,156,113
+M,k2_b0.12,67,"Joint planning, CBS limit 5",1,48,32
+M,k2_b0.12,68,"Joint planning, CBS limit 5",1,134,97
+M,k2_b0.12,69,"Joint planning, CBS limit 5",1,113,84
+M,k2_b0.12,70,"Joint planning, CBS limit 5",1,146,110
+M,k2_b0.12,71,"Joint planning, CBS limit 5",1,82,55
+M,k2_b0.12,72,"Joint planning, CBS limit 5",1,120,72
+M,k2_b0.12,73,"Joint planning, CBS limit 5",1,85,57
+M,k2_b0.12,74,"Joint planning, CBS limit 5",1,141,106
+M,k2_b0.12,75,"Joint planning, CBS limit 5",1,115,87
+M,k2_b0.12,76,"Joint planning, CBS limit 5",1,129,91
+M,k2_b0.12,77,"Joint planning, CBS limit 5",1,117,104
+M,k2_b0.12,78,"Joint planning, CBS limit 5",1,111,71
+M,k2_b0.12,79,"Joint planning, CBS limit 5",1,129,77
+M,k2_b0.12,80,"Joint planning, CBS limit 5",1,78,58
+M,k2_b0.12,81,"Joint planning, CBS limit 5",1,85,60
+M,k2_b0.12,82,"Joint planning, CBS limit 5",1,98,71
+M,k2_b0.12,83,"Joint planning, CBS limit 5",1,140,108
+M,k2_b0.12,84,"Joint planning, CBS limit 5",1,181,95
+M,k2_b0.12,85,"Joint planning, CBS limit 5",1,137,92
+M,k2_b0.12,86,"Joint planning, CBS limit 5",1,128,83
+M,k2_b0.12,87,"Joint planning, CBS limit 5",1,91,76
+M,k2_b0.12,88,"Joint planning, CBS limit 5",1,45,26
+M,k2_b0.12,89,"Joint planning, CBS limit 5",1,146,98
+M,k2_b0.12,90,"Joint planning, CBS limit 5",1,114,69
+M,k2_b0.12,91,"Joint planning, CBS limit 5",1,114,69
+M,k2_b0.12,92,"Joint planning, CBS limit 5",1,48,28
+M,k2_b0.12,93,"Joint planning, CBS limit 5",1,64,48
+M,k2_b0.12,94,"Joint planning, CBS limit 5",1,64,36
+M,k2_b0.12,95,"Joint planning, CBS limit 5",1,322,135
+M,k2_b0.12,96,"Joint planning, CBS limit 5",1,127,79
+M,k2_b0.12,97,"Joint planning, CBS limit 5",1,98,72
+M,k2_b0.12,98,"Joint planning, CBS limit 5",1,124,89
+M,k2_b0.12,99,"Joint planning, CBS limit 5",1,107,72
+M,k3_b0.10,0,"Joint planning, CBS limit 5",1,187,122
+M,k3_b0.10,1,"Joint planning, CBS limit 5",1,407,166
+M,k3_b0.10,2,"Joint planning, CBS limit 5",1,102,51
+M,k3_b0.10,3,"Joint planning, CBS limit 5",1,70,54
+M,k3_b0.10,4,"Joint planning, CBS limit 5",1,173,112
+M,k3_b0.10,5,"Joint planning, CBS limit 5",1,190,91
+M,k3_b0.10,6,"Joint planning, CBS limit 5",1,189,138
+M,k3_b0.10,7,"Joint planning, CBS limit 5",1,210,150
+M,k3_b0.10,8,"Joint planning, CBS limit 5",1,144,108
+M,k3_b0.10,9,"Joint planning, CBS limit 5",1,173,102
+M,k3_b0.10,10,"Joint planning, CBS limit 5",1,244,75
+M,k3_b0.10,11,"Joint planning, CBS limit 5",1,128,99
+M,k3_b0.10,12,"Joint planning, CBS limit 5",0,,56
+M,k3_b0.10,13,"Joint planning, CBS limit 5",1,389,121
+M,k3_b0.10,14,"Joint planning, CBS limit 5",1,182,83
+M,k3_b0.10,15,"Joint planning, CBS limit 5",1,170,99
+M,k3_b0.10,16,"Joint planning, CBS limit 5",0,,82
+M,k3_b0.10,17,"Joint planning, CBS limit 5",1,219,92
+M,k3_b0.10,18,"Joint planning, CBS limit 5",1,172,86
+M,k3_b0.10,19,"Joint planning, CBS limit 5",0,,158
+M,k3_b0.10,20,"Joint planning, CBS limit 5",1,125,79
+M,k3_b0.10,21,"Joint planning, CBS limit 5",1,461,186
+M,k3_b0.10,22,"Joint planning, CBS limit 5",1,127,74
+M,k3_b0.10,23,"Joint planning, CBS limit 5",1,315,209
+M,k3_b0.10,24,"Joint planning, CBS limit 5",1,229,143
+M,k3_b0.10,25,"Joint planning, CBS limit 5",0,,193
+M,k3_b0.10,26,"Joint planning, CBS limit 5",1,134,87
+M,k3_b0.10,27,"Joint planning, CBS limit 5",1,100,75
+M,k3_b0.10,28,"Joint planning, CBS limit 5",1,235,161
+M,k3_b0.10,29,"Joint planning, CBS limit 5",1,171,112
+M,k3_b0.10,30,"Joint planning, CBS limit 5",1,76,57
+M,k3_b0.10,31,"Joint planning, CBS limit 5",1,204,108
+M,k3_b0.10,32,"Joint planning, CBS limit 5",1,95,71
+M,k3_b0.10,33,"Joint planning, CBS limit 5",1,217,141
+M,k3_b0.10,34,"Joint planning, CBS limit 5",1,177,80
+M,k3_b0.10,35,"Joint planning, CBS limit 5",1,142,93
+M,k3_b0.10,36,"Joint planning, CBS limit 5",1,230,142
+M,k3_b0.10,37,"Joint planning, CBS limit 5",0,,113
+M,k3_b0.10,38,"Joint planning, CBS limit 5",1,241,162
+M,k3_b0.10,39,"Joint planning, CBS limit 5",1,172,120
+M,k3_b0.10,40,"Joint planning, CBS limit 5",1,154,97
+M,k3_b0.10,41,"Joint planning, CBS limit 5",1,68,44
+M,k3_b0.10,42,"Joint planning, CBS limit 5",1,67,46
+M,k3_b0.10,43,"Joint planning, CBS limit 5",1,161,101
+M,k3_b0.10,44,"Joint planning, CBS limit 5",1,231,134
+M,k3_b0.10,45,"Joint planning, CBS limit 5",1,234,107
+M,k3_b0.10,46,"Joint planning, CBS limit 5",1,236,107
+M,k3_b0.10,47,"Joint planning, CBS limit 5",1,163,127
+M,k3_b0.10,48,"Joint planning, CBS limit 5",1,105,76
+M,k3_b0.10,49,"Joint planning, CBS limit 5",1,306,185
+M,k3_b0.10,50,"Joint planning, CBS limit 5",1,175,87
+M,k3_b0.10,51,"Joint planning, CBS limit 5",1,172,119
+M,k3_b0.10,52,"Joint planning, CBS limit 5",1,141,74
+M,k3_b0.10,53,"Joint planning, CBS limit 5",1,239,164
+M,k3_b0.10,54,"Joint planning, CBS limit 5",1,126,89
+M,k3_b0.10,55,"Joint planning, CBS limit 5",1,468,152
+M,k3_b0.10,56,"Joint planning, CBS limit 5",1,170,95
+M,k3_b0.10,57,"Joint planning, CBS limit 5",1,114,82
+M,k3_b0.10,58,"Joint planning, CBS limit 5",0,,60
+M,k3_b0.10,59,"Joint planning, CBS limit 5",1,285,192
+M,k3_b0.10,60,"Joint planning, CBS limit 5",1,218,153
+M,k3_b0.10,61,"Joint planning, CBS limit 5",1,172,118
+M,k3_b0.10,62,"Joint planning, CBS limit 5",1,170,97
+M,k3_b0.10,63,"Joint planning, CBS limit 5",1,298,210
+M,k3_b0.10,64,"Joint planning, CBS limit 5",1,227,83
+M,k3_b0.10,65,"Joint planning, CBS limit 5",1,99,76
+M,k3_b0.10,66,"Joint planning, CBS limit 5",1,107,76
+M,k3_b0.10,67,"Joint planning, CBS limit 5",1,172,87
+M,k3_b0.10,68,"Joint planning, CBS limit 5",0,,102
+M,k3_b0.10,69,"Joint planning, CBS limit 5",1,422,153
+M,k3_b0.10,70,"Joint planning, CBS limit 5",1,149,105
+M,k3_b0.10,71,"Joint planning, CBS limit 5",1,237,118
+M,k3_b0.10,72,"Joint planning, CBS limit 5",1,94,63
+M,k3_b0.10,73,"Joint planning, CBS limit 5",1,222,89
+M,k3_b0.10,74,"Joint planning, CBS limit 5",0,,158
+M,k3_b0.10,75,"Joint planning, CBS limit 5",1,227,76
+M,k3_b0.10,76,"Joint planning, CBS limit 5",1,220,135
+M,k3_b0.10,77,"Joint planning, CBS limit 5",1,118,76
+M,k3_b0.10,78,"Joint planning, CBS limit 5",1,145,84
+M,k3_b0.10,79,"Joint planning, CBS limit 5",1,161,80
+M,k3_b0.10,80,"Joint planning, CBS limit 5",1,139,91
+M,k3_b0.10,81,"Joint planning, CBS limit 5",1,67,51
+M,k3_b0.10,82,"Joint planning, CBS limit 5",1,107,73
+M,k3_b0.10,83,"Joint planning, CBS limit 5",1,265,169
+M,k3_b0.10,84,"Joint planning, CBS limit 5",1,220,151
+M,k3_b0.10,85,"Joint planning, CBS limit 5",1,171,88
+M,k3_b0.10,86,"Joint planning, CBS limit 5",1,179,118
+M,k3_b0.10,87,"Joint planning, CBS limit 5",1,98,49
+M,k3_b0.10,88,"Joint planning, CBS limit 5",1,128,100
+M,k3_b0.10,89,"Joint planning, CBS limit 5",0,,83
+M,k3_b0.10,90,"Joint planning, CBS limit 5",1,187,140
+M,k3_b0.10,91,"Joint planning, CBS limit 5",1,303,189
+M,k3_b0.10,92,"Joint planning, CBS limit 5",1,125,80
+M,k3_b0.10,93,"Joint planning, CBS limit 5",1,350,180
+M,k3_b0.10,94,"Joint planning, CBS limit 5",1,207,83
+M,k3_b0.10,95,"Joint planning, CBS limit 5",1,237,146
+M,k3_b0.10,96,"Joint planning, CBS limit 5",1,183,128
+M,k3_b0.10,97,"Joint planning, CBS limit 5",1,165,118
+M,k3_b0.10,98,"Joint planning, CBS limit 5",1,83,47
+M,k3_b0.10,99,"Joint planning, CBS limit 5",1,126,87
+M,k3_b0.12,0,"Joint planning, CBS limit 5",0,,108
+M,k3_b0.12,1,"Joint planning, CBS limit 5",1,154,58
+M,k3_b0.12,2,"Joint planning, CBS limit 5",1,218,139
+M,k3_b0.12,3,"Joint planning, CBS limit 5",1,212,110
+M,k3_b0.12,4,"Joint planning, CBS limit 5",1,152,96
+M,k3_b0.12,5,"Joint planning, CBS limit 5",1,193,115
+M,k3_b0.12,6,"Joint planning, CBS limit 5",1,187,84
+M,k3_b0.12,7,"Joint planning, CBS limit 5",0,,147
+M,k3_b0.12,8,"Joint planning, CBS limit 5",1,177,71
+M,k3_b0.12,9,"Joint planning, CBS limit 5",1,216,147
+M,k3_b0.12,10,"Joint planning, CBS limit 5",1,169,94
+M,k3_b0.12,11,"Joint planning, CBS limit 5",1,180,103
+M,k3_b0.12,12,"Joint planning, CBS limit 5",1,112,89
+M,k3_b0.12,13,"Joint planning, CBS limit 5",1,90,54
+M,k3_b0.12,14,"Joint planning, CBS limit 5",1,193,107
+M,k3_b0.12,15,"Joint planning, CBS limit 5",1,277,113
+M,k3_b0.12,16,"Joint planning, CBS limit 5",1,152,83
+M,k3_b0.12,17,"Joint planning, CBS limit 5",1,141,99
+M,k3_b0.12,18,"Joint planning, CBS limit 5",1,63,35
+M,k3_b0.12,19,"Joint planning, CBS limit 5",1,40,29
+M,k3_b0.12,20,"Joint planning, CBS limit 5",1,131,69
+M,k3_b0.12,21,"Joint planning, CBS limit 5",1,135,87
+M,k3_b0.12,22,"Joint planning, CBS limit 5",1,179,86
+M,k3_b0.12,23,"Joint planning, CBS limit 5",1,267,152
+M,k3_b0.12,24,"Joint planning, CBS limit 5",1,216,113
+M,k3_b0.12,25,"Joint planning, CBS limit 5",0,,104
+M,k3_b0.12,26,"Joint planning, CBS limit 5",1,56,44
+M,k3_b0.12,27,"Joint planning, CBS limit 5",1,186,105
+M,k3_b0.12,28,"Joint planning, CBS limit 5",1,316,144
+M,k3_b0.12,29,"Joint planning, CBS limit 5",1,169,113
+M,k3_b0.12,30,"Joint planning, CBS limit 5",1,96,58
+M,k3_b0.12,31,"Joint planning, CBS limit 5",1,143,84
+M,k3_b0.12,32,"Joint planning, CBS limit 5",0,,67
+M,k3_b0.12,33,"Joint planning, CBS limit 5",1,132,68
+M,k3_b0.12,34,"Joint planning, CBS limit 5",1,191,89
+M,k3_b0.12,35,"Joint planning, CBS limit 5",1,166,105
+M,k3_b0.12,36,"Joint planning, CBS limit 5",1,324,185
+M,k3_b0.12,37,"Joint planning, CBS limit 5",1,260,110
+M,k3_b0.12,38,"Joint planning, CBS limit 5",0,,93
+M,k3_b0.12,39,"Joint planning, CBS limit 5",1,111,81
+M,k3_b0.12,40,"Joint planning, CBS limit 5",0,,100
+M,k3_b0.12,41,"Joint planning, CBS limit 5",0,,56
+M,k3_b0.12,42,"Joint planning, CBS limit 5",1,214,125
+M,k3_b0.12,43,"Joint planning, CBS limit 5",1,64,55
+M,k3_b0.12,44,"Joint planning, CBS limit 5",0,,62
+M,k3_b0.12,45,"Joint planning, CBS limit 5",1,86,37
+M,k3_b0.12,46,"Joint planning, CBS limit 5",1,160,115
+M,k3_b0.12,47,"Joint planning, CBS limit 5",1,107,81
+M,k3_b0.12,48,"Joint planning, CBS limit 5",1,248,98
+M,k3_b0.12,49,"Joint planning, CBS limit 5",1,132,86
+M,k3_b0.12,50,"Joint planning, CBS limit 5",1,147,80
+M,k3_b0.12,51,"Joint planning, CBS limit 5",1,48,40
+M,k3_b0.12,52,"Joint planning, CBS limit 5",1,148,109
+M,k3_b0.12,53,"Joint planning, CBS limit 5",1,99,55
+M,k3_b0.12,54,"Joint planning, CBS limit 5",1,100,80
+M,k3_b0.12,55,"Joint planning, CBS limit 5",0,,104
+M,k3_b0.12,56,"Joint planning, CBS limit 5",1,116,82
+M,k3_b0.12,57,"Joint planning, CBS limit 5",1,107,75
+M,k3_b0.12,58,"Joint planning, CBS limit 5",1,103,88
+M,k3_b0.12,59,"Joint planning, CBS limit 5",1,196,106
+M,k3_b0.12,60,"Joint planning, CBS limit 5",0,,82
+M,k3_b0.12,61,"Joint planning, CBS limit 5",1,95,64
+M,k3_b0.12,62,"Joint planning, CBS limit 5",1,100,66
+M,k3_b0.12,63,"Joint planning, CBS limit 5",1,145,83
+M,k3_b0.12,64,"Joint planning, CBS limit 5",1,64,52
+M,k3_b0.12,65,"Joint planning, CBS limit 5",0,,105
+M,k3_b0.12,66,"Joint planning, CBS limit 5",1,173,98
+M,k3_b0.12,67,"Joint planning, CBS limit 5",1,128,96
+M,k3_b0.12,68,"Joint planning, CBS limit 5",1,190,139
+M,k3_b0.12,69,"Joint planning, CBS limit 5",0,,73
+M,k3_b0.12,70,"Joint planning, CBS limit 5",1,73,43
+M,k3_b0.12,71,"Joint planning, CBS limit 5",1,133,67
+M,k3_b0.12,72,"Joint planning, CBS limit 5",1,97,65
+M,k3_b0.12,73,"Joint planning, CBS limit 5",1,120,51
+M,k3_b0.12,74,"Joint planning, CBS limit 5",1,199,114
+M,k3_b0.12,75,"Joint planning, CBS limit 5",1,257,100
+M,k3_b0.12,76,"Joint planning, CBS limit 5",1,115,72
+M,k3_b0.12,77,"Joint planning, CBS limit 5",1,207,161
+M,k3_b0.12,78,"Joint planning, CBS limit 5",1,148,100
+M,k3_b0.12,79,"Joint planning, CBS limit 5",1,48,30
+M,k3_b0.12,80,"Joint planning, CBS limit 5",1,138,80
+M,k3_b0.12,81,"Joint planning, CBS limit 5",1,122,89
+M,k3_b0.12,82,"Joint planning, CBS limit 5",1,179,108
+M,k3_b0.12,83,"Joint planning, CBS limit 5",1,66,50
+M,k3_b0.12,84,"Joint planning, CBS limit 5",0,,109
+M,k3_b0.12,85,"Joint planning, CBS limit 5",1,217,120
+M,k3_b0.12,86,"Joint planning, CBS limit 5",1,235,118
+M,k3_b0.12,87,"Joint planning, CBS limit 5",1,163,133
+M,k3_b0.12,88,"Joint planning, CBS limit 5",1,125,94
+M,k3_b0.12,89,"Joint planning, CBS limit 5",0,,136
+M,k3_b0.12,90,"Joint planning, CBS limit 5",1,69,44
+M,k3_b0.12,91,"Joint planning, CBS limit 5",1,133,88
+M,k3_b0.12,92,"Joint planning, CBS limit 5",1,116,62
+M,k3_b0.12,93,"Joint planning, CBS limit 5",1,41,27
+M,k3_b0.12,94,"Joint planning, CBS limit 5",1,310,158
+M,k3_b0.12,95,"Joint planning, CBS limit 5",1,213,112
+M,k3_b0.12,96,"Joint planning, CBS limit 5",1,239,115
+M,k3_b0.12,97,"Joint planning, CBS limit 5",0,,146
+M,k3_b0.12,98,"Joint planning, CBS limit 5",1,93,56
+M,k3_b0.12,99,"Joint planning, CBS limit 5",1,326,109
+M,k2_b0.10,0,"Joint-on-time, CBS limit 5",1,104,84
+M,k2_b0.10,1,"Joint-on-time, CBS limit 5",1,153,93
+M,k2_b0.10,2,"Joint-on-time, CBS limit 5",1,252,151
+M,k2_b0.10,3,"Joint-on-time, CBS limit 5",1,87,66
+M,k2_b0.10,4,"Joint-on-time, CBS limit 5",1,142,95
+M,k2_b0.10,5,"Joint-on-time, CBS limit 5",1,117,52
+M,k2_b0.10,6,"Joint-on-time, CBS limit 5",1,236,163
+M,k2_b0.10,7,"Joint-on-time, CBS limit 5",1,165,85
+M,k2_b0.10,8,"Joint-on-time, CBS limit 5",1,168,54
+M,k2_b0.10,9,"Joint-on-time, CBS limit 5",1,188,120
+M,k2_b0.10,10,"Joint-on-time, CBS limit 5",1,95,64
+M,k2_b0.10,11,"Joint-on-time, CBS limit 5",1,221,196
+M,k2_b0.10,12,"Joint-on-time, CBS limit 5",1,170,108
+M,k2_b0.10,13,"Joint-on-time, CBS limit 5",1,249,132
+M,k2_b0.10,14,"Joint-on-time, CBS limit 5",1,274,197
+M,k2_b0.10,15,"Joint-on-time, CBS limit 5",1,115,85
+M,k2_b0.10,16,"Joint-on-time, CBS limit 5",1,87,51
+M,k2_b0.10,17,"Joint-on-time, CBS limit 5",1,106,76
+M,k2_b0.10,18,"Joint-on-time, CBS limit 5",1,193,120
+M,k2_b0.10,19,"Joint-on-time, CBS limit 5",1,183,79
+M,k2_b0.10,20,"Joint-on-time, CBS limit 5",1,209,143
+M,k2_b0.10,21,"Joint-on-time, CBS limit 5",1,137,103
+M,k2_b0.10,22,"Joint-on-time, CBS limit 5",1,194,96
+M,k2_b0.10,23,"Joint-on-time, CBS limit 5",1,89,65
+M,k2_b0.10,24,"Joint-on-time, CBS limit 5",1,81,43
+M,k2_b0.10,25,"Joint-on-time, CBS limit 5",1,59,41
+M,k2_b0.10,26,"Joint-on-time, CBS limit 5",1,106,75
+M,k2_b0.10,27,"Joint-on-time, CBS limit 5",1,205,105
+M,k2_b0.10,28,"Joint-on-time, CBS limit 5",1,252,130
+M,k2_b0.10,29,"Joint-on-time, CBS limit 5",1,172,117
+M,k2_b0.10,30,"Joint-on-time, CBS limit 5",1,112,79
+M,k2_b0.10,31,"Joint-on-time, CBS limit 5",1,66,57
+M,k2_b0.10,32,"Joint-on-time, CBS limit 5",1,68,51
+M,k2_b0.10,33,"Joint-on-time, CBS limit 5",1,161,97
+M,k2_b0.10,34,"Joint-on-time, CBS limit 5",1,132,102
+M,k2_b0.10,35,"Joint-on-time, CBS limit 5",1,97,67
+M,k2_b0.10,36,"Joint-on-time, CBS limit 5",1,123,67
+M,k2_b0.10,37,"Joint-on-time, CBS limit 5",1,176,74
+M,k2_b0.10,38,"Joint-on-time, CBS limit 5",1,74,66
+M,k2_b0.10,39,"Joint-on-time, CBS limit 5",1,225,115
+M,k2_b0.10,40,"Joint-on-time, CBS limit 5",1,441,210
+M,k2_b0.10,41,"Joint-on-time, CBS limit 5",1,113,86
+M,k2_b0.10,42,"Joint-on-time, CBS limit 5",1,48,35
+M,k2_b0.10,43,"Joint-on-time, CBS limit 5",1,92,58
+M,k2_b0.10,44,"Joint-on-time, CBS limit 5",1,200,148
+M,k2_b0.10,45,"Joint-on-time, CBS limit 5",1,117,78
+M,k2_b0.10,46,"Joint-on-time, CBS limit 5",1,115,79
+M,k2_b0.10,47,"Joint-on-time, CBS limit 5",1,142,114
+M,k2_b0.10,48,"Joint-on-time, CBS limit 5",1,119,50
+M,k2_b0.10,49,"Joint-on-time, CBS limit 5",1,70,57
+M,k2_b0.10,50,"Joint-on-time, CBS limit 5",1,137,92
+M,k2_b0.10,51,"Joint-on-time, CBS limit 5",1,152,111
+M,k2_b0.10,52,"Joint-on-time, CBS limit 5",1,89,51
+M,k2_b0.10,53,"Joint-on-time, CBS limit 5",1,72,61
+M,k2_b0.10,54,"Joint-on-time, CBS limit 5",1,107,72
+M,k2_b0.10,55,"Joint-on-time, CBS limit 5",1,276,192
+M,k2_b0.10,56,"Joint-on-time, CBS limit 5",1,59,51
+M,k2_b0.10,57,"Joint-on-time, CBS limit 5",1,32,29
+M,k2_b0.10,58,"Joint-on-time, CBS limit 5",1,110,70
+M,k2_b0.10,59,"Joint-on-time, CBS limit 5",1,131,91
+M,k2_b0.10,60,"Joint-on-time, CBS limit 5",1,113,83
+M,k2_b0.10,61,"Joint-on-time, CBS limit 5",1,124,68
+M,k2_b0.10,62,"Joint-on-time, CBS limit 5",1,226,155
+M,k2_b0.10,63,"Joint-on-time, CBS limit 5",1,167,95
+M,k2_b0.10,64,"Joint-on-time, CBS limit 5",1,53,40
+M,k2_b0.10,65,"Joint-on-time, CBS limit 5",1,141,83
+M,k2_b0.10,66,"Joint-on-time, CBS limit 5",1,154,107
+M,k2_b0.10,67,"Joint-on-time, CBS limit 5",1,62,43
+M,k2_b0.10,68,"Joint-on-time, CBS limit 5",1,127,63
+M,k2_b0.10,69,"Joint-on-time, CBS limit 5",1,106,80
+M,k2_b0.10,70,"Joint-on-time, CBS limit 5",1,152,114
+M,k2_b0.10,71,"Joint-on-time, CBS limit 5",1,103,75
+M,k2_b0.10,72,"Joint-on-time, CBS limit 5",1,112,89
+M,k2_b0.10,73,"Joint-on-time, CBS limit 5",1,155,122
+M,k2_b0.10,74,"Joint-on-time, CBS limit 5",1,130,91
+M,k2_b0.10,75,"Joint-on-time, CBS limit 5",1,126,84
+M,k2_b0.10,76,"Joint-on-time, CBS limit 5",1,37,29
+M,k2_b0.10,77,"Joint-on-time, CBS limit 5",1,142,87
+M,k2_b0.10,78,"Joint-on-time, CBS limit 5",1,58,35
+M,k2_b0.10,79,"Joint-on-time, CBS limit 5",1,118,92
+M,k2_b0.10,80,"Joint-on-time, CBS limit 5",1,107,64
+M,k2_b0.10,81,"Joint-on-time, CBS limit 5",1,101,82
+M,k2_b0.10,82,"Joint-on-time, CBS limit 5",1,135,91
+M,k2_b0.10,83,"Joint-on-time, CBS limit 5",1,99,78
+M,k2_b0.10,84,"Joint-on-time, CBS limit 5",1,142,96
+M,k2_b0.10,85,"Joint-on-time, CBS limit 5",1,86,57
+M,k2_b0.10,86,"Joint-on-time, CBS limit 5",1,161,83
+M,k2_b0.10,87,"Joint-on-time, CBS limit 5",1,108,64
+M,k2_b0.10,88,"Joint-on-time, CBS limit 5",1,139,88
+M,k2_b0.10,89,"Joint-on-time, CBS limit 5",1,104,72
+M,k2_b0.10,90,"Joint-on-time, CBS limit 5",1,121,105
+M,k2_b0.10,91,"Joint-on-time, CBS limit 5",1,224,71
+M,k2_b0.10,92,"Joint-on-time, CBS limit 5",1,78,50
+M,k2_b0.10,93,"Joint-on-time, CBS limit 5",1,108,63
+M,k2_b0.10,94,"Joint-on-time, CBS limit 5",1,166,115
+M,k2_b0.10,95,"Joint-on-time, CBS limit 5",1,155,89
+M,k2_b0.10,96,"Joint-on-time, CBS limit 5",1,105,70
+M,k2_b0.10,97,"Joint-on-time, CBS limit 5",1,108,86
+M,k2_b0.10,98,"Joint-on-time, CBS limit 5",1,237,123
+M,k2_b0.10,99,"Joint-on-time, CBS limit 5",1,67,53
+M,k2_b0.12,0,"Joint-on-time, CBS limit 5",1,180,112
+M,k2_b0.12,1,"Joint-on-time, CBS limit 5",1,251,176
+M,k2_b0.12,2,"Joint-on-time, CBS limit 5",1,84,48
+M,k2_b0.12,3,"Joint-on-time, CBS limit 5",1,204,148
+M,k2_b0.12,4,"Joint-on-time, CBS limit 5",1,179,82
+M,k2_b0.12,5,"Joint-on-time, CBS limit 5",1,119,78
+M,k2_b0.12,6,"Joint-on-time, CBS limit 5",1,35,31
+M,k2_b0.12,7,"Joint-on-time, CBS limit 5",1,114,108
+M,k2_b0.12,8,"Joint-on-time, CBS limit 5",1,102,74
+M,k2_b0.12,9,"Joint-on-time, CBS limit 5",1,151,93
+M,k2_b0.12,10,"Joint-on-time, CBS limit 5",1,191,87
+M,k2_b0.12,11,"Joint-on-time, CBS limit 5",0,,99
+M,k2_b0.12,12,"Joint-on-time, CBS limit 5",1,136,71
+M,k2_b0.12,13,"Joint-on-time, CBS limit 5",1,86,62
+M,k2_b0.12,14,"Joint-on-time, CBS limit 5",1,135,86
+M,k2_b0.12,15,"Joint-on-time, CBS limit 5",1,45,36
+M,k2_b0.12,16,"Joint-on-time, CBS limit 5",1,90,78
+M,k2_b0.12,17,"Joint-on-time, CBS limit 5",1,75,60
+M,k2_b0.12,18,"Joint-on-time, CBS limit 5",1,47,39
+M,k2_b0.12,19,"Joint-on-time, CBS limit 5",1,202,119
+M,k2_b0.12,20,"Joint-on-time, CBS limit 5",0,,93
+M,k2_b0.12,21,"Joint-on-time, CBS limit 5",1,105,73
+M,k2_b0.12,22,"Joint-on-time, CBS limit 5",1,145,108
+M,k2_b0.12,23,"Joint-on-time, CBS limit 5",1,118,67
+M,k2_b0.12,24,"Joint-on-time, CBS limit 5",1,73,49
+M,k2_b0.12,25,"Joint-on-time, CBS limit 5",1,163,95
+M,k2_b0.12,26,"Joint-on-time, CBS limit 5",1,132,80
+M,k2_b0.12,27,"Joint-on-time, CBS limit 5",1,61,49
+M,k2_b0.12,28,"Joint-on-time, CBS limit 5",1,266,188
+M,k2_b0.12,29,"Joint-on-time, CBS limit 5",1,130,77
+M,k2_b0.12,30,"Joint-on-time, CBS limit 5",1,133,60
+M,k2_b0.12,31,"Joint-on-time, CBS limit 5",1,118,75
+M,k2_b0.12,32,"Joint-on-time, CBS limit 5",1,55,39
+M,k2_b0.12,33,"Joint-on-time, CBS limit 5",1,51,38
+M,k2_b0.12,34,"Joint-on-time, CBS limit 5",0,,67
+M,k2_b0.12,35,"Joint-on-time, CBS limit 5",1,233,136
+M,k2_b0.12,36,"Joint-on-time, CBS limit 5",1,159,86
+M,k2_b0.12,37,"Joint-on-time, CBS limit 5",1,56,47
+M,k2_b0.12,38,"Joint-on-time, CBS limit 5",1,92,67
+M,k2_b0.12,39,"Joint-on-time, CBS limit 5",1,129,101
+M,k2_b0.12,40,"Joint-on-time, CBS limit 5",1,64,44
+M,k2_b0.12,41,"Joint-on-time, CBS limit 5",1,183,103
+M,k2_b0.12,42,"Joint-on-time, CBS limit 5",1,202,124
+M,k2_b0.12,43,"Joint-on-time, CBS limit 5",1,222,143
+M,k2_b0.12,44,"Joint-on-time, CBS limit 5",1,132,88
+M,k2_b0.12,45,"Joint-on-time, CBS limit 5",1,63,47
+M,k2_b0.12,46,"Joint-on-time, CBS limit 5",1,179,96
+M,k2_b0.12,47,"Joint-on-time, CBS limit 5",1,75,56
+M,k2_b0.12,48,"Joint-on-time, CBS limit 5",1,145,85
+M,k2_b0.12,49,"Joint-on-time, CBS limit 5",1,100,77
+M,k2_b0.12,50,"Joint-on-time, CBS limit 5",1,128,76
+M,k2_b0.12,51,"Joint-on-time, CBS limit 5",1,65,50
+M,k2_b0.12,52,"Joint-on-time, CBS limit 5",1,143,106
+M,k2_b0.12,53,"Joint-on-time, CBS limit 5",1,295,121
+M,k2_b0.12,54,"Joint-on-time, CBS limit 5",1,114,102
+M,k2_b0.12,55,"Joint-on-time, CBS limit 5",1,129,105
+M,k2_b0.12,56,"Joint-on-time, CBS limit 5",0,,72
+M,k2_b0.12,57,"Joint-on-time, CBS limit 5",1,104,54
+M,k2_b0.12,58,"Joint-on-time, CBS limit 5",1,75,43
+M,k2_b0.12,59,"Joint-on-time, CBS limit 5",1,78,61
+M,k2_b0.12,60,"Joint-on-time, CBS limit 5",1,191,134
+M,k2_b0.12,61,"Joint-on-time, CBS limit 5",1,63,50
+M,k2_b0.12,62,"Joint-on-time, CBS limit 5",1,233,150
+M,k2_b0.12,63,"Joint-on-time, CBS limit 5",1,59,36
+M,k2_b0.12,64,"Joint-on-time, CBS limit 5",1,127,78
+M,k2_b0.12,65,"Joint-on-time, CBS limit 5",1,64,34
+M,k2_b0.12,66,"Joint-on-time, CBS limit 5",1,156,113
+M,k2_b0.12,67,"Joint-on-time, CBS limit 5",1,48,32
+M,k2_b0.12,68,"Joint-on-time, CBS limit 5",1,134,97
+M,k2_b0.12,69,"Joint-on-time, CBS limit 5",1,113,84
+M,k2_b0.12,70,"Joint-on-time, CBS limit 5",1,146,110
+M,k2_b0.12,71,"Joint-on-time, CBS limit 5",1,82,55
+M,k2_b0.12,72,"Joint-on-time, CBS limit 5",1,120,72
+M,k2_b0.12,73,"Joint-on-time, CBS limit 5",1,85,57
+M,k2_b0.12,74,"Joint-on-time, CBS limit 5",1,141,106
+M,k2_b0.12,75,"Joint-on-time, CBS limit 5",1,115,87
+M,k2_b0.12,76,"Joint-on-time, CBS limit 5",1,129,91
+M,k2_b0.12,77,"Joint-on-time, CBS limit 5",1,117,104
+M,k2_b0.12,78,"Joint-on-time, CBS limit 5",1,111,71
+M,k2_b0.12,79,"Joint-on-time, CBS limit 5",1,129,77
+M,k2_b0.12,80,"Joint-on-time, CBS limit 5",1,78,58
+M,k2_b0.12,81,"Joint-on-time, CBS limit 5",1,85,60
+M,k2_b0.12,82,"Joint-on-time, CBS limit 5",1,98,71
+M,k2_b0.12,83,"Joint-on-time, CBS limit 5",1,140,108
+M,k2_b0.12,84,"Joint-on-time, CBS limit 5",1,153,95
+M,k2_b0.12,85,"Joint-on-time, CBS limit 5",1,137,92
+M,k2_b0.12,86,"Joint-on-time, CBS limit 5",1,128,83
+M,k2_b0.12,87,"Joint-on-time, CBS limit 5",1,91,76
+M,k2_b0.12,88,"Joint-on-time, CBS limit 5",1,45,26
+M,k2_b0.12,89,"Joint-on-time, CBS limit 5",1,146,98
+M,k2_b0.12,90,"Joint-on-time, CBS limit 5",1,114,69
+M,k2_b0.12,91,"Joint-on-time, CBS limit 5",1,114,69
+M,k2_b0.12,92,"Joint-on-time, CBS limit 5",1,48,28
+M,k2_b0.12,93,"Joint-on-time, CBS limit 5",1,64,48
+M,k2_b0.12,94,"Joint-on-time, CBS limit 5",1,64,36
+M,k2_b0.12,95,"Joint-on-time, CBS limit 5",1,322,135
+M,k2_b0.12,96,"Joint-on-time, CBS limit 5",1,127,79
+M,k2_b0.12,97,"Joint-on-time, CBS limit 5",1,98,72
+M,k2_b0.12,98,"Joint-on-time, CBS limit 5",1,124,89
+M,k2_b0.12,99,"Joint-on-time, CBS limit 5",1,107,72
+M,k3_b0.10,0,"Joint-on-time, CBS limit 5",1,187,122
+M,k3_b0.10,1,"Joint-on-time, CBS limit 5",1,407,166
+M,k3_b0.10,2,"Joint-on-time, CBS limit 5",1,102,51
+M,k3_b0.10,3,"Joint-on-time, CBS limit 5",1,70,54
+M,k3_b0.10,4,"Joint-on-time, CBS limit 5",1,173,112
+M,k3_b0.10,5,"Joint-on-time, CBS limit 5",1,190,91
+M,k3_b0.10,6,"Joint-on-time, CBS limit 5",1,189,138
+M,k3_b0.10,7,"Joint-on-time, CBS limit 5",1,210,150
+M,k3_b0.10,8,"Joint-on-time, CBS limit 5",1,144,108
+M,k3_b0.10,9,"Joint-on-time, CBS limit 5",1,173,102
+M,k3_b0.10,10,"Joint-on-time, CBS limit 5",1,194,75
+M,k3_b0.10,11,"Joint-on-time, CBS limit 5",1,128,99
+M,k3_b0.10,12,"Joint-on-time, CBS limit 5",0,,56
+M,k3_b0.10,13,"Joint-on-time, CBS limit 5",1,263,121
+M,k3_b0.10,14,"Joint-on-time, CBS limit 5",1,177,83
+M,k3_b0.10,15,"Joint-on-time, CBS limit 5",1,170,99
+M,k3_b0.10,16,"Joint-on-time, CBS limit 5",0,,82
+M,k3_b0.10,17,"Joint-on-time, CBS limit 5",1,166,92
+M,k3_b0.10,18,"Joint-on-time, CBS limit 5",1,172,86
+M,k3_b0.10,19,"Joint-on-time, CBS limit 5",0,,158
+M,k3_b0.10,20,"Joint-on-time, CBS limit 5",1,125,79
+M,k3_b0.10,21,"Joint-on-time, CBS limit 5",1,461,186
+M,k3_b0.10,22,"Joint-on-time, CBS limit 5",1,114,74
+M,k3_b0.10,23,"Joint-on-time, CBS limit 5",1,315,209
+M,k3_b0.10,24,"Joint-on-time, CBS limit 5",1,229,143
+M,k3_b0.10,25,"Joint-on-time, CBS limit 5",0,,193
+M,k3_b0.10,26,"Joint-on-time, CBS limit 5",1,127,87
+M,k3_b0.10,27,"Joint-on-time, CBS limit 5",1,100,75
+M,k3_b0.10,28,"Joint-on-time, CBS limit 5",1,235,161
+M,k3_b0.10,29,"Joint-on-time, CBS limit 5",1,171,112
+M,k3_b0.10,30,"Joint-on-time, CBS limit 5",1,99,57
+M,k3_b0.10,31,"Joint-on-time, CBS limit 5",1,204,108
+M,k3_b0.10,32,"Joint-on-time, CBS limit 5",1,95,71
+M,k3_b0.10,33,"Joint-on-time, CBS limit 5",1,217,141
+M,k3_b0.10,34,"Joint-on-time, CBS limit 5",1,177,80
+M,k3_b0.10,35,"Joint-on-time, CBS limit 5",1,142,93
+M,k3_b0.10,36,"Joint-on-time, CBS limit 5",1,230,142
+M,k3_b0.10,37,"Joint-on-time, CBS limit 5",0,,113
+M,k3_b0.10,38,"Joint-on-time, CBS limit 5",1,241,162
+M,k3_b0.10,39,"Joint-on-time, CBS limit 5",1,172,120
+M,k3_b0.10,40,"Joint-on-time, CBS limit 5",1,154,97
+M,k3_b0.10,41,"Joint-on-time, CBS limit 5",1,68,44
+M,k3_b0.10,42,"Joint-on-time, CBS limit 5",1,72,46
+M,k3_b0.10,43,"Joint-on-time, CBS limit 5",1,161,101
+M,k3_b0.10,44,"Joint-on-time, CBS limit 5",1,224,134
+M,k3_b0.10,45,"Joint-on-time, CBS limit 5",1,187,107
+M,k3_b0.10,46,"Joint-on-time, CBS limit 5",1,190,107
+M,k3_b0.10,47,"Joint-on-time, CBS limit 5",1,163,127
+M,k3_b0.10,48,"Joint-on-time, CBS limit 5",1,105,76
+M,k3_b0.10,49,"Joint-on-time, CBS limit 5",1,306,185
+M,k3_b0.10,50,"Joint-on-time, CBS limit 5",1,175,87
+M,k3_b0.10,51,"Joint-on-time, CBS limit 5",1,172,119
+M,k3_b0.10,52,"Joint-on-time, CBS limit 5",1,141,74
+M,k3_b0.10,53,"Joint-on-time, CBS limit 5",1,239,164
+M,k3_b0.10,54,"Joint-on-time, CBS limit 5",1,126,89
+M,k3_b0.10,55,"Joint-on-time, CBS limit 5",1,246,152
+M,k3_b0.10,56,"Joint-on-time, CBS limit 5",1,170,95
+M,k3_b0.10,57,"Joint-on-time, CBS limit 5",1,114,82
+M,k3_b0.10,58,"Joint-on-time, CBS limit 5",0,,60
+M,k3_b0.10,59,"Joint-on-time, CBS limit 5",1,285,192
+M,k3_b0.10,60,"Joint-on-time, CBS limit 5",1,218,153
+M,k3_b0.10,61,"Joint-on-time, CBS limit 5",1,172,118
+M,k3_b0.10,62,"Joint-on-time, CBS limit 5",1,170,97
+M,k3_b0.10,63,"Joint-on-time, CBS limit 5",1,298,210
+M,k3_b0.10,64,"Joint-on-time, CBS limit 5",1,202,83
+M,k3_b0.10,65,"Joint-on-time, CBS limit 5",1,99,76
+M,k3_b0.10,66,"Joint-on-time, CBS limit 5",1,107,76
+M,k3_b0.10,67,"Joint-on-time, CBS limit 5",1,172,87
+M,k3_b0.10,68,"Joint-on-time, CBS limit 5",0,,102
+M,k3_b0.10,69,"Joint-on-time, CBS limit 5",1,247,153
+M,k3_b0.10,70,"Joint-on-time, CBS limit 5",1,149,105
+M,k3_b0.10,71,"Joint-on-time, CBS limit 5",1,181,118
+M,k3_b0.10,72,"Joint-on-time, CBS limit 5",1,94,63
+M,k3_b0.10,73,"Joint-on-time, CBS limit 5",1,221,89
+M,k3_b0.10,74,"Joint-on-time, CBS limit 5",0,,158
+M,k3_b0.10,75,"Joint-on-time, CBS limit 5",1,227,76
+M,k3_b0.10,76,"Joint-on-time, CBS limit 5",1,220,135
+M,k3_b0.10,77,"Joint-on-time, CBS limit 5",1,118,76
+M,k3_b0.10,78,"Joint-on-time, CBS limit 5",1,145,84
+M,k3_b0.10,79,"Joint-on-time, CBS limit 5",1,161,80
+M,k3_b0.10,80,"Joint-on-time, CBS limit 5",1,139,91
+M,k3_b0.10,81,"Joint-on-time, CBS limit 5",1,67,51
+M,k3_b0.10,82,"Joint-on-time, CBS limit 5",1,107,73
+M,k3_b0.10,83,"Joint-on-time, CBS limit 5",1,265,169
+M,k3_b0.10,84,"Joint-on-time, CBS limit 5",1,220,151
+M,k3_b0.10,85,"Joint-on-time, CBS limit 5",1,171,88
+M,k3_b0.10,86,"Joint-on-time, CBS limit 5",1,179,118
+M,k3_b0.10,87,"Joint-on-time, CBS limit 5",1,98,49
+M,k3_b0.10,88,"Joint-on-time, CBS limit 5",1,127,100
+M,k3_b0.10,89,"Joint-on-time, CBS limit 5",0,,83
+M,k3_b0.10,90,"Joint-on-time, CBS limit 5",1,187,140
+M,k3_b0.10,91,"Joint-on-time, CBS limit 5",1,303,189
+M,k3_b0.10,92,"Joint-on-time, CBS limit 5",1,125,80
+M,k3_b0.10,93,"Joint-on-time, CBS limit 5",1,350,180
+M,k3_b0.10,94,"Joint-on-time, CBS limit 5",1,214,83
+M,k3_b0.10,95,"Joint-on-time, CBS limit 5",1,237,146
+M,k3_b0.10,96,"Joint-on-time, CBS limit 5",1,183,128
+M,k3_b0.10,97,"Joint-on-time, CBS limit 5",1,165,118
+M,k3_b0.10,98,"Joint-on-time, CBS limit 5",1,83,47
+M,k3_b0.10,99,"Joint-on-time, CBS limit 5",1,118,87
+M,k3_b0.12,0,"Joint-on-time, CBS limit 5",0,,108
+M,k3_b0.12,1,"Joint-on-time, CBS limit 5",1,154,58
+M,k3_b0.12,2,"Joint-on-time, CBS limit 5",1,218,139
+M,k3_b0.12,3,"Joint-on-time, CBS limit 5",1,212,110
+M,k3_b0.12,4,"Joint-on-time, CBS limit 5",1,152,96
+M,k3_b0.12,5,"Joint-on-time, CBS limit 5",1,193,115
+M,k3_b0.12,6,"Joint-on-time, CBS limit 5",1,187,84
+M,k3_b0.12,7,"Joint-on-time, CBS limit 5",0,,147
+M,k3_b0.12,8,"Joint-on-time, CBS limit 5",1,108,71
+M,k3_b0.12,9,"Joint-on-time, CBS limit 5",1,216,147
+M,k3_b0.12,10,"Joint-on-time, CBS limit 5",1,169,94
+M,k3_b0.12,11,"Joint-on-time, CBS limit 5",1,168,103
+M,k3_b0.12,12,"Joint-on-time, CBS limit 5",1,112,89
+M,k3_b0.12,13,"Joint-on-time, CBS limit 5",1,90,54
+M,k3_b0.12,14,"Joint-on-time, CBS limit 5",1,193,107
+M,k3_b0.12,15,"Joint-on-time, CBS limit 5",1,277,113
+M,k3_b0.12,16,"Joint-on-time, CBS limit 5",1,152,83
+M,k3_b0.12,17,"Joint-on-time, CBS limit 5",1,141,99
+M,k3_b0.12,18,"Joint-on-time, CBS limit 5",1,63,35
+M,k3_b0.12,19,"Joint-on-time, CBS limit 5",1,40,29
+M,k3_b0.12,20,"Joint-on-time, CBS limit 5",1,131,69
+M,k3_b0.12,21,"Joint-on-time, CBS limit 5",1,135,87
+M,k3_b0.12,22,"Joint-on-time, CBS limit 5",1,179,86
+M,k3_b0.12,23,"Joint-on-time, CBS limit 5",1,267,152
+M,k3_b0.12,24,"Joint-on-time, CBS limit 5",1,216,113
+M,k3_b0.12,25,"Joint-on-time, CBS limit 5",0,,104
+M,k3_b0.12,26,"Joint-on-time, CBS limit 5",1,56,44
+M,k3_b0.12,27,"Joint-on-time, CBS limit 5",1,186,105
+M,k3_b0.12,28,"Joint-on-time, CBS limit 5",1,256,144
+M,k3_b0.12,29,"Joint-on-time, CBS limit 5",1,169,113
+M,k3_b0.12,30,"Joint-on-time, CBS limit 5",1,96,58
+M,k3_b0.12,31,"Joint-on-time, CBS limit 5",1,143,84
+M,k3_b0.12,32,"Joint-on-time, CBS limit 5",0,,67
+M,k3_b0.12,33,"Joint-on-time, CBS limit 5",1,132,68
+M,k3_b0.12,34,"Joint-on-time, CBS limit 5",1,191,89
+M,k3_b0.12,35,"Joint-on-time, CBS limit 5",1,166,105
+M,k3_b0.12,36,"Joint-on-time, CBS limit 5",1,324,185
+M,k3_b0.12,37,"Joint-on-time, CBS limit 5",1,260,110
+M,k3_b0.12,38,"Joint-on-time, CBS limit 5",0,,93
+M,k3_b0.12,39,"Joint-on-time, CBS limit 5",1,112,81
+M,k3_b0.12,40,"Joint-on-time, CBS limit 5",0,,100
+M,k3_b0.12,41,"Joint-on-time, CBS limit 5",0,,56
+M,k3_b0.12,42,"Joint-on-time, CBS limit 5",1,214,125
+M,k3_b0.12,43,"Joint-on-time, CBS limit 5",1,64,55
+M,k3_b0.12,44,"Joint-on-time, CBS limit 5",0,,62
+M,k3_b0.12,45,"Joint-on-time, CBS limit 5",1,86,37
+M,k3_b0.12,46,"Joint-on-time, CBS limit 5",1,160,115
+M,k3_b0.12,47,"Joint-on-time, CBS limit 5",1,107,81
+M,k3_b0.12,48,"Joint-on-time, CBS limit 5",1,207,98
+M,k3_b0.12,49,"Joint-on-time, CBS limit 5",1,132,86
+M,k3_b0.12,50,"Joint-on-time, CBS limit 5",1,147,80
+M,k3_b0.12,51,"Joint-on-time, CBS limit 5",1,48,40
+M,k3_b0.12,52,"Joint-on-time, CBS limit 5",1,148,109
+M,k3_b0.12,53,"Joint-on-time, CBS limit 5",1,99,55
+M,k3_b0.12,54,"Joint-on-time, CBS limit 5",1,100,80
+M,k3_b0.12,55,"Joint-on-time, CBS limit 5",0,,104
+M,k3_b0.12,56,"Joint-on-time, CBS limit 5",1,116,82
+M,k3_b0.12,57,"Joint-on-time, CBS limit 5",1,107,75
+M,k3_b0.12,58,"Joint-on-time, CBS limit 5",1,103,88
+M,k3_b0.12,59,"Joint-on-time, CBS limit 5",1,196,106
+M,k3_b0.12,60,"Joint-on-time, CBS limit 5",0,,82
+M,k3_b0.12,61,"Joint-on-time, CBS limit 5",1,95,64
+M,k3_b0.12,62,"Joint-on-time, CBS limit 5",1,100,66
+M,k3_b0.12,63,"Joint-on-time, CBS limit 5",1,145,83
+M,k3_b0.12,64,"Joint-on-time, CBS limit 5",1,64,52
+M,k3_b0.12,65,"Joint-on-time, CBS limit 5",0,,105
+M,k3_b0.12,66,"Joint-on-time, CBS limit 5",1,173,98
+M,k3_b0.12,67,"Joint-on-time, CBS limit 5",1,119,96
+M,k3_b0.12,68,"Joint-on-time, CBS limit 5",1,190,139
+M,k3_b0.12,69,"Joint-on-time, CBS limit 5",0,,73
+M,k3_b0.12,70,"Joint-on-time, CBS limit 5",1,73,43
+M,k3_b0.12,71,"Joint-on-time, CBS limit 5",1,133,67
+M,k3_b0.12,72,"Joint-on-time, CBS limit 5",1,97,65
+M,k3_b0.12,73,"Joint-on-time, CBS limit 5",1,120,51
+M,k3_b0.12,74,"Joint-on-time, CBS limit 5",1,199,114
+M,k3_b0.12,75,"Joint-on-time, CBS limit 5",1,257,100
+M,k3_b0.12,76,"Joint-on-time, CBS limit 5",1,115,72
+M,k3_b0.12,77,"Joint-on-time, CBS limit 5",1,207,161
+M,k3_b0.12,78,"Joint-on-time, CBS limit 5",1,148,100
+M,k3_b0.12,79,"Joint-on-time, CBS limit 5",1,48,30
+M,k3_b0.12,80,"Joint-on-time, CBS limit 5",1,138,80
+M,k3_b0.12,81,"Joint-on-time, CBS limit 5",1,122,89
+M,k3_b0.12,82,"Joint-on-time, CBS limit 5",1,179,108
+M,k3_b0.12,83,"Joint-on-time, CBS limit 5",1,66,50
+M,k3_b0.12,84,"Joint-on-time, CBS limit 5",0,,109
+M,k3_b0.12,85,"Joint-on-time, CBS limit 5",1,217,120
+M,k3_b0.12,86,"Joint-on-time, CBS limit 5",1,235,118
+M,k3_b0.12,87,"Joint-on-time, CBS limit 5",1,163,133
+M,k3_b0.12,88,"Joint-on-time, CBS limit 5",1,125,94
+M,k3_b0.12,89,"Joint-on-time, CBS limit 5",0,,136
+M,k3_b0.12,90,"Joint-on-time, CBS limit 5",1,69,44
+M,k3_b0.12,91,"Joint-on-time, CBS limit 5",1,133,88
+M,k3_b0.12,92,"Joint-on-time, CBS limit 5",1,116,62
+M,k3_b0.12,93,"Joint-on-time, CBS limit 5",1,41,27
+M,k3_b0.12,94,"Joint-on-time, CBS limit 5",1,310,158
+M,k3_b0.12,95,"Joint-on-time, CBS limit 5",1,213,112
+M,k3_b0.12,96,"Joint-on-time, CBS limit 5",1,206,115
+M,k3_b0.12,97,"Joint-on-time, CBS limit 5",0,,146
+M,k3_b0.12,98,"Joint-on-time, CBS limit 5",1,93,56
+M,k3_b0.12,99,"Joint-on-time, CBS limit 5",1,284,109

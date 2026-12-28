@@ -222,6 +222,8 @@ TRACKS["M-hard-r"] = _replace(TRACKS["M-hard"], name="M-hard-r", routable_only=T
                                           "droplet's goal cannot be reached is redrawn (v1.1 proposal 9, Experiment 115).")
 TRACKS["M-hard-r2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r2", levels=(0.10, 0.12),
                                description=TRACKS["M-hard-r"].description + " Walls 10 and 12 % (at 15 % almost no task is routable; Experiment 116).")
+TRACKS["M-hard-r2-alt1"] = _replace(TRACKS["M-hard-r2"], name="M-hard-r2-alt1", seed_offset=1_000_000_000,
+                                    description=TRACKS["M-hard-r2"].description + " A fresh task set (Experiment 118).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,
@@ -375,7 +377,7 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
     from medaroute.multi import sample_task
     shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
-    seed = multi_seed(k, b, i)
+    seed = multi_seed(k, b, i) + track.seed_offset    # seed_offset 0 for every frozen multi-droplet track
     N = track.size                               # chip side (30 for every frozen multi-droplet track)
     if track.mode == "hard":                     # walls and graded health, as V-hard (Experiment 81)
         seed += 500_000
@@ -390,7 +392,7 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
         return chip, S, G, budgets, seed, fp
     for attempt in range(1000):                  # attempt 0 is the M-hard task; later ones only if routable_only
         if attempt:
-            seed = multi_seed(k, b, i) + 500_000 + 10_000_000 * attempt
+            seed = multi_seed(k, b, i) + track.seed_offset + 500_000 + 10_000_000 * attempt
             rng = np.random.default_rng(seed)
         out = _hard_multi_task(track, rng, seed, k, b, N, shapes, base)
         if out is not None:

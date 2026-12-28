@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "seq-hv-reshaping",
+  "citation": "health- and velocity-aware reshaping (this repository), prioritised planning (Experiment 12)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r2-alt1",
+  "quick": false,
+  "seconds": 76.9,
+  "commit": "8858376",
+  "date": "2026-12-28"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.1,
+   "n": 100,
+   "on_time": 39,
+   "on_time_ci95": [
+    0.300167219319702,
+    0.48797163832501844
+   ],
+   "delivered": 72,
+   "delivered_ci95": [
+    0.6251178763865427,
+    0.7986044083240164
+   ],
+   "mean_time_delivered": 130.375,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.12,
+   "n": 100,
+   "on_time": 42,
+   "on_time_ci95": [
+    0.327982249185113,
+    0.5179369200110473
+   ],
+   "delivered": 72,
+   "delivered_ci95": [
+    0.6251178763865427,
+    0.7986044083240164
+   ],
+   "mean_time_delivered": 110.02777777777777,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.1,
+   "n": 100,
+   "on_time": 16,
+   "on_time_ci95": [
+    0.10095202349473717,
+    0.24420444558894414
+   ],
+   "delivered": 50,
+   "delivered_ci95": [
+    0.40382982859014716,
+    0.5961701714098528
+   ],
+   "mean_time_delivered": 160.44,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.12,
+   "n": 100,
+   "on_time": 16,
+   "on_time_ci95": [
+    0.10095202349473717,
+    0.24420444558894414
+   ],
+   "delivered": 41,
+   "delivered_ci95": [
+    0.31867157095664655,
+    0.5079874943890338
+   ],
+   "mean_time_delivered": 121.7560975609756,
+   "merges": 0
+  }
+ ]
+}

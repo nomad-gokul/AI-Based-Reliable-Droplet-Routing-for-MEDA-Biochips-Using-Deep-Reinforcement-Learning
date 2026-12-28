@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (84): a routable-only single-droplet walled track (Experiment 119)
+
+Track `V-hard-r` (frozen): V-hard where a task whose goal cannot be reached with reshaping is redrawn (`make_single`
+now honours `routable_only`; seed + 10,000,000 x attempt; routable V-hard tasks unchanged). 7 routers, v1.0 rules
+(1.5 x deadline). Every level, 2-20 % walls, is now medium, so the headline covers all 8:
+  | router | headline on time | vs health-aware A* | time / health-aware A* |
+  |---|---|---|---|
+  | deadline-aware DP (ours) | 73.8 % | +25.6 [+23.8, +27.5] | 0.964 |
+  | health- and velocity-aware reshaping (ours) | 73.3 % | +25.2 [+23.4, +27.0] | 0.954 |
+  | Shiro 2022 | 67.8 % | +19.7 [+17.8, +21.7] | 0.978 |
+  | Keszocze 2017 | 56.0 % | +7.9 [+6.0, +9.8] | 1.027 |
+  | health-aware A* | 48.1 % | +0.0 | 1.000 |
+  | A* | 40.6 % | -7.5 [-8.8, -6.3] | 1.042 |
+  | Elfar 2023 (deep RL, rebuilt) | 12.2 % | -36.0 [-37.9, -34.0] | 1.381 |
+(On V-hard as frozen, with the unroutable tasks in: ours +13.9 over health-aware A*, headline 2-12 %.)
+
+What this says
+- Removing impossible tasks keeps every wall level informative (none is excluded any more), the ranking is the
+  same, and ours' lead over health-aware A* nearly doubles (+25.2) because the tasks that remain are the ones a
+  router's choices decide. Over Shiro 2022, the closest published router, ours leads by 5.5 points.
+- With M-hard-r2 this gives a routable-only walled track for one droplet and for several.
+
+Files: `medabench/tracks.py` (make_single routable_only, V-hard-r), `medabench/tasks/V-hard-r.json`,
+`experiments/exp119_v_hard_r.py`, `results/reachable/SUMMARY_V-hard-r.md`, `results/benchmark/V-hard-r/`.
+
 ## 2026-12-28 (83): a fresh task set for the dense-wall routable track (Experiment 118)
 
 Track `M-hard-r2-alt1` (frozen): M-hard-r2 with a seed offset of 1,000,000,000 (`Track.seed_offset` now applies to

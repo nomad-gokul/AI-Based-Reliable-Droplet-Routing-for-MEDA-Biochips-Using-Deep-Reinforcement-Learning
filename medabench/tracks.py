@@ -224,6 +224,9 @@ TRACKS["M-hard-r2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r2", levels=(0.1
                                description=TRACKS["M-hard-r"].description + " Walls 10 and 12 % (at 15 % almost no task is routable; Experiment 116).")
 TRACKS["M-hard-r2-alt1"] = _replace(TRACKS["M-hard-r2"], name="M-hard-r2-alt1", seed_offset=1_000_000_000,
                                     description=TRACKS["M-hard-r2"].description + " A fresh task set (Experiment 118).")
+TRACKS["V-hard-r"] = _replace(TRACKS["V-hard"], name="V-hard-r", routable_only=True,
+                              description=TRACKS["V-hard"].description + " Only routable tasks: a task whose goal "
+                                          "cannot be reached is redrawn (Experiment 119).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,
@@ -256,11 +259,11 @@ def single_seed(level_index, i):
     return 3_000_000 + 10_000 * level_index + i
 
 
-def make_single(track: Track, level_index: int, i: int):
+def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
     """One task of a blockage track: (chip, start, goal, deadline budget, delivery budget, seed, fingerprint)."""
     shapes, base = shapes_and_base(track.aspect, track.volume)
     b = track.levels[level_index]
-    seed = single_seed(level_index, i) + track.seed_offset
+    seed = single_seed(level_index, i) + track.seed_offset + 10_000_000 * _attempt
     size = track.size
     rng = np.random.default_rng(seed)
     blocked = rng.random((size, size)) < b
@@ -288,6 +291,10 @@ def make_single(track: Track, level_index: int, i: int):
     chip.unit_speed = track.unit_speed
     start, goal = (*s, base), (*g, base)
     ref = plan(chip, start, goal, "time", True)  # least possible time, health ignored
+    if track.routable_only and not ref:          # redraw an unroutable task (Experiment 119)
+        if _attempt >= 1000:
+            raise RuntimeError("no routable task found")
+        return make_single(track, level_index, i, _attempt + 1)
     T = sum(d for _, d, _ in ref) if ref else 1
     budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
     fp = _digest(health, blocked if track.mode == "hard" else 0, start, goal, budgets)

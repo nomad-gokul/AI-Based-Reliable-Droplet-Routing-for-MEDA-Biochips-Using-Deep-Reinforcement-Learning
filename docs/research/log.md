@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (81): the routable-only walled track with more walls (Experiment 116)
+
+Track `M-hard-r2` (frozen): M-hard-r with walls at 10 and 12 % (at 15 % no task among 40 draws was routable for 2 or
+3 droplets, so that level is left out; at 12 % about 1 in 20-40 draws is). v1.0 scoring: 2-droplet settings easy,
+3-droplet settings medium, so the headline is the 3-droplet settings:
+  | router | headline on time | vs joint planning |
+  |---|---|---|
+  | joint-on-time-fast | 73.5 % | +2.5 [-0.5, +5.5] |
+  | joint planning (ours) | 71.0 % | +0.0 |
+  | joint planning, limit 5 | 70.0 % | -1.0 [-3.0, +1.0] |
+  | joint planning, fixed shape | 37.5 % | -33.5 [-40.5, -26.5] |
+  | sequential reshaping (ours) | 34.5 % | -36.5 [-43.5, -29.5] |
+  | Shiro 2022 (sequential) | 32.5 % | -38.5 [-45.5, -31.5] |
+  | health-aware A* (sequential) | 10.5 % | -60.5 [-67.5, -53.5] |
+Per setting (on time %): 2 droplets at 10 / 12 %: joint 90 / 86, sequential reshaping 68 / 63; 3 droplets: joint
+75 / 67, sequential reshaping 39 / 30.
+
+What this says
+- With dense walls and only routable tasks the board has a headline and separates the routers the most of any
+  multi-droplet track: joint planning doubles every sequential router (+36.5 over ours, +38.5 over Shiro 2022) and
+  reshaping inside joint planning is worth +33.5. It is the walled multi-droplet track to propose for v1.1.
+
+Files: `medabench/tracks.py` (M-hard-r2), `medabench/tasks/M-hard-r2.json`, `experiments/exp116_m_hard_r2.py`,
+`results/m_hard/SUMMARY_M-hard-r2.md`, `results/benchmark/M-hard-r2/`.
+
 ## 2026-12-28 (80): a routable-only walled multi-droplet track (Experiment 115)
 
 Track `M-hard-r` (`medabench/tracks.py`, frozen; v1.1 proposal 9): M-hard where a task with some droplet's goal out

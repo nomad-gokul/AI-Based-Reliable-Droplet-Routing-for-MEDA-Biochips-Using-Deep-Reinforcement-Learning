@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-on-time-fast",
+  "citation": "joint planning with deadline-aware plan choice, CBS limit 5 (Experiment 98)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r2",
+  "quick": false,
+  "seconds": 1063.9,
+  "commit": "fe453d7",
+  "date": "2026-12-28"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.1,
+   "n": 100,
+   "on_time": 53,
+   "on_time_ci95": [
+    0.4328868313724773,
+    0.6248934801789626
+   ],
+   "delivered": 98,
+   "delivered_ci95": [
+    0.9299868370580063,
+    0.9944981477650318
+   ],
+   "mean_time_delivered": 124.88775510204081,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.12,
+   "n": 100,
+   "on_time": 52,
+   "on_time_ci95": [
+    0.4231640509017654,
+    0.6153561567991945
+   ],
+   "delivered": 95,
+   "delivered_ci95": [
+    0.8882480347279118,
+    0.9784566385436864
+   ],
+   "mean_time_delivered": 126.74736842105263,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.1,
+   "n": 100,
+   "on_time": 38,
+   "on_time_ci95": [
+    0.2909744920013438,
+    0.47790426179289663
+   ],
+   "delivered": 94,
+   "delivered_ci95": [
+    0.8752303146877748,
+    0.9722142547333433
+   ],
+   "mean_time_delivered": 177.06382978723406,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.12,
+   "n": 100,
+   "on_time": 30,
+   "on_time_ci95": [
+    0.21894753866228117,
+    0.39585038432811953
+   ],
+   "delivered": 91,
+   "delivered_ci95": [
+    0.8377362530335634,
+    0.9519280048361151
+   ],
+   "mean_time_delivered": 169.98901098901098,
+   "merges": 0
+  }
+ ]
+}

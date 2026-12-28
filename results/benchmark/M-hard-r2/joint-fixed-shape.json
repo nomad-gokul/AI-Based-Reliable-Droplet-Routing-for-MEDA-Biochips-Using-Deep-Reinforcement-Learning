@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-fixed-shape",
+  "citation": "joint planning without reshaping (ablation, Experiment 82)",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "M-hard-r2",
+  "quick": false,
+  "seconds": 387.2,
+  "commit": "fe453d7",
+  "date": "2026-12-28"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.1,
+   "n": 100,
+   "on_time": 44,
+   "on_time_ci95": [
+    0.34671865400968327,
+    0.537720722887437
+   ],
+   "delivered": 85,
+   "delivered_ci95": [
+    0.7671626666784216,
+    0.906940968088377
+   ],
+   "mean_time_delivered": 116.18823529411765,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.12,
+   "n": 100,
+   "on_time": 35,
+   "on_time_ci95": [
+    0.2636410465347802,
+    0.4474573957080203
+   ],
+   "delivered": 75,
+   "delivered_ci95": [
+    0.6569535362992417,
+    0.8245490599627573
+   ],
+   "mean_time_delivered": 116.45333333333333,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.1,
+   "n": 100,
+   "on_time": 22,
+   "on_time_ci95": [
+    0.15001174503655804,
+    0.3107053471500031
+   ],
+   "delivered": 55,
+   "delivered_ci95": [
+    0.45244427031643447,
+    0.6438562489359654
+   ],
+   "mean_time_delivered": 156.01818181818183,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.12,
+   "n": 100,
+   "on_time": 10,
+   "on_time_ci95": [
+    0.05522854161313613,
+    0.1743673043676654
+   ],
+   "delivered": 50,
+   "delivered_ci95": [
+    0.40382982859014716,
+    0.5961701714098528
+   ],
+   "mean_time_delivered": 160.98,
+   "merges": 0
+  }
+ ]
+}

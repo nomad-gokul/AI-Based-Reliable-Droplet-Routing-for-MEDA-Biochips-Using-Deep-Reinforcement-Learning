@@ -220,6 +220,8 @@ TRACKS["M-hard-elfar-b1"] = _replace(TRACKS["M-hard-elfar"], name="M-hard-elfar-
 TRACKS["M-hard-r"] = _replace(TRACKS["M-hard"], name="M-hard-r", routable_only=True,
                               description=TRACKS["M-hard"].description + " Only routable tasks: a task where some "
                                           "droplet's goal cannot be reached is redrawn (v1.1 proposal 9, Experiment 115).")
+TRACKS["M-hard-r2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r2", levels=(0.10, 0.12),
+                               description=TRACKS["M-hard-r"].description + " Walls 10 and 12 % (at 15 % almost no task is routable; Experiment 116).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,

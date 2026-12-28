@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-115 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-116 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -84,3 +84,4 @@ run experiments/exp112_m_hard_elfar_fast.py        # runs, ~25 min
 run experiments/exp113_on_time_midpoint.py         # runs, ~25 min
 run experiments/exp114_on_time_mid_dice.py         # runs, ~40 min
 run experiments/exp115_m_hard_r.py                 # needs the M-hard-r router results (~45 min to score)
+run experiments/exp116_m_hard_r2.py                # needs the M-hard-r2 router results (~60 min to score)

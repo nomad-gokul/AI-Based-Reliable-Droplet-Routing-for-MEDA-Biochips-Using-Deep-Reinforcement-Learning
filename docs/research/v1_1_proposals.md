@@ -29,3 +29,6 @@ stay as they are.
    any router (Exp 87), as in V-hard (Exp 44).
 10. **A stronger LG reference (Exps 73-75).** The windowed space-time planner is +7.0 points over the Exp 21 planner
     on the frozen LG board; use it as LG's reference router.
+11. **Report the routable share and a routable-only headline (Exps 44, 87, 89).** A third or more of the walled
+    headline tasks cannot be routed by any router; report each level's routable share and the headline on routable
+    tasks next to the all-task headline (routable = goal reachable with reshaping, every droplet).

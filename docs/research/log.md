@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (54): the single-droplet walled board on routable tasks only (Experiment 89)
+
+V-hard, stored per-task results (one die), tasks whose goal is reachable with reshaping (Exp 44); headline levels
+2-15 % walls (the same set either way; tiers by this script's rule, best router on time):
+  | router | all tasks | routable | vs health-aware A*, all | vs health-aware A*, routable |
+  |---|---|---|---|---|
+  | deadline-dp | 46.6 % | 76.0 % | +13.1 [+11.5, +14.7] | +25.6 [+22.1, +29.1] |
+  | hv-reshaping (ours) | 46.0 % | 74.8 % | +12.5 [+11.0, +14.1] | +24.4 [+21.0, +27.7] |
+  | shiro2022 | 42.6 % | 70.6 % | +9.1 [+7.5, +10.8] | +20.1 [+16.5, +23.8] |
+  | keszocze2017 | 33.4 % | 55.9 % | -0.0 [-1.6, +1.5] | +5.4 [+2.2, +8.7] |
+  | health-astar | 33.5 % | 50.5 % | +0.0 | +0.0 |
+  | astar | 27.3 % | 42.9 % | -6.1 [-7.3, -5.0] | -7.6 [-9.5, -5.8] |
+  | elfar2023 | 6.9 % | 12.1 % | -26.6 [-28.3, -24.9] | -38.4 [-41.7, -35.2] |
+  | elfar2023-time | 4.5 % | 8.0 % | -29.0 [-30.7, -27.2] | -42.5 [-45.9, -39.0] |
+
+What this says
+- As for several droplets (Exp 87), about a third of V-hard's headline tasks cannot be routed by anyone; on the
+  rest ours delivers 75 % on time and its lead over health-aware A* doubles (+24.4). The ranking is unchanged.
+- Routability is defined with reshaping, so routers that never reshape (health-aware A*, A*) lose tasks a reshaping
+  router could do; that is the comparison the paper makes, but the routable numbers should be labelled that way.
+
+Files: `experiments/exp89_v_hard_routable.py`, `results/reachable/SUMMARY_v_hard_routable.md`.
+
 ## 2026-12-28 (53): several droplets with walls under Elfar's move model and a 3-bit sensor (Experiment 88)
 
 Track `M-hard-elfar` (`medabench/tracks.py`): the M-hard tasks with Elfar et al.'s frontier move model, routers

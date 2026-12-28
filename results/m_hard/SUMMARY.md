@@ -22,3 +22,21 @@ Tiers: k2_b0.02 easy, k2_b0.04 easy, k2_b0.06 easy, k2_b0.08 medium, k3_b0.02 ea
 | joint-fixed-shape | 37.1 % | -13.4 [-17.1, -9.9] |
 | joint-hv-reshaping | 50.5 % | +0.0 [+0.0, +0.0] |
 | joint-on-time | 52.2 % | +1.7 [+0.7, +2.9] |
+
+## Frontier model, 3-bit sensor, 3 dice (Experiment 88; all tasks)
+
+| router | on time | vs joint planning (pts, 95 % CI) |
+|---|---|---|
+| seq-health-astar | 7.7 % | -29.9 [-34.3, -25.4] |
+| seq-hv-reshaping | 20.7 % | -16.9 [-20.8, -13.3] |
+| joint-fixed-shape | 24.2 % | -13.3 [-17.1, -9.8] |
+| joint-hv-reshaping | 37.6 % | +0.0 [+0.0, +0.0] |
+
+Routable tasks only (Experiment 88):
+
+| router | on time (routable) | vs joint planning |
+|---|---|---|
+| seq-health-astar | 12.7 % | -52.6 [-58.9, -46.2] |
+| seq-hv-reshaping | 37.0 % | -28.3 [-34.3, -22.1] |
+| joint-fixed-shape | 41.9 % | -23.4 [-29.8, -17.1] |
+| joint-hv-reshaping | 65.3 % | +0.0 [+0.0, +0.0] |

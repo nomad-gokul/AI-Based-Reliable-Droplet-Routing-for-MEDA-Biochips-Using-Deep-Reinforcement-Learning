@@ -207,6 +207,10 @@ TRACKS["M-hard"] = _replace(TRACKS["M-2to1"], name="M-hard", mode="hard", levels
                             description="2 or 3 droplets on chips with walls and graded health (as V-hard), 2:1 shapes "
                                         "(Experiment 81).")
 
+TRACKS["M-hard-elfar"] = _replace(TRACKS["M-hard"], name="M-hard-elfar", model="elfar", bits=3,
+                                  description=TRACKS["M-hard"].description + " Elfar et al.'s frontier move model and a "
+                                              "3-bit health sensor; same tasks as M-hard (Experiment 88).")
+
 
 def get_track(name):
     try:
@@ -367,7 +371,10 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
     for (y, x, _) in list(S) + list(G):           # start and goal electrodes are usable
         blocked[y:y + hh, x:x + ww] = False
         health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
-    chip = ShapeChip(health, shapes, walls=blocked)
+    if track.model == "elfar":                   # frontier moves and a b-bit health sensor (Experiment 88)
+        chip = FrontierChip(health, shapes, walls=blocked, bits=track.bits, noise=track.noise, noise_seed=seed + 17)
+    else:
+        chip = ShapeChip(health, shapes, walls=blocked)
     Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]
     T = max(sum(d for _, d, _ in t) if t else 1 for t in Ts)
     budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))

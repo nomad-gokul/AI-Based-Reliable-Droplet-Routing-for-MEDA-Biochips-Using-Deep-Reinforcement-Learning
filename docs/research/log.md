@@ -3,6 +3,14 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (41): pilot, re-planning after waits (Experiment 76, negative)
+
+`joint-on-time-replan` (`medabench/multi.py`): joint-on-time that, once a droplet has waited 3 time steps for the
+planned order while no droplet is moving, re-plans from where the droplets are with the same deadline-aware choice
+for the time left. Pilot, 40 tasks x 5 dice: 3 droplets at 40 %: 77.5 % against 80.5 %; 2 droplets at 50 %: 48.0 %
+against 47.0 %. No gain. As Exp 60's probe found, droplets rarely wait on each other, so the execution loss is not
+idle waiting that a re-plan could recover; it is the planned order itself delaying the droplets after a failed move.
+
 ## 2026-12-28 (40): the windowed space-time planner on the frozen LG board (Experiment 75)
 
 LG v1.0 (Liang et al.'s simulator, degrade 0.5, n = 2 / 3 / 4, 5 chips x 2,000 frozen games), v1.0 sequence scoring

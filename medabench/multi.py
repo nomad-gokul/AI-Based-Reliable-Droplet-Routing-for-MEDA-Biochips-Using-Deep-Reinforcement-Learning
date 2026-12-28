@@ -420,3 +420,49 @@ class JointOnTimeWide(JointOnTime):
     name = "joint-on-time-wide"
     citation = "joint planning, plan chosen for the deadline from plans under three step costs (Experiment 71)"
     costs = ("health_time", "time", "health")
+
+
+@register
+class JointOnTimeReplan(JointOnTime):
+    """joint-on-time that also re-plans (with the same deadline-aware choice, for the time left) once a droplet
+    has waited `wait` time steps for the planned order while no droplet is moving (Experiment 76)."""
+
+    name = "joint-on-time-replan"
+    citation = "joint planning, plan chosen for the deadline, re-planned after waits (Experiment 76)"
+    wait = 3
+
+    def begin(self, chip, starts, goals, budget):
+        import math
+        k = len(starts)
+        T = max(sum(d for _, d, _ in plan(chip, starts[j], goals[j], "time", True) or []) for j in range(k))
+        self.D0 = math.ceil(self.slack * max(T, 1))
+        self.t_now, self.waits = 0, [0] * k
+        super().begin(chip, starts, goals, budget)
+
+    def _cbs(self, chip, S, G):
+        import math
+        if getattr(self, "t_now", 0) == 0:
+            return super()._cbs(chip, S, G)
+        D = max(self.D0 - self.t_now, 1)
+        cands = self._candidates(chip, S, G)
+        if not cands:
+            return None
+        vals = [_plan_on_time(chip, S, c, D) for c in cands]
+        return cands[int(np.argmax(vals))]
+
+    def step(self, chip, act, t):
+        self.t_now = t
+        if self.fallback is None:
+            k = len(self.G)
+            for i in range(k):
+                waiting = (not act.busy(i) and self.done[i] < len(self.moves[i]) and act.pos[i] != self.G[i])
+                self.waits[i] = self.waits[i] + 1 if waiting else 0
+            if (max(self.waits) >= self.wait and self.replans < self.max_replans
+                    and not any(act.busy(i) for i in range(k))):
+                new = self._cbs(chip, list(act.pos), self.G)
+                self.replans += 1
+                self.waits = [0] * k
+                if new is not None:
+                    self.moves, self.deps = _m._build(chip, list(act.pos), new)
+                    self.done, self.idle, self.at = [0] * k, 0, list(act.pos)
+        return super().step(chip, act, t)

@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (67): the chip-life tracks, chip by chip (Experiment 102)
+
+L-simple and L-elfar (10 chips each, a sequence of jobs per chip), ours against every other router: mean on-time
+gain over chips (95 % CI, chips resampled), one-sided bootstrap p (20,000 resamples), Holm over the 10 comparisons:
+  | track | other router | gain | Holm p | chips ours ahead |
+  |---|---|---|---|---|
+  | L-simple | health-aware A* | +9.8 [+8.8, +10.8] | 0.0005 | 10 of 10 |
+  | L-simple | Shiro 2022 | +12.3 [+11.0, +13.5] | 0.0005 | 10 of 10 |
+  | L-simple | A*, Keszocze 2017 | +28.2 [+25.6, +30.6] | 0.0005 | 10 of 10 |
+  | L-simple | Elfar 2023 | +40.5 [+37.1, +43.8] | 0.0005 | 10 of 10 |
+  | L-elfar | health-aware A* | +3.7 [+2.9, +4.5] | 0.0005 | 10 of 10 |
+  | L-elfar | Shiro 2022 | +5.5 [+4.7, +6.2] | 0.0005 | 10 of 10 |
+  | L-elfar | A*, Keszocze 2017 | +16.3 [+14.9, +17.8] | 0.0005 | 10 of 10 |
+  | L-elfar | Elfar 2023 | +18.1 [+16.7, +19.4] | 0.0005 | 10 of 10 |
+
+What this says
+- Over a chip's whole life ours is ahead of every router on every one of the 10 chips of both chip-life tracks,
+  and all 10 comparisons survive Holm; with Exps 100-101 that covers the single-droplet, multi-droplet and
+  chip-life boards.
+
+Files: `experiments/exp102_sequence_tests.py`, `results/holm/SUMMARY_sequence.md`.
+
 ## 2026-12-28 (66): ours wins setting by setting, not only on average (Experiment 101)
 
 On the six boards of Exp 100, ours against every other router in each headline setting separately (95 % paired

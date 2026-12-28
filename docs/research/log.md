@@ -3,6 +3,21 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (65): family-wise error control for the leaderboard claims (Experiment 100)
+
+One-sided paired stratified bootstrap tests (20,000 resamples, tasks resampled within each headline setting, settings
+weighted equally) of "ours beats router X" on the frozen v1.0 boards, one die: V-soft and V-hard (ours =
+health- and velocity-aware reshaping, slack 1.5) against all 6 other routers each, and M (ours = joint planning,
+slack 2) against all 5 others; 17 comparisons, Holm-corrected together.
+- Every one of the 17 comparisons has p at the resampling bound (1 / 20,001); Holm-adjusted p = 0.00085 for all.
+  The smallest gains, V-hard over Shiro 2022 (+4.0) and V-soft over health-aware A* (+9.6), survive as well.
+
+What this says
+- Each "ours beats X" claim on the three main boards holds at a family-wise 5 % level (and at 0.1 %), so the paper
+  can state every leaderboard comparison without a multiple-testing caveat.
+
+Files: `experiments/exp100_holm.py`, `results/holm/SUMMARY.md`.
+
 ## 2026-12-28 (64): five droplets with 3 dice per task (Experiment 99)
 
 Exp 97's tasks, 3 dice per task, fast routers, paired task bootstrap against joint planning with a 5-node limit:

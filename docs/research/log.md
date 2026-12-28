@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (46): several droplets on chips with walls (Experiment 81)
+
+New track variant M-hard: 2 or 3 droplets on chips with walls (2-8 %) and graded health as on V-hard, 2:1 shapes,
+100 tasks per setting, deadline 2 x, frozen. Tiers from this set's own results (headline settings: 2 droplets at
+8 %, 3 droplets at 6 and 8 %); paired bootstrap against joint planning:
+  | router | headline on time | vs joint planning |
+  |---|---|---|
+  | joint, plan chosen for the deadline | 53.0 % | +2.7 [+1.0, +4.7] |
+  | joint planning (ours) | 50.3 % | 0 |
+  | sequential Shiro 2022 | 29.3 % | -21.0 [-25.7, -16.7] |
+  | sequential reshaping (ours) | 28.0 % | -22.3 [-27.3, -17.7] |
+  | sequential health-aware A* | 14.3 % | -36.0 [-41.3, -30.7] |
+
+What this says
+- With walls, coordinating the droplets matters even more than on soft chips: joint planning is 22 points ahead of
+  sequential reshaping (10.4 on M, Exp 70), because droplets meet in the few gaps between walls.
+- Reshaping keeps its walled-chip role with several droplets: every reshaping router is far ahead of sequential
+  health-aware A* (fixed shape), by 13.7 points and more.
+- The deadline-aware plan choice gains here too (+2.7), the fourth multi-droplet setting where it helps.
+
+Files: `medabench/tracks.py` (make_multi hard mode, M-hard), `medabench/tasks/M-hard.json`,
+`experiments/exp81_m_hard.py`, `results/m_hard/`, `results/benchmark/M-hard/`.
+
 ## 2026-12-28 (45): the deadline-aware DP with a 1-bit sensor (Experiment 80)
 
 New `deadline-dp-mid`: the DP planning on the bin-midpoint health estimate (Exp 49).

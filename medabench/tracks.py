@@ -203,6 +203,10 @@ for _base, _runs in (("A-invitro", 20), ("A-protein", 20)):
     TRACKS[f"{_base}-3x-c20"] = _replace(TRACKS[f"{_base}-3x"], name=f"{_base}-3x-c20", chips=tuple(range(20)), runs=_runs,
                                          description=TRACKS[f"{_base}-3x"].description + f" 20 chips, {_runs} runs each (Experiment 66).")
 
+TRACKS["M-hard"] = _replace(TRACKS["M-2to1"], name="M-hard", mode="hard", levels=(0.02, 0.04, 0.06, 0.08), n=100,
+                            description="2 or 3 droplets on chips with walls and graded health (as V-hard), 2:1 shapes "
+                                        "(Experiment 81).")
+
 
 def get_track(name):
     try:
@@ -343,13 +347,31 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
     shapes, base = shapes_and_base(track.aspect)
     b = track.levels[level_index]
     seed = multi_seed(k, b, i)
+    if track.mode == "hard":                     # walls and graded health, as V-hard (Experiment 81)
+        seed += 500_000
     rng = np.random.default_rng(seed)
-    health = np.where(rng.random((SIZE, SIZE)) < b, 0.0, 1.0)
-    chip = ShapeChip(health, shapes)
-    S, G = sample_task(rng, k, SIZE, chip, base)
-    T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True)) for j in range(k))
+    if track.mode != "hard":
+        health = np.where(rng.random((SIZE, SIZE)) < b, 0.0, 1.0)
+        chip = ShapeChip(health, shapes)
+        S, G = sample_task(rng, k, SIZE, chip, base)
+        T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True)) for j in range(k))
+        budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
+        fp = _digest(health, S, G, budgets)
+        return chip, S, G, budgets, seed, fp
+    blocked = rng.random((SIZE, SIZE)) < b
+    degr = rng.random((SIZE, SIZE)) < 0.5
+    decay = np.where(degr, rng.uniform(0.6, 1.0, (SIZE, SIZE)), 1.0)
+    health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (SIZE, SIZE)))
+    S, G = sample_task(rng, k, SIZE, ShapeChip(np.ones((SIZE, SIZE)), shapes), base)
+    hh, ww = shapes[base]
+    for (y, x, _) in list(S) + list(G):           # start and goal electrodes are usable
+        blocked[y:y + hh, x:x + ww] = False
+        health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
+    chip = ShapeChip(health, shapes, walls=blocked)
+    Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]
+    T = max(sum(d for _, d, _ in t) if t else 1 for t in Ts)
     budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
-    fp = _digest(health, S, G, budgets)
+    fp = _digest(health, blocked, S, G, budgets)
     return chip, S, G, budgets, seed, fp
 
 

@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (77): the fast multi-droplet routers under Elfar's move model (Experiment 112)
+
+M-hard-elfar (walls, frontier moves, 3-bit sensor), headline settings, one die:
+  | router | all tasks | routable tasks | vs joint planning (limit 5), routable |
+  |---|---|---|---|
+  | joint planning, limit 5 | 35.7 % | 62.2 % | +0.0 |
+  | joint-on-time-fast | 36.7 % | 63.8 % | +1.6 [-2.4, +5.8] |
+With the full search (limit 120, 3 dice, Exp 88) joint planning delivered 37.6 % of all tasks and 65.3 % of
+routable ones.
+
+What this says
+- The 5-node limit stays within a few points of the full search under the second move model too, and
+  joint-on-time-fast is level or ahead; with Exps 94-98 the fast setting is checked on every multi-droplet track.
+  As at 1 bit (Exp 107), the plan choice gains little under the frontier model (+1.0 to +1.6, n.s.), less than with
+  mean-health moves (+5.0 on M-hard), because its exact on-time values use the quantised sensed health.
+
+Files: `experiments/exp112_m_hard_elfar_fast.py`, `results/m_hard/elfar_fast.npy`, `results/m_hard/SUMMARY.md`.
+
 ## 2026-12-28 (76): where the wear goes over a chip's life (Experiment 111)
 
 Stored L-elfar and L-simple results (10 chips x 1,000 jobs): electrodes used, electrodes dead at the end (health

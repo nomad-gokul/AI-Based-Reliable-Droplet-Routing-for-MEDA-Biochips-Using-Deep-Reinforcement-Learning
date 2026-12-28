@@ -86,3 +86,17 @@ Routable tasks only (Experiment 108, 3 dice):
 |---|---|---|
 | joint-hv-nodes-5 | 55.2 % | +0.0 [+0.0, +0.0] |
 | joint-hv-nodes-5-mid | 60.8 % | +5.6 [+0.8, +10.6] |
+
+## Frontier model, 3-bit sensor, fast routers, one die (Experiment 112; all tasks)
+
+| router | on time | vs joint planning (pts, 95 % CI) |
+|---|---|---|
+| joint-hv-nodes-5 | 35.7 % | +0.0 [+0.0, +0.0] |
+| joint-on-time-fast | 36.7 % | +1.0 [-1.3, +3.3] |
+
+Routable tasks only (Experiment 112):
+
+| router | on time (routable) | vs joint planning (limit 5) |
+|---|---|---|
+| joint-hv-nodes-5 | 62.2 % | +0.0 [+0.0, +0.0] |
+| joint-on-time-fast | 63.8 % | +1.6 [-2.4, +5.8] |

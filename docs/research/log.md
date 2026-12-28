@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (50): the plan choice at other deadlines (Experiment 85)
+
+Exact on-time values (no dice) of joint planning's CBS plan and of the best candidate plan (joint-on-time's choice
+for that deadline), M headline settings:
+  | deadline | CBS plan | best candidate | gain |
+  |---|---|---|---|
+  | 1.5 x | 10.6 % | 11.4 % | +0.8 |
+  | 2 x (v1.0) | 48.3 % | 50.2 % | +1.9 |
+  | 3 x | 91.6 % | 92.4 % | +0.8 |
+
+What this says
+- The choice helps at every deadline, most where on-time chances are in the middle (2 x), where a different droplet
+  order shifts the most probability across the deadline; at 1.5 x almost no plan is on time, at 3 x almost every
+  plan is. It also supports v1.0's 2 x deadline for M: that is where coordination choices are visible.
+- The 2 x exact gain (+1.9) matches the measured +1.6 (Exps 61, 70).
+
+Files: `experiments/exp85_plan_choice_slack.py`, `results/plan_choice_slack/`.
+
 ## 2026-12-28 (49): speed inside joint planning, and the full ablation with several droplets (Experiment 84)
 
 Ablation `joint-health-only` (`medabench/multi.py`): joint planning with reshaping and the health-only step cost 1 / p

@@ -32,3 +32,6 @@ stay as they are.
 11. **Report the routable share and a routable-only headline (Exps 44, 87, 89).** A third or more of the walled
     headline tasks cannot be routed by any router; report each level's routable share and the headline on routable
     tasks next to the all-task headline (routable = goal reachable with reshaping, every droplet).
+12. **A fast multi-droplet reference (Exps 94-98).** `joint-on-time-fast` (CBS limit 5, deadline-aware plan
+    choice) is as good as or better than joint-on-time on M, M-k4 and M-hard at half the scoring time; use it as the
+    multi-droplet reference router, and report planning time next to on-time rate.

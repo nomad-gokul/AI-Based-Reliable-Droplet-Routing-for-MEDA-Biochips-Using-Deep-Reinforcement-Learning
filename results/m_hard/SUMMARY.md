@@ -58,3 +58,31 @@ Routable tasks only (Experiment 107):
 | seq-hv-reshaping | 34.7 % | -19.2 [-27.0, -11.5] |
 | joint-hv-nodes-5 | 53.9 % | +0.0 [+0.0, +0.0] |
 | joint-on-time-fast | 55.0 % | +1.1 [-2.0, +4.4] |
+
+## 1-bit sensor, midpoint reading (Experiment 108; all tasks)
+
+| router | on time | vs joint planning (pts, 95 % CI) |
+|---|---|---|
+| joint-hv-nodes-5 | 31.0 % | +0.0 [+0.0, +0.0] |
+| joint-hv-nodes-5-mid | 34.3 % | +3.3 [-0.7, +7.7] |
+
+Routable tasks only (Experiment 108):
+
+| router | on time (routable) | vs joint planning (limit 5) |
+|---|---|---|
+| joint-hv-nodes-5 | 53.9 % | +0.0 [+0.0, +0.0] |
+| joint-hv-nodes-5-mid | 59.5 % | +5.6 [-1.5, +13.0] |
+
+## 1-bit sensor, midpoint reading (Experiment 108, 3 dice; all tasks)
+
+| router | on time | vs joint planning (pts, 95 % CI) |
+|---|---|---|
+| joint-hv-nodes-5 | 31.3 % | +0.0 [+0.0, +0.0] |
+| joint-hv-nodes-5-mid | 34.9 % | +3.6 [+0.9, +6.6] |
+
+Routable tasks only (Experiment 108, 3 dice):
+
+| router | on time (routable) | vs joint planning (limit 5) |
+|---|---|---|
+| joint-hv-nodes-5 | 55.2 % | +0.0 [+0.0, +0.0] |
+| joint-hv-nodes-5-mid | 60.8 % | +5.6 [+0.8, +10.6] |

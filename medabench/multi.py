@@ -585,3 +585,30 @@ class JointOnTimeFast(JointOnTime):
     name = "joint-on-time-fast"
     citation = "joint planning with deadline-aware plan choice, CBS limit 5 (Experiment 98)"
     max_nodes = 5
+
+
+def _midpoint_proxy(chip):
+    """A planning copy of the chip with each b-bit reading r < 1 replaced by r + 1 / 2^(b+1), the mean of its
+    sensor bin (as hv-reshaping-mid, Experiment 49); None when the sensor is exact."""
+    from medaroute.shapes import FrontierChip
+    b = getattr(chip, "sensor_bits", None)
+    if not b:
+        return None
+    r = chip.health
+    proxy = FrontierChip(np.where(r < 1.0, r + 0.5 / 2 ** b, 1.0), chip.shapes, walls=chip.walls, bits=0)
+    proxy.unit_speed = getattr(chip, "unit_speed", False)
+    return proxy
+
+
+@register
+class JointNodes5Midpoint(JointHVReshaping):
+    """Joint planning with a 5-node CBS limit, planning on the bin-midpoint health estimate of a b-bit sensor
+    (Experiment 108). Not a reference router."""
+
+    name = "joint-hv-nodes-5-mid"
+    citation = "joint planning, CBS limit 5, bin-midpoint health estimate (Experiment 108)"
+    max_nodes = 5
+
+    def _cbs(self, chip, S, G):
+        proxy = _midpoint_proxy(chip)
+        return super()._cbs(proxy if proxy is not None else chip, S, G)

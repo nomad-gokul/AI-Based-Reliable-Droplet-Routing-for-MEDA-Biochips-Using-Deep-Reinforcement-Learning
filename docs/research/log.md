@@ -3,6 +3,25 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (73): the midpoint reading of a 1-bit sensor with several droplets (Experiment 108)
+
+`joint-hv-nodes-5-mid` (`medabench/multi.py`): joint planning with a 5-node CBS limit that plans on the bin-midpoint
+estimate of a b-bit sensor (reading r < 1 taken as r + 1 / 2^(b+1), as hv-reshaping-mid, Exp 49). Track
+M-hard-elfar-b1 (Exp 107), headline settings, 3 dice per task:
+  | router | all tasks | routable tasks | vs joint planning (limit 5), routable |
+  |---|---|---|---|
+  | joint planning, limit 5 | 31.3 % | 55.2 % | +0.0 |
+  | joint planning, limit 5, midpoint reading | 34.9 % | 60.8 % | +5.6 [+0.8, +10.6] |
+(All tasks: +3.6 [+0.9, +6.6].) A first run with one die gave +5.6 [-1.5, +13.0] on routable tasks.
+
+What this says
+- As for one droplet (Exps 49, 80), reading a coarse sensor at the middle of its bin instead of its lower edge is a
+  free gain: it recovers about half of the 11 points that the 1-bit sensor cost joint planning against 3 bits
+  (Exp 107). Any router that plans on a quantised health map should use the midpoint.
+
+Files: `medabench/multi.py` (`_midpoint_proxy`, JointNodes5Midpoint), `experiments/exp108_m_hard_b1_midpoint.py`,
+`results/m_hard/elfar_b1_mid.npy`, `results/m_hard/SUMMARY.md`.
+
 ## 2026-12-28 (72): walled multi-droplet chips with a 1-bit sensor (Experiment 107)
 
 Track `M-hard-elfar-b1`: M-hard-elfar (Exp 88) with a 1-bit health sensor; one die, fast routers, headline settings:

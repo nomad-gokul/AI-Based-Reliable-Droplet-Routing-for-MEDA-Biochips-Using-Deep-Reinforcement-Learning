@@ -3,6 +3,33 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (58): joint planning delivers all but one of the M-hard tasks known to be solvable (Experiment 93)
+
+A task is serially routable when some order of moving the droplets one at a time, the others parked at their starts
+or goals with one free electrode between droplets, reaches every goal: then it is certainly solvable. Headline
+settings of M-hard (one die):
+  | setting | routable (each droplet alone) | serially routable | joint planning delivers, of those |
+  |---|---|---|---|
+  | 2 droplets, 8 % walls | 49 | 48 | 48 |
+  | 3 droplets, 6 % walls | 79 | 76 | 75 |
+  | 3 droplets, 8 % walls | 43 | 33 | 33 |
+Joint planning (joint-hv-reshaping) delivers 156 of the 157 serially routable tasks, and 10 of the 14 routable tasks
+that have no serial order (it passes droplets where parking would block). The one miss is a task where CBS returns
+no plan; `joint-on-time-serial` (`medabench/multi.py`), which falls back to the serial plan, delivers it (late).
+The other 4 residual failures have no serial order and CBS finds no plan with a 16x larger node limit on the first
+of them (Exp 92 note); they may be unsolvable.
+
+What this says
+- On walled multi-droplet chips joint planning delivers 99.4 % of the tasks known to be solvable; the remaining
+  failures of Exp 91 are, with one exception, tasks where the droplets' own starts and goals block each other.
+- For v1.1, "every droplet's goal reachable" (proposal 9) is the right cheap filter; "serially routable" is a
+  stricter one that drops 8 % more tasks and leaves joint planning almost nothing to fail on.
+- A check written earlier in this experiment wrongly treated high-cost paths as blocked; the numbers above use
+  parked droplets as walls (`_parked`).
+
+Files: `medabench/multi.py` (`_parked`, `_serial_plan`, JointOnTimeSerial), `experiments/exp93_serial_routable.py`,
+`results/m_hard/SUMMARY_serial.md`.
+
 ## 2026-12-28 (57): re-planning after waits does not remove the last deadlocks (Experiment 92)
 
 `joint-on-time-replan` (Exp 76) scored on M-hard (one die), routable headline tasks, against joint-on-time:

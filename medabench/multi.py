@@ -496,3 +496,74 @@ class JointHealthOnly(JointHVReshaping):
     name = "joint-health-only"
     citation = "joint planning, speed ignored (ablation, Experiment 84)"
     cost = "health"
+
+
+def _parked(chip, states):
+    """The chip with the electrodes next to the parked droplets added to its walls (one free electrode between
+    droplets, as the actuator's safety rule)."""
+    from medaroute.shapes import ShapeChip
+    c = chip._chip if isinstance(chip, ChipView) else chip
+    walls = _m.zone_mask(c, states) | (c.walls if c.walls is not None else False)
+    return ShapeChip(chip.health if isinstance(chip, ChipView) else c.h, c.shapes, walls=walls)
+
+
+def _serial_plan(chip, S, G):
+    """Droplets one at a time, the others parked at their starts or goals (Experiment 93): timed paths in the format
+    of CBS, or None when no order works. Tried longest droplet first."""
+    import itertools
+    k = len(S)
+    first = sorted(range(k), key=lambda i: -max(abs(S[i][0] - G[i][0]), abs(S[i][1] - G[i][1])))
+    for order in [tuple(first)] + [o for o in itertools.permutations(range(k)) if o != tuple(first)]:
+        paths, t, ok = [[] for _ in range(k)], 0, True
+        for n, j in enumerate(order):
+            others = [G[o] for o in order[:n]] + [S[o] for o in order[n + 1:]]
+            c2 = _parked(chip, others)
+            p = plan(c2, S[j], G[j], "health_time", True) if c2.valid(S[j]) and c2.valid(G[j]) else None
+            if not p:
+                ok = False
+                break
+            u = S[j]
+            for v, d, _ in p:
+                paths[j].append((u, v, t, t + d))
+                u, t = v, t + d
+        if ok:
+            return paths, order
+    return None
+
+
+@register
+class JointOnTimeSerial(JointOnTime):
+    """joint-on-time that, when CBS finds no joint plan, moves the droplets one at a time with the others parked
+    (Experiment 93) instead of falling back to sequential routing. Not a reference router."""
+
+    name = "joint-on-time-serial"
+    citation = "joint-on-time with a one-at-a-time fallback (Experiment 93)"
+
+    def _cbs(self, chip, S, G):
+        self._order = None
+        paths = super()._cbs(chip, S, G)
+        if paths is not None:
+            return paths
+        res = _serial_plan(chip, S, G)
+        if res is None:
+            return None
+        self._order = res[1]
+        return res[0]
+
+    def begin(self, chip, starts, goals, budget):
+        key = (tuple(starts), tuple(goals))
+        if getattr(self, "_cache", None) is None or self._cache[0] != key:
+            self._cache = (key, self._cbs(chip, starts, goals))
+            self._cache_order = self._order
+        super().begin(chip, starts, goals, budget)
+        order = self._cache_order
+        if self.fallback is None and order is not None:     # each droplet waits until the one before has arrived
+            for prev, j in zip(order, order[1:]):
+                last = len(self.moves[prev]) - 1
+                for b in range(len(self.moves[j])):
+                    self.deps[j][b].append((prev, ("m", last)))
+
+    def step(self, chip, act, t):
+        if self.fallback is None and self._cache_order is not None:
+            self.idle = 0                                    # the plan is serial: never re-plan it jointly
+        return super().step(chip, act, t)

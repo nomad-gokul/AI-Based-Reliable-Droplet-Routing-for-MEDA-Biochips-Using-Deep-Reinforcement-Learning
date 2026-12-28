@@ -3,6 +3,25 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (40): the windowed space-time planner on the frozen LG board (Experiment 75)
+
+LG v1.0 (Liang et al.'s simulator, degrade 0.5, n = 2 / 3 / 4, 5 chips x 2,000 frozen games), v1.0 sequence scoring
+against the health-aware planner (per-chip bootstrap). The three Exp 29 routers were re-run and reproduce the
+leaderboard exactly (67.9 / 66.8 / 32.0 %). Pooled over the three settings:
+  | router | on time (clean success) | vs health-aware planner | usable life (games) | vs ref | dead at end |
+  |---|---|---|---|---|---|
+  | windowed space-time planner | 74.8 % | +7.0 [+6.5, +7.4] | 1,409 | +223 [+89, +362] | 613 |
+  | health-aware planner (Exp 21) | 67.9 % | 0 | 1,186 | 0 | 571 |
+  | health-blind planner | 66.8 % | -1.1 [-1.6, -0.6] | 1,085 | -100 | 555 |
+  | static router (Liang baseline) | 32.0 % | -35.8 | 326 | -859 | 557 |
+
+What this says
+- The windowed planner is the new best router on LG: +7.0 points of clean games and 223 more games of usable chip
+  life. The extra dead electrodes at the end (613 against 571) come from the extra games it completes.
+- Per setting (files `LG_n*_table.txt`): the gain grows with the number of droplets, as in Exp 74.
+
+Files: `medaroute/runner.py` (LG_EXTRA), `experiments/exp75_lg_board.py`, `results/lg_board/`.
+
 ## 2026-12-28 (39): windowed space-time planning in Liang et al.'s simulator (Experiment 74)
 
 New `liang_env.WindowedPlanner`: every step, unfinished droplets plan in a fixed priority order (longest expected

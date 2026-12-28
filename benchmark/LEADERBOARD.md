@@ -88,6 +88,7 @@ Reference: Health-aware planner. Usable life = jobs until the rolling on-time sh
 
 | Router | on-time | vs ref (pts) | usable life (jobs) | vs ref (jobs) | reads / job | dead at end |
 |---|---|---|---|---|---|---|
+| Windowed space-time planner (Exp 75) | 74.8 % | +7.0 [+6.5, +7.4] | 1409 | +223.3 [+88.7, +361.5] | 0.0 | 613 |
 | Health-aware planner | 67.9 % | +0.0 [+0.0, +0.0] | 1186 | +0.0 [+0.0, +0.0] | 0.0 | 571 |
 | Planner (health-blind) | 66.8 % | -1.1 [-1.6, -0.6] | 1085 | -100.3 [-333.9, +106.0] | 0.0 | 555 |
 | Static router (Liang baseline) | 32.0 % | -35.8 [-36.4, -35.2] | 326 | -859.3 [-1066.6, -627.3] | 0.0 | 557 |

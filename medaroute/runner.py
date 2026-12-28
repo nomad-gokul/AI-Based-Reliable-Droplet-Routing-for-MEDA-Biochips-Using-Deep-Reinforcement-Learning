@@ -208,18 +208,19 @@ SEQ_FIELDS = ["track", "setting", "chip", "router", "job", "ok", "got", "t", "re
 
 
 LG_ROUTERS = ("Static router (Liang baseline)", "Planner (health-blind)", "Health-aware planner")
+LG_EXTRA = ("Windowed space-time planner",)          # Experiment 74; not in LG_ROUTERS so Exp 29 runs as before
 
 
 def run_LG(setting, policy, chip, n_games=None):
     """Track LG: Liang et al.'s meda-env (unchanged), one chip, its frozen games in order (the chip
     wears across games). ok = clean success (every droplet arrived, never too close), got = every
     droplet arrived, t = steps; as Experiment 21."""
-    from .liang_env import make_env, run_episode, StaticRouter, PlannerAgent
+    from .liang_env import make_env, run_episode, StaticRouter, PlannerAgent, WindowedPlanner
     d = ts.load("LG", setting)
     k = list(d["chip"]).index(chip)
     env = make_env(int(d["width"]), int(d["length"]), int(d["droplets"]), float(d["degrade"]), seed=chip)
     pol = {LG_ROUTERS[0]: StaticRouter, LG_ROUTERS[1]: lambda: PlannerAgent(health_aware=False),
-           LG_ROUTERS[2]: lambda: PlannerAgent(health_aware=True)}[policy]()
+           LG_ROUTERS[2]: lambda: PlannerAgent(health_aware=True), LG_EXTRA[0]: WindowedPlanner}[policy]()
     n = d["start"].shape[1] if n_games is None else n_games
     ok, got, tt = np.zeros(n, bool), np.zeros(n, bool), np.zeros(n)
     for g in range(n):

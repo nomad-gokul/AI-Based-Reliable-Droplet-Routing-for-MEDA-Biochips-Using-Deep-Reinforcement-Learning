@@ -11,6 +11,9 @@ health- and velocity-aware reshaping, slack 1.5) against all 6 other routers eac
 slack 2) against all 5 others; 17 comparisons, Holm-corrected together.
 - Every one of the 17 comparisons has p at the resampling bound (1 / 20,001); Holm-adjusted p = 0.00085 for all.
   The smallest gains, V-hard over Shiro 2022 (+4.0) and V-soft over health-aware A* (+9.6), survive as well.
+- Extended to the Elfar-model boards V-soft-elfar and V-hard-elfar and the 2:1 board M-2to1 (34 comparisons
+  together): all 34 at the bound, Holm-adjusted p = 0.0017; the smallest gain there is V-hard-elfar over
+  health-aware A* (+8.9).
 
 What this says
 - Each "ours beats X" claim on the three main boards holds at a family-wise 5 % level (and at 0.1 %), so the paper

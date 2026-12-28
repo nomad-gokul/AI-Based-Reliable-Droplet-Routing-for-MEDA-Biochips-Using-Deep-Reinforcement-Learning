@@ -1,8 +1,8 @@
 """
 Experiment 100: family-wise error control for the v1.0 leaderboard claims. For V-soft, V-hard (slack 1.5) and M
-(slack 2) on the frozen boards (one die), one-sided paired stratified bootstrap p-values (20,000 resamples, tasks
+(slack 2), and the Elfar-model boards V-soft-elfar, V-hard-elfar and the 2:1 multi-droplet board M-2to1, on the frozen boards (one die), one-sided paired stratified bootstrap p-values (20,000 resamples, tasks
 resampled within each headline setting, settings weighted equally) for "our router beats router X" against every
-other router on that board, Holm-corrected over all comparisons of all three boards together.
+other router on that board, Holm-corrected over all comparisons of all six boards together.
 
     python experiments/exp100_holm.py
 """
@@ -19,7 +19,10 @@ SRC = os.path.join(ROOT, "results", "published_v1")
 OUT = os.path.join(ROOT, "results", "holm")
 BOARDS = [("V-soft", 1.5, "Health- and velocity-aware reshaping (ours)"),
           ("V-hard", 1.5, "Health- and velocity-aware reshaping (ours)"),
-          ("M", 2.0, "Joint planning (ours)")]
+          ("M", 2.0, "Joint planning (ours)"),
+          ("V-soft-elfar", 1.5, "Health- and velocity-aware reshaping (ours)"),
+          ("V-hard-elfar", 1.5, "Health- and velocity-aware reshaping (ours)"),
+          ("M-2to1", 2.0, "Joint planning (ours)")]
 B = 20_000
 
 

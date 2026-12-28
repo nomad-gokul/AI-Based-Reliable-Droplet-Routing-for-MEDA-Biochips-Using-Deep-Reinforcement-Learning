@@ -24,6 +24,8 @@ stay as they are.
 8. **More droplets (Exps 63, 68).** M-k4 (4 droplets) separates joint from sequential planning by 32 points; worth a
    scored setting in M.
 9. **Several droplets with walls (Exps 81-83).** M-hard separates the routers more than M (joint planning +22 over
-   sequential, reshaping +13.3 inside joint planning); add it as a scored multi-droplet setting.
+   sequential, reshaping +13.3 inside joint planning); add it as a scored multi-droplet setting. Draw only routable
+   tasks (every droplet's goal reachable with reshaping): as frozen, 43 % of its headline tasks cannot be routed by
+   any router (Exp 87), as in V-hard (Exp 44).
 10. **A stronger LG reference (Exps 73-75).** The windowed space-time planner is +7.0 points over the Exp 21 planner
     on the frozen LG board; use it as LG's reference router.

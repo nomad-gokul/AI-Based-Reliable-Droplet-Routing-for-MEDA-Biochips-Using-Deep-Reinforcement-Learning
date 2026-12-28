@@ -3,6 +3,32 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (52): many M-hard tasks cannot be routed at all (Experiment 87)
+
+Share of M-hard tasks in which every droplet's goal is reachable from its start with reshaping (walls only):
+  | walls | 2 % | 4 % | 6 % | 8 % |
+  |---|---|---|---|---|
+  | 2 droplets | 100 % | 99 % | 92 % | 49 % |
+  | 3 droplets | 100 % | 93 % | 79 % | 43 % |
+The headline settings (2 droplets at 8 %, 3 at 6 and 8 %) are 57 % routable, so 43 % of their tasks are failures for
+every router. Exp 86's 5-dice results on the routable tasks only:
+  | router | all tasks | routable tasks | vs joint planning, routable |
+  |---|---|---|---|
+  | sequential health-aware A* | 13.9 % | 23.0 % | -64.4 [-70.7, -57.9] |
+  | sequential reshaping (ours) | 29.5 % | 52.0 % | -35.4 [-41.5, -29.3] |
+  | joint planning, fixed shape | 37.1 % | 63.4 % | -24.0 [-30.1, -17.9] |
+  | joint planning (ours) | 50.5 % | 87.4 % | +0.0 |
+  | joint-on-time | 52.2 % | 90.5 % | +3.1 [+1.2, +5.3] |
+
+What this says
+- Paired differences on all tasks were not wrong (impossible tasks add 0 to both sides) but understated: on the
+  tasks a router can do anything about, joint planning delivers 87 % on time and every gap is about 1.7x larger.
+- Fixed-shape planners are penalised by design here (routable is defined with reshaping), which is the point of the
+  comparison; reading their deficit as "tasks that need reshaping" is fair.
+- The v1.1 proposal for M-hard now asks for routable tasks only (proposal 9), as Exp 44 found for V-hard.
+
+Files: `experiments/exp87_m_hard_routable.py`, `results/m_hard/SUMMARY_routable.md`.
+
 ## 2026-12-28 (51): M-hard with 5 dice per task (Experiment 86)
 
 Headline settings of M-hard (2 droplets at 8 %, 3 droplets at 6 and 8 % walls), 100 tasks each, 5 dice per task,

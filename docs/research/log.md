@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (56): why routers fail on routable M-hard tasks (Experiment 91)
+
+Every routable headline task a router did not deliver (one die, stored seeds; every re-run reproduced the stored
+result), classified at its end:
+  | router | undelivered routable tasks | deadlock, waiting en route | still moving | stuck retrying a worn step |
+  |---|---|---|---|---|
+  | sequential reshaping (ours) | 37 of 171 | 35 | 2 | 0 |
+  | joint planning, fixed shape | 23 of 171 | 22 | 1 | 0 |
+  | joint planning (ours) | 5 of 171 | 5 | 0 | 0 |
+
+What this says
+- Failures on walled multi-droplet chips are deadlocks, not wear: droplets wait for each other in a corridor and
+  re-planning with the others as obstacles finds no way round. No undelivered task ends with a droplet retrying a
+  worn electrode, and none ends in a merge.
+- It is the same failure as in Liang et al.'s simulator (Exp 73), where all planner failures with more droplets were
+  deadlocks; the windowed space-time planner (Exp 74) and joint planning here are the two fixes, and joint planning
+  leaves 3 % of routable tasks deadlocked.
+
+Files: `experiments/exp91_seq_failures.py`, `results/m_hard/SUMMARY_failures.md`.
+
 ## 2026-12-28 (55): M-hard at other deadlines (Experiment 90)
 
 Routable headline tasks of M-hard, one die (stored delivery times), on time at s x the least time:

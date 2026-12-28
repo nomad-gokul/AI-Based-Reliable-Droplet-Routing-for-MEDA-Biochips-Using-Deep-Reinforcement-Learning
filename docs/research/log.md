@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (39): windowed space-time planning in Liang et al.'s simulator (Experiment 74)
+
+New `liang_env.WindowedPlanner`: every step, unfinished droplets plan in a fixed priority order (longest expected
+route first) with a space-time A* over the next 8 steps (their 8 moves, cost 1 / p; no state within their
+contamination distance of a higher-priority droplet's planned position, of a droplet resting at its goal, or, at the
+next step, of where any other droplet is now, since a failed move leaves it there); beyond the window the cost-to-go,
+recomputed with resting droplets as obstacles when one arrives. Their rules unchanged: no wait action (a droplet
+that must give way steps aside and back). Degrade 0.5, chips 0-4, 2,000 games in a row each:
+  | droplets | arrived: planner / windowed | gain | clean (no too-close step): planner / windowed | gain |
+  |---|---|---|---|---|
+  | 2 | 95.9 / 98.5 % | +2.6 +- 0.6 | 89.4 / 93.0 % | +3.6 +- 0.6 |
+  | 3 | 85.9 / 92.8 % | +6.9 +- 1.5 | 68.6 / 76.4 % | +7.9 +- 1.5 |
+  | 4 | 71.9 / 81.2 % | +9.3 +- 1.3 | 45.6 / 55.1 % | +9.4 +- 1.7 |
+(+- is a 95 % t interval over the 5 chips; steps per game also fall, 42.2 -> 37.2 with 4 droplets)
+
+What this says
+- Coordinating in space and time removes much of the "4-droplet collapse" of Exp 73: +9.3 points of games where
+  every droplet arrives and +9.4 of clean games with 4 droplets, with gains growing with the number of droplets.
+- It confirms on a second, independent simulator what M showed (Exps 60, 61): with several droplets the headroom
+  is coordination. It also gives the LG compatibility track (backlog Q4) a stronger reference router than Exp 21's.
+
+Files: `medaroute/liang_env.py` (WindowedPlanner), `tests/test_liang_reshape.py` (1 test),
+`experiments/exp74_liang_windowed.py`, `results/liang_windowed/`.
+
 ## 2026-12-28 (38): why the Exp 21 planner fails with more droplets in Liang et al.'s simulator (Experiment 73, backlog S4)
 
 Liang et al.'s 30 x 60 chip, degrade 0.5, chips 0-4, first 400 games each, the health-aware PlannerAgent. Each

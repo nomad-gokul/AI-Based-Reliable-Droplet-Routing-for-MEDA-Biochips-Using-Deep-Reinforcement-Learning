@@ -530,3 +530,148 @@ class ShapedPlannerAgent(PlannerAgent):
             actions[i] = pick
             chosen[i] = tgt
         return actions
+
+
+# ------------------------------------------------------------------ windowed space-time planner (Experiment 74)
+def _cost_to_go_masked(health, goal, blocked):
+    """CostToGo with centres too close to resting droplets removed (blocked: bool map of centres)."""
+    c = CostToGo.__new__(CostToGo)
+    w, l = health.shape
+    c.w, c.l = w, l
+    p = move_prob_map(health)
+    cost = 1.0 / np.maximum(p, 1e-3)
+    ys, xs = np.mgrid[0:w, 0:l]
+    valid = (ys >= R) & (ys <= w - 1 - R) & (xs >= R) & (xs <= l - 1 - R) & ~blocked
+    goal_mask = np.hypot(ys - goal[0], xs - goal[1]) < GOAL_DIST
+    V = np.full((w, l), np.inf)
+    V[goal_mask & valid] = 0.0
+    nxt = []
+    for a in range(8):
+        dy, dx = MOVES[a]
+        nxt.append((np.clip(ys + dy, R, w - 1 - R), np.clip(xs + dx, R, l - 1 - R)))
+    c.nxt = nxt
+    for _ in range(4 * (w + l)):
+        best = np.min([V[ny, nx] for ny, nx in nxt], axis=0)
+        newV = np.where(goal_mask & valid, 0.0, cost + best)
+        newV[~valid] = np.inf
+        if np.allclose(np.nan_to_num(newV, posinf=1e9), np.nan_to_num(V, posinf=1e9)):
+            V = newV
+            break
+        V = newV
+    c.V = V
+    return c
+
+
+class WindowedPlanner:
+    """Windowed prioritised planning in space and time for Liang et al.'s simulator.
+
+    Every step, the unfinished droplets plan in a fixed priority order (longest expected route first, set at the
+    start of the game) with a space-time A* over the next `window` steps: actions are their 8 moves or waiting,
+    a move costs 1 / p (their success probability), and a state may not be within their contamination distance of a
+    higher-priority droplet's planned position at that step, nor of a droplet resting at its goal; beyond the window
+    the cost-to-go (recomputed with resting droplets as obstacles whenever one arrives) estimates the rest. Their game
+    has no wait action, so a droplet that must give way steps aside and back, which the space-time search plans.
+    Each droplet then takes the first action of its plan. Re-planning every step absorbs failed moves."""
+
+    def __init__(self, window=8, wait_cost=1.0):
+        self.window, self.wait_cost = window, wait_cost
+
+    def reset(self, env):
+        rm = env.routing_manager
+        self.goals = [(d.y_center, d.x_center) for d in rm.destinations]
+        self.maps = [CostToGo(env.m_health, g, True) for g in self.goals]
+        self.p = move_prob_map(env.m_health)
+        pos = [(d.y_center, d.x_center) for d in rm.droplets]
+        self.order = sorted(range(len(pos)), key=lambda i: -(self.maps[i].V[pos[i]] if np.isfinite(self.maps[i].V[pos[i]]) else 1e9))
+        self.done_seen = set()
+        self.health = env.m_health
+
+    def _refresh(self, status, pos):
+        done = {i for i, s in enumerate(status) if s}
+        if done == self.done_seen:
+            return
+        self.done_seen = done
+        w, l = self.health.shape
+        ys, xs = np.mgrid[0:w, 0:l]
+        for i in range(len(self.goals)):
+            if i in done:
+                continue
+            blocked = np.zeros((w, l), bool)
+            for j in done:
+                blocked |= np.hypot(ys - pos[j][0], xs - pos[j][1]) < SAFE
+            blocked &= ~(np.hypot(ys - self.goals[i][0], xs - self.goals[i][1]) < GOAL_DIST)
+            self.maps[i] = _cost_to_go_masked(self.health, self.goals[i], blocked)
+
+    def act(self, env):
+        import heapq
+        rm = env.routing_manager
+        w, l = env.width, env.length
+        pos = [(d.y_center, d.x_center) for d in rm.droplets]
+        status = rm.getTaskStatus()
+        self._refresh(status, pos)
+        n = len(pos)
+        resting = [pos[j] for j in range(n) if status[j]]
+        reserved = {}                              # t -> list of centres planned by higher-priority droplets
+        actions = [0] * n
+        for i in self.order:
+            if status[i]:
+                continue
+            V = self.maps[i].V
+            start = pos[i]
+            others_now = [pos[j] for j in range(n) if j != i and not status[j]]
+            def free(c, t):
+                # a failed move leaves a droplet where it is, so at the next step keep clear of where the others are now
+                if t == 1 and any(_close(c, o) for o in others_now):
+                    return False
+                return not any(_close(c, o) for o in resting) and not any(_close(c, o) for o in reserved.get(t, []))
+            def h(c):
+                v = V[c]
+                return v if np.isfinite(v) else 1e4
+            open_ = [(h(start), 0.0, 0, start, None)]
+            best_g, parent, goal_node = {(start, 0): 0.0}, {}, None
+            tie = 0
+            while open_:
+                f, g, t, c, _ = heapq.heappop(open_)
+                if t == self.window or V[c] == 0.0:
+                    goal_node = (c, t)
+                    break
+                options = [(a, _next(c[0], c[1], a, w, l)) for a in range(8)]   # their game has no wait action
+                for a, c2 in options:
+                    if not free(c2, t + 1) and c2 != start:
+                        continue
+                    step = self.wait_cost if a < 0 else 1.0 / max(self.p[c], 1e-3)
+                    g2 = g + step
+                    key = (c2, t + 1)
+                    if g2 < best_g.get(key, np.inf):
+                        best_g[key] = g2
+                        parent[key] = ((c, t), a)
+                        tie += 1
+                        heapq.heappush(open_, (g2 + h(c2), g2, t + 1, c2, tie))
+            # follow the plan back to its first action and record the planned positions
+            path, node = [], goal_node
+            while node is not None and node in parent:
+                prev, a = parent[node]
+                path.append((node, a))
+                node = prev
+            path.reverse()
+            if path:
+                a0 = path[0][1]
+                actions[i] = a0 if a0 >= 0 else 0
+                if a0 < 0:                        # waiting: their step has no wait; move into the current wall-clamped
+                    actions[i] = _wait_action(pos[i], w, l)
+                for (c2, t2), _ in path:
+                    reserved.setdefault(t2, []).append(c2)
+            else:
+                actions[i] = _wait_action(pos[i], w, l)
+                for t2 in range(1, self.window + 1):
+                    reserved.setdefault(t2, []).append(pos[i])
+        return actions
+
+
+def _wait_action(c, w, l):
+    """Their simulator has no 'stay' action; a move into the chip edge leaves the droplet in place where one
+    exists. Otherwise the least harmful move is returned (the caller's plan accepted that position)."""
+    for a in range(8):
+        if _next(c[0], c[1], a, w, l) == c:
+            return a
+    return 0

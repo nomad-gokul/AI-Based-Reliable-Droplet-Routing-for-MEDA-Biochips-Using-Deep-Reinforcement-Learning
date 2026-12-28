@@ -129,3 +129,24 @@ def test_shaped_planner_does_not_stall_by_reshaping():
     random.seed(5)
     out = [le.run_episode(env, t, le.ShapedPlannerAgent(), reshape=True) for t in tasks]
     assert np.mean([r["success"] for r in out]) >= 0.9
+
+
+def test_windowed_planner_arrives_and_follows_their_rules():
+    """Experiment 74: the windowed planner returns only their 8 moves and gets 2 droplets home on a fresh chip."""
+    env = le.make_env(30, 60, 2, 0.5, seed=0)
+    tasks = le.task_list(env, 30, 0)
+    random.seed(5)
+    pol = le.WindowedPlanner()
+    seen = []
+
+    class Spy:
+        def reset(self, e):
+            pol.reset(e)
+
+        def act(self, e):
+            a = pol.act(e)
+            seen.extend(a)
+            return a
+    out = [le.run_episode(env, t, Spy()) for t in tasks]
+    assert set(seen) <= set(range(8))
+    assert np.mean([r["success"] for r in out]) >= 0.9

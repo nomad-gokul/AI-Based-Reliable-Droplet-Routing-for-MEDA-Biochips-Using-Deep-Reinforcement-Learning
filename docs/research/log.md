@@ -3,6 +3,22 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (82): M-hard-r2's headline with 3 dice (Experiment 117)
+
+3 droplets at 10 and 12 % walls, routable-only tasks, 3 dice per task, against joint planning with a 5-node limit:
+  | router | on time | vs joint planning (limit 5) |
+  |---|---|---|
+  | sequential reshaping (ours) | 33.7 % | -36.8 [-43.2, -30.5] |
+  | joint planning, limit 5 | 70.5 % | +0.0 |
+  | joint-on-time-fast | 74.7 % | +4.2 [+1.8, +6.8] |
+
+What this says
+- The one-die board of Exp 116 holds (34.5 / 70.0 / 73.5 %); with 3 dice the deadline-aware plan choice is clearly
+  ahead (+4.2) on the dense-wall track too, as on M, M-k4, M-hard and five droplets.
+
+Files: `experiments/exp117_m_hard_r2_dice.py`, `results/m_hard/m_hard_r2_dice.npy`,
+`results/m_hard/SUMMARY_M-hard-r2_dice.md`.
+
 ## 2026-12-28 (81): the routable-only walled track with more walls (Experiment 116)
 
 Track `M-hard-r2` (frozen): M-hard-r with walls at 10 and 12 % (at 15 % no task among 40 draws was routable for 2 or

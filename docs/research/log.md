@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (70): how often the chip's health must be read (Experiment 105)
+
+L-elfar (3-bit sensor), the router's health map refreshed only every N jobs (execution always uses the true current
+health), mean per-job success over 10 chips x 1,000 jobs:
+  | read every | ours | health-aware A* | ours vs health-aware A* |
+  |---|---|---|---|
+  | 1 job (benchmark) | 27.1 % | 23.4 % | +3.7 [+2.9, +4.5] |
+  | 10 jobs | 27.1 % | 23.3 % | +3.8 [+2.8, +4.5] |
+  | 100 jobs | 27.3 % | 21.9 % | +5.4 [+4.2, +6.6] |
+  | 1000 jobs (once, when new) | 21.7 % | 10.8 % | +10.9 [+9.6, +12.2] |
+The N = 1 row reproduces the stored benchmark results exactly. Read once on a fresh chip, health-aware A* is A*
+(10.8 %, as A* on L-elfar) and ours is as good as Shiro 2022 (21.7 %, its L-elfar score): shape and speed alone.
+
+What this says
+- Ours needs a health read only every 100 jobs to keep its full chip-life performance (27.3 % vs 27.1 %), while
+  health-aware A* already loses 1.5 points there; a controller can sense 100x less often than the benchmark assumes.
+- Without any health reads, ours still doubles A* (shape and speed), and health adds the last 5.4 points; the two
+  parts of the method fail gracefully and independently.
+
+Files: `experiments/exp105_stale_health.py`, `results/stale_health/`.
+
 ## 2026-12-28 (69): the chip-life lead with deeper and shallower wear (Experiment 104)
 
 Tracks `L-elfar-t35` and `L-elfar-t79` (frozen): L-elfar with Elfar et al.'s tau drawn from 0.3-0.5 (each electrode

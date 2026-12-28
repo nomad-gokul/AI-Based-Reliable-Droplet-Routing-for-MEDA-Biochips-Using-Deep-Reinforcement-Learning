@@ -323,7 +323,7 @@ class JointOnTime(JointHVReshaping):
         k = len(S)
         cands = []
         for cost in self.costs:
-            paths, _, _ = _m.cbs(chip, S, G, cost, self.reshapes)
+            paths, _, _ = _m.cbs(chip, S, G, cost, self.reshapes, max_nodes=self.max_nodes)
             if paths is not None:
                 cands.append(paths)
             ctgs = [_m.cost_to_go(chip, G[i], cost, self.reshapes) for i in range(k)]
@@ -575,3 +575,13 @@ for _n in (5, 20):
     register(type(f"JointNodes{_n}", (JointHVReshaping,), dict(
         name=f"joint-hv-nodes-{_n}", max_nodes=_n,
         citation=f"joint planning with a CBS limit of {_n} nodes (Experiment 94; not a reference router)")))
+
+
+@register
+class JointOnTimeFast(JointOnTime):
+    """joint-on-time with a CBS limit of 5 nodes (Experiments 94-98): the fast setting of the deadline-aware
+    joint planner. Not a reference router."""
+
+    name = "joint-on-time-fast"
+    citation = "joint planning with deadline-aware plan choice, CBS limit 5 (Experiment 98)"
+    max_nodes = 5

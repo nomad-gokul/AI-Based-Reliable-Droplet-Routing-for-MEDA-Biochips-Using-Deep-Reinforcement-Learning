@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (63): the fast deadline-aware joint planner (Experiment 98)
+
+`joint-on-time-fast` (`medabench/multi.py`): joint-on-time with a CBS limit of 5 nodes for its CBS candidate. One
+die, against joint-on-time:
+  | track | joint-on-time-fast | joint-on-time | joint planning | scoring time, fast / full |
+  |---|---|---|---|---|
+  | M (headline) | 47.2 % (+0.5 [+0.1, +1.0]) | 46.7 % | 45.1 % (-1.6 [-2.7, -0.4]) | 1311 s / 2718 s |
+  | M-k4 | 69.7 % (+0.3 [-0.7, +1.3]) | 69.3 % | 66.7 % (-2.7 [-5.7, +0.3]) | 288 s / 682 s |
+  | M-hard (routable headline, 2 x) | 92.0 % (+0.0) | 92.0 % | 87.0 % (-5.0 [-8.8, -1.9]) | 599 s / 1171 s |
+
+What this says
+- The fast setting is at least as good as the full search on every multi-droplet track (slightly better on M) at
+  about half the time; it is the multi-droplet router to recommend: deadline-aware choice among a 5-node CBS plan
+  and prioritised plans in each droplet order.
+
+Files: `medabench/multi.py` (JointOnTimeFast; `_candidates` takes the router's node limit),
+`experiments/exp98_on_time_fast.py`, `results/benchmark/*/joint-on-time-fast.*`.
+
 ## 2026-12-28 (62): five droplets (Experiment 97)
 
 M-k4's tasks with k = 5 (the most the 30 x 30 chip places), 30-50 % blocked, 100 tasks per level, one die, on time

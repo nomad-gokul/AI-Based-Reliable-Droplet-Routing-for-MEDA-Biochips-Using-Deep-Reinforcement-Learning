@@ -3,6 +3,23 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (48): health inside joint planning (Experiment 83)
+
+Ablation `joint-time-only` (`medabench/multi.py`): joint planning with reshaping and the time-only step cost (health
+ignored when planning).
+  | track | joint planning | health ignored | fixed shape (Exp 82) |
+  |---|---|---|---|
+  | M (frozen, no walls, 1 die) | 45.1 % | 27.5 % (-17.6 [-20.2, -15.0]) | 37.7 % (-7.4) |
+  | M-hard (walls) | 50.3 % | 49.3 % (-1.0 [-3.0, +1.0]) | 37.0 % (-13.3) |
+(sequential Shiro 2022, also health-blind: 23.3 % on M, 29.3 % on M-hard)
+
+What this says
+- The single-droplet ablation (Exp 35) carries over to several droplets: without walls health is the largest
+  ingredient (-17.6 without it, -7.4 without reshaping); with walls shape is (-13.3) and health adds nothing
+  measurable (-1.0, interval includes 0), because walls, not dead electrodes, decide where droplets can go.
+
+Files: `medabench/multi.py` (JointTimeOnly), `experiments/exp81_m_hard.py`, `results/m_hard/`.
+
 ## 2026-12-28 (47): reshaping inside joint planning on walled chips (Experiment 82)
 
 Ablation `joint-fixed-shape` (`medabench/multi.py`): joint planning (CBS + ADG, our step cost) with the droplets' shape

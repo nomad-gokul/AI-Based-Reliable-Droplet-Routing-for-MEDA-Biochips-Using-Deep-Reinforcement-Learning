@@ -476,3 +476,13 @@ class JointFixedShape(JointHVReshaping):
     name = "joint-fixed-shape"
     citation = "joint planning without reshaping (ablation, Experiment 82)"
     reshapes = False
+
+
+@register
+class JointTimeOnly(JointHVReshaping):
+    """Joint planning with reshaping but the time-only step cost (health ignored when planning): the ablation that
+    isolates health inside joint planning (Experiment 83). Not a reference router."""
+
+    name = "joint-time-only"
+    citation = "joint planning, health ignored (ablation, Experiment 83)"
+    cost, uses_health = "time", False

@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (79): Exp 113's 1-bit result with 3 dice (Experiment 114)
+
+M-hard-elfar-b1 (walls, frontier moves, 1-bit sensor), routable headline tasks, 3 dice per task (the same dice as
+Exp 108), against joint planning with a 5-node limit:
+  | router | on time | vs joint planning (limit 5) |
+  |---|---|---|
+  | joint planning, limit 5 | 55.2 % | +0.0 |
+  | joint planning, limit 5, midpoint reading | 60.8 % | +5.6 [+0.8, +10.6] |
+  | joint-on-time-fast-mid | 65.5 % | +10.4 [+5.8, +15.2] |
+
+What this says
+- With 3 dice the one-die result holds (65.1 % on one die): the midpoint reading and the deadline-aware plan choice
+  each add about 5 points, together 10.4 [+5.8, +15.2], and a 1-bit sensor then matches the 3-bit full search
+  (65.3 %, Exp 88).
+
+Files: `experiments/exp114_on_time_mid_dice.py`, `results/m_hard/elfar_b1_on_time_mid_dice.npy`,
+`results/m_hard/SUMMARY_on_time_mid_dice.md`.
+
 ## 2026-12-28 (78): the deadline-aware plan choice on the midpoint reading (Experiment 113)
 
 `joint-on-time-fast-mid` (`medabench/multi.py`): joint-on-time-fast that plans and computes its exact on-time values

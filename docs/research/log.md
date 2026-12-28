@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (68): the chip-life lead under faster and slower wear (Experiment 103)
+
+Tracks `L-elfar-w05` and `L-elfar-w2` (`medabench/tracks.py`, frozen): L-elfar with Elfar et al.'s per-electrode
+c multiplied by 0.5 (wear twice as fast) and 2 (half as fast); same chips, sites and task orders. Mean per-job
+success over 10 chips x 1,000 jobs, ours against each router (95 % CI over chips, chips on which ours is ahead):
+  | wear | ours | health-aware A* | Shiro 2022 | A* |
+  |---|---|---|---|---|
+  | twice as fast | 13.8 % | 11.9 % (+1.9 [+1.4, +2.3], 10/10) | 11.1 % (+2.7 [+2.1, +3.3], 10/10) | 5.7 % (+8.1, 10/10) |
+  | Elfar's rates | 27.1 % | 23.4 % (+3.7 [+2.9, +4.5], 10/10) | 21.7 % (+5.5 [+4.7, +6.2], 10/10) | 10.8 % (+16.3, 10/10) |
+  | half as fast | 53.0 % | 46.4 % (+6.6 [+5.2, +7.9], 10/10) | 42.5 % (+10.5 [+9.2, +11.6], 10/10) | 21.5 % (+31.6, 10/10) |
+
+What this says
+- Ours is ahead on every chip at every wear rate. In relative terms the gain over health-aware A* is the same
+  (+16 %, +16 %, +14 % more successful jobs), so the chip-life result does not depend on Elfar's measured wear
+  constants; the point gain grows with the chip's life simply because there are more jobs left to win.
+
+Files: `medabench/tracks.py` (wear_scale, L-elfar-w05, L-elfar-w2), `medabench/tasks/L-elfar-w05.json`,
+`medabench/tasks/L-elfar-w2.json`, `experiments/exp103_wear_rate.py`, `results/wear_rate/`,
+`results/benchmark/L-elfar-w05/`, `results/benchmark/L-elfar-w2/`.
+
 ## 2026-12-28 (67): the chip-life tracks, chip by chip (Experiment 102)
 
 L-simple and L-elfar (10 chips each, a sequence of jobs per chip), ours against every other router: mean on-time

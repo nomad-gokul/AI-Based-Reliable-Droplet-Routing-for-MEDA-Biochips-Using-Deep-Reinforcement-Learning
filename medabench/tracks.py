@@ -58,6 +58,7 @@ class Track:
     slack: float = SLACK          # bioassay: time limit of a run = slack x its ideal time
     volume: int = VOLUME          # single droplet: electrodes the droplet covers (Experiment 54)
     noise: float = 0.0            # frontier model: sensor noise, N(0, noise) per electrode and reading (Experiment 55)
+    wear_scale: float = 1.0       # lifetime, frontier model: Elfar's c multiplied by this (smaller = faster wear, Exp 103)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -212,6 +213,12 @@ TRACKS["M-hard-elfar"] = _replace(TRACKS["M-hard"], name="M-hard-elfar", model="
                                               "3-bit health sensor; same tasks as M-hard (Experiment 88).")
 
 
+for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
+    TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,
+                                         description=TRACKS["L-elfar"].description + f" Elfar's c x {_w:g}: wear "
+                                         f"{'twice as fast' if _w < 1 else 'half as fast'} (Experiment 103).")
+
+
 def get_track(name):
     try:
         return TRACKS[name]
@@ -276,7 +283,7 @@ THRESH = 50                                       # actuations per decay event (
 class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
-    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0):
+    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0):
         rng = np.random.default_rng(seed)
         self.model = model
         self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
@@ -285,6 +292,8 @@ class WearingChip:
         self.events = np.zeros((size, size), np.int64)
         if model == "elfar":
             self.tau, self.c = elfar_degradation(rng, size, size)
+            if wear_scale != 1.0:
+                self.c = self.c * wear_scale
             self.n = np.zeros((size, size))
             self.chip = FrontierChip(self.health, shapes, bits=bits, noise=noise, noise_seed=seed + 17)
         else:
@@ -331,7 +340,7 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     shapes, base = shapes_and_base(track.aspect)
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
-    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits, track.noise)
+    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits, track.noise, track.wear_scale)
     ports = make_ports(rng, SIZE, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

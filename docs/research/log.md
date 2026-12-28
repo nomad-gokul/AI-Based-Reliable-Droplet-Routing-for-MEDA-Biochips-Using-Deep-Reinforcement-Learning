@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (35): the multi-droplet board with 5 dice per task (Experiment 70)
+
+Headline settings of M, 5 dice per task (joint planning and joint-on-time reused from Exps 60 and 61, same seeds),
+paired against joint planning over tasks:
+  | router | on time | vs joint planning |
+  |---|---|---|
+  | joint, plan chosen for the deadline | 47.3 % | +1.6 [+1.0, +2.2] |
+  | joint planning (ours) | 45.7 % | 0 |
+  | sequential reshaping (ours) | 35.3 % | -10.4 [-11.8, -9.0] |
+  | sequential health-aware A* | 28.5 % | -17.2 [-18.7, -15.6] |
+  | sequential Shiro 2022 | 24.0 % | -21.7 [-23.2, -20.1] |
+  | Liang 2021 (multi-agent RL, rebuilt) | 3.7 % | -42.0 [-43.5, -40.6] |
+  | Liang 2021 + health map (Exp 39) | 0.4 % | -45.3 [-46.7, -43.9] |
+
+What this says
+- The one-die board's order on M holds with 5 dice; every pair is separated. These are the M numbers to quote.
+- Reshaping helps within each planning scheme (sequential reshaping +6.8 over sequential health-aware A*), and
+  planning the droplets together adds another 10.4; choosing the plan for the deadline adds 1.6 more.
+
+Files: `experiments/exp70_m_five_dice.py`, `results/m_five_dice/`.
+
 ## 2026-12-27 (34): planning time of the new routers (Experiment 69)
 
 Median and 90th percentile per task, one core in Python (other jobs not running):

@@ -227,6 +227,9 @@ TRACKS["M-hard-r2-alt1"] = _replace(TRACKS["M-hard-r2"], name="M-hard-r2-alt1", 
 TRACKS["V-hard-r"] = _replace(TRACKS["V-hard"], name="V-hard-r", routable_only=True,
                               description=TRACKS["V-hard"].description + " Only routable tasks: a task whose goal "
                                           "cannot be reached is redrawn (Experiment 119).")
+TRACKS["V-hard-elfar-r"] = _replace(TRACKS["V-hard-elfar"], name="V-hard-elfar-r", routable_only=True,
+                                    description=TRACKS["V-hard-elfar"].description + " Only routable tasks "
+                                                "(Experiment 120).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,

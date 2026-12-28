@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (85): the routable-only walled track under Elfar's move model (Experiment 120)
+
+Track `V-hard-elfar-r` (frozen): V-hard-elfar (frontier moves, 3-bit sensor) with only routable tasks. v1.0 rules;
+every level 2-20 % is medium or hard, so the headline covers all 8:
+  | router | headline on time | vs health-aware A* | time / health-aware A* |
+  |---|---|---|---|
+  | deadline-aware DP (ours) | 41.4 % | +15.8 [+14.1, +17.5] | 0.962 |
+  | health- and velocity-aware reshaping (ours) | 38.5 % | +12.9 [+11.3, +14.6] | 0.950 |
+  | Shiro 2022 | 27.0 % | +1.4 [-0.3, +3.1] | 1.108 |
+  | health-aware A* | 25.6 % | +0.0 | 1.000 |
+  | Keszocze 2017 | 16.7 % | -8.9 [-10.6, -7.2] | 1.283 |
+  | A* | 12.0 % | -13.6 [-15.1, -12.2] | 1.307 |
+  | Elfar 2023 (deep RL, rebuilt) | 6.7 % | -18.9 [-20.5, -17.3] | 1.370 |
+(On V-hard-elfar as frozen: ours +8.9 over health-aware A*, Exp 100.)
+
+What this says
+- Under the second move model the routable-only board also keeps every level, the ranking is unchanged and ours'
+  lead grows (+12.9, and +11.5 over Shiro 2022). Here the deadline-aware DP is clearly ahead of ours (+2.9), as on
+  the frontier model before (Exps 56-58): with frontier moves the deadline matters more for the choice of route.
+
+Files: `medabench/tracks.py` (V-hard-elfar-r), `medabench/tasks/V-hard-elfar-r.json`,
+`experiments/exp120_v_hard_elfar_r.py`, `results/reachable/SUMMARY_V-hard-elfar-r.md`,
+`results/benchmark/V-hard-elfar-r/`.
+
 ## 2026-12-28 (84): a routable-only single-droplet walled track (Experiment 119)
 
 Track `V-hard-r` (frozen): V-hard where a task whose goal cannot be reached with reshaping is redrawn (`make_single`

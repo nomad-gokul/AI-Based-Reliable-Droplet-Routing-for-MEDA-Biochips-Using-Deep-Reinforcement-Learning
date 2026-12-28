@@ -268,6 +268,29 @@ Multi-droplet, headline on time (deadline 2 x): joint planning with the plan cho
 (`joint-on-time`) 46.7 % against joint planning 45.1 % on M (+1.6 [+0.4, +2.7]) and 50.9 % against 48.9 % on
 M-2to1 (+2.0 [+0.7, +3.3]). Upper bound on M (independent droplets, each optimal): 54.9 %.
 
+## Candidate v1.1 tracks (Experiments 115-120; proposals 9 and 11 in docs/research/v1_1_proposals.md)
+
+Walled tracks with only routable tasks (a task whose goal cannot be reached, by every droplet, is redrawn), one die,
+v1.0 scoring. Headline on time against health-aware A*:
+
+| track | deadline-aware DP | ours | Shiro 2022 | health-aware A* |
+|---|---|---|---|---|
+| V-hard-r (8 levels, 2-20 % walls) | 73.8 % | 73.3 % (+25.2 [+23.4, +27.0]) | 67.8 % | 48.1 % |
+| V-hard-elfar-r (frontier, 3-bit) | 41.4 % | 38.5 % (+12.9 [+11.3, +14.6]) | 27.0 % | 25.6 % |
+
+Several droplets, M-hard-r2 (10 and 12 % walls; headline = the 3-droplet settings), against joint planning:
+
+| router | headline on time | vs joint planning |
+|---|---|---|
+| joint-on-time-fast (CBS limit 5) | 73.5 % | +2.5 [-0.5, +5.5]; +4.2 [+1.8, +6.8] with 3 dice |
+| joint planning (ours) | 71.0 % | +0.0 |
+| joint planning, fixed shape | 37.5 % | -33.5 [-40.5, -26.5] |
+| sequential reshaping (ours) | 34.5 % | -36.5 [-43.5, -29.5] |
+| Shiro 2022 (sequential) | 32.5 % | -38.5 [-45.5, -31.5] |
+| health-aware A* (sequential) | 10.5 % | -60.5 [-67.5, -53.5] |
+
+A fresh task draw (M-hard-r2-alt1) gives the same ordering within a few points (Exp 118).
+
 ## Not on the board yet
 
 - The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

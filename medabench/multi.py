@@ -221,8 +221,10 @@ class JointHVReshaping(MultiRouter):
     def reset(self, track, task_id):
         self._cache = None
 
+    max_nodes = 120
+
     def _cbs(self, chip, S, G):
-        return _m.cbs(chip, S, G, self.cost, self.reshapes)[0]
+        return _m.cbs(chip, S, G, self.cost, self.reshapes, max_nodes=self.max_nodes)[0]
 
     def begin(self, chip, starts, goals, budget):
         key = (tuple(starts), tuple(goals))
@@ -567,3 +569,9 @@ class JointOnTimeSerial(JointOnTime):
         if self.fallback is None and self._cache_order is not None:
             self.idle = 0                                    # the plan is serial: never re-plan it jointly
         return super().step(chip, act, t)
+
+
+for _n in (5, 20):
+    register(type(f"JointNodes{_n}", (JointHVReshaping,), dict(
+        name=f"joint-hv-nodes-{_n}", max_nodes=_n,
+        citation=f"joint planning with a CBS limit of {_n} nodes (Experiment 94; not a reference router)")))

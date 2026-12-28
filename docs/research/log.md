@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (59): joint planning with a much smaller search limit (Experiment 94)
+
+CBS node limit of joint planning (120 in joint-hv-reshaping) set to 5 and 20 (`joint-hv-nodes-5`, `-20`); routable
+headline tasks of M-hard, 2 x deadline, one die; planning time of the plan itself (ms, four workers on four cores):
+  | node limit | on time | vs 120 | planning ms, median | 90th percentile |
+  |---|---|---|---|---|
+  | 5 | 88.5 % | +1.6 [-1.4, +4.8] | 135 | 2015 |
+  | 20 | 88.5 % | +1.6 [+0.0, +3.9] | 269 | 4959 |
+  | 120 | 87.0 % | +0.0 | 421 | 26315 |
+
+What this says
+- A small search limit costs nothing on walled chips (if anything it is slightly better: when CBS runs out of nodes
+  it falls back to prioritised space-time planning, which is good here) and cuts the 90th-percentile planning time
+  13x. Joint planning does not need a long search to win; for a real-time controller, a limit of 5 to 20 nodes is
+  the practical setting.
+- The difference between limits is within one die's noise; the reference router keeps 120.
+
+Files: `medabench/multi.py` (`max_nodes`, joint-hv-nodes-5/20), `experiments/exp94_cbs_budget.py`,
+`results/m_hard/SUMMARY_cbs_budget.md`.
+
 ## 2026-12-28 (58): joint planning delivers all but one of the M-hard tasks known to be solvable (Experiment 93)
 
 A task is serially routable when some order of moving the droplets one at a time, the others parked at their starts

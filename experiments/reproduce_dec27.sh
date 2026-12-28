@@ -65,3 +65,4 @@ run experiments/exp89_v_hard_routable.py
 run experiments/exp90_m_hard_deadline.py
 run experiments/exp91_seq_failures.py              # runs, ~10 min
 run experiments/exp93_serial_routable.py           # runs, ~10 min
+run experiments/exp94_cbs_budget.py                # runs, ~20 min (timings depend on the machine)

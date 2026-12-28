@@ -3,6 +3,14 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-27 (36): pilot, a wider candidate set for the deadline-aware plan choice (Experiment 71, negative)
+
+`joint-on-time-wide` (`medabench/multi.py`): candidates built under three step costs (expected time, time only,
+health only), each with CBS and every droplet order, then the same exact on-time choice. Pilot, 40 tasks x 5 dice:
+2 droplets at 40 %: 85.5 % against joint-on-time 86.0 %; 3 droplets at 40 %: 81.5 % against 80.5 %. No gain, 3 x the
+planning time; plans built with the expected-time cost already contain the best choices. Refactor check:
+joint-on-time with the new `_candidates` method reproduces the stored Exp 61 per-task results exactly.
+
 ## 2026-12-27 (35): the multi-droplet board with 5 dice per task (Experiment 70)
 
 Headline settings of M, 5 dice per task (joint planning and joint-on-time reused from Exps 60 and 61, same seeds),

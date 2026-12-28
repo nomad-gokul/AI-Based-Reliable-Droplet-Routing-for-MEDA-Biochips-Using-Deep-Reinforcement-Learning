@@ -314,32 +314,40 @@ class JointOnTime(JointHVReshaping):
     citation = "joint planning with deadline-aware plan choice (this repository, Experiment 61)"
     slack = 2.0
 
-    def _cbs(self, chip, S, G):
+    costs = ("health_time",)
+
+    def _candidates(self, chip, S, G):
         import itertools
+        k = len(S)
+        cands = []
+        for cost in self.costs:
+            paths, _, _ = _m.cbs(chip, S, G, cost, self.reshapes)
+            if paths is not None:
+                cands.append(paths)
+            ctgs = [_m.cost_to_go(chip, G[i], cost, self.reshapes) for i in range(k)]
+            if k <= 3:
+                orders = list(itertools.permutations(range(k)))
+            else:                       # longest first, its rotations, and shortest first (k! is too many)
+                first = sorted(range(k), key=lambda i: -ctgs[i][0].get(S[i], 0))
+                orders = [first[r:] + first[:r] for r in range(k)] + [first[::-1]]
+            for order in orders:
+                ps, cons = [None] * k, []
+                for i in order:
+                    st, _ = _m.low_level(chip, S[i], G[i], cost, self.reshapes, cons, ctgs[i], max_exp=100_000)
+                    if st is None:
+                        break
+                    ps[i] = st
+                    cons = cons + _m._segments(chip, S[i], st)
+                else:
+                    cands.append(ps)
+        return cands
+
+    def _cbs(self, chip, S, G):
         import math
         k = len(S)
         T = max(sum(d for _, d, _ in plan(chip, S[j], G[j], "time", True) or []) for j in range(k))
         D = math.ceil(self.slack * max(T, 1))
-        cands = []
-        paths, _, _ = _m.cbs(chip, S, G, self.cost, self.reshapes)
-        if paths is not None:
-            cands.append(paths)
-        ctgs = [_m.cost_to_go(chip, G[i], self.cost, self.reshapes) for i in range(k)]
-        if k <= 3:
-            orders = list(itertools.permutations(range(k)))
-        else:                       # longest first, its rotations, and shortest first (k! is too many)
-            first = sorted(range(k), key=lambda i: -ctgs[i][0].get(S[i], 0))
-            orders = [first[r:] + first[:r] for r in range(k)] + [first[::-1]]
-        for order in orders:
-            ps, cons = [None] * k, []
-            for i in order:
-                st, _ = _m.low_level(chip, S[i], G[i], self.cost, self.reshapes, cons, ctgs[i], max_exp=100_000)
-                if st is None:
-                    break
-                ps[i] = st
-                cons = cons + _m._segments(chip, S[i], st)
-            else:
-                cands.append(ps)
+        cands = self._candidates(chip, S, G)
         if not cands:
             return None
         self.last_choice = [_plan_on_time(chip, S, c, D) for c in cands]
@@ -403,3 +411,12 @@ class JointOnTimeRollout(JointOnTime):
                 ok += done and t <= D
             scores.append(ok + vals[c])               # exact value breaks ties
         self._cache = (key, cands[best[int(np.argmax(scores))]])
+
+
+@register
+class JointOnTimeWide(JointOnTime):
+    """joint-on-time with candidates built under three step costs (expected time, time, health) (Experiment 71)."""
+
+    name = "joint-on-time-wide"
+    citation = "joint planning, plan chosen for the deadline from plans under three step costs (Experiment 71)"
+    costs = ("health_time", "time", "health")

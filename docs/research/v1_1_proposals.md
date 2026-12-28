@@ -43,4 +43,4 @@ stay as they are.
     choice); add `ChipView.health_estimate` (reading + 1 / 2^(b+1) below 1) so submissions need not reimplement it.
 14. **Score with 3 dice per task (Exp 121).** Dice are 59-90 % of the variance of a paired difference; 3 dice per
     frozen task shrink the headline intervals by 25-40 % at no freezing cost. Walled tracks gain more from more
-    tasks than from more dice.
+    tasks than from more dice. The runner takes `--die d` (Exp 122).

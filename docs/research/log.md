@@ -3,6 +3,21 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (87): a die option for the benchmark runner (Experiment 122)
+
+`python -m medabench.score --router R --track T --die d` (`medabench/score.py`): scores single- and multi-droplet
+tracks with die d of the executor, seed + 1 + 10,000,000 d (die 0 is the v1.0 run and the default; nothing changes
+without the option), and stores the results as `<router>.die<d>.json/.npz` beside the die-0 files; the results
+table skips them. Lifetime and bioassay tracks keep their one executor stream per chip.
+
+Check: `--die 1` for hv-reshaping on V-hard reproduces die 1 of Exp 64's 5-dice board exactly on all 6 headline
+levels (1,800 tasks, every on-time flag equal), and die 0 reproduces its die 0.
+
+What this says
+- Proposal 14 (3 dice per task) needs no new code from a submitter: run the three dice and average.
+
+Files: `medabench/score.py`, `results/benchmark/V-hard/hv-reshaping.die1.*`.
+
 ## 2026-12-28 (86): how many dice a benchmark task needs (Experiment 121)
 
 From the stored 5-dice results, the paired on-time difference split into task variance and die variance (within

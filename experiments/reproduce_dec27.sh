@@ -66,3 +66,4 @@ run experiments/exp90_m_hard_deadline.py
 run experiments/exp91_seq_failures.py              # runs, ~10 min
 run experiments/exp93_serial_routable.py           # runs, ~10 min
 run experiments/exp94_cbs_budget.py                # runs, ~20 min (timings depend on the machine)
+run experiments/exp97_five_droplets.py             # runs, ~45 min

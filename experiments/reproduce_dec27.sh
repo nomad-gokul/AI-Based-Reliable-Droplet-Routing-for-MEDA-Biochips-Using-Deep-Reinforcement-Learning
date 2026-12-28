@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Re-run the analysis of Experiments 34-85 (27-28 Dec 2026) from the stored router results.
+#
+# Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
+# the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
+# docs/research/log.md. Scripts that run routers themselves (they simulate) are marked "runs"; times are on 4 cores.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+run() { echo "== $*"; python "$@"; }
+
+run experiments/exp34_published_routers.py          # scoring of every published router (needs results/benchmark)
+run experiments/exp35_ablation.py
+run experiments/exp36_deadline_sensitivity.py
+run experiments/exp37_sensor_bits.py
+run experiments/exp38_time_reward.py                # scoring of the time-reward Elfar rebuild (training: experiments/train_rl_baselines.py)
+run experiments/exp40_task_budget.py
+run experiments/exp41_fresh_task_sets.py
+run experiments/exp42_critic_ml.py
+run experiments/exp43_decision_time.py              # runs, timings depend on the machine
+run experiments/exp44_reachable.py                  # runs, minutes
+run experiments/exp45_chip_size.py
+run experiments/exp46_unit_speed.py
+run experiments/exp47_assay_deadline.py
+run experiments/exp48_gain_by_level.py
+run experiments/exp49_sensor_aware.py
+run experiments/exp50_dice.py                       # runs, ~10 min
+run experiments/exp51_portable_fingerprints.py
+run experiments/exp52_liang_reshape_planner.py      # runs, ~7 min
+run experiments/exp53_liang_blocked_reshape.py      # runs, ~10 min
+run experiments/exp54_droplet_volume.py
+run experiments/exp55_sensor_noise.py
+run experiments/exp56_deadline_optimum.py           # runs, ~5 min
+run experiments/exp56_deadline_optimum.py --dice
+run experiments/exp57_sensing_gap.py                # runs, ~10 min
+run experiments/exp58_deadline_dp_board.py
+run experiments/exp59_optimum_by_deadline.py        # runs, ~15 min
+run experiments/exp60_multi_headroom.py             # runs, ~35 min
+run experiments/exp61_joint_on_time.py              # runs, ~25 min
+run experiments/exp61_joint_on_time.py --board
+run experiments/exp62_speed_model_mismatch.py
+run experiments/exp63_four_droplets.py
+run experiments/exp64_five_dice_board.py            # runs, ~10 min
+run experiments/exp66_assay_life.py
+run experiments/exp67_usage_spreading.py
+run experiments/exp68_four_droplets_dice.py         # runs, ~45 min
+run experiments/exp69_planning_time_new.py          # runs, ~15 min (timings depend on the machine)
+run experiments/exp70_m_five_dice.py                # runs, ~25 min
+run experiments/exp72_exact_choice_ml.py            # runs, ~10 min
+run experiments/exp73_liang_four_droplet_failures.py  # runs, ~10 min
+run experiments/exp74_liang_windowed.py             # runs, ~35 min
+DEGRADE=1.0 run experiments/exp74_liang_windowed.py # runs, ~35 min
+run experiments/exp75_lg_board.py                   # runs, ~40 min
+DEGRADE=0.0 run experiments/exp75_lg_board.py
+DEGRADE=1.0 run experiments/exp75_lg_board.py
+run experiments/exp77_windowed_blind.py             # runs, ~70 min
+run experiments/exp78_window_size.py                # runs, ~15 min
+run experiments/exp79_catchup.py                    # runs, ~15 min
+run experiments/exp80_dp_midpoint.py
+run experiments/exp81_m_hard.py
+run experiments/exp85_plan_choice_slack.py          # runs, ~35 min

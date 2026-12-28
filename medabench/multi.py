@@ -486,3 +486,13 @@ class JointTimeOnly(JointHVReshaping):
     name = "joint-time-only"
     citation = "joint planning, health ignored (ablation, Experiment 83)"
     cost, uses_health = "time", False
+
+
+@register
+class JointHealthOnly(JointHVReshaping):
+    """Joint planning with reshaping and the health-only step cost 1 / p (speed ignored): the ablation that isolates
+    shape-dependent speed inside joint planning (Experiment 84). Not a reference router."""
+
+    name = "joint-health-only"
+    citation = "joint planning, speed ignored (ablation, Experiment 84)"
+    cost = "health"

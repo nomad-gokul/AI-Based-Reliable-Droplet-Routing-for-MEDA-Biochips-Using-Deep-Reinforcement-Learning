@@ -333,3 +333,25 @@ def test_plan_on_time_matches_single_droplet_value():
         t, cur = t + d, v
     D = 40
     assert _plan_on_time(chip, [s], [steps], D) == pytest.approx(on_time_prob(chip, s, path, D))
+
+
+def test_die_option_uses_its_own_executor_stream():
+    """--die d (Experiment 122): die 0 is the v1.0 run; die 1 uses seed + 1 + 10,000,000."""
+    import numpy as np
+    from medabench import score as sc, get_router
+    from medabench.api import run_task
+    from medabench.tracks import TRACKS, make_single
+    tr = TRACKS["V-hard"]
+    old = sc.DIE
+    try:
+        for die in (0, 1):
+            sc.DIE = die
+            out = sc._single_level(("hv-reshaping", "V-hard", 3, 4))
+            for i in range(4):
+                chip, s, g, (b_dl, b_nd), seed, _ = make_single(tr, 3, i)
+                R = get_router("hv-reshaping")
+                R.reset(tr.name, 3 * 10_000 + i)
+                r = run_task(R, chip, s, g, b_nd, np.random.default_rng(seed + 1 + 10_000_000 * die))
+                assert out[1, i] == r.success and out[2, i] == r.time
+    finally:
+        sc.DIE = old

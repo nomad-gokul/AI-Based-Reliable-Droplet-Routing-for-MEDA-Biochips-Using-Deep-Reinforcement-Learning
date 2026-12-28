@@ -3,6 +3,22 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (64): five droplets with 3 dice per task (Experiment 99)
+
+Exp 97's tasks, 3 dice per task, fast routers, paired task bootstrap against joint planning with a 5-node limit:
+  | router | on time | vs joint planning (limit 5) |
+  |---|---|---|
+  | sequential health-aware A* | 13.8 % | -40.2 [-44.4, -36.0] |
+  | sequential reshaping (ours) | 16.4 % | -37.6 [-41.6, -33.4] |
+  | joint planning, limit 5 | 54.0 % | +0.0 |
+  | joint-on-time-fast | 59.6 % | +5.6 [+3.2, +8.1] |
+
+What this says
+- The one-die results of Exp 97 hold (54.3 / 17.0 / 60.7 there); with five droplets the deadline-aware plan choice
+  is worth +5.6 with an interval well clear of zero.
+
+Files: `experiments/exp99_five_droplets_dice.py`, `results/five_droplets/dice.npy`, `results/five_droplets/SUMMARY.md`.
+
 ## 2026-12-28 (63): the fast deadline-aware joint planner (Experiment 98)
 
 `joint-on-time-fast` (`medabench/multi.py`): joint-on-time with a CBS limit of 5 nodes for its CBS candidate. One

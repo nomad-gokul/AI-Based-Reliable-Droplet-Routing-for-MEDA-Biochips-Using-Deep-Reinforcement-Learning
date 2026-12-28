@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (86): how many dice a benchmark task needs (Experiment 121)
+
+From the stored 5-dice results, the paired on-time difference split into task variance and die variance (within
+each headline setting), and the 95 % CI half-width of the headline difference for D dice per task, against the
+same number of runs spent on D x as many tasks with one die:
+  | comparison | gain | share of variance from dice | half-width, D = 1 / 3 / 5 / 10 | D x tasks, D = 3 / 5 |
+  |---|---|---|---|---|
+  | V-soft: ours - health-aware A* | +8.4 | 90 % | 2.4 / 1.5 / 1.2 / 1.0 | 1.4 / 1.1 |
+  | V-hard: ours - health-aware A* | +14.5 | 59 % | 1.8 / 1.4 / 1.3 / 1.2 | 1.0 / 0.8 |
+  | M: our sequential - sequential health A* | +6.8 | 86 % | 2.4 / 1.6 / 1.3 / 1.1 | 1.4 / 1.1 |
+  | M-hard: joint-on-time - joint planning | +1.7 | 63 % | 1.6 / 1.3 / 1.2 / 1.1 | 0.9 / 0.7 |
+(The gains equal Exps 64, 70 and 86; the M-hard half-width at 5 dice, 1.2, matches its bootstrap CI.)
+
+What this says
+- On soft chips most of the noise in a paired difference is the dice, not the tasks: 3 dice per task cut the
+  interval by 40 %, nearly as much as 3 x the tasks. On walled chips the task draw matters more and more tasks
+  beat more dice. Beyond 5 dice little is gained.
+- For v1.1: score with 3 dice per task on the frozen tasks (cheap, no new freezing), and grow the task count of
+  the walled tracks if tighter intervals are needed (proposal 14).
+
+Files: `experiments/exp121_dice_design.py`, `results/dice/SUMMARY_design.md`.
+
 ## 2026-12-28 (85): the routable-only walled track under Elfar's move model (Experiment 120)
 
 Track `V-hard-elfar-r` (frozen): V-hard-elfar (frontier moves, 3-bit sensor) with only routable tasks. v1.0 rules;

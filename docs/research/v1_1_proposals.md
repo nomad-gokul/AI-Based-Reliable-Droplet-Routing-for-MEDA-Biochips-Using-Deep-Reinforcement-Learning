@@ -41,3 +41,6 @@ stay as they are.
 13. **Offer the bin-midpoint health estimate in the API (Exps 49, 80, 108, 113, 114).** Every planner gains from
     reading a b-bit sensor at the middle of its bin, most with 1 bit and several droplets (+10.4 with the plan
     choice); add `ChipView.health_estimate` (reading + 1 / 2^(b+1) below 1) so submissions need not reimplement it.
+14. **Score with 3 dice per task (Exp 121).** Dice are 59-90 % of the variance of a paired difference; 3 dice per
+    frozen task shrink the headline intervals by 25-40 % at no freezing cost. Walled tracks gain more from more
+    tasks than from more dice.

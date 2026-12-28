@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (42): health against coordination in Liang et al.'s simulator (Experiment 77)
+
+The windowed space-time planner with health ignored when planning (`WindowedPlanner(health_aware=False)`), against
+the health-aware windowed planner and the Exp 21 health-aware planner; all droplets arrived, 5 chips x 2,000 games:
+  | degrade | droplets | Exp 21 planner (health-aware) | windowed, health-blind | windowed, health-aware |
+  |---|---|---|---|---|
+  | 0.5 | 2 | 95.9 % | 99.1 % | 98.5 % |
+  | 0.5 | 4 | 71.9 % | 81.4 % | 81.2 % |
+  | 1.0 | 2 | 43.6 % | 35.5 % | 46.3 % |
+  | 1.0 | 4 | 9.2 % | 8.3 % | 11.2 % |
+
+What this says
+- With half the electrodes degradable, the windowed planner's whole gain is coordination: ignoring health costs
+  nothing (it is even 0.2-0.6 points ahead, within noise).
+- With every electrode degradable, health is indispensable: the health-blind windowed planner falls below the plain
+  health-aware planner (35.5 % against 43.6 % with 2 droplets), and only both together give the best result.
+- So each ingredient matters in the regime it is built for, the same pattern as on our tracks (health and speed on
+  soft chips, shape on walls, coordination with several droplets).
+
+Files: `medaroute/liang_env.py` (health_aware option), `experiments/exp77_windowed_blind.py`,
+`results/liang_windowed/SUMMARY_blind.md`.
+
 ## 2026-12-28 (41): pilot, re-planning after waits (Experiment 76, negative)
 
 `joint-on-time-replan` (`medabench/multi.py`): joint-on-time that, once a droplet has waited 3 time steps for the

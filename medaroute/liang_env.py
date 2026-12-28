@@ -573,18 +573,19 @@ class WindowedPlanner:
     has no wait action, so a droplet that must give way steps aside and back, which the space-time search plans.
     Each droplet then takes the first action of its plan. Re-planning every step absorbs failed moves."""
 
-    def __init__(self, window=8, wait_cost=1.0):
-        self.window, self.wait_cost = window, wait_cost
+    def __init__(self, window=8, wait_cost=1.0, health_aware=True):
+        self.window, self.wait_cost, self.health_aware = window, wait_cost, health_aware
 
     def reset(self, env):
         rm = env.routing_manager
         self.goals = [(d.y_center, d.x_center) for d in rm.destinations]
-        self.maps = [CostToGo(env.m_health, g, True) for g in self.goals]
-        self.p = move_prob_map(env.m_health)
+        h = env.m_health if self.health_aware else np.ones_like(env.m_health)   # health-blind: Exp 77
+        self.maps = [CostToGo(h, g, True) for g in self.goals]
+        self.p = move_prob_map(h)
         pos = [(d.y_center, d.x_center) for d in rm.droplets]
         self.order = sorted(range(len(pos)), key=lambda i: -(self.maps[i].V[pos[i]] if np.isfinite(self.maps[i].V[pos[i]]) else 1e9))
         self.done_seen = set()
-        self.health = env.m_health
+        self.health = h
 
     def _refresh(self, status, pos):
         done = {i for i, s in enumerate(status) if s}

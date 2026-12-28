@@ -31,7 +31,8 @@ def job(arg):
     t0 = time.time()
     env = le.make_env(30, 60, n, DEGRADE, seed=chip)
     tasks = le.task_list(env, GAMES, chip)
-    pol = le.WindowedPlanner() if method == "windowed" else le.PlannerAgent(health_aware=True)
+    pol = (le.WindowedPlanner() if method == "windowed" else le.WindowedPlanner(health_aware=False)
+           if method == "windowed-blind" else le.PlannerAgent(health_aware=True))
     rows = [le.run_episode(env, t, pol) for t in tasks]
     out = dict(droplets=n, chip=chip, method=method, success=np.mean([r["success"] for r in rows]),
                clean=np.mean([r["clean"] for r in rows]), steps=np.mean([r["steps"] for r in rows]))

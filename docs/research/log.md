@@ -18,7 +18,7 @@ leaderboard exactly (67.9 / 66.8 / 32.0 %). Pooled over the three settings:
 What this says
 - The windowed planner is the new best router on LG: +7.0 points of clean games and 223 more games of usable chip
   life. The extra dead electrodes at the end (613 against 571) come from the extra games it completes.
-- Per setting (files `LG_n*_table.txt`): the gain grows with the number of droplets, as in Exp 74.
+- Per setting (`results/lg_board/SUMMARY.md` and `LG_n*_pooled.csv`): the gain grows with the number of droplets, as in Exp 74.
 
 Files: `medaroute/runner.py` (LG_EXTRA), `experiments/exp75_lg_board.py`, `results/lg_board/`.
 

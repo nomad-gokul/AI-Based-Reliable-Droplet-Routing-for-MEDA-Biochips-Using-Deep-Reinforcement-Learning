@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (69): the chip-life lead with deeper and shallower wear (Experiment 104)
+
+Tracks `L-elfar-t35` and `L-elfar-t79` (frozen): L-elfar with Elfar et al.'s tau drawn from 0.3-0.5 (each electrode
+degrades deeper) and 0.7-0.9 (shallower) instead of 0.5-0.7. Same scoring as Exp 103:
+  | tau | ours | health-aware A* | Shiro 2022 | A* |
+  |---|---|---|---|---|
+  | 0.3-0.5 | 15.6 % | 13.4 % (+2.1 [+1.5, +2.8], 10/10) | 12.3 % (+3.3 [+2.8, +3.7], 10/10) | 6.4 % (+9.2, 10/10) |
+  | 0.5-0.7 (Elfar) | 27.1 % | 23.4 % (+3.7 [+2.9, +4.5], 10/10) | 21.7 % (+5.5 [+4.7, +6.2], 10/10) | 10.8 % (+16.3, 10/10) |
+  | 0.7-0.9 | 60.3 % | 53.7 % (+6.6 [+4.2, +8.4], 9/10) | 48.5 % (+11.8 [+9.9, +13.4], 10/10) | 24.0 % (+36.3, 10/10) |
+
+What this says
+- As for the wear rate (Exp 103), the relative gain over health-aware A* is the same across tau (+16 %, +16 %,
+  +12 %); ours is ahead on 49 of the 50 chip comparisons with health-aware A* over the five wear settings, and on
+  every chip against the others. The chip-life claim holds across both of Elfar's wear constants.
+
+Files: `medabench/tracks.py` (tau, L-elfar-t35, L-elfar-t79), `medabench/tasks/L-elfar-t35.json`,
+`medabench/tasks/L-elfar-t79.json`, `experiments/exp103_wear_rate.py` (now five rows), `results/wear_rate/`.
+
 ## 2026-12-28 (68): the chip-life lead under faster and slower wear (Experiment 103)
 
 Tracks `L-elfar-w05` and `L-elfar-w2` (`medabench/tracks.py`, frozen): L-elfar with Elfar et al.'s per-electrode

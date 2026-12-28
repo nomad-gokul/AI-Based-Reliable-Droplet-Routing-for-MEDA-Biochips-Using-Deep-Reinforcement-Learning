@@ -17,7 +17,8 @@ from medaroute import seq_scoring as ss                           # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "wear_rate")
 ROUTERS = ["hv-reshaping", "health-astar", "shiro2022", "astar"]
-TRACKS = [("L-elfar-w05", "twice as fast"), ("L-elfar", "Elfar's rates"), ("L-elfar-w2", "half as fast")]
+TRACKS = [("L-elfar-w05", "twice as fast"), ("L-elfar", "Elfar's rates"), ("L-elfar-w2", "half as fast"),
+          ("L-elfar-t35", "tau 0.3-0.5 (deeper)"), ("L-elfar-t79", "tau 0.7-0.9 (shallower)")]
 
 
 def main():

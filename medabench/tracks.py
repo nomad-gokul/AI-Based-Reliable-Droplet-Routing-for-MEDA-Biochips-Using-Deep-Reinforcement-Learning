@@ -59,6 +59,7 @@ class Track:
     volume: int = VOLUME          # single droplet: electrodes the droplet covers (Experiment 54)
     noise: float = 0.0            # frontier model: sensor noise, N(0, noise) per electrode and reading (Experiment 55)
     wear_scale: float = 1.0       # lifetime, frontier model: Elfar's c multiplied by this (smaller = faster wear, Exp 103)
+    tau: tuple = (0.5, 0.7)       # lifetime, frontier model: range of Elfar's tau (smaller = deeper wear, Exp 104)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -219,6 +220,12 @@ for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
                                          f"{'twice as fast' if _w < 1 else 'half as fast'} (Experiment 103).")
 
 
+for _t, _sfx in (((0.3, 0.5), "t35"), ((0.7, 0.9), "t79")):
+    TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", tau=_t,
+                                         description=TRACKS["L-elfar"].description + f" Elfar's tau drawn from "
+                                         f"{_t[0]:g}-{_t[1]:g} instead of 0.5-0.7 (Experiment 104).")
+
+
 def get_track(name):
     try:
         return TRACKS[name]
@@ -283,7 +290,7 @@ THRESH = 50                                       # actuations per decay event (
 class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
-    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0):
+    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0, tau=(0.5, 0.7)):
         rng = np.random.default_rng(seed)
         self.model = model
         self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
@@ -291,7 +298,7 @@ class WearingChip:
         self.usage = np.zeros((size, size), np.int64)
         self.events = np.zeros((size, size), np.int64)
         if model == "elfar":
-            self.tau, self.c = elfar_degradation(rng, size, size)
+            self.tau, self.c = elfar_degradation(rng, size, size, tau=tau)
             if wear_scale != 1.0:
                 self.c = self.c * wear_scale
             self.n = np.zeros((size, size))
@@ -340,7 +347,7 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     shapes, base = shapes_and_base(track.aspect)
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
-    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits, track.noise, track.wear_scale)
+    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits, track.noise, track.wear_scale, track.tau)
     ports = make_ports(rng, SIZE, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

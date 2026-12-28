@@ -3,6 +3,16 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (47): reshaping inside joint planning on walled chips (Experiment 82)
+
+Ablation `joint-fixed-shape` (`medabench/multi.py`): joint planning (CBS + ADG, our step cost) with the droplets' shape
+fixed. M-hard, same tiers as Exp 81: 37.0 % against 50.3 % for joint planning with reshaping, -13.3 [-17.7, -9.3].
+Fixed-shape joint planning is still ahead of sequential fixed-shape planning (14.3 %), so with walls both ingredients
+add roughly equally: coordination +22.7 points (14.3 -> 37.0) and reshaping +13.3 (37.0 -> 50.3), then the
+deadline-aware plan choice +2.7.
+
+Files: `medabench/multi.py` (JointFixedShape), `experiments/exp81_m_hard.py`, `results/m_hard/`.
+
 ## 2026-12-28 (46): several droplets on chips with walls (Experiment 81)
 
 New track variant M-hard: 2 or 3 droplets on chips with walls (2-8 %) and graded health as on V-hard, 2:1 shapes,

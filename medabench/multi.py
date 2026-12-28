@@ -466,3 +466,13 @@ class JointOnTimeReplan(JointOnTime):
                     self.moves, self.deps = _m._build(chip, list(act.pos), new)
                     self.done, self.idle, self.at = [0] * k, 0, list(act.pos)
         return super().step(chip, act, t)
+
+
+@register
+class JointFixedShape(JointHVReshaping):
+    """Joint planning with the droplets' shape fixed (CBS + ADG, health- and velocity-aware cost, no reshapes):
+    the ablation that isolates reshaping inside joint planning (Experiment 82). Not a reference router."""
+
+    name = "joint-fixed-shape"
+    citation = "joint planning without reshaping (ablation, Experiment 82)"
+    reshapes = False

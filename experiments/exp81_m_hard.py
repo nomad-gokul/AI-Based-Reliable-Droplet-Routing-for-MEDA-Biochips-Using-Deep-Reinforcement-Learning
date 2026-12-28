@@ -17,8 +17,9 @@ from medaroute import scoring                                    # noqa: E402
 import exp34_published_routers as e34                            # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "m_hard")
-ROUTERS = ["seq-health-astar", "seq-shiro2022", "seq-hv-reshaping", "joint-hv-reshaping", "joint-on-time"]
+ROUTERS = ["seq-health-astar", "seq-shiro2022", "seq-hv-reshaping", "joint-fixed-shape", "joint-hv-reshaping", "joint-on-time"]
 e34.NAMES["joint-on-time"] = "Joint planning, plan chosen for the deadline"
+e34.NAMES["joint-fixed-shape"] = "Joint planning, fixed shape (ablation)"
 
 
 def main():

@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (88): the candidate single-droplet walled tracks with 3 dice (Experiment 123)
+
+V-hard-r and V-hard-elfar-r scored with `--die 1` and `--die 2` for all 7 routers (die 0 is the stored run); all 8
+levels, on time by the v1.0 rule, paired task bootstrap against health-aware A*:
+  | router | V-hard-r | vs health A* | V-hard-elfar-r | vs health A* |
+  |---|---|---|---|---|
+  | deadline-dp | 73.6 % | +25.9 [+24.4, +27.3] | 40.4 % | +15.5 [+14.3, +16.6] |
+  | ours | 72.8 % | +25.1 [+23.7, +26.6] | 37.8 % | +12.8 [+11.7, +13.9] |
+  | Shiro 2022 | 67.2 % | +19.5 [+18.0, +21.0] | 26.4 % | +1.4 [+0.2, +2.6] |
+  | Keszocze 2017 | 55.6 % | +7.9 [+6.4, +9.4] | 16.1 % | -8.9 [-10.1, -7.7] |
+  | health-aware A* | 47.7 % | +0.0 | 25.0 % | +0.0 |
+  | A* | 40.1 % | -7.6 [-8.4, -6.8] | 11.5 % | -13.5 [-14.5, -12.6] |
+  | Elfar 2023 | 11.9 % | -35.8 [-37.2, -34.4] | 7.1 % | -17.9 [-19.0, -16.8] |
+
+What this says
+- The one-die boards of Exps 119-120 hold within a point, and the intervals shrink as Exp 121 predicted (about 1.5
+  points half-width instead of 1.8). The candidate tracks give the same ranking with 3 dice.
+
+Files: `experiments/exp123_routable_dice.py`, `results/reachable/SUMMARY_routable_dice.md`,
+`results/benchmark/V-hard-r/*.die1/2.*`, `results/benchmark/V-hard-elfar-r/*.die1/2.*`.
+
 ## 2026-12-28 (87): a die option for the benchmark runner (Experiment 122)
 
 `python -m medabench.score --router R --track T --die d` (`medabench/score.py`): scores single- and multi-droplet

@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "elfar2023",
+  "citation": "Elfar et al., Adaptive droplet routing for MEDA biochips via deep RL, IEEE TCAD 2023 (retrained here)",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "V-hard-r",
+  "quick": false,
+  "seconds": 62.4,
+  "commit": "997df72",
+  "date": "2026-12-28"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 34,
+   "on_time_ci95": [
+    0.082244014467736,
+    0.15420023806384625
+   ],
+   "delivered": 259,
+   "delivered_ci95": [
+    0.8198437047874653,
+    0.8976354027475134
+   ],
+   "mean_time_delivered": 109.93436293436294,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 19,
+   "on_time_ci95": [
+    0.04091655604878176,
+    0.09679203948257407
+   ],
+   "delivered": 207,
+   "delivered_ci95": [
+    0.6355381623460284,
+    0.7396573342548319
+   ],
+   "mean_time_delivered": 117.19323671497584,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 30,
+   "on_time_ci95": [
+    0.07094746564722294,
+    0.1391672783509656
+   ],
+   "delivered": 159,
+   "delivered_ci95": [
+    0.47349920136870094,
+    0.585742192831435
+   ],
+   "mean_time_delivered": 113.9622641509434,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 31,
+   "on_time_ci95": [
+    0.07375612591943384,
+    0.14294099521210313
+   ],
+   "delivered": 126,
+   "delivered_ci95": [
+    0.36550505469984274,
+    0.47651789409979495
+   ],
+   "mean_time_delivered": 98.81746031746032,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 28,
+   "on_time_ci95": [
+    0.06536379092760147,
+    0.13158619880389022
+   ],
+   "delivered": 129,
+   "delivered_ci95": [
+    0.3752101984887211,
+    0.4865598817109618
+   ],
+   "mean_time_delivered": 94.67441860465117,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 31,
+   "on_time_ci95": [
+    0.07375612591943384,
+    0.14294099521210313
+   ],
+   "delivered": 144,
+   "delivered_ci95": [
+    0.4240757908015887,
+    0.5364299463983206
+   ],
+   "mean_time_delivered": 83.95833333333333,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 43,
+   "on_time_ci95": [
+    0.10818417712673664,
+    0.18750146960498146
+   ],
+   "delivered": 154,
+   "delivered_ci95": [
+    0.4569629909718754,
+    0.5693665175615182
+   ],
+   "mean_time_delivered": 71.74025974025975,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 61,
+   "on_time_ci95": [
+    0.16167315823454487,
+    0.25249527689744494
+   ],
+   "delivered": 166,
+   "delivered_ci95": [
+    0.4967541991380484,
+    0.6085638349955265
+   ],
+   "mean_time_delivered": 54.43975903614458,
+   "reshapes_per_task": 0.0
+  }
+ ]
+}

@@ -3,6 +3,18 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (44): a cheap catch-up rule instead of the deadline-aware DP (Experiment 79, negative)
+
+`hv-catchup` (`medabench/routers.py`): follow our route; once the expected time of the rest exceeds the time left to
+the deadline, re-plan the rest with the time-only cost (the fastest route, ignoring retries). 5 dice per task,
+headline settings: V-hard-elfar ours 30.1 %, catch-up 20.6 %, DP 32.2 %; V-soft 47.8 %, 38.7 %, 49.1 %; catch-up
+minus ours -9.5 [-10.5, -8.5] and -9.1 [-10.2, -8.0]. A strong negative result: gambling on the fastest route when
+behind loses badly, because on hard tasks the expected time already exceeds the deadline at the start and the
+health-blind route fails more. The DP's small gain comes from weighing each step's risk against the time left,
+which a switch rule cannot imitate; the DP itself (tens of ms) is the practical deadline-aware router.
+
+Files: `medabench/routers.py` (HVCatchUp), `experiments/exp79_catchup.py`, `results/catchup/`.
+
 ## 2026-12-28 (43): planning window of the windowed planner (Experiment 78)
 
 4 droplets, degrade 0.5, chips 0-4, first 500 games each:

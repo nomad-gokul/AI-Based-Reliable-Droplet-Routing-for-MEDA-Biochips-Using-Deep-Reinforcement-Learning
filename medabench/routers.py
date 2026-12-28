@@ -245,3 +245,39 @@ for _lam in (0.25, 1.0, 4.0):
     register(type(f"HVWearRel{str(_lam).replace('.', '_')}", (_HVWear,),
                   {"name": f"hv-wear-rel-{_lam:g}", "lam": _lam, "norm": "rel",
                    "citation": f"ours with a relative usage-spreading penalty, lambda {_lam:g} (Experiment 67)"}))
+
+
+# ---------------------------------------------------------------- catch-up rule (Experiment 79)
+@register
+class HVCatchUp(Router):
+    """Our router with one deadline rule: before each step, if the expected time of the rest of the current route
+    exceeds the time left to the deadline (the public v1.0 rule), re-plan the rest with the time-only cost
+    (fastest route, ignoring retries) once. A cheap stand-in for the deadline-aware DP. Not a reference router."""
+    name = "hv-catchup"
+    citation = "ours with a catch-up rule near the deadline (Experiment 79)"
+    uses_health, reshapes = True, True
+    slack = 1.5
+
+    def route(self, chip, start, goal, act):
+        ref = plan(chip, start, goal, "time", True)
+        if ref is None:
+            return
+        D = int(np.ceil(self.slack * sum(d for _, d, _ in ref)))
+        path = plan(chip, start, goal, "health_time", True)
+        if path is None:
+            return
+        switched, k = False, 0
+        while k < len(path):
+            if not switched:
+                rest = sum(d / max(p, 1e-3) for _, d, p in path[k:])
+                if rest > D - act.time:
+                    fast = plan(chip, act.state, goal, "time", True)
+                    if fast:
+                        path, k, switched = fast, 0, True
+                        continue
+            v = path[k][0]
+            r = act.attempt(v)
+            if r is None:
+                return
+            if r:
+                k += 1

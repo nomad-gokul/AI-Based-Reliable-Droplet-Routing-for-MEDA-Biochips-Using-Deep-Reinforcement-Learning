@@ -60,6 +60,7 @@ class Track:
     noise: float = 0.0            # frontier model: sensor noise, N(0, noise) per electrode and reading (Experiment 55)
     wear_scale: float = 1.0       # lifetime, frontier model: Elfar's c multiplied by this (smaller = faster wear, Exp 103)
     tau: tuple = (0.5, 0.7)       # lifetime, frontier model: range of Elfar's tau (smaller = deeper wear, Exp 104)
+    routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
     quick: dict = field(default_factory=dict)
 
     @property
@@ -216,6 +217,9 @@ TRACKS["M-hard-elfar"] = _replace(TRACKS["M-hard"], name="M-hard-elfar", model="
 TRACKS["M-hard-elfar-b1"] = _replace(TRACKS["M-hard-elfar"], name="M-hard-elfar-b1", bits=1,
                                      description=TRACKS["M-hard-elfar"].description.replace("3-bit", "1-bit")
                                      + " (Experiment 107).")
+TRACKS["M-hard-r"] = _replace(TRACKS["M-hard"], name="M-hard-r", routable_only=True,
+                              description=TRACKS["M-hard"].description + " Only routable tasks: a task where some "
+                                          "droplet's goal cannot be reached is redrawn (v1.1 proposal 9, Experiment 115).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,
@@ -382,6 +386,18 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
         budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
         fp = _digest(health, S, G, budgets)
         return chip, S, G, budgets, seed, fp
+    for attempt in range(1000):                  # attempt 0 is the M-hard task; later ones only if routable_only
+        if attempt:
+            seed = multi_seed(k, b, i) + 500_000 + 10_000_000 * attempt
+            rng = np.random.default_rng(seed)
+        out = _hard_multi_task(track, rng, seed, k, b, N, shapes, base)
+        if out is not None:
+            return out
+    raise RuntimeError("no routable task found")
+
+
+def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
+    from medaroute.multi import sample_task
     blocked = rng.random((N, N)) < b
     degr = rng.random((N, N)) < 0.5
     decay = np.where(degr, rng.uniform(0.6, 1.0, (N, N)), 1.0)
@@ -396,6 +412,8 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
     else:
         chip = ShapeChip(health, shapes, walls=blocked)
     Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]
+    if track.routable_only and not all(Ts):
+        return None
     T = max(sum(d for _, d, _ in t) if t else 1 for t in Ts)
     budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
     fp = _digest(health, blocked, S, G, budgets)

@@ -3,6 +3,35 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (80): a routable-only walled multi-droplet track (Experiment 115)
+
+Track `M-hard-r` (`medabench/tracks.py`, frozen; v1.1 proposal 9): M-hard where a task with some droplet's goal out
+of reach is redrawn (seed + 10,000,000 x attempt); routable M-hard tasks are kept unchanged. 7 routers scored, one
+die, 2 x deadline. On time per setting:
+  | setting | health A* (seq) | Shiro 2022 (seq) | ours, sequential | joint, fixed shape | joint, limit 5 | joint (ours) | joint-on-time-fast |
+  |---|---|---|---|---|---|---|---|
+  | 2 droplets, 2 % | 84 | 87 | 88 | 99 | 98 | 99 | 98 |
+  | 2 droplets, 4 % | 59 | 79 | 82 | 95 | 99 | 97 | 99 |
+  | 2 droplets, 6 % | 52 | 77 | 79 | 79 | 95 | 92 | 95 |
+  | 2 droplets, 8 % | 36 | 72 | 75 | 79 | 93 | 92 | 94 |
+  | 3 droplets, 2 % | 65 | 67 | 76 | 94 | 93 | 96 | 98 |
+  | 3 droplets, 4 % | 48 | 60 | 65 | 87 | 97 | 99 | 97 |
+  | 3 droplets, 6 % | 33 | 50 | 46 | 72 | 94 | 94 | 97 |
+  | 3 droplets, 8 % | 14 | 41 | 38 | 49 | 81 | 81 | 88 |
+Mean over the 8 settings against joint planning: health-aware A* -44.9 [-48.1, -41.6], Shiro 2022 -27.1, our
+sequential router -25.1 [-28.0, -22.2], fixed-shape joint -12.0 [-14.3, -9.6], limit 5 +0.0 [-1.1, +1.2],
+joint-on-time-fast +2.0 [+0.9, +3.2].
+
+What this says
+- With impossible tasks removed, joint planning is near the ceiling (94 % mean, 81 % at the hardest setting) and the
+  v1.0 tier rule calls every setting easy, so the track has no headline. Sequential routers stay far behind
+  (-25 to -45), and every ordering of Exps 81-98 holds.
+- For v1.1 the routable-only walled track needs harder settings to be a useful board: more walls (10-15 %) or more
+  droplets; proposal 9 is amended to say so.
+
+Files: `medabench/tracks.py` (routable_only, `_hard_multi_task`, M-hard-r), `medabench/tasks/M-hard-r.json`,
+`experiments/exp115_m_hard_r.py`, `results/m_hard/SUMMARY_M-hard-r.md`, `results/benchmark/M-hard-r/`.
+
 ## 2026-12-28 (79): Exp 113's 1-bit result with 3 dice (Experiment 114)
 
 M-hard-elfar-b1 (walls, frontier moves, 1-bit sensor), routable headline tasks, 3 dice per task (the same dice as

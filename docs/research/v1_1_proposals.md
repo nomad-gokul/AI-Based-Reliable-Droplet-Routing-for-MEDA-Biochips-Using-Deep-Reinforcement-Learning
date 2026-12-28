@@ -26,7 +26,8 @@ stay as they are.
 9. **Several droplets with walls (Exps 81-83).** M-hard separates the routers more than M (joint planning +22 over
    sequential, reshaping +13.3 inside joint planning); add it as a scored multi-droplet setting. Draw only routable
    tasks (every droplet's goal reachable with reshaping): as frozen, 43 % of its headline tasks cannot be routed by
-   any router (Exp 87), as in V-hard (Exp 44).
+   any router (Exp 87), as in V-hard (Exp 44). Built as M-hard-r (Exp 115): with only routable tasks every
+   setting is easy for joint planning (81-99 %), so it needs more walls (10-15 %) or more droplets.
 10. **A stronger LG reference (Exps 73-75).** The windowed space-time planner is +7.0 points over the Exp 21 planner
     on the frozen LG board; use it as LG's reference router.
 11. **Report the routable share and a routable-only headline (Exps 44, 87, 89).** A third or more of the walled

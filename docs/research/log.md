@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (55): M-hard at other deadlines (Experiment 90)
+
+Routable headline tasks of M-hard, one die (stored delivery times), on time at s x the least time:
+  | router | 1.5 x | 2 x | 3 x | 4 x |
+  |---|---|---|---|---|
+  | sequential health-aware A* | 11.0 % | 23.6 % | 32.8 % | 36.2 % |
+  | sequential Shiro 2022 | 25.6 % | 51.4 % | 66.9 % | 71.8 % |
+  | sequential reshaping (ours) | 30.7 % | 49.3 % | 69.2 % | 74.4 % |
+  | joint, fixed shape | 28.9 % | 62.7 % | 80.4 % | 84.9 % |
+  | joint, health ignored | 39.3 % | 84.8 % | 94.2 % | 95.8 % |
+  | joint, speed ignored | 37.7 % | 86.6 % | 95.8 % | 96.6 % |
+  | joint planning (ours) | 44.2 % | 87.0 % | 95.8 % | 96.6 % |
+  | joint-on-time | 46.2 % | 92.0 % | 96.6 % | 96.6 % |
+Differences against joint planning with 95 % CIs are in `results/m_hard/SUMMARY_deadline.md`.
+
+What this says
+- The ranking of the main routers is the same at every deadline; sequential routing never catches up (it still
+  misses a quarter of routable tasks at 4 x, where joint planning delivers 97 %), so the gap is coordination, not
+  speed.
+- On walled chips health and speed matter only at the tightest deadline (1.5 x: -4.8 and -6.5, borderline); at
+  2 x and above they are within noise, as Exp 84 found at 2 x. Reshaping matters at every deadline.
+- The deadline-aware plan choice gains most at 2 x (+5.0 [+1.9, +8.8] on routable tasks), matching Exp 85.
+
+Files: `experiments/exp90_m_hard_deadline.py`, `results/m_hard/SUMMARY_deadline.md`.
+
 ## 2026-12-28 (54): the single-droplet walled board on routable tasks only (Experiment 89)
 
 V-hard, stored per-task results (one die), tasks whose goal is reachable with reshaping (Exp 44); headline levels

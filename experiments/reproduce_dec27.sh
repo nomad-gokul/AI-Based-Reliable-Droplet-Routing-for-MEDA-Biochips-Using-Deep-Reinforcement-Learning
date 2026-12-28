@@ -62,3 +62,4 @@ run experiments/exp86_m_hard_dice.py               # runs, ~85 min
 run experiments/exp87_m_hard_routable.py
 run experiments/exp88_m_hard_elfar.py              # runs, ~75 min
 run experiments/exp89_v_hard_routable.py
+run experiments/exp90_m_hard_deadline.py

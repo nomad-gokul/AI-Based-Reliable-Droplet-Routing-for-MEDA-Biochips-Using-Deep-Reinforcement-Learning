@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (76): where the wear goes over a chip's life (Experiment 111)
+
+Stored L-elfar and L-simple results (10 chips x 1,000 jobs): electrodes used, electrodes dead at the end (health
+< 0.1), success; ours minus each router in dead electrodes (95 % CI over chips):
+  | track | router | success | electrodes used | dead at the end | dead, ours minus router |
+  |---|---|---|---|---|---|
+  | L-elfar | ours | 27.1 % | 881 | 10.5 | |
+  | L-elfar | health-aware A* | 23.4 % | 873 | 10.0 | +0.5 [-1.1, +1.9] |
+  | L-elfar | Shiro 2022 | 21.7 % | 554 | 90.4 | -79.9 [-85.4, -74.7] |
+  | L-elfar | A* | 10.8 % | 469 | 87.8 | -77.3 [-80.9, -73.4] |
+  | L-elfar | Elfar 2023 | 9.0 % | 659 | 91.1 | -80.6 [-86.5, -74.0] |
+  | L-simple | ours | 48.7 % | 738 | 188.6 | |
+  | L-simple | health-aware A* | 38.9 % | 717 | 185.5 | +3.1 [+1.1, +5.1] |
+  | L-simple | Shiro 2022 | 36.4 % | 554 | 194.0 | -5.4 [-9.8, -1.4] |
+
+What this says
+- Under Elfar's wear, routers that ignore health wear out the same ~500 electrodes along the shortest corridors
+  (88-91 dead); the health-aware routers spread the same work over ~880 electrodes and leave about 10 dead, 8x fewer.
+  Ours keeps that spreading (as health-aware A*) while finishing more jobs on time: health buys chip life, shape and
+  speed buy on-time jobs.
+- Under the simple wear model the dead counts are close for every router (183-194) because the model kills
+  electrodes after a fixed number of uses wherever they are; there the gain is in on-time jobs only.
+
+Files: `experiments/exp111_where_wear_goes.py`, `results/wear_rate/SUMMARY_where_wear_goes.md`.
+
 ## 2026-12-28 (75): the joint planner's fallback hung with 8 droplets; fixed (Experiment 110)
 
 Why two Exp 109 tasks never finished: when CBS finds no joint plan, `medaroute.multi.cbs` falls back to prioritised

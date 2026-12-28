@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (78): the deadline-aware plan choice on the midpoint reading (Experiment 113)
+
+`joint-on-time-fast-mid` (`medabench/multi.py`): joint-on-time-fast that plans and computes its exact on-time values
+on the bin-midpoint estimate of a b-bit sensor. Routable headline tasks, one die (the same dice as Exps 107, 112):
+  | track | joint-on-time-fast-mid | vs joint planning (limit 5) | vs joint-on-time-fast |
+  |---|---|---|---|
+  | M-hard-elfar (3-bit) | 66.8 % | +4.6 [-2.1, +11.5] | +3.0 [-3.1, +9.3] |
+  | M-hard-elfar-b1 (1-bit) | 65.1 % | +11.2 [+4.2, +18.4] | +10.1 [+3.4, +16.8] |
+For reference on routable tasks: with a 1-bit sensor joint planning (limit 5) delivers 53.9 %, the midpoint alone
+59.5 % (Exp 108, one die), joint-on-time-fast 55.0 %; with 3 bits joint planning delivers 62.2 % (Exp 112) and the
+full search 65.3 % (Exp 88).
+
+What this says
+- Under the frontier model the plan choice was weak (Exps 107, 112) because it scored plans on the lower edge of
+  each sensor bin. Scored on the midpoint, it and the midpoint together recover the whole 1-bit loss: 65.1 % with a
+  1-bit sensor, level with the 3-bit full search. A 1-bit health sensor is enough for several droplets on walled
+  chips if the planner reads it at the bin middle and picks its plan for the deadline.
+
+Files: `medabench/multi.py` (JointOnTimeFastMidpoint), `experiments/exp113_on_time_midpoint.py`,
+`results/m_hard/SUMMARY_on_time_mid.md`.
+
 ## 2026-12-28 (77): the fast multi-droplet routers under Elfar's move model (Experiment 112)
 
 M-hard-elfar (walls, frontier moves, 3-bit sensor), headline settings, one die:

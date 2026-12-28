@@ -612,3 +612,16 @@ class JointNodes5Midpoint(JointHVReshaping):
     def _cbs(self, chip, S, G):
         proxy = _midpoint_proxy(chip)
         return super()._cbs(proxy if proxy is not None else chip, S, G)
+
+
+@register
+class JointOnTimeFastMidpoint(JointOnTimeFast):
+    """joint-on-time-fast planning (and computing on-time values) on the bin-midpoint estimate of a b-bit sensor
+    (Experiment 113). Not a reference router."""
+
+    name = "joint-on-time-fast-mid"
+    citation = "joint-on-time-fast on a bin-midpoint health estimate (Experiment 113)"
+
+    def _cbs(self, chip, S, G):
+        proxy = _midpoint_proxy(chip)
+        return super()._cbs(proxy if proxy is not None else chip, S, G)

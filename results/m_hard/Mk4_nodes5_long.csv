@@ -1,0 +1,1201 @@
+track,setting,task,router,ok,t,T
+M,k4_b0.30,0,"Joint planning, CBS limit 5",1,87,60
+M,k4_b0.30,1,"Joint planning, CBS limit 5",1,121,77
+M,k4_b0.30,2,"Joint planning, CBS limit 5",1,76,44
+M,k4_b0.30,3,"Joint planning, CBS limit 5",1,111,79
+M,k4_b0.30,4,"Joint planning, CBS limit 5",1,110,52
+M,k4_b0.30,5,"Joint planning, CBS limit 5",1,115,66
+M,k4_b0.30,6,"Joint planning, CBS limit 5",1,117,56
+M,k4_b0.30,7,"Joint planning, CBS limit 5",1,87,64
+M,k4_b0.30,8,"Joint planning, CBS limit 5",1,122,60
+M,k4_b0.30,9,"Joint planning, CBS limit 5",1,97,70
+M,k4_b0.30,10,"Joint planning, CBS limit 5",1,84,70
+M,k4_b0.30,11,"Joint planning, CBS limit 5",1,136,74
+M,k4_b0.30,12,"Joint planning, CBS limit 5",1,99,68
+M,k4_b0.30,13,"Joint planning, CBS limit 5",1,95,62
+M,k4_b0.30,14,"Joint planning, CBS limit 5",1,129,75
+M,k4_b0.30,15,"Joint planning, CBS limit 5",1,138,80
+M,k4_b0.30,16,"Joint planning, CBS limit 5",1,110,72
+M,k4_b0.30,17,"Joint planning, CBS limit 5",1,113,60
+M,k4_b0.30,18,"Joint planning, CBS limit 5",1,113,82
+M,k4_b0.30,19,"Joint planning, CBS limit 5",1,90,68
+M,k4_b0.30,20,"Joint planning, CBS limit 5",1,55,47
+M,k4_b0.30,21,"Joint planning, CBS limit 5",1,73,48
+M,k4_b0.30,22,"Joint planning, CBS limit 5",1,142,60
+M,k4_b0.30,23,"Joint planning, CBS limit 5",1,129,88
+M,k4_b0.30,24,"Joint planning, CBS limit 5",1,83,56
+M,k4_b0.30,25,"Joint planning, CBS limit 5",1,68,56
+M,k4_b0.30,26,"Joint planning, CBS limit 5",1,166,72
+M,k4_b0.30,27,"Joint planning, CBS limit 5",1,111,84
+M,k4_b0.30,28,"Joint planning, CBS limit 5",1,118,80
+M,k4_b0.30,29,"Joint planning, CBS limit 5",1,80,70
+M,k4_b0.30,30,"Joint planning, CBS limit 5",1,104,62
+M,k4_b0.30,31,"Joint planning, CBS limit 5",1,86,72
+M,k4_b0.30,32,"Joint planning, CBS limit 5",1,104,83
+M,k4_b0.30,33,"Joint planning, CBS limit 5",1,96,72
+M,k4_b0.30,34,"Joint planning, CBS limit 5",1,132,87
+M,k4_b0.30,35,"Joint planning, CBS limit 5",1,98,66
+M,k4_b0.30,36,"Joint planning, CBS limit 5",1,89,50
+M,k4_b0.30,37,"Joint planning, CBS limit 5",1,69,48
+M,k4_b0.30,38,"Joint planning, CBS limit 5",1,144,80
+M,k4_b0.30,39,"Joint planning, CBS limit 5",1,132,67
+M,k4_b0.30,40,"Joint planning, CBS limit 5",1,84,64
+M,k4_b0.30,41,"Joint planning, CBS limit 5",1,76,55
+M,k4_b0.30,42,"Joint planning, CBS limit 5",1,100,72
+M,k4_b0.30,43,"Joint planning, CBS limit 5",1,134,93
+M,k4_b0.30,44,"Joint planning, CBS limit 5",1,90,65
+M,k4_b0.30,45,"Joint planning, CBS limit 5",1,85,64
+M,k4_b0.30,46,"Joint planning, CBS limit 5",1,82,60
+M,k4_b0.30,47,"Joint planning, CBS limit 5",1,94,52
+M,k4_b0.30,48,"Joint planning, CBS limit 5",1,118,75
+M,k4_b0.30,49,"Joint planning, CBS limit 5",1,92,66
+M,k4_b0.30,50,"Joint planning, CBS limit 5",1,104,80
+M,k4_b0.30,51,"Joint planning, CBS limit 5",1,118,74
+M,k4_b0.30,52,"Joint planning, CBS limit 5",1,89,65
+M,k4_b0.30,53,"Joint planning, CBS limit 5",1,134,54
+M,k4_b0.30,54,"Joint planning, CBS limit 5",1,92,44
+M,k4_b0.30,55,"Joint planning, CBS limit 5",1,68,52
+M,k4_b0.30,56,"Joint planning, CBS limit 5",1,108,64
+M,k4_b0.30,57,"Joint planning, CBS limit 5",1,86,54
+M,k4_b0.30,58,"Joint planning, CBS limit 5",1,71,56
+M,k4_b0.30,59,"Joint planning, CBS limit 5",1,92,69
+M,k4_b0.30,60,"Joint planning, CBS limit 5",1,79,54
+M,k4_b0.30,61,"Joint planning, CBS limit 5",1,79,58
+M,k4_b0.30,62,"Joint planning, CBS limit 5",1,125,74
+M,k4_b0.30,63,"Joint planning, CBS limit 5",1,164,80
+M,k4_b0.30,64,"Joint planning, CBS limit 5",1,128,74
+M,k4_b0.30,65,"Joint planning, CBS limit 5",1,93,74
+M,k4_b0.30,66,"Joint planning, CBS limit 5",1,73,48
+M,k4_b0.30,67,"Joint planning, CBS limit 5",1,84,56
+M,k4_b0.30,68,"Joint planning, CBS limit 5",1,114,76
+M,k4_b0.30,69,"Joint planning, CBS limit 5",1,100,60
+M,k4_b0.30,70,"Joint planning, CBS limit 5",1,106,70
+M,k4_b0.30,71,"Joint planning, CBS limit 5",1,79,56
+M,k4_b0.30,72,"Joint planning, CBS limit 5",1,104,62
+M,k4_b0.30,73,"Joint planning, CBS limit 5",1,128,72
+M,k4_b0.30,74,"Joint planning, CBS limit 5",1,66,46
+M,k4_b0.30,75,"Joint planning, CBS limit 5",1,72,64
+M,k4_b0.30,76,"Joint planning, CBS limit 5",1,75,54
+M,k4_b0.30,77,"Joint planning, CBS limit 5",1,99,70
+M,k4_b0.30,78,"Joint planning, CBS limit 5",1,76,52
+M,k4_b0.30,79,"Joint planning, CBS limit 5",1,104,73
+M,k4_b0.30,80,"Joint planning, CBS limit 5",1,92,68
+M,k4_b0.30,81,"Joint planning, CBS limit 5",1,87,53
+M,k4_b0.30,82,"Joint planning, CBS limit 5",1,88,58
+M,k4_b0.30,83,"Joint planning, CBS limit 5",1,73,60
+M,k4_b0.30,84,"Joint planning, CBS limit 5",1,128,78
+M,k4_b0.30,85,"Joint planning, CBS limit 5",1,81,68
+M,k4_b0.30,86,"Joint planning, CBS limit 5",1,86,60
+M,k4_b0.30,87,"Joint planning, CBS limit 5",1,121,66
+M,k4_b0.30,88,"Joint planning, CBS limit 5",1,119,54
+M,k4_b0.30,89,"Joint planning, CBS limit 5",1,129,88
+M,k4_b0.30,90,"Joint planning, CBS limit 5",1,131,77
+M,k4_b0.30,91,"Joint planning, CBS limit 5",1,117,68
+M,k4_b0.30,92,"Joint planning, CBS limit 5",1,119,86
+M,k4_b0.30,93,"Joint planning, CBS limit 5",1,68,44
+M,k4_b0.30,94,"Joint planning, CBS limit 5",1,152,94
+M,k4_b0.30,95,"Joint planning, CBS limit 5",1,111,64
+M,k4_b0.30,96,"Joint planning, CBS limit 5",1,134,68
+M,k4_b0.30,97,"Joint planning, CBS limit 5",1,109,79
+M,k4_b0.30,98,"Joint planning, CBS limit 5",1,71,46
+M,k4_b0.30,99,"Joint planning, CBS limit 5",1,87,58
+M,k4_b0.40,0,"Joint planning, CBS limit 5",1,139,78
+M,k4_b0.40,1,"Joint planning, CBS limit 5",1,77,40
+M,k4_b0.40,2,"Joint planning, CBS limit 5",1,100,56
+M,k4_b0.40,3,"Joint planning, CBS limit 5",1,128,70
+M,k4_b0.40,4,"Joint planning, CBS limit 5",1,131,80
+M,k4_b0.40,5,"Joint planning, CBS limit 5",1,99,66
+M,k4_b0.40,6,"Joint planning, CBS limit 5",1,94,52
+M,k4_b0.40,7,"Joint planning, CBS limit 5",1,178,63
+M,k4_b0.40,8,"Joint planning, CBS limit 5",1,98,75
+M,k4_b0.40,9,"Joint planning, CBS limit 5",1,74,42
+M,k4_b0.40,10,"Joint planning, CBS limit 5",1,122,69
+M,k4_b0.40,11,"Joint planning, CBS limit 5",1,117,66
+M,k4_b0.40,12,"Joint planning, CBS limit 5",1,128,72
+M,k4_b0.40,13,"Joint planning, CBS limit 5",1,134,88
+M,k4_b0.40,14,"Joint planning, CBS limit 5",1,91,56
+M,k4_b0.40,15,"Joint planning, CBS limit 5",1,127,70
+M,k4_b0.40,16,"Joint planning, CBS limit 5",1,88,53
+M,k4_b0.40,17,"Joint planning, CBS limit 5",1,98,50
+M,k4_b0.40,18,"Joint planning, CBS limit 5",1,114,64
+M,k4_b0.40,19,"Joint planning, CBS limit 5",1,223,88
+M,k4_b0.40,20,"Joint planning, CBS limit 5",1,132,80
+M,k4_b0.40,21,"Joint planning, CBS limit 5",1,148,77
+M,k4_b0.40,22,"Joint planning, CBS limit 5",1,105,64
+M,k4_b0.40,23,"Joint planning, CBS limit 5",1,84,54
+M,k4_b0.40,24,"Joint planning, CBS limit 5",1,133,88
+M,k4_b0.40,25,"Joint planning, CBS limit 5",1,121,76
+M,k4_b0.40,26,"Joint planning, CBS limit 5",1,98,64
+M,k4_b0.40,27,"Joint planning, CBS limit 5",1,118,60
+M,k4_b0.40,28,"Joint planning, CBS limit 5",1,131,60
+M,k4_b0.40,29,"Joint planning, CBS limit 5",1,124,70
+M,k4_b0.40,30,"Joint planning, CBS limit 5",1,113,76
+M,k4_b0.40,31,"Joint planning, CBS limit 5",1,183,52
+M,k4_b0.40,32,"Joint planning, CBS limit 5",1,132,68
+M,k4_b0.40,33,"Joint planning, CBS limit 5",1,115,52
+M,k4_b0.40,34,"Joint planning, CBS limit 5",1,142,72
+M,k4_b0.40,35,"Joint planning, CBS limit 5",1,89,56
+M,k4_b0.40,36,"Joint planning, CBS limit 5",1,129,76
+M,k4_b0.40,37,"Joint planning, CBS limit 5",1,96,62
+M,k4_b0.40,38,"Joint planning, CBS limit 5",1,123,74
+M,k4_b0.40,39,"Joint planning, CBS limit 5",1,128,72
+M,k4_b0.40,40,"Joint planning, CBS limit 5",1,204,86
+M,k4_b0.40,41,"Joint planning, CBS limit 5",1,127,72
+M,k4_b0.40,42,"Joint planning, CBS limit 5",1,128,60
+M,k4_b0.40,43,"Joint planning, CBS limit 5",1,170,87
+M,k4_b0.40,44,"Joint planning, CBS limit 5",1,82,52
+M,k4_b0.40,45,"Joint planning, CBS limit 5",1,146,89
+M,k4_b0.40,46,"Joint planning, CBS limit 5",1,102,52
+M,k4_b0.40,47,"Joint planning, CBS limit 5",1,104,56
+M,k4_b0.40,48,"Joint planning, CBS limit 5",1,95,56
+M,k4_b0.40,49,"Joint planning, CBS limit 5",1,119,64
+M,k4_b0.40,50,"Joint planning, CBS limit 5",1,185,83
+M,k4_b0.40,51,"Joint planning, CBS limit 5",1,133,86
+M,k4_b0.40,52,"Joint planning, CBS limit 5",1,160,73
+M,k4_b0.40,53,"Joint planning, CBS limit 5",1,108,66
+M,k4_b0.40,54,"Joint planning, CBS limit 5",1,80,48
+M,k4_b0.40,55,"Joint planning, CBS limit 5",1,102,54
+M,k4_b0.40,56,"Joint planning, CBS limit 5",1,106,58
+M,k4_b0.40,57,"Joint planning, CBS limit 5",1,77,54
+M,k4_b0.40,58,"Joint planning, CBS limit 5",1,160,86
+M,k4_b0.40,59,"Joint planning, CBS limit 5",1,117,56
+M,k4_b0.40,60,"Joint planning, CBS limit 5",1,155,76
+M,k4_b0.40,61,"Joint planning, CBS limit 5",1,145,54
+M,k4_b0.40,62,"Joint planning, CBS limit 5",1,161,80
+M,k4_b0.40,63,"Joint planning, CBS limit 5",1,82,57
+M,k4_b0.40,64,"Joint planning, CBS limit 5",1,112,64
+M,k4_b0.40,65,"Joint planning, CBS limit 5",1,165,64
+M,k4_b0.40,66,"Joint planning, CBS limit 5",1,98,58
+M,k4_b0.40,67,"Joint planning, CBS limit 5",1,70,44
+M,k4_b0.40,68,"Joint planning, CBS limit 5",1,66,48
+M,k4_b0.40,69,"Joint planning, CBS limit 5",1,125,52
+M,k4_b0.40,70,"Joint planning, CBS limit 5",1,138,78
+M,k4_b0.40,71,"Joint planning, CBS limit 5",1,161,86
+M,k4_b0.40,72,"Joint planning, CBS limit 5",1,131,68
+M,k4_b0.40,73,"Joint planning, CBS limit 5",1,140,75
+M,k4_b0.40,74,"Joint planning, CBS limit 5",1,112,51
+M,k4_b0.40,75,"Joint planning, CBS limit 5",1,138,89
+M,k4_b0.40,76,"Joint planning, CBS limit 5",1,80,50
+M,k4_b0.40,77,"Joint planning, CBS limit 5",1,126,66
+M,k4_b0.40,78,"Joint planning, CBS limit 5",1,140,70
+M,k4_b0.40,79,"Joint planning, CBS limit 5",1,135,76
+M,k4_b0.40,80,"Joint planning, CBS limit 5",1,110,66
+M,k4_b0.40,81,"Joint planning, CBS limit 5",1,80,51
+M,k4_b0.40,82,"Joint planning, CBS limit 5",1,161,78
+M,k4_b0.40,83,"Joint planning, CBS limit 5",1,195,64
+M,k4_b0.40,84,"Joint planning, CBS limit 5",1,120,62
+M,k4_b0.40,85,"Joint planning, CBS limit 5",1,154,62
+M,k4_b0.40,86,"Joint planning, CBS limit 5",1,167,80
+M,k4_b0.40,87,"Joint planning, CBS limit 5",1,128,64
+M,k4_b0.40,88,"Joint planning, CBS limit 5",1,199,76
+M,k4_b0.40,89,"Joint planning, CBS limit 5",1,169,70
+M,k4_b0.40,90,"Joint planning, CBS limit 5",1,116,78
+M,k4_b0.40,91,"Joint planning, CBS limit 5",1,183,72
+M,k4_b0.40,92,"Joint planning, CBS limit 5",1,150,74
+M,k4_b0.40,93,"Joint planning, CBS limit 5",1,124,80
+M,k4_b0.40,94,"Joint planning, CBS limit 5",1,120,72
+M,k4_b0.40,95,"Joint planning, CBS limit 5",1,102,64
+M,k4_b0.40,96,"Joint planning, CBS limit 5",1,108,72
+M,k4_b0.40,97,"Joint planning, CBS limit 5",1,152,85
+M,k4_b0.40,98,"Joint planning, CBS limit 5",1,166,84
+M,k4_b0.40,99,"Joint planning, CBS limit 5",1,150,70
+M,k4_b0.50,0,"Joint planning, CBS limit 5",1,126,56
+M,k4_b0.50,1,"Joint planning, CBS limit 5",1,279,84
+M,k4_b0.50,2,"Joint planning, CBS limit 5",1,105,63
+M,k4_b0.50,3,"Joint planning, CBS limit 5",1,170,80
+M,k4_b0.50,4,"Joint planning, CBS limit 5",1,149,76
+M,k4_b0.50,5,"Joint planning, CBS limit 5",1,146,60
+M,k4_b0.50,6,"Joint planning, CBS limit 5",1,126,40
+M,k4_b0.50,7,"Joint planning, CBS limit 5",1,117,57
+M,k4_b0.50,8,"Joint planning, CBS limit 5",1,113,64
+M,k4_b0.50,9,"Joint planning, CBS limit 5",1,164,72
+M,k4_b0.50,10,"Joint planning, CBS limit 5",1,187,88
+M,k4_b0.50,11,"Joint planning, CBS limit 5",1,124,58
+M,k4_b0.50,12,"Joint planning, CBS limit 5",1,182,80
+M,k4_b0.50,13,"Joint planning, CBS limit 5",1,209,69
+M,k4_b0.50,14,"Joint planning, CBS limit 5",1,173,76
+M,k4_b0.50,15,"Joint planning, CBS limit 5",1,161,68
+M,k4_b0.50,16,"Joint planning, CBS limit 5",1,226,72
+M,k4_b0.50,17,"Joint planning, CBS limit 5",1,131,70
+M,k4_b0.50,18,"Joint planning, CBS limit 5",1,144,64
+M,k4_b0.50,19,"Joint planning, CBS limit 5",1,89,54
+M,k4_b0.50,20,"Joint planning, CBS limit 5",1,143,86
+M,k4_b0.50,21,"Joint planning, CBS limit 5",1,81,33
+M,k4_b0.50,22,"Joint planning, CBS limit 5",1,204,88
+M,k4_b0.50,23,"Joint planning, CBS limit 5",1,156,63
+M,k4_b0.50,24,"Joint planning, CBS limit 5",1,143,66
+M,k4_b0.50,25,"Joint planning, CBS limit 5",1,140,68
+M,k4_b0.50,26,"Joint planning, CBS limit 5",1,118,54
+M,k4_b0.50,27,"Joint planning, CBS limit 5",1,196,66
+M,k4_b0.50,28,"Joint planning, CBS limit 5",1,182,62
+M,k4_b0.50,29,"Joint planning, CBS limit 5",1,119,61
+M,k4_b0.50,30,"Joint planning, CBS limit 5",1,148,72
+M,k4_b0.50,31,"Joint planning, CBS limit 5",1,87,44
+M,k4_b0.50,32,"Joint planning, CBS limit 5",1,126,54
+M,k4_b0.50,33,"Joint planning, CBS limit 5",1,76,42
+M,k4_b0.50,34,"Joint planning, CBS limit 5",1,135,61
+M,k4_b0.50,35,"Joint planning, CBS limit 5",1,114,50
+M,k4_b0.50,36,"Joint planning, CBS limit 5",1,199,50
+M,k4_b0.50,37,"Joint planning, CBS limit 5",1,150,80
+M,k4_b0.50,38,"Joint planning, CBS limit 5",1,151,60
+M,k4_b0.50,39,"Joint planning, CBS limit 5",1,139,76
+M,k4_b0.50,40,"Joint planning, CBS limit 5",1,75,42
+M,k4_b0.50,41,"Joint planning, CBS limit 5",1,157,80
+M,k4_b0.50,42,"Joint planning, CBS limit 5",1,171,86
+M,k4_b0.50,43,"Joint planning, CBS limit 5",1,176,75
+M,k4_b0.50,44,"Joint planning, CBS limit 5",1,76,38
+M,k4_b0.50,45,"Joint planning, CBS limit 5",1,260,58
+M,k4_b0.50,46,"Joint planning, CBS limit 5",1,123,56
+M,k4_b0.50,47,"Joint planning, CBS limit 5",1,131,74
+M,k4_b0.50,48,"Joint planning, CBS limit 5",1,162,86
+M,k4_b0.50,49,"Joint planning, CBS limit 5",1,168,58
+M,k4_b0.50,50,"Joint planning, CBS limit 5",1,212,84
+M,k4_b0.50,51,"Joint planning, CBS limit 5",1,115,54
+M,k4_b0.50,52,"Joint planning, CBS limit 5",1,297,62
+M,k4_b0.50,53,"Joint planning, CBS limit 5",1,129,74
+M,k4_b0.50,54,"Joint planning, CBS limit 5",1,139,56
+M,k4_b0.50,55,"Joint planning, CBS limit 5",1,154,67
+M,k4_b0.50,56,"Joint planning, CBS limit 5",1,140,74
+M,k4_b0.50,57,"Joint planning, CBS limit 5",1,139,70
+M,k4_b0.50,58,"Joint planning, CBS limit 5",1,166,77
+M,k4_b0.50,59,"Joint planning, CBS limit 5",1,171,56
+M,k4_b0.50,60,"Joint planning, CBS limit 5",1,138,64
+M,k4_b0.50,61,"Joint planning, CBS limit 5",1,108,62
+M,k4_b0.50,62,"Joint planning, CBS limit 5",1,138,68
+M,k4_b0.50,63,"Joint planning, CBS limit 5",1,150,72
+M,k4_b0.50,64,"Joint planning, CBS limit 5",1,156,74
+M,k4_b0.50,65,"Joint planning, CBS limit 5",1,203,86
+M,k4_b0.50,66,"Joint planning, CBS limit 5",1,238,86
+M,k4_b0.50,67,"Joint planning, CBS limit 5",1,170,87
+M,k4_b0.50,68,"Joint planning, CBS limit 5",1,108,60
+M,k4_b0.50,69,"Joint planning, CBS limit 5",1,227,82
+M,k4_b0.50,70,"Joint planning, CBS limit 5",1,197,78
+M,k4_b0.50,71,"Joint planning, CBS limit 5",1,138,56
+M,k4_b0.50,72,"Joint planning, CBS limit 5",1,181,88
+M,k4_b0.50,73,"Joint planning, CBS limit 5",1,168,76
+M,k4_b0.50,74,"Joint planning, CBS limit 5",1,154,92
+M,k4_b0.50,75,"Joint planning, CBS limit 5",1,139,63
+M,k4_b0.50,76,"Joint planning, CBS limit 5",1,193,77
+M,k4_b0.50,77,"Joint planning, CBS limit 5",1,166,73
+M,k4_b0.50,78,"Joint planning, CBS limit 5",1,203,56
+M,k4_b0.50,79,"Joint planning, CBS limit 5",1,214,80
+M,k4_b0.50,80,"Joint planning, CBS limit 5",1,103,52
+M,k4_b0.50,81,"Joint planning, CBS limit 5",1,170,58
+M,k4_b0.50,82,"Joint planning, CBS limit 5",1,142,58
+M,k4_b0.50,83,"Joint planning, CBS limit 5",1,177,92
+M,k4_b0.50,84,"Joint planning, CBS limit 5",1,80,46
+M,k4_b0.50,85,"Joint planning, CBS limit 5",1,135,50
+M,k4_b0.50,86,"Joint planning, CBS limit 5",1,107,48
+M,k4_b0.50,87,"Joint planning, CBS limit 5",1,128,52
+M,k4_b0.50,88,"Joint planning, CBS limit 5",1,84,41
+M,k4_b0.50,89,"Joint planning, CBS limit 5",1,209,80
+M,k4_b0.50,90,"Joint planning, CBS limit 5",1,200,70
+M,k4_b0.50,91,"Joint planning, CBS limit 5",1,118,54
+M,k4_b0.50,92,"Joint planning, CBS limit 5",1,90,44
+M,k4_b0.50,93,"Joint planning, CBS limit 5",1,158,64
+M,k4_b0.50,94,"Joint planning, CBS limit 5",1,148,78
+M,k4_b0.50,95,"Joint planning, CBS limit 5",1,109,62
+M,k4_b0.50,96,"Joint planning, CBS limit 5",1,104,64
+M,k4_b0.50,97,"Joint planning, CBS limit 5",1,148,82
+M,k4_b0.50,98,"Joint planning, CBS limit 5",1,219,80
+M,k4_b0.50,99,"Joint planning, CBS limit 5",1,136,62
+M,k4_b0.30,0,Joint planning (ours),1,98,60
+M,k4_b0.30,1,Joint planning (ours),1,121,77
+M,k4_b0.30,2,Joint planning (ours),1,94,44
+M,k4_b0.30,3,Joint planning (ours),1,111,79
+M,k4_b0.30,4,Joint planning (ours),1,105,52
+M,k4_b0.30,5,Joint planning (ours),1,112,66
+M,k4_b0.30,6,Joint planning (ours),1,109,56
+M,k4_b0.30,7,Joint planning (ours),1,87,64
+M,k4_b0.30,8,Joint planning (ours),1,122,60
+M,k4_b0.30,9,Joint planning (ours),1,97,70
+M,k4_b0.30,10,Joint planning (ours),1,84,70
+M,k4_b0.30,11,Joint planning (ours),1,136,74
+M,k4_b0.30,12,Joint planning (ours),1,99,68
+M,k4_b0.30,13,Joint planning (ours),1,91,62
+M,k4_b0.30,14,Joint planning (ours),1,109,75
+M,k4_b0.30,15,Joint planning (ours),1,138,80
+M,k4_b0.30,16,Joint planning (ours),1,110,72
+M,k4_b0.30,17,Joint planning (ours),1,113,60
+M,k4_b0.30,18,Joint planning (ours),1,145,82
+M,k4_b0.30,19,Joint planning (ours),1,107,68
+M,k4_b0.30,20,Joint planning (ours),1,55,47
+M,k4_b0.30,21,Joint planning (ours),1,76,48
+M,k4_b0.30,22,Joint planning (ours),1,142,60
+M,k4_b0.30,23,Joint planning (ours),1,129,88
+M,k4_b0.30,24,Joint planning (ours),1,83,56
+M,k4_b0.30,25,Joint planning (ours),1,68,56
+M,k4_b0.30,26,Joint planning (ours),1,166,72
+M,k4_b0.30,27,Joint planning (ours),1,111,84
+M,k4_b0.30,28,Joint planning (ours),1,118,80
+M,k4_b0.30,29,Joint planning (ours),1,80,70
+M,k4_b0.30,30,Joint planning (ours),1,104,62
+M,k4_b0.30,31,Joint planning (ours),1,86,72
+M,k4_b0.30,32,Joint planning (ours),1,104,83
+M,k4_b0.30,33,Joint planning (ours),1,100,72
+M,k4_b0.30,34,Joint planning (ours),1,132,87
+M,k4_b0.30,35,Joint planning (ours),1,86,66
+M,k4_b0.30,36,Joint planning (ours),1,85,50
+M,k4_b0.30,37,Joint planning (ours),1,71,48
+M,k4_b0.30,38,Joint planning (ours),1,144,80
+M,k4_b0.30,39,Joint planning (ours),1,132,67
+M,k4_b0.30,40,Joint planning (ours),1,84,64
+M,k4_b0.30,41,Joint planning (ours),1,76,55
+M,k4_b0.30,42,Joint planning (ours),1,120,72
+M,k4_b0.30,43,Joint planning (ours),1,118,93
+M,k4_b0.30,44,Joint planning (ours),1,90,65
+M,k4_b0.30,45,Joint planning (ours),1,113,64
+M,k4_b0.30,46,Joint planning (ours),1,82,60
+M,k4_b0.30,47,Joint planning (ours),1,94,52
+M,k4_b0.30,48,Joint planning (ours),1,118,75
+M,k4_b0.30,49,Joint planning (ours),1,92,66
+M,k4_b0.30,50,Joint planning (ours),1,113,80
+M,k4_b0.30,51,Joint planning (ours),1,118,74
+M,k4_b0.30,52,Joint planning (ours),1,107,65
+M,k4_b0.30,53,Joint planning (ours),1,118,54
+M,k4_b0.30,54,Joint planning (ours),1,93,44
+M,k4_b0.30,55,Joint planning (ours),1,68,52
+M,k4_b0.30,56,Joint planning (ours),1,108,64
+M,k4_b0.30,57,Joint planning (ours),1,86,54
+M,k4_b0.30,58,Joint planning (ours),1,79,56
+M,k4_b0.30,59,Joint planning (ours),1,100,69
+M,k4_b0.30,60,Joint planning (ours),1,100,54
+M,k4_b0.30,61,Joint planning (ours),1,79,58
+M,k4_b0.30,62,Joint planning (ours),1,125,74
+M,k4_b0.30,63,Joint planning (ours),1,164,80
+M,k4_b0.30,64,Joint planning (ours),1,128,74
+M,k4_b0.30,65,Joint planning (ours),1,98,74
+M,k4_b0.30,66,Joint planning (ours),1,70,48
+M,k4_b0.30,67,Joint planning (ours),1,104,56
+M,k4_b0.30,68,Joint planning (ours),1,114,76
+M,k4_b0.30,69,Joint planning (ours),1,100,60
+M,k4_b0.30,70,Joint planning (ours),1,106,70
+M,k4_b0.30,71,Joint planning (ours),1,78,56
+M,k4_b0.30,72,Joint planning (ours),1,104,62
+M,k4_b0.30,73,Joint planning (ours),1,129,72
+M,k4_b0.30,74,Joint planning (ours),1,66,46
+M,k4_b0.30,75,Joint planning (ours),1,72,64
+M,k4_b0.30,76,Joint planning (ours),1,82,54
+M,k4_b0.30,77,Joint planning (ours),1,114,70
+M,k4_b0.30,78,Joint planning (ours),1,76,52
+M,k4_b0.30,79,Joint planning (ours),1,104,73
+M,k4_b0.30,80,Joint planning (ours),1,124,68
+M,k4_b0.30,81,Joint planning (ours),1,84,53
+M,k4_b0.30,82,Joint planning (ours),1,88,58
+M,k4_b0.30,83,Joint planning (ours),1,79,60
+M,k4_b0.30,84,Joint planning (ours),1,128,78
+M,k4_b0.30,85,Joint planning (ours),1,81,68
+M,k4_b0.30,86,Joint planning (ours),1,86,60
+M,k4_b0.30,87,Joint planning (ours),1,121,66
+M,k4_b0.30,88,Joint planning (ours),1,119,54
+M,k4_b0.30,89,Joint planning (ours),1,129,88
+M,k4_b0.30,90,Joint planning (ours),1,131,77
+M,k4_b0.30,91,Joint planning (ours),1,117,68
+M,k4_b0.30,92,Joint planning (ours),1,119,86
+M,k4_b0.30,93,Joint planning (ours),1,68,44
+M,k4_b0.30,94,Joint planning (ours),1,152,94
+M,k4_b0.30,95,Joint planning (ours),1,111,64
+M,k4_b0.30,96,Joint planning (ours),1,134,68
+M,k4_b0.30,97,Joint planning (ours),1,109,79
+M,k4_b0.30,98,Joint planning (ours),1,78,46
+M,k4_b0.30,99,Joint planning (ours),1,87,58
+M,k4_b0.40,0,Joint planning (ours),1,139,78
+M,k4_b0.40,1,Joint planning (ours),1,70,40
+M,k4_b0.40,2,Joint planning (ours),1,100,56
+M,k4_b0.40,3,Joint planning (ours),1,128,70
+M,k4_b0.40,4,Joint planning (ours),1,131,80
+M,k4_b0.40,5,Joint planning (ours),1,123,66
+M,k4_b0.40,6,Joint planning (ours),1,75,52
+M,k4_b0.40,7,Joint planning (ours),1,178,63
+M,k4_b0.40,8,Joint planning (ours),1,119,75
+M,k4_b0.40,9,Joint planning (ours),1,69,42
+M,k4_b0.40,10,Joint planning (ours),1,122,69
+M,k4_b0.40,11,Joint planning (ours),1,117,66
+M,k4_b0.40,12,Joint planning (ours),1,124,72
+M,k4_b0.40,13,Joint planning (ours),1,169,88
+M,k4_b0.40,14,Joint planning (ours),1,103,56
+M,k4_b0.40,15,Joint planning (ours),1,127,70
+M,k4_b0.40,16,Joint planning (ours),1,92,53
+M,k4_b0.40,17,Joint planning (ours),1,97,50
+M,k4_b0.40,18,Joint planning (ours),1,114,64
+M,k4_b0.40,19,Joint planning (ours),1,223,88
+M,k4_b0.40,20,Joint planning (ours),1,132,80
+M,k4_b0.40,21,Joint planning (ours),1,148,77
+M,k4_b0.40,22,Joint planning (ours),1,105,64
+M,k4_b0.40,23,Joint planning (ours),1,84,54
+M,k4_b0.40,24,Joint planning (ours),1,133,88
+M,k4_b0.40,25,Joint planning (ours),1,110,76
+M,k4_b0.40,26,Joint planning (ours),1,98,64
+M,k4_b0.40,27,Joint planning (ours),1,116,60
+M,k4_b0.40,28,Joint planning (ours),1,131,60
+M,k4_b0.40,29,Joint planning (ours),1,124,70
+M,k4_b0.40,30,Joint planning (ours),1,113,76
+M,k4_b0.40,31,Joint planning (ours),1,183,52
+M,k4_b0.40,32,Joint planning (ours),1,146,68
+M,k4_b0.40,33,Joint planning (ours),1,115,52
+M,k4_b0.40,34,Joint planning (ours),1,142,72
+M,k4_b0.40,35,Joint planning (ours),1,89,56
+M,k4_b0.40,36,Joint planning (ours),1,153,76
+M,k4_b0.40,37,Joint planning (ours),1,94,62
+M,k4_b0.40,38,Joint planning (ours),1,123,74
+M,k4_b0.40,39,Joint planning (ours),1,139,72
+M,k4_b0.40,40,Joint planning (ours),1,204,86
+M,k4_b0.40,41,Joint planning (ours),1,127,72
+M,k4_b0.40,42,Joint planning (ours),1,128,60
+M,k4_b0.40,43,Joint planning (ours),1,170,87
+M,k4_b0.40,44,Joint planning (ours),1,78,52
+M,k4_b0.40,45,Joint planning (ours),1,146,89
+M,k4_b0.40,46,Joint planning (ours),1,102,52
+M,k4_b0.40,47,Joint planning (ours),1,104,56
+M,k4_b0.40,48,Joint planning (ours),1,95,56
+M,k4_b0.40,49,Joint planning (ours),1,114,64
+M,k4_b0.40,50,Joint planning (ours),1,185,83
+M,k4_b0.40,51,Joint planning (ours),1,133,86
+M,k4_b0.40,52,Joint planning (ours),1,160,73
+M,k4_b0.40,53,Joint planning (ours),1,108,66
+M,k4_b0.40,54,Joint planning (ours),1,81,48
+M,k4_b0.40,55,Joint planning (ours),1,102,54
+M,k4_b0.40,56,Joint planning (ours),1,91,58
+M,k4_b0.40,57,Joint planning (ours),1,77,54
+M,k4_b0.40,58,Joint planning (ours),1,160,86
+M,k4_b0.40,59,Joint planning (ours),1,106,56
+M,k4_b0.40,60,Joint planning (ours),1,155,76
+M,k4_b0.40,61,Joint planning (ours),1,145,54
+M,k4_b0.40,62,Joint planning (ours),1,161,80
+M,k4_b0.40,63,Joint planning (ours),1,82,57
+M,k4_b0.40,64,Joint planning (ours),1,98,64
+M,k4_b0.40,65,Joint planning (ours),1,165,64
+M,k4_b0.40,66,Joint planning (ours),1,98,58
+M,k4_b0.40,67,Joint planning (ours),1,78,44
+M,k4_b0.40,68,Joint planning (ours),1,66,48
+M,k4_b0.40,69,Joint planning (ours),1,113,52
+M,k4_b0.40,70,Joint planning (ours),1,149,78
+M,k4_b0.40,71,Joint planning (ours),1,161,86
+M,k4_b0.40,72,Joint planning (ours),1,131,68
+M,k4_b0.40,73,Joint planning (ours),1,140,75
+M,k4_b0.40,74,Joint planning (ours),1,111,51
+M,k4_b0.40,75,Joint planning (ours),1,164,89
+M,k4_b0.40,76,Joint planning (ours),1,86,50
+M,k4_b0.40,77,Joint planning (ours),1,126,66
+M,k4_b0.40,78,Joint planning (ours),1,138,70
+M,k4_b0.40,79,Joint planning (ours),1,135,76
+M,k4_b0.40,80,Joint planning (ours),1,99,66
+M,k4_b0.40,81,Joint planning (ours),1,79,51
+M,k4_b0.40,82,Joint planning (ours),1,161,78
+M,k4_b0.40,83,Joint planning (ours),1,195,64
+M,k4_b0.40,84,Joint planning (ours),1,120,62
+M,k4_b0.40,85,Joint planning (ours),1,154,62
+M,k4_b0.40,86,Joint planning (ours),1,167,80
+M,k4_b0.40,87,Joint planning (ours),1,128,64
+M,k4_b0.40,88,Joint planning (ours),1,199,76
+M,k4_b0.40,89,Joint planning (ours),1,169,70
+M,k4_b0.40,90,Joint planning (ours),1,127,78
+M,k4_b0.40,91,Joint planning (ours),1,183,72
+M,k4_b0.40,92,Joint planning (ours),1,150,74
+M,k4_b0.40,93,Joint planning (ours),1,139,80
+M,k4_b0.40,94,Joint planning (ours),1,120,72
+M,k4_b0.40,95,Joint planning (ours),1,102,64
+M,k4_b0.40,96,Joint planning (ours),1,122,72
+M,k4_b0.40,97,Joint planning (ours),1,152,85
+M,k4_b0.40,98,Joint planning (ours),1,166,84
+M,k4_b0.40,99,Joint planning (ours),1,150,70
+M,k4_b0.50,0,Joint planning (ours),1,126,56
+M,k4_b0.50,1,Joint planning (ours),1,279,84
+M,k4_b0.50,2,Joint planning (ours),1,105,63
+M,k4_b0.50,3,Joint planning (ours),1,170,80
+M,k4_b0.50,4,Joint planning (ours),1,149,76
+M,k4_b0.50,5,Joint planning (ours),1,146,60
+M,k4_b0.50,6,Joint planning (ours),1,96,40
+M,k4_b0.50,7,Joint planning (ours),1,117,57
+M,k4_b0.50,8,Joint planning (ours),1,113,64
+M,k4_b0.50,9,Joint planning (ours),1,124,72
+M,k4_b0.50,10,Joint planning (ours),1,187,88
+M,k4_b0.50,11,Joint planning (ours),1,124,58
+M,k4_b0.50,12,Joint planning (ours),1,182,80
+M,k4_b0.50,13,Joint planning (ours),1,209,69
+M,k4_b0.50,14,Joint planning (ours),1,173,76
+M,k4_b0.50,15,Joint planning (ours),1,143,68
+M,k4_b0.50,16,Joint planning (ours),1,226,72
+M,k4_b0.50,17,Joint planning (ours),1,131,70
+M,k4_b0.50,18,Joint planning (ours),1,144,64
+M,k4_b0.50,19,Joint planning (ours),1,87,54
+M,k4_b0.50,20,Joint planning (ours),1,143,86
+M,k4_b0.50,21,Joint planning (ours),1,81,33
+M,k4_b0.50,22,Joint planning (ours),1,204,88
+M,k4_b0.50,23,Joint planning (ours),1,156,63
+M,k4_b0.50,24,Joint planning (ours),1,159,66
+M,k4_b0.50,25,Joint planning (ours),1,140,68
+M,k4_b0.50,26,Joint planning (ours),1,137,54
+M,k4_b0.50,27,Joint planning (ours),1,238,66
+M,k4_b0.50,28,Joint planning (ours),1,182,62
+M,k4_b0.50,29,Joint planning (ours),1,113,61
+M,k4_b0.50,30,Joint planning (ours),1,148,72
+M,k4_b0.50,31,Joint planning (ours),1,87,44
+M,k4_b0.50,32,Joint planning (ours),1,126,54
+M,k4_b0.50,33,Joint planning (ours),1,76,42
+M,k4_b0.50,34,Joint planning (ours),1,135,61
+M,k4_b0.50,35,Joint planning (ours),1,114,50
+M,k4_b0.50,36,Joint planning (ours),1,199,50
+M,k4_b0.50,37,Joint planning (ours),1,150,80
+M,k4_b0.50,38,Joint planning (ours),1,151,60
+M,k4_b0.50,39,Joint planning (ours),1,150,76
+M,k4_b0.50,40,Joint planning (ours),1,75,42
+M,k4_b0.50,41,Joint planning (ours),1,157,80
+M,k4_b0.50,42,Joint planning (ours),1,171,86
+M,k4_b0.50,43,Joint planning (ours),1,191,75
+M,k4_b0.50,44,Joint planning (ours),1,83,38
+M,k4_b0.50,45,Joint planning (ours),1,260,58
+M,k4_b0.50,46,Joint planning (ours),1,123,56
+M,k4_b0.50,47,Joint planning (ours),1,124,74
+M,k4_b0.50,48,Joint planning (ours),1,162,86
+M,k4_b0.50,49,Joint planning (ours),1,168,58
+M,k4_b0.50,50,Joint planning (ours),1,202,84
+M,k4_b0.50,51,Joint planning (ours),1,109,54
+M,k4_b0.50,52,Joint planning (ours),1,166,62
+M,k4_b0.50,53,Joint planning (ours),1,129,74
+M,k4_b0.50,54,Joint planning (ours),1,139,56
+M,k4_b0.50,55,Joint planning (ours),1,154,67
+M,k4_b0.50,56,Joint planning (ours),1,140,74
+M,k4_b0.50,57,Joint planning (ours),1,139,70
+M,k4_b0.50,58,Joint planning (ours),1,166,77
+M,k4_b0.50,59,Joint planning (ours),1,171,56
+M,k4_b0.50,60,Joint planning (ours),1,138,64
+M,k4_b0.50,61,Joint planning (ours),1,108,62
+M,k4_b0.50,62,Joint planning (ours),1,138,68
+M,k4_b0.50,63,Joint planning (ours),1,150,72
+M,k4_b0.50,64,Joint planning (ours),1,146,74
+M,k4_b0.50,65,Joint planning (ours),1,203,86
+M,k4_b0.50,66,Joint planning (ours),1,238,86
+M,k4_b0.50,67,Joint planning (ours),1,170,87
+M,k4_b0.50,68,Joint planning (ours),1,108,60
+M,k4_b0.50,69,Joint planning (ours),1,227,82
+M,k4_b0.50,70,Joint planning (ours),1,164,78
+M,k4_b0.50,71,Joint planning (ours),1,138,56
+M,k4_b0.50,72,Joint planning (ours),1,164,88
+M,k4_b0.50,73,Joint planning (ours),1,179,76
+M,k4_b0.50,74,Joint planning (ours),1,154,92
+M,k4_b0.50,75,Joint planning (ours),1,134,63
+M,k4_b0.50,76,Joint planning (ours),1,193,77
+M,k4_b0.50,77,Joint planning (ours),1,142,73
+M,k4_b0.50,78,Joint planning (ours),1,203,56
+M,k4_b0.50,79,Joint planning (ours),1,214,80
+M,k4_b0.50,80,Joint planning (ours),1,103,52
+M,k4_b0.50,81,Joint planning (ours),1,190,58
+M,k4_b0.50,82,Joint planning (ours),1,142,58
+M,k4_b0.50,83,Joint planning (ours),1,177,92
+M,k4_b0.50,84,Joint planning (ours),1,80,46
+M,k4_b0.50,85,Joint planning (ours),1,134,50
+M,k4_b0.50,86,Joint planning (ours),1,146,48
+M,k4_b0.50,87,Joint planning (ours),1,128,52
+M,k4_b0.50,88,Joint planning (ours),1,84,41
+M,k4_b0.50,89,Joint planning (ours),1,150,80
+M,k4_b0.50,90,Joint planning (ours),1,200,70
+M,k4_b0.50,91,Joint planning (ours),1,118,54
+M,k4_b0.50,92,Joint planning (ours),1,101,44
+M,k4_b0.50,93,Joint planning (ours),1,158,64
+M,k4_b0.50,94,Joint planning (ours),1,149,78
+M,k4_b0.50,95,Joint planning (ours),1,109,62
+M,k4_b0.50,96,Joint planning (ours),1,103,64
+M,k4_b0.50,97,Joint planning (ours),1,161,82
+M,k4_b0.50,98,Joint planning (ours),1,219,80
+M,k4_b0.50,99,Joint planning (ours),1,136,62
+M,k4_b0.30,0,"Joint planning, plan chosen for the deadline",1,87,60
+M,k4_b0.30,1,"Joint planning, plan chosen for the deadline",1,121,77
+M,k4_b0.30,2,"Joint planning, plan chosen for the deadline",1,94,44
+M,k4_b0.30,3,"Joint planning, plan chosen for the deadline",1,122,79
+M,k4_b0.30,4,"Joint planning, plan chosen for the deadline",1,105,52
+M,k4_b0.30,5,"Joint planning, plan chosen for the deadline",1,115,66
+M,k4_b0.30,6,"Joint planning, plan chosen for the deadline",1,104,56
+M,k4_b0.30,7,"Joint planning, plan chosen for the deadline",1,81,64
+M,k4_b0.30,8,"Joint planning, plan chosen for the deadline",1,98,60
+M,k4_b0.30,9,"Joint planning, plan chosen for the deadline",1,97,70
+M,k4_b0.30,10,"Joint planning, plan chosen for the deadline",1,84,70
+M,k4_b0.30,11,"Joint planning, plan chosen for the deadline",1,147,74
+M,k4_b0.30,12,"Joint planning, plan chosen for the deadline",1,99,68
+M,k4_b0.30,13,"Joint planning, plan chosen for the deadline",1,91,62
+M,k4_b0.30,14,"Joint planning, plan chosen for the deadline",1,109,75
+M,k4_b0.30,15,"Joint planning, plan chosen for the deadline",1,138,80
+M,k4_b0.30,16,"Joint planning, plan chosen for the deadline",1,113,72
+M,k4_b0.30,17,"Joint planning, plan chosen for the deadline",1,113,60
+M,k4_b0.30,18,"Joint planning, plan chosen for the deadline",1,113,82
+M,k4_b0.30,19,"Joint planning, plan chosen for the deadline",1,90,68
+M,k4_b0.30,20,"Joint planning, plan chosen for the deadline",1,55,47
+M,k4_b0.30,21,"Joint planning, plan chosen for the deadline",1,76,48
+M,k4_b0.30,22,"Joint planning, plan chosen for the deadline",1,135,60
+M,k4_b0.30,23,"Joint planning, plan chosen for the deadline",1,129,88
+M,k4_b0.30,24,"Joint planning, plan chosen for the deadline",1,83,56
+M,k4_b0.30,25,"Joint planning, plan chosen for the deadline",1,68,56
+M,k4_b0.30,26,"Joint planning, plan chosen for the deadline",1,104,72
+M,k4_b0.30,27,"Joint planning, plan chosen for the deadline",1,113,84
+M,k4_b0.30,28,"Joint planning, plan chosen for the deadline",1,118,80
+M,k4_b0.30,29,"Joint planning, plan chosen for the deadline",1,80,70
+M,k4_b0.30,30,"Joint planning, plan chosen for the deadline",1,104,62
+M,k4_b0.30,31,"Joint planning, plan chosen for the deadline",1,86,72
+M,k4_b0.30,32,"Joint planning, plan chosen for the deadline",1,104,83
+M,k4_b0.30,33,"Joint planning, plan chosen for the deadline",1,100,72
+M,k4_b0.30,34,"Joint planning, plan chosen for the deadline",1,124,87
+M,k4_b0.30,35,"Joint planning, plan chosen for the deadline",1,98,66
+M,k4_b0.30,36,"Joint planning, plan chosen for the deadline",1,85,50
+M,k4_b0.30,37,"Joint planning, plan chosen for the deadline",1,69,48
+M,k4_b0.30,38,"Joint planning, plan chosen for the deadline",1,144,80
+M,k4_b0.30,39,"Joint planning, plan chosen for the deadline",1,120,67
+M,k4_b0.30,40,"Joint planning, plan chosen for the deadline",1,84,64
+M,k4_b0.30,41,"Joint planning, plan chosen for the deadline",1,76,55
+M,k4_b0.30,42,"Joint planning, plan chosen for the deadline",1,100,72
+M,k4_b0.30,43,"Joint planning, plan chosen for the deadline",1,118,93
+M,k4_b0.30,44,"Joint planning, plan chosen for the deadline",1,90,65
+M,k4_b0.30,45,"Joint planning, plan chosen for the deadline",1,85,64
+M,k4_b0.30,46,"Joint planning, plan chosen for the deadline",1,82,60
+M,k4_b0.30,47,"Joint planning, plan chosen for the deadline",1,94,52
+M,k4_b0.30,48,"Joint planning, plan chosen for the deadline",1,118,75
+M,k4_b0.30,49,"Joint planning, plan chosen for the deadline",1,92,66
+M,k4_b0.30,50,"Joint planning, plan chosen for the deadline",1,113,80
+M,k4_b0.30,51,"Joint planning, plan chosen for the deadline",1,118,74
+M,k4_b0.30,52,"Joint planning, plan chosen for the deadline",1,89,65
+M,k4_b0.30,53,"Joint planning, plan chosen for the deadline",1,134,54
+M,k4_b0.30,54,"Joint planning, plan chosen for the deadline",1,92,44
+M,k4_b0.30,55,"Joint planning, plan chosen for the deadline",1,68,52
+M,k4_b0.30,56,"Joint planning, plan chosen for the deadline",1,108,64
+M,k4_b0.30,57,"Joint planning, plan chosen for the deadline",1,83,54
+M,k4_b0.30,58,"Joint planning, plan chosen for the deadline",1,71,56
+M,k4_b0.30,59,"Joint planning, plan chosen for the deadline",1,92,69
+M,k4_b0.30,60,"Joint planning, plan chosen for the deadline",1,79,54
+M,k4_b0.30,61,"Joint planning, plan chosen for the deadline",1,75,58
+M,k4_b0.30,62,"Joint planning, plan chosen for the deadline",1,125,74
+M,k4_b0.30,63,"Joint planning, plan chosen for the deadline",1,164,80
+M,k4_b0.30,64,"Joint planning, plan chosen for the deadline",1,128,74
+M,k4_b0.30,65,"Joint planning, plan chosen for the deadline",1,93,74
+M,k4_b0.30,66,"Joint planning, plan chosen for the deadline",1,70,48
+M,k4_b0.30,67,"Joint planning, plan chosen for the deadline",1,84,56
+M,k4_b0.30,68,"Joint planning, plan chosen for the deadline",1,114,76
+M,k4_b0.30,69,"Joint planning, plan chosen for the deadline",1,100,60
+M,k4_b0.30,70,"Joint planning, plan chosen for the deadline",1,106,70
+M,k4_b0.30,71,"Joint planning, plan chosen for the deadline",1,79,56
+M,k4_b0.30,72,"Joint planning, plan chosen for the deadline",1,104,62
+M,k4_b0.30,73,"Joint planning, plan chosen for the deadline",1,128,72
+M,k4_b0.30,74,"Joint planning, plan chosen for the deadline",1,66,46
+M,k4_b0.30,75,"Joint planning, plan chosen for the deadline",1,89,64
+M,k4_b0.30,76,"Joint planning, plan chosen for the deadline",1,75,54
+M,k4_b0.30,77,"Joint planning, plan chosen for the deadline",1,114,70
+M,k4_b0.30,78,"Joint planning, plan chosen for the deadline",1,76,52
+M,k4_b0.30,79,"Joint planning, plan chosen for the deadline",1,104,73
+M,k4_b0.30,80,"Joint planning, plan chosen for the deadline",1,92,68
+M,k4_b0.30,81,"Joint planning, plan chosen for the deadline",1,87,53
+M,k4_b0.30,82,"Joint planning, plan chosen for the deadline",1,101,58
+M,k4_b0.30,83,"Joint planning, plan chosen for the deadline",1,79,60
+M,k4_b0.30,84,"Joint planning, plan chosen for the deadline",1,128,78
+M,k4_b0.30,85,"Joint planning, plan chosen for the deadline",1,81,68
+M,k4_b0.30,86,"Joint planning, plan chosen for the deadline",1,81,60
+M,k4_b0.30,87,"Joint planning, plan chosen for the deadline",1,121,66
+M,k4_b0.30,88,"Joint planning, plan chosen for the deadline",1,96,54
+M,k4_b0.30,89,"Joint planning, plan chosen for the deadline",1,129,88
+M,k4_b0.30,90,"Joint planning, plan chosen for the deadline",1,131,77
+M,k4_b0.30,91,"Joint planning, plan chosen for the deadline",1,117,68
+M,k4_b0.30,92,"Joint planning, plan chosen for the deadline",1,119,86
+M,k4_b0.30,93,"Joint planning, plan chosen for the deadline",1,68,44
+M,k4_b0.30,94,"Joint planning, plan chosen for the deadline",1,152,94
+M,k4_b0.30,95,"Joint planning, plan chosen for the deadline",1,111,64
+M,k4_b0.30,96,"Joint planning, plan chosen for the deadline",1,120,68
+M,k4_b0.30,97,"Joint planning, plan chosen for the deadline",1,109,79
+M,k4_b0.30,98,"Joint planning, plan chosen for the deadline",1,78,46
+M,k4_b0.30,99,"Joint planning, plan chosen for the deadline",1,81,58
+M,k4_b0.40,0,"Joint planning, plan chosen for the deadline",1,139,78
+M,k4_b0.40,1,"Joint planning, plan chosen for the deadline",1,70,40
+M,k4_b0.40,2,"Joint planning, plan chosen for the deadline",1,100,56
+M,k4_b0.40,3,"Joint planning, plan chosen for the deadline",1,128,70
+M,k4_b0.40,4,"Joint planning, plan chosen for the deadline",1,131,80
+M,k4_b0.40,5,"Joint planning, plan chosen for the deadline",1,99,66
+M,k4_b0.40,6,"Joint planning, plan chosen for the deadline",1,75,52
+M,k4_b0.40,7,"Joint planning, plan chosen for the deadline",1,176,63
+M,k4_b0.40,8,"Joint planning, plan chosen for the deadline",1,98,75
+M,k4_b0.40,9,"Joint planning, plan chosen for the deadline",1,69,42
+M,k4_b0.40,10,"Joint planning, plan chosen for the deadline",1,122,69
+M,k4_b0.40,11,"Joint planning, plan chosen for the deadline",1,117,66
+M,k4_b0.40,12,"Joint planning, plan chosen for the deadline",1,128,72
+M,k4_b0.40,13,"Joint planning, plan chosen for the deadline",1,134,88
+M,k4_b0.40,14,"Joint planning, plan chosen for the deadline",1,91,56
+M,k4_b0.40,15,"Joint planning, plan chosen for the deadline",1,127,70
+M,k4_b0.40,16,"Joint planning, plan chosen for the deadline",1,92,53
+M,k4_b0.40,17,"Joint planning, plan chosen for the deadline",1,97,50
+M,k4_b0.40,18,"Joint planning, plan chosen for the deadline",1,99,64
+M,k4_b0.40,19,"Joint planning, plan chosen for the deadline",1,180,88
+M,k4_b0.40,20,"Joint planning, plan chosen for the deadline",1,132,80
+M,k4_b0.40,21,"Joint planning, plan chosen for the deadline",1,148,77
+M,k4_b0.40,22,"Joint planning, plan chosen for the deadline",1,106,64
+M,k4_b0.40,23,"Joint planning, plan chosen for the deadline",1,84,54
+M,k4_b0.40,24,"Joint planning, plan chosen for the deadline",1,114,88
+M,k4_b0.40,25,"Joint planning, plan chosen for the deadline",1,141,76
+M,k4_b0.40,26,"Joint planning, plan chosen for the deadline",1,98,64
+M,k4_b0.40,27,"Joint planning, plan chosen for the deadline",1,118,60
+M,k4_b0.40,28,"Joint planning, plan chosen for the deadline",1,131,60
+M,k4_b0.40,29,"Joint planning, plan chosen for the deadline",1,124,70
+M,k4_b0.40,30,"Joint planning, plan chosen for the deadline",1,120,76
+M,k4_b0.40,31,"Joint planning, plan chosen for the deadline",1,98,52
+M,k4_b0.40,32,"Joint planning, plan chosen for the deadline",1,132,68
+M,k4_b0.40,33,"Joint planning, plan chosen for the deadline",1,86,52
+M,k4_b0.40,34,"Joint planning, plan chosen for the deadline",1,142,72
+M,k4_b0.40,35,"Joint planning, plan chosen for the deadline",1,89,56
+M,k4_b0.40,36,"Joint planning, plan chosen for the deadline",1,153,76
+M,k4_b0.40,37,"Joint planning, plan chosen for the deadline",1,96,62
+M,k4_b0.40,38,"Joint planning, plan chosen for the deadline",1,123,74
+M,k4_b0.40,39,"Joint planning, plan chosen for the deadline",1,128,72
+M,k4_b0.40,40,"Joint planning, plan chosen for the deadline",1,176,86
+M,k4_b0.40,41,"Joint planning, plan chosen for the deadline",1,127,72
+M,k4_b0.40,42,"Joint planning, plan chosen for the deadline",1,122,60
+M,k4_b0.40,43,"Joint planning, plan chosen for the deadline",1,170,87
+M,k4_b0.40,44,"Joint planning, plan chosen for the deadline",1,78,52
+M,k4_b0.40,45,"Joint planning, plan chosen for the deadline",1,146,89
+M,k4_b0.40,46,"Joint planning, plan chosen for the deadline",1,102,52
+M,k4_b0.40,47,"Joint planning, plan chosen for the deadline",1,102,56
+M,k4_b0.40,48,"Joint planning, plan chosen for the deadline",1,95,56
+M,k4_b0.40,49,"Joint planning, plan chosen for the deadline",1,119,64
+M,k4_b0.40,50,"Joint planning, plan chosen for the deadline",1,146,83
+M,k4_b0.40,51,"Joint planning, plan chosen for the deadline",1,113,86
+M,k4_b0.40,52,"Joint planning, plan chosen for the deadline",1,160,73
+M,k4_b0.40,53,"Joint planning, plan chosen for the deadline",1,108,66
+M,k4_b0.40,54,"Joint planning, plan chosen for the deadline",1,81,48
+M,k4_b0.40,55,"Joint planning, plan chosen for the deadline",1,102,54
+M,k4_b0.40,56,"Joint planning, plan chosen for the deadline",1,91,58
+M,k4_b0.40,57,"Joint planning, plan chosen for the deadline",1,77,54
+M,k4_b0.40,58,"Joint planning, plan chosen for the deadline",1,160,86
+M,k4_b0.40,59,"Joint planning, plan chosen for the deadline",1,117,56
+M,k4_b0.40,60,"Joint planning, plan chosen for the deadline",1,155,76
+M,k4_b0.40,61,"Joint planning, plan chosen for the deadline",1,145,54
+M,k4_b0.40,62,"Joint planning, plan chosen for the deadline",1,157,80
+M,k4_b0.40,63,"Joint planning, plan chosen for the deadline",1,82,57
+M,k4_b0.40,64,"Joint planning, plan chosen for the deadline",1,112,64
+M,k4_b0.40,65,"Joint planning, plan chosen for the deadline",1,162,64
+M,k4_b0.40,66,"Joint planning, plan chosen for the deadline",1,98,58
+M,k4_b0.40,67,"Joint planning, plan chosen for the deadline",1,70,44
+M,k4_b0.40,68,"Joint planning, plan chosen for the deadline",1,66,48
+M,k4_b0.40,69,"Joint planning, plan chosen for the deadline",1,113,52
+M,k4_b0.40,70,"Joint planning, plan chosen for the deadline",1,138,78
+M,k4_b0.40,71,"Joint planning, plan chosen for the deadline",1,161,86
+M,k4_b0.40,72,"Joint planning, plan chosen for the deadline",1,131,68
+M,k4_b0.40,73,"Joint planning, plan chosen for the deadline",1,140,75
+M,k4_b0.40,74,"Joint planning, plan chosen for the deadline",1,111,51
+M,k4_b0.40,75,"Joint planning, plan chosen for the deadline",1,129,89
+M,k4_b0.40,76,"Joint planning, plan chosen for the deadline",1,86,50
+M,k4_b0.40,77,"Joint planning, plan chosen for the deadline",1,143,66
+M,k4_b0.40,78,"Joint planning, plan chosen for the deadline",1,140,70
+M,k4_b0.40,79,"Joint planning, plan chosen for the deadline",1,135,76
+M,k4_b0.40,80,"Joint planning, plan chosen for the deadline",1,110,66
+M,k4_b0.40,81,"Joint planning, plan chosen for the deadline",1,79,51
+M,k4_b0.40,82,"Joint planning, plan chosen for the deadline",1,161,78
+M,k4_b0.40,83,"Joint planning, plan chosen for the deadline",1,168,64
+M,k4_b0.40,84,"Joint planning, plan chosen for the deadline",1,120,62
+M,k4_b0.40,85,"Joint planning, plan chosen for the deadline",1,154,62
+M,k4_b0.40,86,"Joint planning, plan chosen for the deadline",1,167,80
+M,k4_b0.40,87,"Joint planning, plan chosen for the deadline",1,128,64
+M,k4_b0.40,88,"Joint planning, plan chosen for the deadline",1,121,76
+M,k4_b0.40,89,"Joint planning, plan chosen for the deadline",1,127,70
+M,k4_b0.40,90,"Joint planning, plan chosen for the deadline",1,116,78
+M,k4_b0.40,91,"Joint planning, plan chosen for the deadline",1,171,72
+M,k4_b0.40,92,"Joint planning, plan chosen for the deadline",1,150,74
+M,k4_b0.40,93,"Joint planning, plan chosen for the deadline",1,124,80
+M,k4_b0.40,94,"Joint planning, plan chosen for the deadline",1,120,72
+M,k4_b0.40,95,"Joint planning, plan chosen for the deadline",1,116,64
+M,k4_b0.40,96,"Joint planning, plan chosen for the deadline",1,108,72
+M,k4_b0.40,97,"Joint planning, plan chosen for the deadline",1,152,85
+M,k4_b0.40,98,"Joint planning, plan chosen for the deadline",1,166,84
+M,k4_b0.40,99,"Joint planning, plan chosen for the deadline",1,150,70
+M,k4_b0.50,0,"Joint planning, plan chosen for the deadline",1,137,56
+M,k4_b0.50,1,"Joint planning, plan chosen for the deadline",1,204,84
+M,k4_b0.50,2,"Joint planning, plan chosen for the deadline",1,105,63
+M,k4_b0.50,3,"Joint planning, plan chosen for the deadline",1,170,80
+M,k4_b0.50,4,"Joint planning, plan chosen for the deadline",1,140,76
+M,k4_b0.50,5,"Joint planning, plan chosen for the deadline",1,151,60
+M,k4_b0.50,6,"Joint planning, plan chosen for the deadline",1,96,40
+M,k4_b0.50,7,"Joint planning, plan chosen for the deadline",1,117,57
+M,k4_b0.50,8,"Joint planning, plan chosen for the deadline",1,113,64
+M,k4_b0.50,9,"Joint planning, plan chosen for the deadline",1,124,72
+M,k4_b0.50,10,"Joint planning, plan chosen for the deadline",1,187,88
+M,k4_b0.50,11,"Joint planning, plan chosen for the deadline",1,124,58
+M,k4_b0.50,12,"Joint planning, plan chosen for the deadline",1,180,80
+M,k4_b0.50,13,"Joint planning, plan chosen for the deadline",1,194,69
+M,k4_b0.50,14,"Joint planning, plan chosen for the deadline",1,173,76
+M,k4_b0.50,15,"Joint planning, plan chosen for the deadline",1,143,68
+M,k4_b0.50,16,"Joint planning, plan chosen for the deadline",1,157,72
+M,k4_b0.50,17,"Joint planning, plan chosen for the deadline",1,131,70
+M,k4_b0.50,18,"Joint planning, plan chosen for the deadline",1,144,64
+M,k4_b0.50,19,"Joint planning, plan chosen for the deadline",1,87,54
+M,k4_b0.50,20,"Joint planning, plan chosen for the deadline",1,143,86
+M,k4_b0.50,21,"Joint planning, plan chosen for the deadline",1,81,33
+M,k4_b0.50,22,"Joint planning, plan chosen for the deadline",1,158,88
+M,k4_b0.50,23,"Joint planning, plan chosen for the deadline",1,156,63
+M,k4_b0.50,24,"Joint planning, plan chosen for the deadline",1,143,66
+M,k4_b0.50,25,"Joint planning, plan chosen for the deadline",1,121,68
+M,k4_b0.50,26,"Joint planning, plan chosen for the deadline",1,118,54
+M,k4_b0.50,27,"Joint planning, plan chosen for the deadline",1,238,66
+M,k4_b0.50,28,"Joint planning, plan chosen for the deadline",1,138,62
+M,k4_b0.50,29,"Joint planning, plan chosen for the deadline",1,113,61
+M,k4_b0.50,30,"Joint planning, plan chosen for the deadline",1,140,72
+M,k4_b0.50,31,"Joint planning, plan chosen for the deadline",1,87,44
+M,k4_b0.50,32,"Joint planning, plan chosen for the deadline",1,126,54
+M,k4_b0.50,33,"Joint planning, plan chosen for the deadline",1,76,42
+M,k4_b0.50,34,"Joint planning, plan chosen for the deadline",1,135,61
+M,k4_b0.50,35,"Joint planning, plan chosen for the deadline",1,114,50
+M,k4_b0.50,36,"Joint planning, plan chosen for the deadline",1,199,50
+M,k4_b0.50,37,"Joint planning, plan chosen for the deadline",1,150,80
+M,k4_b0.50,38,"Joint planning, plan chosen for the deadline",1,151,60
+M,k4_b0.50,39,"Joint planning, plan chosen for the deadline",1,139,76
+M,k4_b0.50,40,"Joint planning, plan chosen for the deadline",1,90,42
+M,k4_b0.50,41,"Joint planning, plan chosen for the deadline",1,148,80
+M,k4_b0.50,42,"Joint planning, plan chosen for the deadline",1,173,86
+M,k4_b0.50,43,"Joint planning, plan chosen for the deadline",1,191,75
+M,k4_b0.50,44,"Joint planning, plan chosen for the deadline",1,76,38
+M,k4_b0.50,45,"Joint planning, plan chosen for the deadline",1,166,58
+M,k4_b0.50,46,"Joint planning, plan chosen for the deadline",1,123,56
+M,k4_b0.50,47,"Joint planning, plan chosen for the deadline",1,132,74
+M,k4_b0.50,48,"Joint planning, plan chosen for the deadline",1,180,86
+M,k4_b0.50,49,"Joint planning, plan chosen for the deadline",1,168,58
+M,k4_b0.50,50,"Joint planning, plan chosen for the deadline",1,212,84
+M,k4_b0.50,51,"Joint planning, plan chosen for the deadline",1,115,54
+M,k4_b0.50,52,"Joint planning, plan chosen for the deadline",1,166,62
+M,k4_b0.50,53,"Joint planning, plan chosen for the deadline",1,125,74
+M,k4_b0.50,54,"Joint planning, plan chosen for the deadline",1,139,56
+M,k4_b0.50,55,"Joint planning, plan chosen for the deadline",1,154,67
+M,k4_b0.50,56,"Joint planning, plan chosen for the deadline",1,139,74
+M,k4_b0.50,57,"Joint planning, plan chosen for the deadline",1,139,70
+M,k4_b0.50,58,"Joint planning, plan chosen for the deadline",1,147,77
+M,k4_b0.50,59,"Joint planning, plan chosen for the deadline",1,171,56
+M,k4_b0.50,60,"Joint planning, plan chosen for the deadline",1,138,64
+M,k4_b0.50,61,"Joint planning, plan chosen for the deadline",1,108,62
+M,k4_b0.50,62,"Joint planning, plan chosen for the deadline",1,153,68
+M,k4_b0.50,63,"Joint planning, plan chosen for the deadline",1,150,72
+M,k4_b0.50,64,"Joint planning, plan chosen for the deadline",1,146,74
+M,k4_b0.50,65,"Joint planning, plan chosen for the deadline",1,203,86
+M,k4_b0.50,66,"Joint planning, plan chosen for the deadline",1,238,86
+M,k4_b0.50,67,"Joint planning, plan chosen for the deadline",1,191,87
+M,k4_b0.50,68,"Joint planning, plan chosen for the deadline",1,111,60
+M,k4_b0.50,69,"Joint planning, plan chosen for the deadline",1,185,82
+M,k4_b0.50,70,"Joint planning, plan chosen for the deadline",1,164,78
+M,k4_b0.50,71,"Joint planning, plan chosen for the deadline",1,122,56
+M,k4_b0.50,72,"Joint planning, plan chosen for the deadline",1,144,88
+M,k4_b0.50,73,"Joint planning, plan chosen for the deadline",1,168,76
+M,k4_b0.50,74,"Joint planning, plan chosen for the deadline",1,154,92
+M,k4_b0.50,75,"Joint planning, plan chosen for the deadline",1,139,63
+M,k4_b0.50,76,"Joint planning, plan chosen for the deadline",1,182,77
+M,k4_b0.50,77,"Joint planning, plan chosen for the deadline",1,156,73
+M,k4_b0.50,78,"Joint planning, plan chosen for the deadline",1,190,56
+M,k4_b0.50,79,"Joint planning, plan chosen for the deadline",1,178,80
+M,k4_b0.50,80,"Joint planning, plan chosen for the deadline",1,103,52
+M,k4_b0.50,81,"Joint planning, plan chosen for the deadline",1,170,58
+M,k4_b0.50,82,"Joint planning, plan chosen for the deadline",1,121,58
+M,k4_b0.50,83,"Joint planning, plan chosen for the deadline",1,177,92
+M,k4_b0.50,84,"Joint planning, plan chosen for the deadline",1,80,46
+M,k4_b0.50,85,"Joint planning, plan chosen for the deadline",1,135,50
+M,k4_b0.50,86,"Joint planning, plan chosen for the deadline",1,107,48
+M,k4_b0.50,87,"Joint planning, plan chosen for the deadline",1,123,52
+M,k4_b0.50,88,"Joint planning, plan chosen for the deadline",1,104,41
+M,k4_b0.50,89,"Joint planning, plan chosen for the deadline",1,150,80
+M,k4_b0.50,90,"Joint planning, plan chosen for the deadline",1,200,70
+M,k4_b0.50,91,"Joint planning, plan chosen for the deadline",1,118,54
+M,k4_b0.50,92,"Joint planning, plan chosen for the deadline",1,101,44
+M,k4_b0.50,93,"Joint planning, plan chosen for the deadline",1,158,64
+M,k4_b0.50,94,"Joint planning, plan chosen for the deadline",1,148,78
+M,k4_b0.50,95,"Joint planning, plan chosen for the deadline",1,109,62
+M,k4_b0.50,96,"Joint planning, plan chosen for the deadline",1,104,64
+M,k4_b0.50,97,"Joint planning, plan chosen for the deadline",1,148,82
+M,k4_b0.50,98,"Joint planning, plan chosen for the deadline",1,219,80
+M,k4_b0.50,99,"Joint planning, plan chosen for the deadline",1,136,62
+M,k4_b0.30,0,Sequential reshaping (ours),1,130,60
+M,k4_b0.30,1,Sequential reshaping (ours),1,238,77
+M,k4_b0.30,2,Sequential reshaping (ours),1,100,44
+M,k4_b0.30,3,Sequential reshaping (ours),1,112,79
+M,k4_b0.30,4,Sequential reshaping (ours),1,150,52
+M,k4_b0.30,5,Sequential reshaping (ours),1,146,66
+M,k4_b0.30,6,Sequential reshaping (ours),1,119,56
+M,k4_b0.30,7,Sequential reshaping (ours),1,83,64
+M,k4_b0.30,8,Sequential reshaping (ours),1,116,60
+M,k4_b0.30,9,Sequential reshaping (ours),1,150,70
+M,k4_b0.30,10,Sequential reshaping (ours),1,82,70
+M,k4_b0.30,11,Sequential reshaping (ours),1,167,74
+M,k4_b0.30,12,Sequential reshaping (ours),1,148,68
+M,k4_b0.30,13,Sequential reshaping (ours),1,204,62
+M,k4_b0.30,14,Sequential reshaping (ours),1,162,75
+M,k4_b0.30,15,Sequential reshaping (ours),1,127,80
+M,k4_b0.30,16,Sequential reshaping (ours),1,107,72
+M,k4_b0.30,17,Sequential reshaping (ours),1,175,60
+M,k4_b0.30,18,Sequential reshaping (ours),1,116,82
+M,k4_b0.30,19,Sequential reshaping (ours),1,95,68
+M,k4_b0.30,20,Sequential reshaping (ours),1,60,47
+M,k4_b0.30,21,Sequential reshaping (ours),1,73,48
+M,k4_b0.30,22,Sequential reshaping (ours),1,141,60
+M,k4_b0.30,23,Sequential reshaping (ours),1,113,88
+M,k4_b0.30,24,Sequential reshaping (ours),1,79,56
+M,k4_b0.30,25,Sequential reshaping (ours),1,64,56
+M,k4_b0.30,26,Sequential reshaping (ours),1,217,72
+M,k4_b0.30,27,Sequential reshaping (ours),1,139,84
+M,k4_b0.30,28,Sequential reshaping (ours),1,151,80
+M,k4_b0.30,29,Sequential reshaping (ours),1,112,70
+M,k4_b0.30,30,Sequential reshaping (ours),1,165,62
+M,k4_b0.30,31,Sequential reshaping (ours),1,147,72
+M,k4_b0.30,32,Sequential reshaping (ours),1,120,83
+M,k4_b0.30,33,Sequential reshaping (ours),1,159,72
+M,k4_b0.30,34,Sequential reshaping (ours),1,142,87
+M,k4_b0.30,35,Sequential reshaping (ours),1,96,66
+M,k4_b0.30,36,Sequential reshaping (ours),1,118,50
+M,k4_b0.30,37,Sequential reshaping (ours),1,105,48
+M,k4_b0.30,38,Sequential reshaping (ours),1,224,80
+M,k4_b0.30,39,Sequential reshaping (ours),1,211,67
+M,k4_b0.30,40,Sequential reshaping (ours),1,135,64
+M,k4_b0.30,41,Sequential reshaping (ours),1,128,55
+M,k4_b0.30,42,Sequential reshaping (ours),1,100,72
+M,k4_b0.30,43,Sequential reshaping (ours),1,147,93
+M,k4_b0.30,44,Sequential reshaping (ours),1,142,65
+M,k4_b0.30,45,Sequential reshaping (ours),1,150,64
+M,k4_b0.30,46,Sequential reshaping (ours),1,76,60
+M,k4_b0.30,47,Sequential reshaping (ours),1,116,52
+M,k4_b0.30,48,Sequential reshaping (ours),1,165,75
+M,k4_b0.30,49,Sequential reshaping (ours),1,110,66
+M,k4_b0.30,50,Sequential reshaping (ours),1,162,80
+M,k4_b0.30,51,Sequential reshaping (ours),1,198,74
+M,k4_b0.30,52,Sequential reshaping (ours),1,117,65
+M,k4_b0.30,53,Sequential reshaping (ours),1,145,54
+M,k4_b0.30,54,Sequential reshaping (ours),1,123,44
+M,k4_b0.30,55,Sequential reshaping (ours),1,68,52
+M,k4_b0.30,56,Sequential reshaping (ours),1,146,64
+M,k4_b0.30,57,Sequential reshaping (ours),1,78,54
+M,k4_b0.30,58,Sequential reshaping (ours),1,115,56
+M,k4_b0.30,59,Sequential reshaping (ours),1,117,69
+M,k4_b0.30,60,Sequential reshaping (ours),1,106,54
+M,k4_b0.30,61,Sequential reshaping (ours),1,79,58
+M,k4_b0.30,62,Sequential reshaping (ours),1,243,74
+M,k4_b0.30,63,Sequential reshaping (ours),1,190,80
+M,k4_b0.30,64,Sequential reshaping (ours),1,223,74
+M,k4_b0.30,65,Sequential reshaping (ours),1,112,74
+M,k4_b0.30,66,Sequential reshaping (ours),1,62,48
+M,k4_b0.30,67,Sequential reshaping (ours),1,82,56
+M,k4_b0.30,68,Sequential reshaping (ours),1,163,76
+M,k4_b0.30,69,Sequential reshaping (ours),1,114,60
+M,k4_b0.30,70,Sequential reshaping (ours),1,186,70
+M,k4_b0.30,71,Sequential reshaping (ours),1,85,56
+M,k4_b0.30,72,Sequential reshaping (ours),1,130,62
+M,k4_b0.30,73,Sequential reshaping (ours),1,227,72
+M,k4_b0.30,74,Sequential reshaping (ours),1,61,46
+M,k4_b0.30,75,Sequential reshaping (ours),1,119,64
+M,k4_b0.30,76,Sequential reshaping (ours),1,98,54
+M,k4_b0.30,77,Sequential reshaping (ours),1,129,70
+M,k4_b0.30,78,Sequential reshaping (ours),1,76,52
+M,k4_b0.30,79,Sequential reshaping (ours),1,104,73
+M,k4_b0.30,80,Sequential reshaping (ours),1,126,68
+M,k4_b0.30,81,Sequential reshaping (ours),1,125,53
+M,k4_b0.30,82,Sequential reshaping (ours),1,154,58
+M,k4_b0.30,83,Sequential reshaping (ours),1,81,60
+M,k4_b0.30,84,Sequential reshaping (ours),1,206,78
+M,k4_b0.30,85,Sequential reshaping (ours),1,133,68
+M,k4_b0.30,86,Sequential reshaping (ours),1,74,60
+M,k4_b0.30,87,Sequential reshaping (ours),1,173,66
+M,k4_b0.30,88,Sequential reshaping (ours),1,158,54
+M,k4_b0.30,89,Sequential reshaping (ours),1,213,88
+M,k4_b0.30,90,Sequential reshaping (ours),1,166,77
+M,k4_b0.30,91,Sequential reshaping (ours),1,111,68
+M,k4_b0.30,92,Sequential reshaping (ours),1,217,86
+M,k4_b0.30,93,Sequential reshaping (ours),1,68,44
+M,k4_b0.30,94,Sequential reshaping (ours),1,180,94
+M,k4_b0.30,95,Sequential reshaping (ours),1,242,64
+M,k4_b0.30,96,Sequential reshaping (ours),1,133,68
+M,k4_b0.30,97,Sequential reshaping (ours),1,195,79
+M,k4_b0.30,98,Sequential reshaping (ours),1,68,46
+M,k4_b0.30,99,Sequential reshaping (ours),1,126,58
+M,k4_b0.40,0,Sequential reshaping (ours),1,228,78
+M,k4_b0.40,1,Sequential reshaping (ours),1,76,40
+M,k4_b0.40,2,Sequential reshaping (ours),1,148,56
+M,k4_b0.40,3,Sequential reshaping (ours),1,171,70
+M,k4_b0.40,4,Sequential reshaping (ours),1,148,80
+M,k4_b0.40,5,Sequential reshaping (ours),1,136,66
+M,k4_b0.40,6,Sequential reshaping (ours),1,112,52
+M,k4_b0.40,7,Sequential reshaping (ours),1,231,63
+M,k4_b0.40,8,Sequential reshaping (ours),1,132,75
+M,k4_b0.40,9,Sequential reshaping (ours),1,80,42
+M,k4_b0.40,10,Sequential reshaping (ours),1,178,69
+M,k4_b0.40,11,Sequential reshaping (ours),1,246,66
+M,k4_b0.40,12,Sequential reshaping (ours),1,192,72
+M,k4_b0.40,13,Sequential reshaping (ours),1,142,88
+M,k4_b0.40,14,Sequential reshaping (ours),1,103,56
+M,k4_b0.40,15,Sequential reshaping (ours),1,125,70
+M,k4_b0.40,16,Sequential reshaping (ours),1,90,53
+M,k4_b0.40,17,Sequential reshaping (ours),1,94,50
+M,k4_b0.40,18,Sequential reshaping (ours),1,231,64
+M,k4_b0.40,19,Sequential reshaping (ours),1,313,88
+M,k4_b0.40,20,Sequential reshaping (ours),1,167,80
+M,k4_b0.40,21,Sequential reshaping (ours),1,151,77
+M,k4_b0.40,22,Sequential reshaping (ours),1,121,64
+M,k4_b0.40,23,Sequential reshaping (ours),1,74,54
+M,k4_b0.40,24,Sequential reshaping (ours),1,182,88
+M,k4_b0.40,25,Sequential reshaping (ours),1,204,76
+M,k4_b0.40,26,Sequential reshaping (ours),1,191,64
+M,k4_b0.40,27,Sequential reshaping (ours),1,112,60
+M,k4_b0.40,28,Sequential reshaping (ours),1,197,60
+M,k4_b0.40,29,Sequential reshaping (ours),1,159,70
+M,k4_b0.40,30,Sequential reshaping (ours),1,96,76
+M,k4_b0.40,31,Sequential reshaping (ours),1,155,52
+M,k4_b0.40,32,Sequential reshaping (ours),1,213,68
+M,k4_b0.40,33,Sequential reshaping (ours),1,84,52
+M,k4_b0.40,34,Sequential reshaping (ours),1,253,72
+M,k4_b0.40,35,Sequential reshaping (ours),1,85,56
+M,k4_b0.40,36,Sequential reshaping (ours),1,121,76
+M,k4_b0.40,37,Sequential reshaping (ours),1,90,62
+M,k4_b0.40,38,Sequential reshaping (ours),1,113,74
+M,k4_b0.40,39,Sequential reshaping (ours),1,231,72
+M,k4_b0.40,40,Sequential reshaping (ours),1,217,86
+M,k4_b0.40,41,Sequential reshaping (ours),1,205,72
+M,k4_b0.40,42,Sequential reshaping (ours),1,201,60
+M,k4_b0.40,43,Sequential reshaping (ours),1,251,87
+M,k4_b0.40,44,Sequential reshaping (ours),1,84,52
+M,k4_b0.40,45,Sequential reshaping (ours),1,201,89
+M,k4_b0.40,46,Sequential reshaping (ours),1,185,52
+M,k4_b0.40,47,Sequential reshaping (ours),1,95,56
+M,k4_b0.40,48,Sequential reshaping (ours),1,102,56
+M,k4_b0.40,49,Sequential reshaping (ours),1,140,64
+M,k4_b0.40,50,Sequential reshaping (ours),1,194,83
+M,k4_b0.40,51,Sequential reshaping (ours),1,148,86
+M,k4_b0.40,52,Sequential reshaping (ours),1,222,73
+M,k4_b0.40,53,Sequential reshaping (ours),1,111,66
+M,k4_b0.40,54,Sequential reshaping (ours),1,131,48
+M,k4_b0.40,55,Sequential reshaping (ours),1,104,54
+M,k4_b0.40,56,Sequential reshaping (ours),1,153,58
+M,k4_b0.40,57,Sequential reshaping (ours),1,160,54
+M,k4_b0.40,58,Sequential reshaping (ours),1,152,86
+M,k4_b0.40,59,Sequential reshaping (ours),1,186,56
+M,k4_b0.40,60,Sequential reshaping (ours),1,161,76
+M,k4_b0.40,61,Sequential reshaping (ours),1,204,54
+M,k4_b0.40,62,Sequential reshaping (ours),1,195,80
+M,k4_b0.40,63,Sequential reshaping (ours),1,120,57
+M,k4_b0.40,64,Sequential reshaping (ours),1,161,64
+M,k4_b0.40,65,Sequential reshaping (ours),1,214,64
+M,k4_b0.40,66,Sequential reshaping (ours),1,78,58
+M,k4_b0.40,67,Sequential reshaping (ours),1,84,44
+M,k4_b0.40,68,Sequential reshaping (ours),1,73,48
+M,k4_b0.40,69,Sequential reshaping (ours),1,217,52
+M,k4_b0.40,70,Sequential reshaping (ours),1,167,78
+M,k4_b0.40,71,Sequential reshaping (ours),1,234,86
+M,k4_b0.40,72,Sequential reshaping (ours),1,206,68
+M,k4_b0.40,73,Sequential reshaping (ours),1,316,75
+M,k4_b0.40,74,Sequential reshaping (ours),1,129,51
+M,k4_b0.40,75,Sequential reshaping (ours),1,121,89
+M,k4_b0.40,76,Sequential reshaping (ours),1,90,50
+M,k4_b0.40,77,Sequential reshaping (ours),1,115,66
+M,k4_b0.40,78,Sequential reshaping (ours),1,225,70
+M,k4_b0.40,79,Sequential reshaping (ours),1,167,76
+M,k4_b0.40,80,Sequential reshaping (ours),1,229,66
+M,k4_b0.40,81,Sequential reshaping (ours),1,146,51
+M,k4_b0.40,82,Sequential reshaping (ours),1,258,78
+M,k4_b0.40,83,Sequential reshaping (ours),1,110,64
+M,k4_b0.40,84,Sequential reshaping (ours),1,196,62
+M,k4_b0.40,85,Sequential reshaping (ours),1,172,62
+M,k4_b0.40,86,Sequential reshaping (ours),1,154,80
+M,k4_b0.40,87,Sequential reshaping (ours),1,219,64
+M,k4_b0.40,88,Sequential reshaping (ours),1,222,76
+M,k4_b0.40,89,Sequential reshaping (ours),1,154,70
+M,k4_b0.40,90,Sequential reshaping (ours),1,218,78
+M,k4_b0.40,91,Sequential reshaping (ours),1,272,72
+M,k4_b0.40,92,Sequential reshaping (ours),1,323,74
+M,k4_b0.40,93,Sequential reshaping (ours),1,160,80
+M,k4_b0.40,94,Sequential reshaping (ours),1,181,72
+M,k4_b0.40,95,Sequential reshaping (ours),1,125,64
+M,k4_b0.40,96,Sequential reshaping (ours),1,176,72
+M,k4_b0.40,97,Sequential reshaping (ours),1,187,85
+M,k4_b0.40,98,Sequential reshaping (ours),1,246,84
+M,k4_b0.40,99,Sequential reshaping (ours),1,214,70
+M,k4_b0.50,0,Sequential reshaping (ours),1,126,56
+M,k4_b0.50,1,Sequential reshaping (ours),1,303,84
+M,k4_b0.50,2,Sequential reshaping (ours),1,120,63
+M,k4_b0.50,3,Sequential reshaping (ours),1,284,80
+M,k4_b0.50,4,Sequential reshaping (ours),1,165,76
+M,k4_b0.50,5,Sequential reshaping (ours),1,212,60
+M,k4_b0.50,6,Sequential reshaping (ours),1,169,40
+M,k4_b0.50,7,Sequential reshaping (ours),1,98,57
+M,k4_b0.50,8,Sequential reshaping (ours),1,133,64
+M,k4_b0.50,9,Sequential reshaping (ours),1,134,72
+M,k4_b0.50,10,Sequential reshaping (ours),1,325,88
+M,k4_b0.50,11,Sequential reshaping (ours),1,288,58
+M,k4_b0.50,12,Sequential reshaping (ours),1,234,80
+M,k4_b0.50,13,Sequential reshaping (ours),1,209,69
+M,k4_b0.50,14,Sequential reshaping (ours),1,313,76
+M,k4_b0.50,15,Sequential reshaping (ours),1,177,68
+M,k4_b0.50,16,Sequential reshaping (ours),1,243,72
+M,k4_b0.50,17,Sequential reshaping (ours),1,253,70
+M,k4_b0.50,18,Sequential reshaping (ours),1,114,64
+M,k4_b0.50,19,Sequential reshaping (ours),1,115,54
+M,k4_b0.50,20,Sequential reshaping (ours),1,178,86
+M,k4_b0.50,21,Sequential reshaping (ours),1,81,33
+M,k4_b0.50,22,Sequential reshaping (ours),1,178,88
+M,k4_b0.50,23,Sequential reshaping (ours),1,297,63
+M,k4_b0.50,24,Sequential reshaping (ours),1,178,66
+M,k4_b0.50,25,Sequential reshaping (ours),1,112,68
+M,k4_b0.50,26,Sequential reshaping (ours),1,107,54
+M,k4_b0.50,27,Sequential reshaping (ours),1,321,66
+M,k4_b0.50,28,Sequential reshaping (ours),1,168,62
+M,k4_b0.50,29,Sequential reshaping (ours),1,115,61
+M,k4_b0.50,30,Sequential reshaping (ours),1,215,72
+M,k4_b0.50,31,Sequential reshaping (ours),1,92,44
+M,k4_b0.50,32,Sequential reshaping (ours),1,104,54
+M,k4_b0.50,33,Sequential reshaping (ours),1,76,42
+M,k4_b0.50,34,Sequential reshaping (ours),1,169,61
+M,k4_b0.50,35,Sequential reshaping (ours),1,175,50
+M,k4_b0.50,36,Sequential reshaping (ours),1,116,50
+M,k4_b0.50,37,Sequential reshaping (ours),1,217,80
+M,k4_b0.50,38,Sequential reshaping (ours),1,184,60
+M,k4_b0.50,39,Sequential reshaping (ours),1,167,76
+M,k4_b0.50,40,Sequential reshaping (ours),1,88,42
+M,k4_b0.50,41,Sequential reshaping (ours),1,162,80
+M,k4_b0.50,42,Sequential reshaping (ours),1,136,86
+M,k4_b0.50,43,Sequential reshaping (ours),1,336,75
+M,k4_b0.50,44,Sequential reshaping (ours),1,82,38
+M,k4_b0.50,45,Sequential reshaping (ours),1,229,58
+M,k4_b0.50,46,Sequential reshaping (ours),1,167,56
+M,k4_b0.50,47,Sequential reshaping (ours),1,160,74
+M,k4_b0.50,48,Sequential reshaping (ours),1,148,86
+M,k4_b0.50,49,Sequential reshaping (ours),1,219,58
+M,k4_b0.50,50,Sequential reshaping (ours),1,242,84
+M,k4_b0.50,51,Sequential reshaping (ours),1,188,54
+M,k4_b0.50,52,Sequential reshaping (ours),1,194,62
+M,k4_b0.50,53,Sequential reshaping (ours),1,156,74
+M,k4_b0.50,54,Sequential reshaping (ours),1,121,56
+M,k4_b0.50,55,Sequential reshaping (ours),1,218,67
+M,k4_b0.50,56,Sequential reshaping (ours),1,252,74
+M,k4_b0.50,57,Sequential reshaping (ours),1,161,70
+M,k4_b0.50,58,Sequential reshaping (ours),1,210,77
+M,k4_b0.50,59,Sequential reshaping (ours),1,250,56
+M,k4_b0.50,60,Sequential reshaping (ours),1,124,64
+M,k4_b0.50,61,Sequential reshaping (ours),1,226,62
+M,k4_b0.50,62,Sequential reshaping (ours),1,190,68
+M,k4_b0.50,63,Sequential reshaping (ours),1,236,72
+M,k4_b0.50,64,Sequential reshaping (ours),1,203,74
+M,k4_b0.50,65,Sequential reshaping (ours),1,246,86
+M,k4_b0.50,66,Sequential reshaping (ours),1,350,86
+M,k4_b0.50,67,Sequential reshaping (ours),1,282,87
+M,k4_b0.50,68,Sequential reshaping (ours),1,104,60
+M,k4_b0.50,69,Sequential reshaping (ours),1,330,82
+M,k4_b0.50,70,Sequential reshaping (ours),1,186,78
+M,k4_b0.50,71,Sequential reshaping (ours),1,325,56
+M,k4_b0.50,72,Sequential reshaping (ours),1,217,88
+M,k4_b0.50,73,Sequential reshaping (ours),1,185,76
+M,k4_b0.50,74,Sequential reshaping (ours),1,164,92
+M,k4_b0.50,75,Sequential reshaping (ours),1,129,63
+M,k4_b0.50,76,Sequential reshaping (ours),1,332,77
+M,k4_b0.50,77,Sequential reshaping (ours),1,213,73
+M,k4_b0.50,78,Sequential reshaping (ours),1,144,56
+M,k4_b0.50,79,Sequential reshaping (ours),1,255,80
+M,k4_b0.50,80,Sequential reshaping (ours),1,129,52
+M,k4_b0.50,81,Sequential reshaping (ours),1,278,58
+M,k4_b0.50,82,Sequential reshaping (ours),1,177,58
+M,k4_b0.50,83,Sequential reshaping (ours),1,236,92
+M,k4_b0.50,84,Sequential reshaping (ours),1,80,46
+M,k4_b0.50,85,Sequential reshaping (ours),1,209,50
+M,k4_b0.50,86,Sequential reshaping (ours),1,137,48
+M,k4_b0.50,87,Sequential reshaping (ours),1,127,52
+M,k4_b0.50,88,Sequential reshaping (ours),1,104,41
+M,k4_b0.50,89,Sequential reshaping (ours),1,222,80
+M,k4_b0.50,90,Sequential reshaping (ours),1,246,70
+M,k4_b0.50,91,Sequential reshaping (ours),1,284,54
+M,k4_b0.50,92,Sequential reshaping (ours),1,159,44
+M,k4_b0.50,93,Sequential reshaping (ours),1,234,64
+M,k4_b0.50,94,Sequential reshaping (ours),1,143,78
+M,k4_b0.50,95,Sequential reshaping (ours),1,223,62
+M,k4_b0.50,96,Sequential reshaping (ours),1,118,64
+M,k4_b0.50,97,Sequential reshaping (ours),1,191,82
+M,k4_b0.50,98,Sequential reshaping (ours),1,245,80
+M,k4_b0.50,99,Sequential reshaping (ours),1,176,62

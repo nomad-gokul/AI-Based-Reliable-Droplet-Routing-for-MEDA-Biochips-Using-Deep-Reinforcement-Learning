@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "router": "joint-hv-nodes-5",
+  "citation": "joint planning with a CBS limit of 5 nodes (Experiment 94; not a reference router)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-k4",
+  "quick": false,
+  "seconds": 84.1,
+  "commit": "9e705ad",
+  "date": "2026-12-28"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.3,
+   "n": 100,
+   "on_time": 50,
+   "on_time_ci95": [
+    0.40382982859014716,
+    0.5961701714098528
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 101.97,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.4,
+   "n": 100,
+   "on_time": 6,
+   "on_time_ci95": [
+    0.02778574526665662,
+    0.12476968531222507
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 126.43,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.5,
+   "n": 100,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.03699480747600191
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 152.43,
+   "merges": 0
+  }
+ ]
+}

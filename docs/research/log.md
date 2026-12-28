@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (57): re-planning after waits does not remove the last deadlocks (Experiment 92)
+
+`joint-on-time-replan` (Exp 76) scored on M-hard (one die), routable headline tasks, against joint-on-time:
+  | deadline | joint planning | joint-on-time | joint-on-time-replan |
+  |---|---|---|---|
+  | 1.5 x | 44.2 % (-2.0 [-4.9, +0.4]) | 46.2 % | 46.5 % (+0.3 [-3.7, +4.3]) |
+  | 2 x | 87.0 % (-5.0 [-8.8, -1.9]) | 92.0 % | 90.8 % (-1.2 [-3.2, +0.0]) |
+  | 3 x | 95.8 % (-0.8 [-2.3, +0.0]) | 96.6 % | 95.8 % (-0.8 [-2.3, +0.0]) |
+All three leave the same 5 of 171 routable tasks undelivered.
+
+What this says
+- As on M without walls (Exp 76), re-planning after waits buys nothing, and here it does not unlock the 5 residual
+  deadlocks either: they come from the plan itself, not from execution drifting off it. joint-on-time stays the
+  strongest multi-droplet router; the 3 % residue needs a planner that can search past CBS's node limit.
+
+Files: `results/benchmark/M-hard/joint-on-time-replan.*` (`python -m medabench.score --router joint-on-time-replan
+--track M-hard`), analysis inline in this entry (same masks as Exp 87, times as Exp 90).
+
 ## 2026-12-28 (56): why routers fail on routable M-hard tasks (Experiment 91)
 
 Every routable headline task a router did not deliver (one die, stored seeds; every re-run reproduced the stored

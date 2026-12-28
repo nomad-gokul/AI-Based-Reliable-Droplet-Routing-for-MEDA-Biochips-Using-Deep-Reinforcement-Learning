@@ -281,3 +281,21 @@ class HVCatchUp(Router):
                 return
             if r:
                 k += 1
+
+
+@register
+class DeadlineDPMidpoint(DeadlineDP):
+    """deadline-dp planning on the bin-midpoint health estimate of a b-bit sensor (Experiment 80, after Exp 49)."""
+    name = "deadline-dp-mid"
+    citation = "deadline-aware DP on a bin-midpoint health estimate (Experiment 80)"
+
+    def route(self, chip, start, goal, act):
+        b = chip.sensor_bits
+        if b:
+            from .api import ChipView as _CV
+            r = chip.health
+            est = np.where(r < 1.0, r + 0.5 / 2 ** b, 1.0)
+            proxy = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
+            proxy.unit_speed = chip.unit_speed
+            chip = _CV(proxy)
+        return super().route(chip, start, goal, act)

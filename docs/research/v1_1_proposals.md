@@ -35,3 +35,6 @@ stay as they are.
 12. **A fast multi-droplet reference (Exps 94-98).** `joint-on-time-fast` (CBS limit 5, deadline-aware plan
     choice) is as good as or better than joint-on-time on M, M-k4 and M-hard at half the scoring time; use it as the
     multi-droplet reference router, and report planning time next to on-time rate.
+13. **Offer the bin-midpoint health estimate in the API (Exps 49, 80, 108, 113, 114).** Every planner gains from
+    reading a b-bit sensor at the middle of its bin, most with 1 bit and several droplets (+10.4 with the plan
+    choice); add `ChipView.health_estimate` (reading + 1 / 2^(b+1) below 1) so submissions need not reimplement it.

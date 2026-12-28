@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (38): why the Exp 21 planner fails with more droplets in Liang et al.'s simulator (Experiment 73, backlog S4)
+
+Liang et al.'s 30 x 60 chip, degrade 0.5, chips 0-4, first 400 games each, the health-aware PlannerAgent. Each
+droplet that did not arrive is classed by its last 30 steps and its surroundings at the step limit:
+  | droplets | games failed | unfinished droplets | facing another moving droplet | behind a droplet resting at its goal | on worn electrodes | other |
+  |---|---|---|---|---|---|---|
+  | 2 | 74 of 2,000 (3.7 %) | 110 | 65 % | 35 % | 0 % | 0 % |
+  | 3 | 282 (14.1 %) | 435 | 66 % | 34 % | 0 % | 0 % |
+  | 4 | 545 (27.2 %) | 881 | 67 % | 33 % | 0 % | 0 % |
+
+What this says
+- The "4-droplet collapse" is a coordination failure, not wear: every unfinished droplet is stuck (at most 3
+  distinct centres in its last 30 steps), two thirds head-on with another moving droplet, one third behind a
+  droplet that has arrived and rests on its way. None is stuck on worn electrodes.
+- The per-step greedy planner with a spacing penalty has no way to resolve a head-on meeting or route around a
+  resting droplet in time. The fix is the one that worked on our M track: joint planning in space and time
+  (CBS, Exp 13), not better health handling. It agrees with Exp 60 (M headroom is coordination).
+
+Files: `experiments/exp73_liang_four_droplet_failures.py`, `results/liang_four_droplets/`.
+
 ## 2026-12-27 (37): exact on-time plan choice against the learned plan critic on track ML (Experiment 72)
 
 Exp 20's 600 ML test tasks (4 droplets on 30 x 30, 3 on 40 x 40, 20-40 % blocked) rebuilt with Exp 20's own code

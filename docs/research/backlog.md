@@ -49,7 +49,7 @@ Add new items where they belong; write down dead ends as negative results, do no
       LG (Exp 21 task_list), M 4 droplets and 40x40 (Exp 20 task folders); add R least times; fix one
       deadline shape library per reshaping track (Exp 26: the deadline moves 2-7 pts with the library);
       train / validation seed ranges.
-- [ ] Q1c. Track A task set (needs the UCR MFSimStatic assay files on the laptop: Gokul fetches them
+- [x] Q1c. (2026-12-27: track A in medabench via the bioassay download script, Experiments 34, 47, 66) Track A task set (needs the UCR MFSimStatic assay files on the laptop: Gokul fetches them
       or approves the download), train / validation seed ranges, and the final v1.0 deadline
       (T_r2 proposed) once the runner can re-score the stored sequence tracks.
 - [x] Q2. (2026-12-23, log entry "Q2", Experiment 27: runner for B and M, reproduces Exp 6 and Exp 24 exactly; rest split to Q2b) Router interface: one small Python API (`plan(chip, droplets, goals, budget) -> actions`)
@@ -89,7 +89,7 @@ Add new items where they belong; write down dead ends as negative results, do no
       worn chips, 500 games, against the Exp 21 planner on the same games. If the gain is under about
       1 point, log it as negative and try chips with worn corridors.
 - [ ] S3. Full run (2/3/4 droplets, fresh and worn, 5 chips x 2000 games) as part of R2.
-- [ ] S4. Diagnose the 4-droplet collapse (failure causes table); shape-aware conflict-based search.
+- [x] S4. (2026-12-28, Experiment 73: all failures are deadlocks between droplets, none from wear; joint planning is the fix, not yet built in that simulator) Diagnose the 4-droplet collapse (failure causes table); shape-aware conflict-based search.
 
 ## T. Release and paper
 

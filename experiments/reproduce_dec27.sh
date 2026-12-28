@@ -58,3 +58,4 @@ run experiments/exp79_catchup.py                    # runs, ~15 min
 run experiments/exp80_dp_midpoint.py
 run experiments/exp81_m_hard.py
 run experiments/exp85_plan_choice_slack.py          # runs, ~35 min
+run experiments/exp86_m_hard_dice.py               # runs, ~85 min

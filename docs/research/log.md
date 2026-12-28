@@ -3,6 +3,19 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (43): planning window of the windowed planner (Experiment 78)
+
+4 droplets, degrade 0.5, chips 0-4, first 500 games each:
+  | window (steps) | all arrived | clean | seconds per game |
+  |---|---|---|---|
+  | 4 | 76.4 % | 53.3 % | 0.07 |
+  | 8 (Exp 74) | 81.7 % | 56.5 % | 0.20 |
+  | 16 | 83.3 % | 58.4 % | 0.66 |
+(Exp 21 planner on the same games: about 71-72 %.) Every window beats the Exp 21 planner; the gain saturates past 8
+steps (+1.6 points for 3.3 x the time), so 8 is a reasonable default and 16 is the choice where time allows.
+
+Files: `experiments/exp78_window_size.py`, `results/liang_windowed/SUMMARY_window.md`.
+
 ## 2026-12-28 (42): health against coordination in Liang et al.'s simulator (Experiment 77)
 
 The windowed space-time planner with health ignored when planning (`WindowedPlanner(health_aware=False)`), against

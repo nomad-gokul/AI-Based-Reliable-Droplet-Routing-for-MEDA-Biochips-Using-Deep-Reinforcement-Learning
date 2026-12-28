@@ -23,3 +23,7 @@ stay as they are.
 7. **Portable fingerprints (Exp 51).** Done: rounded chip fingerprints in the manifest; keep both.
 8. **More droplets (Exps 63, 68).** M-k4 (4 droplets) separates joint from sequential planning by 32 points; worth a
    scored setting in M.
+9. **Several droplets with walls (Exps 81-83).** M-hard separates the routers more than M (joint planning +22 over
+   sequential, reshaping +13.3 inside joint planning); add it as a scored multi-droplet setting.
+10. **A stronger LG reference (Exps 73-75).** The windowed space-time planner is +7.0 points over the Exp 21 planner
+    on the frozen LG board; use it as LG's reference router.

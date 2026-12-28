@@ -1,7 +1,6 @@
 """
-Experiment 109 summary from results/large_chip/jobs.jsonl. Two joint-planning tasks (50 % blocked, tasks 13 and 14)
-had not finished after 40 minutes each and were stopped; they are counted as failures (a controller with a time
-limit would fail them too), and the comparison is also given without them.
+Experiment 109 summary: sequential routers from results/large_chip/jobs.jsonl, joint planning from
+jobs_joint_fixed.jsonl (re-run after the fallback fix of Experiment 110; in the first run two tasks never finished).
 
     python experiments/exp109_summary.py
 """
@@ -17,15 +16,16 @@ from medaroute import scoring                                      # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "large_chip")
 ROUTERS = ["seq-health-astar", "seq-hv-reshaping", "joint-hv-nodes-5"]
-STOPPED = {(1, 13), (1, 14)}
+STOPPED = set()
 
 
 def main():
-    rows = [json.loads(l) for l in open(os.path.join(OUT, "jobs.jsonl"))]
+    rows = [r for r in map(json.loads, open(os.path.join(OUT, "jobs.jsonl"))) if not r["router"].startswith("joint")]
+    rows += [json.loads(l) for l in open(os.path.join(OUT, "jobs_joint_fixed.jsonl"))]
     R = {(r["router"], r["level"], r["task"]): r for r in rows}
     md = ["# Experiment 109: 60 x 60 chip, 8 droplets (30 and 50 % blocked, 15 tasks each, one die)", "",
-          "| router | on time | vs joint planning (limit 5) | without the 2 stopped tasks | s per task, median | max |",
-          "|---|---|---|---|---|---|"]
+          "| router | on time | vs joint planning (limit 5) | s per task, median | max |",
+          "|---|---|---|---|---|"]
     for drop in (False, True):
         pass
     for r in ROUTERS:
@@ -43,8 +43,7 @@ def main():
         sec = [x["seconds"] for k, x in R.items() if k[0] == r]
         (h, d), (h2, d2) = cells
         md.append(f"| {r} | {100 * h:.1f} % | {100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}] | "
-                  f"{100 * h2:.1f} % ({100 * d2[0]:+.1f} [{100 * d2[1]:+.1f}, {100 * d2[2]:+.1f}]) | "
-                  f"{np.median(sec):.1f} | {max(sec):.0f}{' (+2 stopped at 40 min)' if r.startswith('joint') else ''} |")
+                  f"{np.median(sec):.1f} | {max(sec):.0f} |")
     open(os.path.join(OUT, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 

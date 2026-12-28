@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (75): the joint planner's fallback hung with 8 droplets; fixed (Experiment 110)
+
+Why two Exp 109 tasks never finished: when CBS finds no joint plan, `medaroute.multi.cbs` falls back to prioritised
+space-time planning and tried every droplet order, k! of them: 40,320 orders x 8 space-time searches for 8
+droplets (a stack dump showed it in `low_level` under that loop). Fix (`medaroute/multi.py`): for k >= 6, try the
+longest-first order, its k rotations and its reverse (as joint-on-time already does for k > 3). Nothing changes for
+5 droplets or fewer, so every frozen track and every earlier result stands (test suite unchanged, 144 passed).
+
+Exp 109's joint planning re-run with the fix (all 30 tasks):
+  | router | on time | vs joint planning (limit 5) | s per task, median | max |
+  |---|---|---|---|---|
+  | sequential health-aware A* | 20.0 % | -46.7 [-63.3, -30.0] | 0.2 | 1 |
+  | sequential reshaping (ours) | 33.3 % | -33.3 [-50.0, -16.7] | 1.7 | 5 |
+  | joint planning, limit 5 | 66.7 % | +0.0 | 12.5 | 203 |
+Every task now finishes (slowest 203 s, where CBS and the 9 fallback orders all fail and sequential routing takes
+over; it delivered that task, late). Two tasks changed outcome against the first run (one gained, one lost), the
+two stuck tasks are not on time; the rate is the same 66.7 %.
+
+What this says
+- The long tail of Exp 109 was a bug, not a property of joint planning; with the fix the 8-droplet large-chip result
+  stands as stated there (+33 over sequential reshaping), with a worst case of about 3 minutes per task on one core.
+
+Files: `medaroute/multi.py`, `experiments/exp109_large_chip.py` (ROUTERS and JOBS_FILE options),
+`experiments/exp109_summary.py`, `results/large_chip/jobs_joint_fixed.jsonl`, `results/large_chip/SUMMARY.md`.
+
 ## 2026-12-28 (74): a 60 x 60 chip with 8 droplets (Experiment 109)
 
 `make_multi` now takes the chip side from the track (`size`, 30 for every frozen multi-droplet track; their
@@ -13,7 +38,7 @@ each, one die, on time at 2 x the least time:
   | sequential health-aware A* | 20.0 % | -46.7 [-63.3, -30.0] | 0.2 | 1 |
   | sequential reshaping (ours) | 33.3 % | -33.3 [-50.0, -16.7] | 1.7 | 5 |
   | joint planning, limit 5 | 66.7 % | +0.0 | 11.8 | 866 |
-Two joint-planning tasks (50 % blocked, tasks 13 and 14) had not finished after 40 minutes each and were stopped;
+[See (75): the stuck tasks were a fallback bug, fixed and re-run.] Two joint-planning tasks (50 % blocked, tasks 13 and 14) had not finished after 40 minutes each and were stopped;
 they count as failures above. Without them: joint planning 69.2 %, sequential reshaping -35.4, health-aware A* -48.7.
 A first run with 30 tasks per level was stopped after 2.5 hours for the same reason.
 

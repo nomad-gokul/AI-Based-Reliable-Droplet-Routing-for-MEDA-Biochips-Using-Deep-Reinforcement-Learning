@@ -27,7 +27,8 @@ OUT = os.path.join(ROOT, "results", "large_chip")
 K = 8
 TR = replace(TRACKS["M-k4"], name="M-k8-60", droplets=(K,), levels=(0.3, 0.5), n=15, size=60,
              description="60 x 60 chip, 8 droplets (Experiment 109).")
-ROUTERS = ["seq-health-astar", "seq-hv-reshaping", "joint-hv-nodes-5"]
+ROUTERS = [r for r in os.environ.get("ROUTERS", "seq-health-astar,seq-hv-reshaping,joint-hv-nodes-5").split(",")]
+JOBS = os.environ.get("JOBS_FILE", "jobs.jsonl")
 
 
 def job(arg):
@@ -39,14 +40,14 @@ def job(arg):
     t0 = time.perf_counter()
     ok, t, _, _ = run_multi(R, chip, S, G, b_nd, np.random.default_rng(seed + 1))
     out = (float(ok and t <= D), time.perf_counter() - t0)
-    with open(os.path.join(OUT, "jobs.jsonl"), "a") as f:          # saved as it goes
+    with open(os.path.join(OUT, JOBS), "a") as f:          # saved as it goes
         f.write(json.dumps({"level": li, "task": i, "router": r, "on_time": out[0], "seconds": out[1]}) + "\n")
     return out
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    open(os.path.join(OUT, "jobs.jsonl"), "w").close()
+    open(os.path.join(OUT, JOBS), "w").close()
     jobs = [(li, i, r) for r in ROUTERS for li in range(len(TR.levels)) for i in range(TR.n)]
     with Pool(4) as pool:
         res = pool.map(job, jobs, chunksize=1)

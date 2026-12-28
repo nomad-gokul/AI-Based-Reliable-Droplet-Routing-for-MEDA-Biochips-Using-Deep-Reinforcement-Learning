@@ -292,7 +292,10 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120):
     # fallback: prioritised planning in space and time, longest task first,
     # then the other orders (a droplet resting at its goal can block a later one)
     first = sorted(range(k), key=lambda i: -ctgs[i][0].get(S[i], 0))
-    orders = [first] + [list(o) for o in itertools.permutations(range(k)) if list(o) != first]
+    if k <= 5:
+        orders = [first] + [list(o) for o in itertools.permutations(range(k)) if list(o) != first]
+    else:                       # k! orders is too many (8! = 40,320): rotations and the reverse (Experiment 110)
+        orders = [first[r:] + first[:r] for r in range(k)] + [first[::-1]]
     for order in orders:
         paths, cons, total = [None] * k, [], 0.0
         for i in order:

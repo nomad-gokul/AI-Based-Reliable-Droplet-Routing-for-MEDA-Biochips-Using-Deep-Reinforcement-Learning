@@ -213,6 +213,9 @@ TRACKS["M-hard-elfar"] = _replace(TRACKS["M-hard"], name="M-hard-elfar", model="
                                   description=TRACKS["M-hard"].description + " Elfar et al.'s frontier move model and a "
                                               "3-bit health sensor; same tasks as M-hard (Experiment 88).")
 
+TRACKS["M-hard-elfar-b1"] = _replace(TRACKS["M-hard-elfar"], name="M-hard-elfar-b1", bits=1,
+                                     description=TRACKS["M-hard-elfar"].description.replace("3-bit", "1-bit")
+                                     + " (Experiment 107).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,

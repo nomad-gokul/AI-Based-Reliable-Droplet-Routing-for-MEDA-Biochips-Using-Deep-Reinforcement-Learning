@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-28 (72): walled multi-droplet chips with a 1-bit sensor (Experiment 107)
+
+Track `M-hard-elfar-b1`: M-hard-elfar (Exp 88) with a 1-bit health sensor; one die, fast routers, headline settings:
+  | router | all tasks | routable tasks | vs joint planning (limit 5), routable |
+  |---|---|---|---|
+  | sequential health-aware A* | 7.0 % | 11.0 % | -42.9 [-51.1, -34.9] |
+  | sequential reshaping (ours) | 19.7 % | 34.7 % | -19.2 [-27.0, -11.5] |
+  | joint planning, limit 5 | 31.0 % | 53.9 % | +0.0 |
+  | joint-on-time-fast | 32.0 % | 55.0 % | +1.1 [-2.0, +4.4] |
+For comparison, with the 3-bit sensor (Exp 88, limit 120, 3 dice) joint planning delivered 65.3 % of routable tasks,
+sequential reshaping 37.0 %, health-aware A* 12.7 %.
+
+What this says
+- With the coarsest sensor the ordering is unchanged and the joint planning lead stays large (+19 over sequential
+  reshaping); the 1-bit sensor costs joint planning about 11 points of routable tasks against 3 bits (different
+  dice and node limit, so read that as a rough figure), where a single droplet lost little (Exp 37) and the
+  midpoint reading recovered most of it (Exp 80).
+- The plan choice adds little at 1 bit (+1.1, n.s.): its on-time values come from the coarse sensed health.
+
+Files: `medabench/tracks.py` (M-hard-elfar-b1), `experiments/exp107_m_hard_elfar_b1.py`, `results/m_hard/`.
+
 ## 2026-12-28 (71): the headline gains do not depend on how headline settings are chosen (Experiment 106)
 
 v1.0 picks the medium and hard settings by the best router's on-time rate, and ours is often that router. The gains

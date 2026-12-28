@@ -40,3 +40,21 @@ Routable tasks only (Experiment 88):
 | seq-hv-reshaping | 37.0 % | -28.3 [-34.3, -22.1] |
 | joint-fixed-shape | 41.9 % | -23.4 [-29.8, -17.1] |
 | joint-hv-reshaping | 65.3 % | +0.0 [+0.0, +0.0] |
+
+## Frontier model, 1-bit sensor, one die (Experiment 107; all tasks)
+
+| router | on time | vs joint planning (pts, 95 % CI) |
+|---|---|---|
+| seq-health-astar | 7.0 % | -24.0 [-29.0, -19.0] |
+| seq-hv-reshaping | 19.7 % | -11.3 [-15.7, -7.0] |
+| joint-hv-nodes-5 | 31.0 % | +0.0 [+0.0, +0.0] |
+| joint-on-time-fast | 32.0 % | +1.0 [-1.0, +3.0] |
+
+Routable tasks only (Experiment 107):
+
+| router | on time (routable) | vs joint planning (limit 5) |
+|---|---|---|
+| seq-health-astar | 11.0 % | -42.9 [-51.1, -34.9] |
+| seq-hv-reshaping | 34.7 % | -19.2 [-27.0, -11.5] |
+| joint-hv-nodes-5 | 53.9 % | +0.0 [+0.0, +0.0] |
+| joint-on-time-fast | 55.0 % | +1.1 [-2.0, +4.4] |

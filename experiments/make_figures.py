@@ -14,7 +14,8 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
                         ablation, V-soft and V-hard under both move models, with 95 % CIs.
 7. fig_sudden_fault:    success per 25-job bin when the sensor fails at job 150 (L-elfar-step, Exp 173), ours, with
                         self-calibration (windows 2,000 and 500), and ours with a correct sensor.
-8. fig_robustness:      our lead over the next best router, with 95 % CIs, across chip sizes (Exp 143), deadlines
+8. fig_robustness:      our lead over the next best router, with 95 % CIs, across chip sizes (Exp 143), the 30 x 60
+                        chip (Exp 182), deadlines
                         under both move models (Exp 181) and a wrong move model under both (Exps 176, 178).
 """
 import os
@@ -236,11 +237,14 @@ def fig_robustness():
           for r in table(os.path.join(RES, "chip_size", "SUMMARY_deadline_headline.md"))[1:]}
     mm = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_mean.md"))
     me = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_boards.md"))
+    rc = _lead_lines(os.path.join(RES, "chip_size", "SUMMARY_30x60.md"))
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 5.0), sharey=True)
     for ax, base, col in zip(axes, ("V-soft", "V-hard"), (C["ours"], C["shiro2022"])):
         rows = []
         rows += [("chip size", f"{r[1]} x {r[1]}", CI.search(r[2]).groups()) for r in scal
                  if r[0].startswith(base + ",")]
+        rows += [("30 x 60 chip", lab, rc[b][1]) for lab, b in
+                 (("mean-health", base), ("Elfar model", base + "-elfar"))]
         rows += [("deadline, mean-health", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base])]
         rows += [("deadline, Elfar model", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base + "-elfar"])]
         rows += [("move model off, mean-health", lab, v) for lab, v in zip(("true p^0.7", "true p", "true p^1.5"), mm[base])]

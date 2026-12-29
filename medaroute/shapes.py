@@ -72,10 +72,13 @@ class ShapeChip:
     def prob(self, st):
         return float(self.p[st[2]][st[0], st[1]])
 
+    move_exp = 1.0       # true step success is p ** move_exp while planning assumes p (Exps 175, 178)
+
     def step_prob(self, u, v, true=True):
         """Success probability of the step u -> v: mean health under the droplet
         (a reshape: under the new footprint)."""
-        return self.prob(u) if u[2] == v[2] else self.prob(v)
+        p = self.prob(u) if u[2] == v[2] else self.prob(v)
+        return p ** self.move_exp if true and self.move_exp != 1.0 else p
 
     def footprint(self, st):
         y, x, s = st

@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (92): the per-setting check at other deadlines (Experiment 208)
+
+Exp 205's check on the frozen 30 x 30 boards and the four 30 x 60 boards (68 settings, 340 comparisons with the five
+or six planners) at deadlines of 1.25, 2 and 3 times the ideal time, 95 % paired bootstrap CI per setting, no
+correction:
+  | deadline | pairs ahead (CI > 0) | level | behind (CI < 0) | worst pair |
+  |---|---|---|---|---|
+  | 1.25 T | 184 | 156 | 0 | -0.3 points (one task in 300), three pairs, every CI reaching 0 or above |
+  | 2 T | 235 | 105 | 0 | no pair below 0.0 |
+  | 3 T | 213 | 127 | 0 | no pair below 0.0 |
+Per-board tables: `results/gain_by_level/SUMMARY_slack{125,2,3}.md`.
+
+What this says
+- At every deadline tested, ours is never behind any published planner on any single setting of the frozen or the
+  30 x 60 boards. With Exps 205-207, that is 0 behind in 1,994 per-setting comparisons. More settings are level at
+  tight deadlines (no one is on time at the hard levels) and at loose ones (everyone who can reach the goal is).
+
+Files: `experiments/exp208_per_setting_slack.py`, `results/gain_by_level/SUMMARY_slack*.md`.
+
 ## 2026-12-29 (91): the per-setting check with several droplets (Experiment 207)
 
 Joint planning (ours) against the three sequential routers (health-aware A*, Shiro 2022 and our single-droplet

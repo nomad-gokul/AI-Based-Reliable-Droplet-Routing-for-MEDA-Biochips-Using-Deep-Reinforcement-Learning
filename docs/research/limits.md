@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 214)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 215)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -15,8 +15,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    (Exp 212). There nearly all the gain is from reading health (+23.6), which health-aware A* also does; speed and
    shape add +3.1 and +1.0 (Exp 213).
 3. **A tight deadline on the walled Elfar board.** At 1.25 x the least time, V-hard-elfar has only one headline
-   setting and the lead's interval reaches below zero: +3.3 [-0.3, +7.3] (Exp 181). On 30 x 60 it is +3.7 [+1.3,
-   +6.0] (Exp 200).
+   setting and the lead is small: +3.3 [-0.3, +7.3] with one die (Exp 181), +3.5 [+2.0, +5.2] with five dice
+   (Exp 215), so it is real but about a third of the lead at the v1.0 deadline. On 30 x 60 it is +3.7 [+1.3, +6.0]
+   (Exp 200).
 4. **Steps easier than modelled, walled mean-health chip.** If true step success is p^0.7 while every router plans
    with p, the lead over Shiro 2022 on V-hard is +1.1 (Exp 178), the narrowest of the wrong-model checks.
 5. **Small chips.** On 20 x 20 the lead is +4.5 [+2.9, +6.1] (V-soft) and +3.0 [+2.0, +3.9] (V-hard), against

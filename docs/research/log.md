@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (103): the tight-deadline lead on the walled Elfar board with five dice (Experiment 215)
+
+Exp 181 found ours only +3.3 [-0.3, +7.3] over health-aware A* on V-hard-elfar at a 1.25 T deadline, from one headline
+setting and one run of the executor's random numbers. Dice 3 and 4 added for ours, health-aware A* and Shiro 2022 (dice
+0-2 were stored); tiers at each deadline from die 0's five-planner results; per-task on-time rate averaged over the
+dice; paired task bootstrap:
+  | deadline | headline levels | dice | ours | health-aware A* | Shiro 2022 | ours minus health-aware A* | ours minus Shiro 2022 |
+  |---|---|---|---|---|---|---|---|
+  | 1.25 T | b0.02 | 1 | 14.3 % | 11.0 % | 7.3 % | +3.3 [-0.3, +7.3] | +7.0 [+3.3, +10.7] |
+  | 1.25 T | b0.02 | 5 | 12.3 % | 8.7 % | 7.2 % | +3.5 [+2.0, +5.2] | +5.1 [+3.5, +6.5] |
+  | 1.5 T | b0.02, b0.04, b0.06, b0.08, b0.10 | 1 | 30.9 % | 21.9 % | 19.5 % | +8.9 [+7.1, +10.7] | +11.4 [+9.3, +13.3] |
+  | 1.5 T | b0.02, b0.04, b0.06, b0.08, b0.10 | 5 | 30.1 % | 21.1 % | 19.2 % | +8.9 [+7.9, +10.0] | +10.9 [+9.8, +11.9] |
+
+What this says
+- The tight-deadline lead is real but small: with five dice it is +3.5 [+2.0, +5.2] over health-aware A* and +5.1
+  [+3.5, +6.5] over Shiro 2022, both clear of zero. The interval that crossed zero came from the executor's luck on
+  one setting of 300 tasks, not from ours being level. At the v1.0 deadline five dice give the same lead as one
+  (+8.9) with an interval half as wide.
+
+Files: `experiments/exp215_tight_deadline_dice.py`, `results/deadline_sensitivity/SUMMARY_tight_dice.md`,
+`results/deadline_sensitivity/V-hard-elfar_five_long.csv`, `results/benchmark/V-hard-elfar/*.die3.*`, `*.die4.*`.
+
 ## 2026-12-29 (102): every known limit in one place
 
 New `docs/research/limits.md` collects every limit found so far, each with its numbers and experiment: where the

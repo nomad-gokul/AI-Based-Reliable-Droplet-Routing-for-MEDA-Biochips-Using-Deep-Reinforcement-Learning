@@ -315,6 +315,7 @@ class HVCalibrated(Router):
     grid = np.round(np.arange(-0.5, 0.501, 0.05), 2)
     every = 8
     per_chip = False             # True: keep the attempts (and d) across the tasks of a chip (Experiment 148)
+    plan_cost = "health_time"    # the planner's step cost; "health" with reshapes False is health-aware A* (Exp 157)
     window = 2000                # per chip: only the most recent attempts count (health drifts as the chip wears)
 
     def reset(self, track, chip_id):
@@ -334,7 +335,7 @@ class HVCalibrated(Router):
             self._ll, self._d, self._n = [], 0.0, 0
         d = self._d
         while act.state != goal:
-            path = plan(proxies[d], act.state, goal, "health_time", True)
+            path = plan(proxies[d], act.state, goal, self.plan_cost, self.reshapes)
             if path is None:
                 break
             changed = False
@@ -367,3 +368,12 @@ class HVCalibratedChip(HVCalibrated):
     name = "hv-calibrated-chip"
     citation = "ours with a per-chip online sensor-offset estimate (Experiment 148)"
     per_chip = True
+
+
+@register
+class HealthAStarCalibratedChip(HVCalibratedChip):
+    """Health-aware A* (fixed shape, step cost 1 / p) with the same per-chip sensor-offset estimate (Experiment 157)."""
+    name = "health-astar-calibrated-chip"
+    citation = "health-aware A* with a per-chip online sensor-offset estimate (Experiment 157)"
+    reshapes = False
+    plan_cost = "health"

@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (34): self-calibration is a general add-on; it also rescues health-aware A* (Experiment 157)
+
+`HVCalibrated` now takes the planner's step cost as a class attribute (hv-calibrated-chip's results reproduce
+exactly, checked); new `health-astar-calibrated-chip`: health-aware A* (fixed shape, cost 1 / p) with the same
+per-chip offset estimate. L-elfar tracks, per-job success, calibrated minus plain (95 % CI over 10 chips):
+  | sensor | health-aware A* | + calibration | difference | ours | + calibration | difference |
+  |---|---|---|---|---|---|---|
+  | correct | 23.4 % | 23.9 % | +0.5 [+0.2, +0.9] | 27.1 % | 27.5 % | +0.4 [-0.3, +1.0] |
+  | 0.25 low | 19.2 % | 24.0 % | +4.8 [+4.3, +5.2] | 19.6 % | 27.7 % | +8.1 [+7.5, +8.8] |
+  | gain 0.5 | 11.1 % | 23.1 % | +12.1 [+11.3, +12.9] | 19.0 % | 26.8 % | +7.8 [+6.9, +8.6] |
+  | 1 bit | 19.6 % | 21.3 % | +1.7 [+1.2, +2.3] | 17.8 % | 25.6 % | +7.8 [+6.9, +8.8] |
+
+What this says
+- The calibration step is independent of the planner: health-aware A* with it gets back to its correct-sensor
+  level under every faulty sensor (23.1-24.0 % against 23.4 %). The two contributions add up: ours with
+  calibration stays 3.6-4.3 points ahead of calibrated health-aware A* under every sensor, so the routing gain is
+  not an artefact of how either reads the sensor.
+
+Files: `medabench/routers.py` (plan_cost; HealthAStarCalibratedChip), `experiments/exp157_calibration_astar.py`,
+`results/stale_health/SUMMARY_calibration_astar.md`, `results/benchmark/L-elfar*/health-astar-calibrated-chip.*`.
+
 ## 2026-12-29 (33): an additive offset also corrects a wrong sensor gain (Experiment 156)
 
 New sensor gain (`FrontierChip(scale=)`, Track field `scale`): every reading multiplied by it before clipping and

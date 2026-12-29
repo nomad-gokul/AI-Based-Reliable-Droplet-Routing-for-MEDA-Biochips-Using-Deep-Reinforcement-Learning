@@ -52,7 +52,7 @@ def main():
                 rows[r].append(boot(on[r][keep] - on[seq][keep]) + f" vs {seq}")
         for r in JOINT:
             md.append(f"| {tr} | {r} | " + " | ".join(rows[r]) + " |")
-    open(os.path.join(OUT, "SUMMARY_deadline.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(OUT, "SUMMARY_multi_deadline.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

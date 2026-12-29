@@ -73,6 +73,7 @@ class ShapeChip:
         return float(self.p[st[2]][st[0], st[1]])
 
     move_exp = 1.0       # true step success is p ** move_exp while planning assumes p (Exps 175, 178)
+    reshape_one = False  # a reshape takes one step instead of the new shape's longer side (Exp 191)
     diag_sum = False     # a diagonal move takes h + w steps (Shiro et al.'s rule) instead of max(h, w) (Exp 190)
 
     def step_prob(self, u, v, true=True):
@@ -113,7 +114,8 @@ class ShapeChip:
                         continue
                     nxt = (y2, x2, s2)
                     if self.valid(nxt):
-                        yield nxt, 1 if self.unit_speed else max(h2, w2), self.step_prob(st, nxt, true=False)
+                        yield nxt, 1 if (self.unit_speed or self.reshape_one) else max(h2, w2), \
+                            self.step_prob(st, nxt, true=False)
 
 
 class FrontierChip(ShapeChip):
@@ -211,7 +213,8 @@ def plan(chip, start, goal, cost="health_time", reshape=True, extra=None):
     (next_state, duration, prob) or None."""
     f = COSTS[cost]
     min_dur = (min(min(hw) for hw in chip.shapes)
-               if cost in ("time", "health_time") and not getattr(chip, "unit_speed", False) else 1)
+               if cost in ("time", "health_time") and not getattr(chip, "unit_speed", False)
+               and not getattr(chip, "reshape_one", False) else 1)   # a one-step reshape can shift the droplet (Exp 191)
     h = lambda st: max(abs(st[0] - goal[0]), abs(st[1] - goal[1])) * min_dur
     tie = itertools.count()
     g, parent, closed = {start: 0.0}, {start: None}, set()

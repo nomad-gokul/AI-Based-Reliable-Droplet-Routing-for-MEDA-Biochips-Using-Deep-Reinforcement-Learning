@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "router": "shiro2022",
+  "citation": "Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "V-soft-r1",
+  "quick": false,
+  "seconds": 20.1,
+  "commit": "29ee0c6",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 298,
+   "on_time_ci95": [
+    0.9760219257685385,
+    0.9981698899670288
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 30.84,
+   "reshapes_per_task": 27.333333333333332
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 279,
+   "on_time_ci95": [
+    0.8953632441625534,
+    0.953763406039394
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 34.193333333333335,
+   "reshapes_per_task": 26.7
+  },
+  {
+   "blockage": 0.3,
+   "n": 300,
+   "on_time": 181,
+   "on_time_ci95": [
+    0.5470035716380164,
+    0.657050119495785
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 41.096666666666664,
+   "reshapes_per_task": 27.28
+  },
+  {
+   "blockage": 0.4,
+   "n": 300,
+   "on_time": 70,
+   "on_time_ci95": [
+    0.18902749123816998,
+    0.28438233809395574
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 49.24333333333333,
+   "reshapes_per_task": 27.213333333333335
+  },
+  {
+   "blockage": 0.5,
+   "n": 300,
+   "on_time": 22,
+   "on_time_ci95": [
+    0.048923631132474436,
+    0.10853209579892667
+   ],
+   "delivered": 297,
+   "delivered_ci95": [
+    0.9710159953649371,
+    0.9965934432372818
+   ],
+   "mean_time_delivered": 62.063973063973066,
+   "reshapes_per_task": 27.433333333333334
+  },
+  {
+   "blockage": 0.6,
+   "n": 300,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.0018301100329710784,
+    0.023978074231461442
+   ],
+   "delivered": 285,
+   "delivered_ci95": [
+    0.9191522802928904,
+    0.9694686327091473
+   ],
+   "mean_time_delivered": 82.38245614035088,
+   "reshapes_per_task": 26.79
+  },
+  {
+   "blockage": 0.7,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 223,
+   "delivered_ci95": [
+    0.6910460832802706,
+    0.7894674474541646
+   ],
+   "mean_time_delivered": 107.09417040358744,
+   "reshapes_per_task": 23.35
+  },
+  {
+   "blockage": 0.8,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 94,
+   "delivered_ci95": [
+    0.2634835340220707,
+    0.36790334651041734
+   ],
+   "mean_time_delivered": 136.1595744680851,
+   "reshapes_per_task": 15.663333333333334
+  },
+  {
+   "blockage": 0.9,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 15,
+   "delivered_ci95": [
+    0.030531367290852585,
+    0.08084771970710952
+   ],
+   "mean_time_delivered": 124.8,
+   "reshapes_per_task": 5.566666666666666
+  }
+ ]
+}

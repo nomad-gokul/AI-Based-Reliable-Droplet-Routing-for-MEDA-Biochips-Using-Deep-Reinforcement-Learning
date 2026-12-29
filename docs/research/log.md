@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (70): one-step reshapes are degenerate in our move model (Experiment 191, diagnostic)
+
+Shiro et al.'s 2025 text says morphing takes one unit of operation time; the benchmark charges a reshape the new
+shape's longer side. New `Track.reshape_one` and tracks V-soft/V-hard(-elfar)-r1, L-simple-r1, L-elfar-r1 (frozen
+after a fix: with one-step reshapes the planner's distance estimate must use 1 per cell, because a reshape can shift
+the droplet, `medaroute/shapes.py: plan`). Headline on time (`results/chip_size/SUMMARY_reshape_one.md`): ours 50.7 /
+42.8 / 54.7 / 46.6 % against Shiro 2022 30.3 / 37.6 / 13.7 / 27.0 %; health-aware A*, A* and Keszocze 2017 fall to
+0.0-0.3 %; chip life ours 70.6 / 72.9 %, health-aware A* 0.0 / 0.4 %.
+
+What this says
+- These numbers do not test the main claim. In our move model a reshape may move each edge of the droplet by one
+  electrode, so with reshapes at one step a droplet travels faster by reshaping than by moving: ours reshapes 27 times
+  per V-soft task here against 0.7-1.9 on the frozen board, and the least time T halves (42 to 21 steps on a sample
+  task), so every router that cannot reshape cheaply misses the deadline.
+- So the one-step reading only makes sense if a reshape keeps the droplet in place (an anchored footprint), which
+  our model does not enforce. The v1.0 rule (longer side of the new shape) stays; `baseline_fidelity.md` records
+  the reshape rule as to be checked against the 2022 paper, together with whether morphing is anchored there.
+- Not added to the Holm family and not counted for the claim.
+
+Files: `medaroute/shapes.py` (reshape_one, heuristic fix), `medabench/api.py`, `medabench/tracks.py` (Track.reshape_one,
+*-r1), `medabench/tasks/*-r1.json`, `experiments/exp191_reshape_one.py`, `results/chip_size/SUMMARY_reshape_one.md`,
+`results/chip_size/*_r1_long.csv`, `results/benchmark/*-r1/`.
+
 ## 2026-12-29 (69): Shiro et al.'s diagonal rule (Experiment 190); Holm 102 of 102
 
 The benchmark charges a diagonal move max(h, w) steps. Shiro et al. (as restated in their 2025 paper, PMC12385100,

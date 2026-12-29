@@ -53,6 +53,10 @@ class ChipView:
         return getattr(self._chip, "diag_sum", False)
 
     @property
+    def reshape_one(self):
+        return getattr(self._chip, "reshape_one", False)
+
+    @property
     def sensor_bits(self):
         """Bits of the health sensor (frontier model), or None where the router sees exact health."""
         return self._chip.bits if isinstance(self._chip, FrontierChip) and self._chip.bits else None
@@ -77,13 +81,13 @@ class ChipView:
         return self._chip.transitions(st, reshape)
 
 
-def step_duration(shapes, u, v, unit=False, diag_sum=False):
+def step_duration(shapes, u, v, unit=False, diag_sum=False, reshape_one=False):
     """Time steps a move or reshape takes (shape-dependent speed, Shiro et al. 2022; unit=True: 1)."""
     if unit:
         return 1
     (y, x, s), (y2, x2, s2) = u, v
     if s != s2:
-        return max(shapes[s2])
+        return 1 if reshape_one else max(shapes[s2])
     h, w = shapes[s]
     dy, dx = y2 - y, x2 - x
     return w if dy == 0 else h if dx == 0 else (h + w if diag_sum else max(h, w))
@@ -117,7 +121,8 @@ class Actuator:
         cur, chip = self.state, self._chip
         if not (legal_step(chip.shapes, cur, v) and chip.valid(v)):
             raise ValueError(f"illegal step {cur} -> {v}")
-        dur = step_duration(chip.shapes, cur, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False))
+        dur = step_duration(chip.shapes, cur, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
+                            getattr(chip, "reshape_one", False))
         p = chip.step_prob(cur, v)
         if self.time + dur > self.budget:
             self.time = self.budget

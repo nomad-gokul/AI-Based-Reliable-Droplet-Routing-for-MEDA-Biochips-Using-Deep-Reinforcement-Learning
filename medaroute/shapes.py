@@ -73,6 +73,7 @@ class ShapeChip:
         return float(self.p[st[2]][st[0], st[1]])
 
     move_exp = 1.0       # true step success is p ** move_exp while planning assumes p (Exps 175, 178)
+    reshape_anchor = False  # a reshape keeps the droplet's centre within half a cell (Exp 192)
     reshape_one = False  # a reshape takes one step instead of the new shape's longer side (Exp 191)
     diag_sum = False     # a diagonal move takes h + w steps (Shiro et al.'s rule) instead of max(h, w) (Exp 190)
 
@@ -113,6 +114,9 @@ class ShapeChip:
                     if abs((x2 + w2) - (x + ww)) > 1:
                         continue
                     nxt = (y2, x2, s2)
+                    if self.reshape_anchor and (abs((y2 + h2 / 2) - (y + hh / 2)) > 0.5
+                                                or abs((x2 + w2 / 2) - (x + ww / 2)) > 0.5):
+                        continue                     # anchored: the centre moves at most half a cell (Exp 192)
                     if self.valid(nxt):
                         yield nxt, 1 if (self.unit_speed or self.reshape_one) else max(h2, w2), \
                             self.step_prob(st, nxt, true=False)

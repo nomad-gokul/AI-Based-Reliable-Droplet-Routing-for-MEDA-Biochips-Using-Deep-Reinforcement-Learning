@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (71): v1.0 reshapes already keep the droplet in place (Experiment 192, check)
+
+New `Track.reshape_anchor` (a reshape must keep the droplet's centre within half a cell; enforced by the planner's
+moves and by the actuator) and tracks V-soft/V-hard(-elfar)-ra, L-simple-ra, L-elfar-ra (frozen). Every board and
+both chip-life tracks give exactly the frozen numbers for all five planners (`results/chip_size/SUMMARY_reshape_anchor.md`;
+e.g. V-soft ours 47.1 %, lead +9.6 [+7.2, +11.9]; L-elfar ours 27.1 %, lead +3.7).
+
+What this says
+- With the v1.0 shape library (3 x 4 and 4 x 3) the step rule (each edge moves at most one electrode) already allows
+  only the four reshapes whose centre moves half a cell, so the anchor removes nothing: the main results do not use
+  reshapes as moves.
+- It also explains Exp 191: a reshape's half-cell drift adds up when reshapes cost one step, so two reshapes move the
+  droplet one cell in two steps, cheaper than a 3- or 4-step move. At the v1.0 cost (4 steps a reshape) that never
+  pays, as the 0.7-1.9 reshapes per task show.
+
+Files: `medaroute/shapes.py`, `medabench/api.py` (reshape_anchor), `medabench/tracks.py` (Track.reshape_anchor, *-ra),
+`medabench/tasks/*-ra.json`, `experiments/exp192_reshape_anchor.py`, `results/chip_size/SUMMARY_reshape_anchor.md`,
+`results/chip_size/*_ra_long.csv`, `results/benchmark/*-ra/`.
+
 ## 2026-12-29 (70): one-step reshapes are degenerate in our move model (Experiment 191, diagnostic)
 
 Shiro et al.'s 2025 text says morphing takes one unit of operation time; the benchmark charges a reshape the new

@@ -64,6 +64,7 @@ class Track:
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
     width: int = 0                # single droplet, lifetime, walled multi, bioassay: chip width (0 = square, width = size; Experiment 182)
+    reshape_anchor: bool = False  # single droplet, lifetime: a reshape keeps the centre within half a cell (Exp 192)
     reshape_one: bool = False     # single droplet, lifetime: a reshape takes one step (Shiro et al.'s text; Exp 191)
     diag_sum: bool = False        # single droplet, lifetime: a diagonal move takes h + w steps (Shiro et al.; Exp 190)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
@@ -309,6 +310,10 @@ for _a in ("pcr", "invitro", "protein"):                # Experiment 188
     TRACKS[f"A-{_a}-30x60-bm25"] = _replace(TRACKS[f"A-{_a}-30x60"], name=f"A-{_a}-30x60-bm25", bias=-0.25,
                                             description=TRACKS[f"A-{_a}-30x60"].description + " The health sensor "
                                             "reads 0.25 low (Experiment 188).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-elfar"):   # Experiment 192
+    TRACKS[f"{_b}-ra"] = _replace(TRACKS[_b], name=f"{_b}-ra", reshape_anchor=True,
+                                  description=TRACKS[_b].description + " A reshape keeps the droplet's centre within "
+                                  "half a cell, so it cannot also move the droplet (Experiment 192).")
 for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-elfar"):   # Experiment 191
     TRACKS[f"{_b}-r1"] = _replace(TRACKS[_b], name=f"{_b}-r1", reshape_one=True,
                                   description=TRACKS[_b].description + " A reshape takes one step, as Shiro et al.'s "
@@ -434,6 +439,8 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
         chip.diag_sum = True
     if track.reshape_one:
         chip.reshape_one = True
+    if track.reshape_anchor:
+        chip.reshape_anchor = True
     start, goal = (*s, base), (*g, base)
     ref = plan(chip, start, goal, "time", True)  # least possible time, health ignored
     if track.routable_only and not ref:          # redraw an unroutable task (Experiment 119)
@@ -541,6 +548,8 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
         W.chip.diag_sum = True
     if track.reshape_one:
         W.chip.reshape_one = True
+    if track.reshape_anchor:
+        W.chip.reshape_anchor = True
     ports = make_ports(rng, track.size, *shapes[base], width=track.width)
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

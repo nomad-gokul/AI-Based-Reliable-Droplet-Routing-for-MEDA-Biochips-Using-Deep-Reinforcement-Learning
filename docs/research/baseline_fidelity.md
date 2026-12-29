@@ -12,7 +12,7 @@ solves the same objective exactly (ILP, SAT), an optimal search on the same mode
 | vertical move | "B time steps are required" | height h steps | yes, same reading |
 | velocity rule | proportional to the cells adjacent in the direction of motion, inversely to volume | time = extent along the motion = volume / frontier | yes |
 | diagonal move | "a combination of horizontal and vertical movements", A + B time steps | max(h, w) steps | **no**: ours is faster. With their rule our lead is larger everywhere (Exp 190), so the deviation understates it |
-| reshape (morphing) | one operation; the text and its figure disagree on A or B steps | max of the new shape's sides | to check against the 2022 paper, with whether a morph keeps the droplet in place. A literal one-step morph is degenerate in our model, where a reshape can shift each edge by one: droplets then travel by reshaping (Exp 191) |
+| reshape (morphing) | one operation; the text and its figure disagree on A or B steps | max of the new shape's sides | to check against the 2022 paper, with whether a morph keeps the droplet in place. With the v1.0 shapes a reshape already keeps the centre within half a cell (Exp 192), but at one step a reshape those half cells add up and droplets travel by reshaping (Exp 191), so a one-step morph would need a rule against it |
 
 ## Routers
 

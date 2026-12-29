@@ -121,6 +121,10 @@ class Actuator:
         cur, chip = self.state, self._chip
         if not (legal_step(chip.shapes, cur, v) and chip.valid(v)):
             raise ValueError(f"illegal step {cur} -> {v}")
+        if getattr(chip, "reshape_anchor", False) and cur[2] != v[2]:
+            (h, w), (h2, w2) = chip.shapes[cur[2]], chip.shapes[v[2]]
+            if abs((v[0] + h2 / 2) - (cur[0] + h / 2)) > 0.5 or abs((v[1] + w2 / 2) - (cur[1] + w / 2)) > 0.5:
+                raise ValueError(f"reshape {cur} -> {v} moves the droplet (anchored reshapes, Exp 192)")
         dur = step_duration(chip.shapes, cur, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
                             getattr(chip, "reshape_one", False))
         p = chip.step_prob(cur, v)

@@ -3,6 +3,32 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (12): L-elfar chips stop working because the sites wear out and no route can meet the deadline (Experiment 135)
+
+Ours and health-aware A* replay chips 0-3 of L-elfar-3k for 1,000 jobs (same jobs, executor numbers and wear as
+the scorer). Every 100 jobs: success in the block, mean true health under the six site footprints and over the
+other electrodes the router has used, and the median ratio of the best expected route time on the worn chip (true
+health, mean-health move model) to the health-blind least time T that sets the deadline (1.5 T):
+  | jobs | ours: success / site health / other health / best time / T | health-aware A*: same |
+  |---|---|---|
+  | 100 | 100.0 % / 0.85 / 0.92 / 1.07 | 98.8 % / 0.85 / 0.92 / 1.07 |
+  | 200 | 84.2 % / 0.71 / 0.85 / 1.22 | 79.8 % / 0.72 / 0.85 / 1.22 |
+  | 300 | 48.0 % / 0.60 / 0.80 / 1.38 | 39.5 % / 0.61 / 0.80 / 1.40 |
+  | 400 | 16.0 % / 0.52 / 0.75 / 1.56 | 11.2 % / 0.54 / 0.75 / 1.58 |
+  | 600 | 1.5 % / 0.41 / 0.67 / 1.91 | 0.5 % / 0.42 / 0.66 / 1.92 |
+  | 1000 | 0.2 % / 0.24 / 0.52 / 2.80 | 0.0 % / 0.24 / 0.51 / 2.84 |
+
+What this says
+- The six sites, where every job starts and ends, wear about twice as fast as the rest (health 0.85 to 0.24 against
+  0.92 to 0.52 over 1,000 jobs), and both routers wear them the same. By about job 400 even the best route on the
+  worn chip is expected to take more than 1.5 x the least time, so the deadline cannot be met whatever the router:
+  the end of the chip's useful life is set by site wear and the deadline, not by routing.
+- Ours' life gain (Exp 134) is earned in the window where a good route still fits (jobs 100-500: e.g. 48.0 against
+  39.5 % in jobs 201-300). Extending life further is a placement question (moving or duplicating the sites), which
+  agrees with the negative results of Exps 11 and 67 on wear-aware routing.
+
+Files: `experiments/exp135_why_chips_die.py`, `results/chip_death/SUMMARY.md`.
+
 ## 2026-12-29 (11): a chip does 16-48 % more successful jobs over its whole life with ours (Experiment 134)
 
 Tracks L-simple-3k and L-elfar-3k (frozen): the L tracks with 3,000 jobs per chip; the first 1,000 jobs reproduce

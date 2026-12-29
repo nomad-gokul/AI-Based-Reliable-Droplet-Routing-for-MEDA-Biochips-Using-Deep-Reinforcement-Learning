@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (114): the Kundu et al. full text is still out of reach
+
+Tried again to download Kundu et al., ACM TIST 2025 from its open-access copy; this session's network does not allow
+that host, so the paper stays on `papers_needed.md` for Gokul to read (sections 3-5: is morphing chosen because of
+electrode health?). It remains the main open risk to the health-aware reshaping novelty claim.
+
 ## 2026-12-29 (113): which realistic option makes the multi-droplet board easier (Experiment 223)
 
 Tracks (frozen) M-hard-r-elfar-30x60-ds (only the diagonal rule) and M-hard-r-elfar-30x60-c2 (only the 2 x 2 walls).

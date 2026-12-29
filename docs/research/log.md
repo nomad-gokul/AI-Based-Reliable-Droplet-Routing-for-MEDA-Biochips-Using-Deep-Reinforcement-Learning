@@ -3,6 +3,33 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (36): defects the sensor misses cost every router alike; marking them after failures does not help (Experiment 159, partly negative)
+
+New hidden defects (`FrontierChip(hidden=, hidden_reads=)`, Track field `hidden`): a share of the working
+electrodes is dead (true health 0) but reads as before; start and goal footprints are spared. Tracks
+V-soft-elfar-h03 and V-hard-elfar-h03 (3 %), frozen. New router `hv-failaware`: ours, which after n failures of the
+same move with (1 - p)^n < 0.01 (n >= 3) marks the electrodes that move adds as dead and re-plans. v1.0 scoring on
+the unbiased boards' headline settings:
+  | track | ours | failure-aware | health-aware A* | Shiro 2022 | A* | ours minus health-aware A* | failure-aware minus ours |
+  |---|---|---|---|---|---|---|---|
+  | V-soft-elfar | 46.4 % | | 37.2 % | 25.4 % | 6.7 % | +9.2 [+6.8, +11.7] | |
+  | V-soft-elfar-h03 | 38.9 % | 38.3 % | 29.0 % | 20.7 % | 4.4 % | +9.9 [+7.2, +12.6] | -0.6 [-1.2, -0.0] |
+  | V-hard-elfar | 30.9 % | | 21.9 % | 19.5 % | 7.1 % | +8.9 [+7.1, +10.7] | |
+  | V-hard-elfar-h03 | 25.0 % | 24.9 % | 18.7 % | 16.2 % | 5.7 % | +6.3 [+4.7, +8.1] | -0.1 [-0.3, +0.1] |
+
+What this says
+- 3 % hidden dead electrodes cost every router 6-8 points, ours included, and ours keeps its lead (+9.9 and +6.3
+  over health-aware A*). Under Elfar's move model a step succeeds with the mean health of the electrodes it adds,
+  so one dead electrode in a 3- or 4-electrode frontier lowers the odds but rarely blocks the step; ours still
+  delivers almost every droplet.
+- Marking all the electrodes a failing move adds does not help (-0.6 and -0.1 points): it cannot tell which one is
+  dead, so it also discards healthy ones. A per-electrode posterior from every move that touched an electrode is
+  the obvious refinement; not built.
+
+Files: `medaroute/shapes.py` (hidden defects), `medabench/tracks.py` (hidden; V-*-elfar-h01, -h03; h03 frozen),
+`medabench/routers.py` (HVFailAware), `medabench/tasks/V-*-elfar-h03.json`, `experiments/exp159_hidden_defects.py`,
+`results/stale_health/SUMMARY_hidden.md`, `results/benchmark/V-*-elfar-h03/`.
+
 ## 2026-12-29 (35): self-calibration hardly depends on its settings (Experiment 158)
 
 Variants of hv-calibrated-chip with the window (most recent move attempts used) at 500 / 2,000 / 8,000 and the

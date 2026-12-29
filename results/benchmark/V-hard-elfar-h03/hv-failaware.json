@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "hv-failaware",
+  "citation": "ours with failure-driven marking of electrodes the sensor misses (Experiment 159)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "V-hard-elfar-h03",
+  "quick": false,
+  "seconds": 8.7,
+  "commit": "a8dc875",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 110,
+   "on_time_ci95": [
+    0.3141405831655016,
+    0.4225643315005612
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 91.21,
+   "reshapes_per_task": 1.38
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 88,
+   "on_time_ci95": [
+    0.24468550320426607,
+    0.34720711452813136
+   ],
+   "delivered": 293,
+   "delivered_ci95": [
+    0.952627445667121,
+    0.9886524844017043
+   ],
+   "mean_time_delivered": 104.03754266211604,
+   "reshapes_per_task": 1.5733333333333333
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 75,
+   "on_time_ci95": [
+    0.20436911491211526,
+    0.30195260008675257
+   ],
+   "delivered": 268,
+   "delivered_ci95": [
+    0.8532958822657974,
+    0.9234246194693172
+   ],
+   "mean_time_delivered": 115.17537313432835,
+   "reshapes_per_task": 1.82
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 55,
+   "on_time_ci95": [
+    0.14364461001138987,
+    0.23102956232050934
+   ],
+   "delivered": 190,
+   "delivered_ci95": [
+    0.5774356684994387,
+    0.6858594168344984
+   ],
+   "mean_time_delivered": 125.28947368421052,
+   "reshapes_per_task": 1.6233333333333333
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 46,
+   "on_time_ci95": [
+    0.11696581414513026,
+    0.1984669639866331
+   ],
+   "delivered": 119,
+   "delivered_ci95": [
+    0.342949880504215,
+    0.45299642836198367
+   ],
+   "mean_time_delivered": 93.85714285714286,
+   "reshapes_per_task": 0.7466666666666667
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 24,
+   "on_time_ci95": [
+    0.05434646978454494,
+    0.11627401141355304
+   ],
+   "delivered": 75,
+   "delivered_ci95": [
+    0.20436911491211526,
+    0.30195260008675257
+   ],
+   "mean_time_delivered": 98.52,
+   "reshapes_per_task": 0.44
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 16,
+   "on_time_ci95": [
+    0.03309162538404202,
+    0.08486983874726851
+   ],
+   "delivered": 39,
+   "delivered_ci95": [
+    0.09657483743516235,
+    0.17278130076316203
+   ],
+   "mean_time_delivered": 72.3076923076923,
+   "reshapes_per_task": 0.2
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.0018301100329710784,
+    0.023978074231461442
+   ],
+   "delivered": 7,
+   "delivered_ci95": [
+    0.01134751559829571,
+    0.04737255433287896
+   ],
+   "mean_time_delivered": 53.857142857142854,
+   "reshapes_per_task": 0.04
+  }
+ ]
+}

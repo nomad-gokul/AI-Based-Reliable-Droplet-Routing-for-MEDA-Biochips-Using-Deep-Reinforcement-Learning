@@ -64,6 +64,7 @@ class Track:
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
+    hidden: float = 0.0           # single droplet, frontier model: share of electrodes with a defect the sensor misses (Exp 159)
     assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
     quick: dict = field(default_factory=dict)
@@ -162,6 +163,12 @@ for _base in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 146: a biased hea
         TRACKS[f"{_base}-{_sfx}"] = _rp(TRACKS[_base], name=f"{_base}-{_sfx}", bias=_b,
                                              description=TRACKS[_base].description + f" The health sensor reads "
                                              f"{_b:+g} off (before rounding to 3 bits).")
+for _base in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 159: defects the sensor misses
+    for _f, _sfx in ((0.01, "h01"), (0.03, "h03")):
+        from dataclasses import replace as _rp
+        TRACKS[f"{_base}-{_sfx}"] = _rp(TRACKS[_base], name=f"{_base}-{_sfx}", hidden=_f,
+                                        description=TRACKS[_base].description + f" {_f:.0%} of the working electrodes "
+                                        "are dead but still read as before (Experiment 159).")
 for _base in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 140
     TRACKS[f"{_base}-s60"] = _sized(TRACKS[_base], f"{_base}-s60", 60)
 
@@ -342,9 +349,16 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
             blocked[y:y + hh, x:x + ww] = False
             health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
     walls = blocked if track.mode == "hard" else None
+    hidden = None
+    if track.hidden:                             # dead electrodes that still read as they did (Experiment 159)
+        hidden = np.random.default_rng(seed + 41).random((size, size)) < track.hidden
+        for (y, x) in (s, g):
+            hidden[y:y + hh, x:x + ww] = False
+        hidden &= health > 0
     if track.model == "elfar":
-        chip = FrontierChip(health, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
-                            bias=track.bias)
+        true = np.where(hidden, 0.0, health) if hidden is not None else health
+        chip = FrontierChip(true, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
+                            bias=track.bias, hidden=hidden, hidden_reads=health)
     else:
         chip = ShapeChip(health, shapes, walls=walls)
     chip.unit_speed = track.unit_speed
@@ -356,7 +370,8 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
         return make_single(track, level_index, i, _attempt + 1)
     T = sum(d for _, d, _ in ref) if ref else 1
     budgets = (math.ceil(SLACK * T), math.ceil(NO_DEADLINE * T))
-    fp = _digest(health, blocked if track.mode == "hard" else 0, start, goal, budgets)
+    fp = _digest(health, blocked if track.mode == "hard" else 0, start, goal, budgets,
+                 *((hidden,) if hidden is not None else ()))
     return chip, start, goal, budgets, seed, fp
 
 

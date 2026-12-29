@@ -383,3 +383,45 @@ for _w, _e in ((500, 8), (8000, 8), (2000, 32), (2000, 2)):     # Experiment 158
     register(type(f"HVCalibratedChipW{_w}E{_e}", (HVCalibratedChip,),
                   {"name": f"hv-calibrated-chip-w{_w}-e{_e}", "window": _w, "every": _e,
                    "citation": f"hv-calibrated-chip with window {_w} and update every {_e} attempts (Experiment 158)"}))
+
+
+# ---------------------------------------------------------------- failure-aware routing (Experiment 159)
+@register
+class HVFailAware(Router):
+    """Our router that stops trusting the sensor where moves keep failing. When the same move has failed n times
+    in a row and the planned success probability p makes that unlikely ((1 - p)^n < 0.01, n >= 3), the electrodes the
+    move would add are marked dead in its own copy of the health map and it re-plans from where the droplet is.
+    The marks last for the task. Not a published router."""
+    name = "hv-failaware"
+    citation = "ours with failure-driven marking of electrodes the sensor misses (Experiment 159)"
+    uses_health, reshapes = True, True
+    alpha, min_fails = 0.01, 3
+
+    def route(self, chip, start, goal, act):
+        est = chip.health.astype(float)
+        while act.state != goal:
+            px = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
+            px.unit_speed = chip.unit_speed
+            path = plan(px, act.state, goal, "health_time", True)
+            if path is None:
+                return
+            marked = False
+            for v, _, p in path:
+                fails = 0
+                while True:
+                    u = act.state
+                    r = act.attempt(v)
+                    if r is None:
+                        return
+                    if r:
+                        break
+                    fails += 1
+                    if fails >= self.min_fails and (1 - max(p, 1e-6)) ** fails < self.alpha:
+                        new = np.zeros(est.shape, bool)
+                        new[chip.footprint(v)] = True
+                        new[chip.footprint(u)] = False
+                        est[new] = 0.0
+                        marked = True
+                        break
+                if marked:
+                    break

@@ -12,8 +12,9 @@
 | M-hard-r-elfar-30x60 | 8 | 22 | 2 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +8.0 [+2.0, +16.0] |
 | M-hard-r-30x60-alt1 | 8 | 20 | 4 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +2.0 [+0.0, +6.0] |
 | M-hard-r-ds | 8 | 24 | 0 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +11.0 [+5.0, +18.0] |
+| M-hard-r-c2 | 8 | 24 | 0 | 0 | k2_b0.02 (easy) vs Health-aware A* (sequential): +11.0 [+5.0, +17.0] |
 
-All boards: 205 pairs ahead, 11 level, 0 behind.
+All boards: 229 pairs ahead, 11 level, 0 behind.
 
 Pairs where ours is behind:
 - none

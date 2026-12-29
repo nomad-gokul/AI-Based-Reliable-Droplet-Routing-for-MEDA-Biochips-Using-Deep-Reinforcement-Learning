@@ -70,7 +70,7 @@ class Track:
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
-    cluster: int = 1              # single droplet: dead electrodes in aligned c x c blocks of the same density (Exp 210)
+    cluster: int = 1              # single droplet and walled multi: dead electrodes in aligned c x c blocks, same density (Exps 210, 214)
     hidden: float = 0.0           # single droplet, frontier model: share of electrodes with a defect the sensor misses (Exp 159)
     assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
@@ -357,6 +357,9 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 2
     TRACKS[f"{_b}-30x60-c2"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-30x60-c2", cluster=2,
                                         description=TRACKS[f"{_b}-30x60"].description + " Dead electrodes come in "
                                         "aligned 2 x 2 blocks of the same density (Experiment 211).")
+TRACKS["M-hard-r-c2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-c2", cluster=2,
+                                 description=TRACKS["M-hard-r"].description + " Walls come in aligned 2 x 2 blocks of "
+                                 "the same density (Experiment 214).")
 TRACKS["M-hard-r-ds"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-ds", diag_sum=True,
                                  description=TRACKS["M-hard-r"].description + " A diagonal move takes h + w steps "
                                  "(Shiro et al.'s rule; Experiment 209).")
@@ -642,6 +645,10 @@ def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
     from medaroute.multi import sample_task
     W = track.width or N                         # rectangular chips (Experiment 184)
     blocked = rng.random((N, W)) < b
+    if track.cluster > 1:                        # clustered faults, own random numbers (Experiment 214)
+        c = track.cluster
+        coarse = np.random.default_rng(seed + 73).random((-(-N // c), -(-W // c))) < b
+        blocked = np.kron(coarse, np.ones((c, c), bool))[:N, :W]
     degr = rng.random((N, W)) < 0.5
     decay = np.where(degr, rng.uniform(0.6, 1.0, (N, W)), 1.0)
     health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (N, W)))

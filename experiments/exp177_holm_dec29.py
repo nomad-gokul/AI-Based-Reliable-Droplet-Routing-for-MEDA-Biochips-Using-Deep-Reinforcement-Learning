@@ -14,7 +14,7 @@ ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on 
 sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life; Exp 203: ours against the four other
 planners on the fresh 30 x 60 task sets; Exp 204: joint planning against the three sequential routers on the fresh
 M-hard-r-30x60 set; Exp 209: the same on M-hard-r-ds, Shiro et al.'s diagonal rule; Exp 210: ours against the four other planners with
-2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters). Exp 100's one-sided shifted bootstrap.
+2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -99,8 +99,9 @@ def main():
         claims.append((tb, "ours (calibrated beats it; runs)",
                        *e100.pvalue([(rb["hv-calibrated-chip-w500-e8"], rb["hv-reshaping"])], rng)))
     for tr in ("M-hard-r-m07", "M-hard-r-m15", "M-hard-r-30x60", "M-hard-r-elfar-30x60", "M-hard-r-30x60-alt1",
-               "M-hard-r-ds"):
-        sfx = "fresh" if "alt1" in tr else "ds" if tr.endswith("-ds") else "rc" if "30x60" in tr else "mm"
+               "M-hard-r-ds", "M-hard-r-c2"):
+        sfx = "fresh" if "alt1" in tr else "ds" if tr.endswith("-ds") else "c2" if tr.endswith("-c2") else \
+            "rc" if "30x60" in tr else "mm"
         data = scoring.load(os.path.join(ROOT, "results", "m_hard", f"{tr}_{sfx}_long.csv"))
         for o in ("Sequential reshaping (ours)", "Shiro 2022 (sequential)", "Health-aware A* (sequential)"):
             claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s]["Joint planning (ours)"], 2.0),
@@ -111,7 +112,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-212)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-214)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

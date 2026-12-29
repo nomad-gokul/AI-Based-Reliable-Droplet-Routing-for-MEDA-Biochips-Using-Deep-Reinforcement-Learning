@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (100): several droplets with walls in 2 x 2 clusters (Experiment 214)
+
+The walled multi-droplet task builder now takes the `cluster` option (default 1; frozen tracks unchanged, tests pass).
+Track M-hard-r-c2 (frozen): M-hard-r with walls of the same density in aligned 2 x 2 blocks. Mean on time over all
+settings at the 2 x deadline:
+  | router | scattered (frozen) | 2 x 2 clusters |
+  |---|---|---|
+  | Joint planning (ours) | 93.8 % | 97.5 % |
+  | Sequential reshaping (ours) | 68.6 % (-25.1 [-28.0, -22.2]) | 73.5 % (-24.0 [-26.9, -21.1]) |
+  | Shiro 2022 (sequential) | 66.6 % (-27.1 [-30.1, -24.1]) | 73.9 % (-23.6 [-26.6, -20.6]) |
+  | Health-aware A* (sequential) | 48.9 % (-44.9 [-48.1, -41.6]) | 69.5 % (-28.0 [-31.0, -25.0]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+
+What this says
+- Joint planning keeps a lead of about 24 points over every sequential router with clustered walls (+24.0 over
+  sequential reshaping, against +25.1 scattered). Clustering helps health-aware A* most (48.9 to 69.5 %), as with
+  one droplet on soft chips, but it stays 28 points behind joint planning.
+- Per setting (Exp 207 with this set): ahead in all 24 comparisons; over the eleven multi-droplet sets, 229 ahead,
+  11 level, 0 behind. Holm with these 3 claims: 183 of 183, 294 of 294 in all.
+
+Files: `medabench/tracks.py` (cluster for walled multi tasks, M-hard-r-c2), `medabench/tasks/M-hard-r-c2.json`,
+`experiments/exp214_multi_c2.py`, `results/m_hard/SUMMARY_multi_c2.md`, `results/m_hard/M-hard-r*_c2_long.csv`,
+`results/benchmark/M-hard-r-c2/`, `experiments/exp207_per_setting_multi.py`, `results/gain_by_level/SUMMARY_multi.md`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (99): the robustness figure now shows fault clusters
 
 `figures/fig_robustness.*` gains two groups, "faults in clusters" under the mean-health and the Elfar move model,

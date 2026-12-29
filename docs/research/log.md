@@ -123,8 +123,9 @@ What this says
 Files: `medabench/tracks.py` (Track.width, V-*-30x60), `medabench/tasks/V-*-30x60.json`, `experiments/exp182_chip_30x60.py`,
 `results/chip_size/SUMMARY_30x60.md`, `results/chip_size/*_rc_long.csv`, `results/benchmark/V-*-30x60/`,
 `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
-Source: Liang, Chakrabarty et al., "Multi-target sample preparation ... MEDA biochips", TCAD 2020 (Fig. 1 and its
-simulation set-up), read from the Duke CPSL copy.
+Source: Liang et al., IEEE TCAD 2020, Fig. 1 ("60x30 Microelectrodes", 1,800 cells) and its simulation set-up
+("a 30 x 60 MEDA biochip"), read from the Duke CPSL copy (liang_tcad20.pdf); title and authors to be checked
+against the published version before citing.
 
 ## 2026-12-29 (60): the lead by deadline on v1.0's own measure (Experiment 181)
 

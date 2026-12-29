@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (90): regression check of the analysis scripts added since Experiment 195
+
+Reran exps 196-200 and 202-206, the Holm script (Exp 177) and `make_figures.py` from a clean tree: every script
+exited without error, every stored summary, long table and PNG figure rebuilt byte for byte, and the PDF figures
+differ only in their embedded creation date (left as committed). Exp 201 measures time and is machine-dependent, so
+it was not part of the check.
+
 ## 2026-12-29 (89): the per-setting check on the frozen 30 x 30 boards (Experiment 206)
 
 Exp 205's check on the frozen benchmark boards (results/published_v1; all six single-droplet planners, the rebuilt

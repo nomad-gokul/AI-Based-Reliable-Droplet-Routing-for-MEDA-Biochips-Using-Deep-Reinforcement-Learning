@@ -54,6 +54,34 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (104): is the small-chip limit only about route length? (Experiment 216)
+
+V-soft and V-hard at sides 20 to 90 (Exp 143's tracks), headline settings of each size, ours minus the reference
+(health-aware A* on V-soft, Shiro 2022 on V-hard), on time at the v1.0 deadline, by band of the task's least time T
+(bands with fewer than 30 tasks left out):
+  | board | side | T 1-30 | T 31-60 | T 61-100 | T > 100 | all |
+  |---|---|---|---|---|---|---|
+  | V-soft | 20 | +2.5 [+0.4, +4.7] (n=515) | +6.0 [+3.6, +8.3] (n=685) | (0 tasks) | (0 tasks) | +4.5 [+2.9, +6.2] (n=1200) |
+  | V-soft | 30 | +5.8 [+1.3, +11.0] (n=155) | +10.2 [+6.7, +13.7] (n=511) | +10.7 [+6.4, +15.4] (n=234) | (0 tasks) | +9.6 [+7.2, +12.1] (n=900) |
+  | V-soft | 45 | +2.5 [-2.5, +8.9] (n=79) | +9.4 [+5.4, +13.4] (n=276) | +11.5 [+7.4, +15.6] (n=391) | +14.9 [+9.1, +20.8] (n=154) | +10.7 [+8.3, +13.1] (n=900) |
+  | V-soft | 60 | (23 tasks) | +5.1 [+0.0, +10.9] (n=138) | +11.0 [+5.8, +16.8] (n=191) | +11.3 [+6.9, +16.1] (n=248) | +9.3 [+6.5, +12.2] (n=600) |
+  | V-soft | 90 | (13 tasks) | (24 tasks) | +11.5 [+3.3, +21.3] (n=61) | +20.8 [+14.4, +27.2] (n=202) | +16.7 [+12.0, +21.7] (n=300) |
+  | V-hard | 20 | +1.4 [+0.4, +2.3] (n=1152) | +4.9 [+3.1, +6.9] (n=829) | +5.7 [+1.9, +10.4] (n=106) | (13 tasks) | +3.0 [+2.0, +3.9] (n=2100) |
+  | V-hard | 30 | +0.1 [-0.4, +0.7] (n=726) | +3.5 [+1.4, +5.8] (n=573) | +11.9 [+8.3, +15.4] (n=421) | +1.2 [-5.0, +7.5] (n=80) | +4.0 [+2.9, +5.2] (n=1800) |
+  | V-hard | 45 | +0.7 [-0.2, +1.9] (n=414) | +7.7 [+4.3, +10.8] (n=324) | +13.3 [+9.5, +17.4] (n=391) | +13.5 [+9.7, +17.5] (n=371) | +8.7 [+7.0, +10.3] (n=1500) |
+  | V-hard | 60 | +0.5 [-0.5, +1.6] (n=385) | +8.6 [+3.7, +13.9] (n=187) | +7.0 [+2.7, +11.4] (n=298) | +13.3 [+10.3, +16.4] (n=630) | +8.2 [+6.5, +9.9] (n=1500) |
+  | V-hard | 90 | +0.0 [-2.0, +2.0] (n=151) | +6.2 [+0.0, +13.8] (n=65) | +12.2 [+6.8, +18.2] (n=148) | +17.2 [+14.4, +20.0] (n=836) | +13.8 [+11.7, +15.8] (n=1200) |
+
+What this says
+- Mostly yes. At every size the lead is small on the shortest routes (T up to 30: +0.0 to +2.5 on V-hard, +2.5 to
+  +5.8 on V-soft) and grows with T, and a 20 x 20 chip has almost no task with T above 60. On V-hard, tasks of the
+  same length gain about as much on 20 x 20 as on larger chips (T 31-60: +4.9 against +3.5 to +8.6).
+- On V-soft part of it is the chip itself: at T 31-60 ours gains +6.0 [+3.6, +8.3] on 20 x 20 against +10.2 [+6.7,
+  +13.7] on 30 x 30, with intervals that barely overlap. Not checked why; a small soft chip offers fewer ways round
+  a worn patch.
+
+Files: `experiments/exp216_size_vs_length.py`, `results/chip_size/SUMMARY_size_vs_length.md`, `results/chip_size/V-*_size_long.csv`.
+
 ## 2026-12-29 (103): the tight-deadline lead on the walled Elfar board with five dice (Experiment 215)
 
 Exp 181 found ours only +3.3 [-0.3, +7.3] over health-aware A* on V-hard-elfar at a 1.25 T deadline, from one headline

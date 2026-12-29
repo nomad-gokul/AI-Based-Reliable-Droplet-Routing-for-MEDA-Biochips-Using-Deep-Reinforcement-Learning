@@ -15,8 +15,9 @@ belief kept across the chip's jobs. Per-job success, 10 chips x 1,000 jobs:
 
 What this says
 - Sensor-missed defects cost ours 3.2 points of chip life and health-aware A* 2.9; ours keeps its lead (+3.4).
-  Even with thousands of attempts the belief loses 1.2 points: it is updated against the readings of partly worn
-  electrodes, so it also blames worn-but-working electrodes for failures and steers droplets off them. Unlike a
+  Even with thousands of attempts the belief loses 1.2 points, probably because it is updated against the
+  readings of partly worn electrodes and so also blames worn-but-working electrodes (not checked electrode by
+  electrode). Unlike a
   constant sensor offset (Exps 148-158), per-electrode defects are not worth modelling with this move model; the
   paper can say so and leave it.
 

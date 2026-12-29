@@ -17,7 +17,8 @@ MH = os.path.join(ROOT, "results", "m_hard")
 FILES = [("M-hard", "M-hard_long"), ("M-hard-r", "M-hard-r_long"), ("M-hard-r2", "M-hard-r2_long"),
          ("M-hard-r-s60", "M-hard-r-s60_long"), ("M-hard-r-m07", "M-hard-r-m07_mm_long"),
          ("M-hard-r-m15", "M-hard-r-m15_mm_long"), ("M-hard-r-30x60", "M-hard-r-30x60_rc_long"),
-         ("M-hard-r-elfar-30x60", "M-hard-r-elfar-30x60_rc_long"), ("M-hard-r-30x60-alt1", "M-hard-r-30x60-alt1_fresh_long")]
+         ("M-hard-r-elfar-30x60", "M-hard-r-elfar-30x60_rc_long"), ("M-hard-r-30x60-alt1", "M-hard-r-30x60-alt1_fresh_long"),
+         ("M-hard-r-ds", "M-hard-r-ds_ds_long")]
 SEQ = {"Health-aware A* (sequential)", "Shiro 2022 (sequential)", "Sequential reshaping (ours)"}
 
 if __name__ == "__main__":

@@ -344,6 +344,9 @@ TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", s
 TRACKS["M-hard-r-elfar-30x60"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-elfar-30x60", model="elfar", bits=3,
                                          description=TRACKS["M-hard-r-30x60"].description + " Elfar et al.'s "
                                          "frontier move model and a 3-bit health sensor (Experiment 189).")
+TRACKS["M-hard-r-ds"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-ds", diag_sum=True,
+                                 description=TRACKS["M-hard-r"].description + " A diagonal move takes h + w steps "
+                                 "(Shiro et al.'s rule; Experiment 209).")
 TRACKS["M-hard-r-30x60-alt1"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-30x60-alt1", seed_offset=1_000_000_000,
                                          description=TRACKS["M-hard-r-30x60"].description + " A fresh task set "
                                          "(Experiment 204).")
@@ -636,6 +639,8 @@ def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
     else:
         chip = ShapeChip(health, shapes, walls=blocked)
         chip.move_exp = track.move_exp
+    if track.diag_sum:                           # Shiro et al.'s diagonal rule (Experiment 209)
+        chip.diag_sum = True
     Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]
     if track.routable_only and not all(Ts):
         return None

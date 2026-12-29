@@ -54,6 +54,34 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (94): several droplets under Shiro et al.'s diagonal rule (Experiment 209)
+
+The multi-droplet executor (`medabench/multi.py`) and task builder now honour the chip's diagonal and reshape rules
+(the flags are off by default, so every frozen multi-droplet track and its fingerprints are unchanged; tests pass).
+Track M-hard-r-ds (frozen): M-hard-r with a diagonal move taking h + w steps; the same tasks (routability does not
+depend on the rule), with ideal times recomputed under it. Mean on time over all settings at the 2 x deadline:
+  | router | max(h, w) (frozen) | h + w |
+  |---|---|---|
+  | Joint planning (ours) | 93.8 % | 95.4 % |
+  | Sequential reshaping (ours) | 68.6 % (-25.1 [-28.0, -22.2]) | 71.6 % (-23.8 [-26.6, -20.9]) |
+  | Shiro 2022 (sequential) | 66.6 % (-27.1 [-30.1, -24.1]) | 69.1 % (-26.2 [-29.2, -23.2]) |
+  | Health-aware A* (sequential) | 48.9 % (-44.9 [-48.1, -41.6]) | 32.8 % (-62.6 [-65.9, -59.4]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+
+What this says
+- Joint planning keeps its lead over every sequential router under Shiro et al.'s rule (+23.8 over sequential
+  reshaping, against +25.1 with the benchmark's rule). Health-aware A*, which ignores move time, falls furthest, as
+  with one droplet (Exp 190).
+- Per setting (Exp 207 rerun with this set): joint planning is ahead in all 24 comparisons; over the ten
+  multi-droplet sets, 205 ahead, 11 level, 0 behind. Holm (Exp 177) with these 3 claims: 132 of 132, and 243 of 243
+  in all.
+
+Files: `medabench/multi.py`, `medabench/tracks.py` (M-hard-r-ds), `medabench/tasks/M-hard-r-ds.json`,
+`experiments/exp209_multi_ds.py`, `results/m_hard/SUMMARY_multi_ds.md`, `results/m_hard/M-hard-r*_ds_long.csv`,
+`results/benchmark/M-hard-r-ds/`, `experiments/exp207_per_setting_multi.py`, `results/gain_by_level/SUMMARY_multi.md`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (93): a figure of on time against blockage level (figure 10)
 
 `figures/fig_blockage.*`: on time (deadline ceil(1.5 T)) against the share of dead electrodes on the four frozen

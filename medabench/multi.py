@@ -72,7 +72,8 @@ class MultiActuator:
         if not self.safe(i, v):
             self.merged = True
             return False
-        dur = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False))
+        dur = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
+                            getattr(chip, "reshape_one", False))
         self._active[i] = (v, self.time + dur, chip.step_prob(u, v), u, dur)
         self.attempts += 1
         return True
@@ -294,7 +295,8 @@ def _plan_on_time(chip, S, paths, D):
         for u, v, t0, t1 in steps:
             if u == v:
                 continue
-            d, p = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False)), chip.step_prob(u, v)
+            d, p = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
+                                 getattr(chip, "reshape_one", False)), chip.step_prob(u, v)
             new, kk, w = np.zeros(D + 1), 1, p
             while kk * d <= D and w > 1e-12:
                 new[kk * d:] += w * dist[:D + 1 - kk * d]

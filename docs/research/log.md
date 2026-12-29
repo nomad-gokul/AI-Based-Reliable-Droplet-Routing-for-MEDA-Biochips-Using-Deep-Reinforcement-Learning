@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (20): one scaling table (Experiment 143)
+
+From stored results only (`results/chip_size/SUMMARY_scaling.md`):
+  | setting | small chip | large chip(s) |
+  |---|---|---|
+  | V-soft, single droplet, lead over health-aware A* | 20: +4.5, 30: +9.6 | 45: +10.7, 60: +9.3, 90: +16.7 [+12.0, +21.7] |
+  | V-hard, single droplet, lead over Shiro 2022 | 20: +3.0, 30: +4.0 | 45: +8.7, 60: +8.2, 90: +13.8 [+11.8, +15.9] |
+  | ours' share of the exact optimum (V-soft / V-hard) | 30: 98 / 99 % | 60: 96 / 99 %, 90: 98 / 99 % |
+  | chip life, per-job success over health-aware A* (L-simple / L-elfar) | 30: +9.8 / +3.7 | 60: +16.4 / +6.1 |
+  | bioassay chip life, runs over health-aware A* (PCR / in-vitro / protein) | 24: +1.7 / +0.1 / +0.0 | 48: +2.9 / +0.5 / +1.0 |
+  | several droplets, walls 6-8 %, joint minus sequential reshaping | 30: +30.2 [+26.0, +34.5] | 60: +18.5 [+13.5, +24.0] |
+
+What this says
+- Every single-droplet, chip-life and bioassay lead is larger on the largest chip tested than on the smallest, and
+  ours stays at 96-99 % of the optimum. The growth is not monotone step by step without walls (V-soft 45: +10.7,
+  60: +9.3), because each size is scored on its own headline settings; the paper should state the end points and
+  the trend, not a law.
+- The multi-droplet lead is the exception: with the same droplets it is smaller on the larger chip (Exps 141-142).
+
+Files: `experiments/exp143_scaling_table.py`, `results/chip_size/SUMMARY_scaling.md`.
+
 ## 2026-12-29 (19): joint planning's lead follows the number of droplets, not area crowding (Experiment 142)
 
 Every setting of the stored multi-droplet tracks (M-2to1, M-k4, M-hard, M-hard-r, M-hard-r2 on 30 x 30, M-hard-r-s60),
@@ -45,6 +66,7 @@ What this says
 
 Files: `medabench/tracks.py` (M-hard-r-s60), `medabench/tasks/M-hard-r-s60.json`, `experiments/exp141_m_hard_s60.py`,
 `results/m_hard/SUMMARY_M-hard-r-s60.md`, `results/m_hard/M-hard-r-s60_long.csv`, `results/benchmark/M-hard-r-s60/`.
+Scoring time on this track (4 processes): joint-on-time-fast 577 s, joint planning 993 s, sequential reshaping 132 s.
 
 ## 2026-12-29 (17): under Elfar's move model the lead also grows on a 60 x 60 chip (Experiment 140)
 

@@ -12,6 +12,8 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
                         (Exp 142's table; settings where the better of the two is on time at least 20 % of the time).
 6. fig_ablation:        main effects of the three parts of our router (health, speed, shape) in Exp 35's 2 x 2 x 2
                         ablation, V-soft and V-hard under both move models, with 95 % CIs.
+7. fig_sudden_fault:    success per 25-job bin when the sensor fails at job 150 (L-elfar-step, Exp 173), ours, with
+                        self-calibration (windows 2,000 and 500), and ours with a correct sensor.
 """
 import os
 import re
@@ -195,6 +197,27 @@ def fig_ablation():
     save(fig, "fig_ablation")
 
 
+def fig_sudden_fault():
+    fig, ax = plt.subplots(figsize=(4.2, 2.6))
+    w = 25
+    for track, r, lab, col, ls in (("L-elfar", "hv-reshaping", "ours, correct sensor", C["astar"], "--"),
+                                   ("L-elfar-step", "hv-reshaping", "ours", C["ours"], "-"),
+                                   ("L-elfar-step", "hv-calibrated-chip", "+ calibration, window 2,000", C["cal"], "-"),
+                                   ("L-elfar-step", "hv-calibrated-chip-w500-e8", "+ calibration, window 500",
+                                    C["shiro2022"], "-")):
+        s = np.load(os.path.join(RES, "benchmark", track, f"{r}.npz"))["success"].mean(0)[:500]
+        y = s.reshape(-1, w).mean(1) * 100
+        ax.plot((np.arange(len(y)) + 0.5) * w, y, color=col, lw=2, ls=ls, label=lab)
+    ax.axvline(150, color=INK2, lw=1, ls=":")
+    ax.annotate("sensor starts\nreading 0.25 low", (146, 4), fontsize=7, color=INK2, va="bottom", ha="right")
+    ax.set_xlabel("job on the chip")
+    ax.set_ylabel("jobs on time (%), 25-job bins")
+    ax.set_xlim(0, 500)
+    ax.set_ylim(0, 102)
+    ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.78), fontsize=6.5)
+    save(fig, "fig_sudden_fault")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -203,6 +226,7 @@ def main():
     fig_self_calibration()
     fig_droplets()
     fig_ablation()
+    fig_sudden_fault()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

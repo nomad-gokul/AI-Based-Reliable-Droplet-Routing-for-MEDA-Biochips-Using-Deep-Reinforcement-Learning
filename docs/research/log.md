@@ -20,8 +20,8 @@ What this says
   lost), and does no harm, even a little good, when the errors average zero. What is left (about 0.5-1 point
   below the unbiased chip) is the per-electrode spread, which a single offset cannot learn; a per-region or
   per-electrode estimate is the next step if the paper wants it.
-- Ours stays ahead of health-aware A* under every sensor error tested; with self-calibration the lead is +3.2 to
-  +8.5 points.
+- Ours stays ahead of health-aware A* under every sensor error tested; with self-calibration the lead is +4.1 to
+  +8.5 points (difference of the means).
 
 Files: `medaroute/shapes.py` (array bias), `medabench/tracks.py` (bias_sd; L-elfar-bm25-sd15, L-elfar-sd20),
 `medabench/tasks/L-elfar-*sd*.json`, `experiments/exp150_calibration_per_electrode.py`,

@@ -321,6 +321,17 @@ Faulty sensors (chip life, L-elfar chips; per-job success):
 | L-elfar-drift (drifts to 0.4 low) | 25.4 % | 27.6 % | 22.4 % |
 | L-elfar-x05 (gain 0.5) | 19.0 % | 26.8 % | 11.1 % |
 
+The fabricated chip's shape, 30 x 60 (Exps 182-183; proposal 18), headline on time (chip life: per-job success):
+
+| track | ours | next best | lead |
+|---|---|---|---|
+| V-soft-30x60 | 43.3 % | health-aware A* 30.7 % | +12.7 |
+| V-hard-30x60 | 57.5 % | Shiro 2022 49.1 % | +8.4 |
+| V-soft-elfar-30x60 | 48.0 % | health-aware A* 26.7 % | +21.3 |
+| V-hard-elfar-30x60 | 26.1 % | health-aware A* 14.8 % | +11.3 |
+| L-simple-30x60 | 50.8 % | health-aware A* 35.9 % | +14.9 |
+| L-elfar-30x60 | 31.5 % | health-aware A* 22.9 % | +8.6 |
+
 ## Not on the board yet
 
 - The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

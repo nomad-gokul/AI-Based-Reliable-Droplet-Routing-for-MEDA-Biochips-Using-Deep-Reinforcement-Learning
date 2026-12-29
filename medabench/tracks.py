@@ -294,7 +294,7 @@ for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):          # Experiment 175: the mov
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", move_exp=_m,
                                          description=TRACKS["L-elfar"].description + f" A step succeeds with "
                                          f"probability p ** {_m:g}, p the frontier model's (Experiment 175).")
-for _b in ("V-soft", "V-hard", "L-simple"):             # Experiment 178: mean-health model
+for _b in ("V-soft", "V-hard", "L-simple", "M-hard-r"):  # Experiments 178, 180: mean-health model
     for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):
         TRACKS[f"{_b}-{_sfx}"] = _replace(TRACKS[_b], name=f"{_b}-{_sfx}", move_exp=_m,
                                           description=TRACKS[_b].description + f" A step succeeds with "
@@ -557,9 +557,10 @@ def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
         health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
     if track.model == "elfar":                   # frontier moves and a b-bit health sensor (Experiment 88)
         chip = FrontierChip(health, shapes, walls=blocked, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
-                            bias=track.bias)
+                            bias=track.bias, move_exp=track.move_exp)
     else:
         chip = ShapeChip(health, shapes, walls=blocked)
+        chip.move_exp = track.move_exp
     Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]
     if track.routable_only and not all(Ts):
         return None

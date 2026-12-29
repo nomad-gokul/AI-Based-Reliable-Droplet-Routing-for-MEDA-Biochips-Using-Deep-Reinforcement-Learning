@@ -3,7 +3,8 @@ Experiment 177: Holm correction for the "ours beats X" claims added after Exp 16
 four other wear settings with the sensor 0.25 low (Exp 172) and after a sudden fault (Exp 173, window 500); ours
 against health-aware A* over chip life with a wrong move model (Exp 175); ours against the four other planners on the
 four single-droplet boards with a wrong move model (Exp 176), and the same under the mean-health model (Exp 178:
-four boards and chip life on L-simple). Exp 100's one-sided shifted bootstrap.
+four boards and chip life on L-simple) and with several droplets (Exp 180: joint planning against the three
+sequential routers on M-hard-r-m07/-m15, all settings, 2 x deadline). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -45,13 +46,18 @@ def main():
             for o in sorted({r for s in S for r in data[s]} - {OURS}):
                 claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s][OURS], 1.5),
                                                      scoring.on_time(data[s][o], 1.5)) for s in S], rng)))
+    for tr in ("M-hard-r-m07", "M-hard-r-m15"):
+        data = scoring.load(os.path.join(ROOT, "results", "m_hard", f"{tr}_mm_long.csv"))
+        for o in ("Sequential reshaping (ours)", "Shiro 2022 (sequential)", "Health-aware A* (sequential)"):
+            claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s]["Joint planning (ours)"], 2.0),
+                                                 scoring.on_time(data[s][o], 2.0)) for s in sorted(data)], rng)))
     m = len(claims)
     order = np.argsort([c[3] for c in claims])
     adj, run = np.zeros(m), 0.0
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-178)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-180)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         md.append(f"| {tr} | {o} | {100 * pt:+.1f} pts | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")

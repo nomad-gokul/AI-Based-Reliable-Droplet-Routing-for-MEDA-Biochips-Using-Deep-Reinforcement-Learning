@@ -1,47 +1,53 @@
-# Experiment 177: Holm over 41 claims added after Exp 169 (Exps 172-178)
+# Experiment 177: Holm over 47 claims added after Exp 169 (Exps 172-180)
 
 | setting | ours against | lead | p | Holm p | holds at 0.05 |
 |---|---|---|---|---|---|
-| L-elfar-w05-bm25 | ours (calibrated beats it) | +4.1 pts | 0.00005 | 0.00205 | yes |
-| L-elfar-w2-bm25 | ours (calibrated beats it) | +15.9 pts | 0.00005 | 0.00205 | yes |
-| L-elfar-t35-bm25 | ours (calibrated beats it) | +4.6 pts | 0.00005 | 0.00205 | yes |
-| L-elfar-t79-bm25 | ours (calibrated beats it) | +18.1 pts | 0.00005 | 0.00205 | yes |
-| L-elfar-step | ours (calibrated, window 500) | +5.3 pts | 0.00005 | 0.00205 | yes |
-| L-elfar-m07 | health-aware A* | +4.6 pts | 0.00005 | 0.00205 | yes |
-| L-elfar-m15 | health-aware A* | +2.4 pts | 0.00005 | 0.00205 | yes |
-| L-simple-m07 | health-aware A* | +11.8 pts | 0.00005 | 0.00205 | yes |
-| L-simple-m15 | health-aware A* | +5.1 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m07 | A* | +35.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m07 | Health-aware A* | +8.2 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m07 | Keszocze 2017 | +35.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m07 | Shiro 2022 | +21.7 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m15 | A* | +32.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m15 | Health-aware A* | +9.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m15 | Keszocze 2017 | +32.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-elfar-m15 | Shiro 2022 | +22.0 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m07 | A* | +29.3 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m07 | Health-aware A* | +11.7 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m07 | Keszocze 2017 | +24.9 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m07 | Shiro 2022 | +8.5 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m15 | A* | +11.8 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m15 | Health-aware A* | +3.6 pts | 0.00010 | 0.00205 | yes |
-| V-hard-elfar-m15 | Keszocze 2017 | +11.6 pts | 0.00005 | 0.00205 | yes |
-| V-hard-elfar-m15 | Shiro 2022 | +6.6 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m07 | A* | +23.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m07 | Health-aware A* | +8.6 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m07 | Keszocze 2017 | +23.8 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m07 | Shiro 2022 | +10.0 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m15 | A* | +24.0 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m15 | Health-aware A* | +5.7 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m15 | Keszocze 2017 | +24.0 pts | 0.00005 | 0.00205 | yes |
-| V-soft-m15 | Shiro 2022 | +13.3 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m07 | A* | +16.7 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m07 | Health-aware A* | +14.6 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m07 | Keszocze 2017 | +4.9 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m07 | Shiro 2022 | +1.1 pts | 0.00065 | 0.00205 | yes |
-| V-hard-m15 | A* | +16.9 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m15 | Health-aware A* | +8.9 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m15 | Keszocze 2017 | +14.6 pts | 0.00005 | 0.00205 | yes |
-| V-hard-m15 | Shiro 2022 | +6.7 pts | 0.00005 | 0.00205 | yes |
+| L-elfar-w05-bm25 | ours (calibrated beats it) | +4.1 pts | 0.00005 | 0.00235 | yes |
+| L-elfar-w2-bm25 | ours (calibrated beats it) | +15.9 pts | 0.00005 | 0.00235 | yes |
+| L-elfar-t35-bm25 | ours (calibrated beats it) | +4.6 pts | 0.00005 | 0.00235 | yes |
+| L-elfar-t79-bm25 | ours (calibrated beats it) | +18.1 pts | 0.00005 | 0.00235 | yes |
+| L-elfar-step | ours (calibrated, window 500) | +5.3 pts | 0.00005 | 0.00235 | yes |
+| L-elfar-m07 | health-aware A* | +4.6 pts | 0.00005 | 0.00235 | yes |
+| L-elfar-m15 | health-aware A* | +2.4 pts | 0.00005 | 0.00235 | yes |
+| L-simple-m07 | health-aware A* | +11.8 pts | 0.00005 | 0.00235 | yes |
+| L-simple-m15 | health-aware A* | +5.1 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m07 | A* | +35.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m07 | Health-aware A* | +8.2 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m07 | Keszocze 2017 | +35.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m07 | Shiro 2022 | +21.7 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m15 | A* | +32.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m15 | Health-aware A* | +9.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m15 | Keszocze 2017 | +32.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-elfar-m15 | Shiro 2022 | +22.0 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m07 | A* | +29.3 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m07 | Health-aware A* | +11.7 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m07 | Keszocze 2017 | +24.9 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m07 | Shiro 2022 | +8.5 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m15 | A* | +11.8 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m15 | Health-aware A* | +3.6 pts | 0.00010 | 0.00235 | yes |
+| V-hard-elfar-m15 | Keszocze 2017 | +11.6 pts | 0.00005 | 0.00235 | yes |
+| V-hard-elfar-m15 | Shiro 2022 | +6.6 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m07 | A* | +23.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m07 | Health-aware A* | +8.6 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m07 | Keszocze 2017 | +23.8 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m07 | Shiro 2022 | +10.0 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m15 | A* | +24.0 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m15 | Health-aware A* | +5.7 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m15 | Keszocze 2017 | +24.0 pts | 0.00005 | 0.00235 | yes |
+| V-soft-m15 | Shiro 2022 | +13.3 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m07 | A* | +16.7 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m07 | Health-aware A* | +14.6 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m07 | Keszocze 2017 | +4.9 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m07 | Shiro 2022 | +1.1 pts | 0.00065 | 0.00235 | yes |
+| V-hard-m15 | A* | +16.9 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m15 | Health-aware A* | +8.9 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m15 | Keszocze 2017 | +14.6 pts | 0.00005 | 0.00235 | yes |
+| V-hard-m15 | Shiro 2022 | +6.7 pts | 0.00005 | 0.00235 | yes |
+| M-hard-r-m07 | Sequential reshaping (ours) | +25.1 pts | 0.00005 | 0.00235 | yes |
+| M-hard-r-m07 | Shiro 2022 (sequential) | +26.6 pts | 0.00005 | 0.00235 | yes |
+| M-hard-r-m07 | Health-aware A* (sequential) | +44.2 pts | 0.00005 | 0.00235 | yes |
+| M-hard-r-m15 | Sequential reshaping (ours) | +21.8 pts | 0.00005 | 0.00235 | yes |
+| M-hard-r-m15 | Shiro 2022 (sequential) | +29.6 pts | 0.00005 | 0.00235 | yes |
+| M-hard-r-m15 | Health-aware A* (sequential) | +39.6 pts | 0.00005 | 0.00235 | yes |
 
-41 of 41 hold after Holm at 0.05.
+47 of 47 hold after Holm at 0.05.

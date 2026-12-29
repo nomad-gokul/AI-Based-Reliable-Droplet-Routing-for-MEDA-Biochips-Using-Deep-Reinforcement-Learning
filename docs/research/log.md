@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (59): several droplets with a wrong move model (Experiment 180); Holm 47 of 47
+
+Tracks M-hard-r-m07 / -m15 (frozen): M-hard-r (routable tasks, walls 2-8 %, 2 and 3 droplets, 100 tasks per setting)
+with the true step success p ** 0.7 or p ** 1.5 while every router plans with p. Mean on time over all settings at
+the 2 x deadline:
+  | router | p ** 0.7 | p (frozen) | p ** 1.5 |
+  |---|---|---|---|
+  | Joint-on-time, CBS limit 5 | 98.2 % (+0.5 [-0.0, +1.1]) | 95.7 % (+2.0 [+0.9, +3.2]) | 77.9 % (+3.8 [+1.9, +5.6]) |
+  | Joint planning (ours) | 97.7 % | 93.8 % | 74.1 % |
+  | Sequential reshaping (ours) | 72.6 % (-25.1 [-28.1, -22.2]) | 68.6 % (-25.1 [-28.0, -22.2]) | 52.4 % (-21.8 [-24.9, -18.7]) |
+  | Shiro 2022 (sequential) | 71.1 % (-26.6 [-29.6, -23.6]) | 66.6 % (-27.1 [-30.1, -24.1]) | 44.5 % (-29.6 [-33.0, -26.1]) |
+  | Health-aware A* (sequential) | 53.5 % (-44.2 [-47.4, -41.0]) | 48.9 % (-44.9 [-48.1, -41.6]) | 34.5 % (-39.6 [-43.2, -35.9]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+
+What this says
+- Joint planning's lead over the best sequential router holds whichever way the model is wrong: +25.1 (easier),
+  +25.1 (right), +21.8 (harder) over sequential reshaping, the closest. Choosing the joint plan by its on-time
+  probability gains most when steps are harder than modelled (+3.8 [+1.9, +5.6]), where the deadline binds most.
+- Exp 177 rerun with these 6 claims (joint against the three sequential routers on both tracks): 47 of 47 hold;
+  with Exps 100, 102, 139, 154 and 169, 158 of 158 claims hold.
+
+Files: `medabench/tracks.py` (move_exp in make_multi; M-hard-r-m07/-m15), `medabench/tasks/M-hard-r-m*.json`,
+`experiments/exp180_model_mismatch_multi.py`, `results/m_hard/SUMMARY_model_mismatch_multi.md`,
+`results/m_hard/M-hard-r*_mm_long.csv`, `results/benchmark/M-hard-r-m*/`, `experiments/exp177_holm_dec29.py`,
+`results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (58): calibrating the move model too; telling the planner the true model (Experiment 179)
 
 New routers (not published): `hv-calibrated2` estimates a sensor offset d (as before) and a move-model exponent k

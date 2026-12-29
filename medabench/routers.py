@@ -377,3 +377,9 @@ class HealthAStarCalibratedChip(HVCalibratedChip):
     citation = "health-aware A* with a per-chip online sensor-offset estimate (Experiment 157)"
     reshapes = False
     plan_cost = "health"
+
+
+for _w, _e in ((500, 8), (8000, 8), (2000, 32), (2000, 2)):     # Experiment 158: sensitivity to the settings
+    register(type(f"HVCalibratedChipW{_w}E{_e}", (HVCalibratedChip,),
+                  {"name": f"hv-calibrated-chip-w{_w}-e{_e}", "window": _w, "every": _e,
+                   "citation": f"hv-calibrated-chip with window {_w} and update every {_e} attempts (Experiment 158)"}))

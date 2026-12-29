@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (35): self-calibration hardly depends on its settings (Experiment 158)
+
+Variants of hv-calibrated-chip with the window (most recent move attempts used) at 500 / 2,000 / 8,000 and the
+update every 2 / 8 / 32 attempts, on L-elfar-bm25 and L-elfar-drift; per-job success, minus the default
+(window 2,000, every 8), 95 % CI over 10 chips:
+  | settings | sensor 0.25 low | drifting sensor |
+  |---|---|---|
+  | default | 27.7 % | 27.6 % |
+  | window 500 | +0.1 [-0.3, +0.5] | -0.2 [-0.6, +0.1] |
+  | window 8,000 | -0.3 [-0.6, -0.1] | -0.5 [-0.7, -0.3] |
+  | every 32 | +0.0 [-0.3, +0.3] | -0.3 [-0.6, -0.0] |
+  | every 2 | +0.1 [-0.4, +0.4] | -0.1 [-0.3, +0.2] |
+
+What this says
+- Every setting is within 0.5 points of the default. A very long window is slightly worse, most with the drifting
+  sensor (it keeps old evidence); nothing needs tuning per chip. The default stays.
+
+Files: `medabench/routers.py` (hv-calibrated-chip-w*-e* variants), `experiments/exp158_calibration_settings.py`,
+`results/stale_health/SUMMARY_calibration_settings.md`, `results/benchmark/L-elfar-{bm25,drift}/hv-calibrated-chip-w*`.
+
 ## 2026-12-29 (34): self-calibration is a general add-on; it also rescues health-aware A* (Experiment 157)
 
 `HVCalibrated` now takes the planner's step cost as a class attribute (hv-calibrated-chip's results reproduce

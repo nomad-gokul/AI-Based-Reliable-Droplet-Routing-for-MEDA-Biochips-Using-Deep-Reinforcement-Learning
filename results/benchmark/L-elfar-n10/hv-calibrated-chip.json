@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "router": "hv-calibrated-chip",
+  "citation": "ours with a per-chip online sensor-offset estimate (Experiment 148)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "L-elfar-n10",
+  "quick": false,
+  "seconds": 97.1,
+  "commit": "adcc58e",
+  "date": "2026-12-29"
+ },
+ "chips": [
+  {
+   "chip": 2,
+   "tasks": 1000,
+   "success": 0.268,
+   "tasks_before_first_failure": 100,
+   "success_last_500": 0.002,
+   "dead_electrodes": 27,
+   "electrodes_used": 885,
+   "total_time": 80769
+  },
+  {
+   "chip": 3,
+   "tasks": 1000,
+   "success": 0.266,
+   "tasks_before_first_failure": 92,
+   "success_last_500": 0.006,
+   "dead_electrodes": 6,
+   "electrodes_used": 877,
+   "total_time": 71193
+  },
+  {
+   "chip": 4,
+   "tasks": 1000,
+   "success": 0.283,
+   "tasks_before_first_failure": 52,
+   "success_last_500": 0.008,
+   "dead_electrodes": 9,
+   "electrodes_used": 889,
+   "total_time": 86048
+  },
+  {
+   "chip": 5,
+   "tasks": 1000,
+   "success": 0.26,
+   "tasks_before_first_failure": 94,
+   "success_last_500": 0.004,
+   "dead_electrodes": 13,
+   "electrodes_used": 875,
+   "total_time": 74213
+  },
+  {
+   "chip": 6,
+   "tasks": 1000,
+   "success": 0.28,
+   "tasks_before_first_failure": 130,
+   "success_last_500": 0.006,
+   "dead_electrodes": 10,
+   "electrodes_used": 892,
+   "total_time": 80440
+  },
+  {
+   "chip": 7,
+   "tasks": 1000,
+   "success": 0.273,
+   "tasks_before_first_failure": 120,
+   "success_last_500": 0.01,
+   "dead_electrodes": 27,
+   "electrodes_used": 874,
+   "total_time": 78633
+  },
+  {
+   "chip": 8,
+   "tasks": 1000,
+   "success": 0.308,
+   "tasks_before_first_failure": 121,
+   "success_last_500": 0.004,
+   "dead_electrodes": 13,
+   "electrodes_used": 881,
+   "total_time": 75161
+  },
+  {
+   "chip": 9,
+   "tasks": 1000,
+   "success": 0.262,
+   "tasks_before_first_failure": 68,
+   "success_last_500": 0.012,
+   "dead_electrodes": 8,
+   "electrodes_used": 840,
+   "total_time": 67521
+  },
+  {
+   "chip": 10,
+   "tasks": 1000,
+   "success": 0.28,
+   "tasks_before_first_failure": 94,
+   "success_last_500": 0.008,
+   "dead_electrodes": 12,
+   "electrodes_used": 875,
+   "total_time": 81875
+  },
+  {
+   "chip": 11,
+   "tasks": 1000,
+   "success": 0.266,
+   "tasks_before_first_failure": 121,
+   "success_last_500": 0.01,
+   "dead_electrodes": 6,
+   "electrodes_used": 852,
+   "total_time": 70427
+  }
+ ],
+ "summary": {
+  "success": {
+   "mean": 0.27460000000000007,
+   "ci95": [
+    0.2658093277718811,
+    0.28339067222811903
+   ]
+  },
+  "tasks_before_first_failure": {
+   "mean": 99.2,
+   "ci95": [
+    83.684743221948,
+    114.71525677805201
+   ]
+  },
+  "success_last_500": {
+   "mean": 0.007000000000000001,
+   "ci95": [
+    0.005040000000000001,
+    0.008960000000000001
+   ]
+  },
+  "dead_electrodes": {
+   "mean": 13.1,
+   "ci95": [
+    8.295000936524545,
+    17.904999063475454
+   ]
+  }
+ }
+}

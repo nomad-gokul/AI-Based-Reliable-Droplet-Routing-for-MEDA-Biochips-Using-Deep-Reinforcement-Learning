@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (32): with a noisy (zero-mean) sensor, self-calibration is level with the midpoint rule (Experiment 155)
+
+hv-calibrated-chip on L-elfar-n05/-n10/-n20 (every reading gets fresh N(0, sigma) noise, Exp 55); per-job success:
+  | noise | ours | ours, midpoint | self-calibrating | health-aware A* | calibrated minus ours | minus midpoint |
+  |---|---|---|---|---|---|---|
+  | 0 | 27.1 % | 27.8 % | 27.5 % | 23.4 % | +0.4 [-0.3, +1.0] | -0.2 [-0.8, +0.3] |
+  | 0.05 | 27.1 % | 27.8 % | 27.5 % | 23.8 % | +0.5 [-0.1, +1.0] | -0.3 |
+  | 0.10 | 26.6 % | 27.5 % | 27.5 % | 23.4 % | +0.9 [+0.4, +1.4] | -0.1 |
+  | 0.20 | 26.0 % | 26.3 % | 26.5 % | 22.4 % | +0.5 [-0.1, +1.0] | +0.3 [-0.2, +0.7] |
+
+What this says
+- Zero-mean noise costs little (at most 1.1 points at sigma 0.2), and neither a learned offset nor the midpoint
+  rule gains much; the two are level everywhere. Self-calibration matters where the error has a direction (Exps
+  148-153), and is harmless where it does not.
+
+Files: `experiments/exp155_calibration_noise.py`, `results/stale_health/SUMMARY_calibration_noise.md`,
+`results/benchmark/L-elfar-n*/hv-calibrated-chip.*`.
+
 ## 2026-12-29 (31): every self-calibration claim survives a Holm correction (Experiment 154)
 
 "hv-calibrated-chip beats ours" on the ten tracks with a faulty or coarse sensor (L-elfar -bm40, -bm25, -bm10,

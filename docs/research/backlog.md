@@ -71,7 +71,7 @@ Add new items where they belong; write down dead ends as negative results, do no
       learned plan critic, sensing-aware and hidden-defect routers, health-aware reshaping.
 - [ ] R2. Run every baseline on every track (laptop, overnight-sized chunks of about 1 hour per day).
       Store raw results; one leaderboard table per track.
-- [ ] R4. (2026-12-29, open) Baseline fidelity table: for each published router we reimplemented (Keszocze 2017,
+- [ ] R4. (2026-12-29 started: `docs/research/baseline_fidelity.md`; diagonal speed rule differs from Shiro et al.'s, Exp 189) Baseline fidelity table: for each published router we reimplemented (Keszocze 2017,
       Shiro 2022, Elfar 2023, Liang 2021), what the paper specifies (cost, moves, shapes, sensing), what our version
       does, and every deviation; reviewers will ask whether the baselines are faithful. Needs the papers (Drive).
 - [ ] R3. Sanity checks: reproduce our earlier numbers (Exps 6, 9-14, 17, 18, 21) from the benchmark

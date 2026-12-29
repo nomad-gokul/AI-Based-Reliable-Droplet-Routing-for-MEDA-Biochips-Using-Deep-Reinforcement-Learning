@@ -140,3 +140,4 @@ TRACK=L-elfar-bm25 run experiments/exp167_multi_life.py   # ~45 min with 4 proce
 CAL=1 TRACK=L-elfar-bm25 run experiments/exp167_multi_life.py   # ~50 min with 4 processes (Exp 171)
 CAL=1 run experiments/exp167_multi_life.py         # ~25 min with 4 processes (Exp 171, correct sensor)
 run experiments/exp172_calibration_wear.py         # seconds; needs the L-elfar-*-bm25 wear-variant runs (~15 min)
+run experiments/make_figures.py                    # seconds; figures/ from the stored results

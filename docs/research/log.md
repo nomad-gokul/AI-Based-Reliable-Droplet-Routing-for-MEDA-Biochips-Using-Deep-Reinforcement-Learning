@@ -3,6 +3,18 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (50): first figures for the main findings (backlog T3)
+
+`experiments/make_figures.py` rebuilds four figures (PNG at 200 dpi and PDF, in `figures/`) from stored results only:
+- `fig_chip_size`: lead of ours against chip side, V-soft (vs health-aware A*) and V-hard (vs Shiro 2022), with
+  95 % CIs (Exp 143's table): +4.5 / +3.0 at 20 x 20 up to +16.7 / +13.8 at 90 x 90.
+- `fig_route_length`: lead against the task's least time T, pooled over 30, 60 and 90 (Exp 129's table).
+- `fig_chip_life`: per-job success over 1,000 jobs in 25-job bins, L-simple and L-elfar, ours, health-aware A*,
+  Shiro 2022 and A* (results/benchmark; whole-life means in the legend).
+- `fig_self_calibration`: chip-life success on L-elfar under six sensors (correct, 0.25 low, 0.4 low, per-electrode,
+  drifting, gain 0.5), ours, ours + self-calibration and health-aware A* (Exps 148-156).
+Colours follow one fixed order (ours blue, health-aware A* orange, Shiro 2022 green, A* yellow).
+
 ## 2026-12-29 (49): self-calibration holds under every wear rate and depth tested (Experiment 172)
 
 Tracks L-elfar-w05/-w2/-t35/-t79-bm25 (frozen): Exps 103-104's wear variants with the sensor reading 0.25 low;

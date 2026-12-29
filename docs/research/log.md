@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (33): an additive offset also corrects a wrong sensor gain (Experiment 156)
+
+New sensor gain (`FrontierChip(scale=)`, Track field `scale`): every reading multiplied by it before clipping and
+rounding. Tracks L-elfar-x07 and L-elfar-x05 (gain 0.7 and 0.5), frozen; 10 chips x 1,000 jobs, per-job success:
+  | sensor gain | ours | ours, midpoint | self-calibrating | health-aware A* | calibrated minus ours | minus midpoint |
+  |---|---|---|---|---|---|---|
+  | 1.0 | 27.1 % | 27.8 % | 27.5 % | 23.4 % | +0.4 [-0.3, +1.0] | -0.2 |
+  | 0.7 | 19.7 % | 22.7 % | 27.6 % | 19.1 % | +7.8 [+7.3, +8.4] | +4.9 [+4.3, +5.5] |
+  | 0.5 | 19.0 % | 19.1 % | 26.8 % | 11.1 % | +7.8 [+6.9, +8.6] | +7.6 [+7.0, +8.3] |
+
+What this says
+- The router's error model is one additive offset, yet a multiplicative gain error is corrected almost fully
+  (27.6 and 26.8 % against 27.1 % with a correct sensor), probably because the electrodes that matter for routing
+  sit in a narrow band of health where a gain error looks like an offset. The midpoint rule, which assumes only
+  rounding, does not help with a gain error (19.1 % at 0.5).
+
+Files: `medaroute/shapes.py` (sensor gain), `medabench/tracks.py` (scale; L-elfar-x07, -x05),
+`medabench/tasks/L-elfar-x0*.json`, `experiments/exp156_calibration_gain.py`,
+`results/stale_health/SUMMARY_calibration_gain.md`, `results/benchmark/L-elfar-x0*/`.
+
 ## 2026-12-29 (32): with a noisy (zero-mean) sensor, self-calibration is level with the midpoint rule (Experiment 155)
 
 hv-calibrated-chip on L-elfar-n05/-n10/-n20 (every reading gets fresh N(0, sigma) noise, Exp 55); per-job success:

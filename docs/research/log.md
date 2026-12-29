@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (75): the health x speed x shape ablation on the 30 x 60 chip (Experiment 196)
+
+Exp 35's eight corners (three ablation routers added on each board) on V-soft-30x60, V-hard-30x60, V-soft-elfar-30x60
+and V-hard-elfar-30x60, tiers from each board's five-planner results (Exp 182). Main effects (points, 2^3 contrast / 4,
+95 % paired bootstrap CI over tasks), with Exp 35's 30 x 30 values in brackets:
+  | board | health | speed | shape |
+  |---|---|---|---|
+  | V-soft-30x60 | +16.5 [+14.5, +18.5] (30 x 30: +15.8) | +8.6 [+7.3, +9.9] (+8.3) | +4.8 [+3.9, +5.7] (+2.3) |
+  | V-hard-30x60 | +10.1 [+8.8, +11.3] (+6.0) | +7.8 [+6.8, +8.8] (+5.8) | +12.6 [+11.2, +14.0] (+9.6) |
+  | V-soft-elfar-30x60 (1 headline setting) | +26.4 [+22.7, +30.5] (+26.3) | +9.8 [+7.6, +12.1] (+10.2) | +6.8 [+5.1, +8.5] (+3.8) |
+  | V-hard-elfar-30x60 | +11.1 [+9.8, +12.5] (+13.4) | +4.3 [+3.6, +5.1] (+5.5) | +5.6 [+4.8, +6.5] (+5.1) |
+Full corner tables and interactions: `results/ablation/SUMMARY_30x60.md`.
+
+What this says
+- On the real chip's shape every part of our router helps on every board (all twelve main effects clear of zero),
+  with the same pattern as on 30 x 30: health carries most on soft chips, shape most on walled mean-health chips.
+  Shape counts for more on the wider chip (+4.8 against +2.3 on V-soft, +12.6 against +9.6 on V-hard).
+- The full router is first on all four boards; the best corner without one of the three parts is 7.6 to 19.0 points behind it.
+
+Files: `experiments/exp196_ablation_30x60.py`, `results/ablation/SUMMARY_30x60.md`, `results/ablation/*_abl_long.csv`,
+`results/benchmark/V-*-30x60/abl-*.*`.
+
 ## 2026-12-29 (74): regression check of the analysis scripts added since Exp 162 (Experiment 195)
 
 All 26 analysis scripts of Exps 163-193 that read stored results (163-166, 169, 172-185, 187-193, and 177 last) were

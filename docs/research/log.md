@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (38): over a chip's life, a defect belief still does not help (Experiment 161, negative)
+
+`WearingChip.set_hidden` and Track `hidden` for chip life: a fixed 3 % of the electrodes (sites spared) are dead but
+read as their wear alone would make them. Track L-elfar-h03, frozen. New `hv-defect-posterior-chip`: Exp 160's
+belief kept across the chip's jobs. Per-job success, 10 chips x 1,000 jobs:
+  | track | ours | defect belief (per chip) | health-aware A* | belief minus ours | chips ahead |
+  |---|---|---|---|---|---|
+  | L-elfar | 27.1 % | 27.0 % | 23.4 % | -0.1 [-0.7, +0.4] | 4/10 |
+  | L-elfar-h03 | 23.9 % | 22.7 % | 20.5 % | -1.2 [-1.8, -0.7] | 1/10 |
+
+What this says
+- Sensor-missed defects cost ours 3.2 points of chip life and health-aware A* 2.9; ours keeps its lead (+3.4).
+  Even with thousands of attempts the belief loses 1.2 points: it is updated against the readings of partly worn
+  electrodes, so it also blames worn-but-working electrodes for failures and steers droplets off them. Unlike a
+  constant sensor offset (Exps 148-158), per-electrode defects are not worth modelling with this move model; the
+  paper can say so and leave it.
+
+Files: `medabench/tracks.py` (set_hidden; L-elfar-h03), `medabench/tasks/L-elfar-h03.json`,
+`medabench/routers.py` (per_chip belief; HVDefectPosteriorChip), `experiments/exp161_defects_life.py`,
+`results/stale_health/SUMMARY_defects_life.md`, `results/benchmark/L-elfar*/hv-defect-posterior-chip.*`.
+
 ## 2026-12-29 (37): a per-electrode defect belief does not help either (Experiment 160, negative)
 
 New router `hv-defect-posterior`: ours with a per-electrode probability (prior 2 %) that an electrode is a dead

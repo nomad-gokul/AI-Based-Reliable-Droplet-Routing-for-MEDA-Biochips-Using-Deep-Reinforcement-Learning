@@ -440,9 +440,18 @@ class HVDefectPosterior(Router):
     uses_health, reshapes = True, True
     prior = 0.02
 
+    per_chip = False             # True: keep the belief across the tasks of a chip (Experiment 161)
+
+    def reset(self, track, chip_id):
+        self._lo = None
+
     def route(self, chip, start, goal, act):
         r = chip.health.astype(float)
-        lo = np.full(r.shape, np.log(self.prior / (1 - self.prior)))          # log-odds of "dead"
+        if self.per_chip and getattr(self, "_lo", None) is not None and self._lo.shape == r.shape:
+            lo = self._lo
+        else:
+            lo = np.full(r.shape, np.log(self.prior / (1 - self.prior)))      # log-odds of "dead"
+            self._lo = lo
         while act.state != goal:
             alive = 1.0 / (1.0 + np.exp(lo))
             px = FrontierChip(r * alive, chip.shapes, walls=chip.walls, bits=0)
@@ -477,3 +486,11 @@ class HVDefectPosterior(Router):
                         break
                 if failed:
                     break
+
+
+@register
+class HVDefectPosteriorChip(HVDefectPosterior):
+    """hv-defect-posterior with the belief kept across the tasks of a chip (Experiment 161)."""
+    name = "hv-defect-posterior-chip"
+    citation = "ours with a per-chip Bayesian belief in sensor-missed defects (Experiment 161)"
+    per_chip = True

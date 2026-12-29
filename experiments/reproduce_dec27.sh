@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-160 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-161 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -128,3 +128,4 @@ run experiments/exp157_calibration_astar.py        # seconds; needs health-astar
 run experiments/exp158_calibration_settings.py     # seconds; needs the hv-calibrated-chip-w*-e* runs (~16 min)
 run experiments/exp159_hidden_defects.py           # ~1 min; needs the V-*-elfar-h03 runs (~10 min)
 run experiments/exp160_defect_posterior.py         # ~1 min; needs hv-defect-posterior on four V-*-elfar* tracks (~10 min)
+run experiments/exp161_defects_life.py             # seconds; needs the L-elfar-h03 runs (~8 min)

@@ -282,6 +282,9 @@ for _g, _sfx in ((0.7, "x07"), (0.5, "x05")):     # Experiment 156
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", scale=_g,
                                          description=TRACKS["L-elfar"].description + f" The health sensor's gain is "
                                          f"{_g:g}: every reading is multiplied by it (Experiment 156).")
+TRACKS["L-elfar-h03"] = _replace(TRACKS["L-elfar"], name="L-elfar-h03", hidden=0.03,
+                                 description=TRACKS["L-elfar"].description + " 3 % of the electrodes (not the sites) "
+                                 "are dead but read as their wear alone would make them (Experiment 161).")
 TRACKS["L-elfar-bm25"] = _replace(TRACKS["L-elfar"], name="L-elfar-bm25", bias=-0.25,
                                   description=TRACKS["L-elfar"].description + " The health sensor reads 0.25 low "
                                   "(before rounding; Experiment 148).")
@@ -403,11 +406,22 @@ class WearingChip:
         else:
             self.chip = ShapeChip(self.health, shapes)
 
+    def set_hidden(self, mask):
+        """Electrodes that are dead but read as their wear alone would make them (Experiment 161)."""
+        self.hidden = mask
+        self.reads = self.health.copy()
+        self.health[mask] = 0.0
+        self.chip.hidden, self.chip.hidden_reads = mask, self.reads
+        self.chip.refresh()
+
     def wear(self, cur, v, dur):
         if self.model == "elfar":
             ys, xs = self.chip.footprint(v)
             self.n[ys, xs] += dur
             self.health[ys, xs] = self.tau[ys, xs] ** (self.n[ys, xs] / self.c[ys, xs])
+            if getattr(self, "hidden", None) is not None:
+                self.reads[ys, xs] = self.health[ys, xs]
+                self.health[ys, xs] = np.where(self.hidden[ys, xs], 0.0, self.health[ys, xs])
             return
         ys, xs = self.chip.footprint(v if v[2] != cur[2] else cur)
         self.usage[ys, xs] += dur
@@ -452,7 +466,15 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     ports = make_ports(rng, track.size, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)
-    fp = _digest(W.fingerprint(), ports, order)
+    extra = ()
+    if track.hidden:                             # sensor-missed defects, sites spared (Experiment 161)
+        hh, ww = shapes[base]
+        mask = np.random.default_rng(40_000 + chip_id).random((track.size, track.size)) < track.hidden
+        for y, x in ports:
+            mask[y:y + hh, x:x + ww] = False
+        W.set_hidden(mask)
+        extra = (mask,)
+    fp = _digest(W.fingerprint(), ports, order, *extra)
     return W, ports, order[:tasks], base, exec_rng, fp
 
 

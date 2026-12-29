@@ -291,6 +291,35 @@ Several droplets, M-hard-r2 (10 and 12 % walls; headline = the 3-droplet setting
 
 A fresh task draw (M-hard-r2-alt1) gives the same ordering within a few points (Exp 118).
 
+## Candidate large-chip and sensor-fault tracks (Experiments 127-172; proposals 15-17)
+
+All frozen (`medabench/tasks/`), one die, v1.0 scoring with each track's own tiers.
+
+Large chips, headline on time (lead of ours over the next best router; share of the exact optimum):
+
+| track | ours | next best | lead | ours / optimum |
+|---|---|---|---|---|
+| V-soft-s60 / -s90 | 27.2 / 45.7 % | health-aware A* 17.8 / 29.0 % | +9.3 / +16.7 | 96 / 98 % |
+| V-hard-s60 / -s90 | 59.3 / 70.2 % | Shiro 2022 51.1 / 56.3 % | +8.2 / +13.8 | 99 / 99 % |
+| V-soft-elfar-s60 | 49.7 % | health-aware A* 30.3 % | +19.3 | |
+| V-hard-elfar-s60 | 24.3 % | health-aware A* 12.6 % | +11.8 | |
+
+Chip life (per-job success over 10 chips x 1,000 jobs, ours against health-aware A*): L-simple-s60 59.3 against
+42.8 %, L-elfar-s60 37.9 against 31.8 %; bioassays on 48 x 48 with 20 chips (runs before the first late run):
+PCR 19.6 against 16.6, in-vitro 5.3 against 4.8, protein 3.0 against 2.0. Several droplets on a 60 x 60 walled chip
+(M-hard-r-s60): joint planning 98.5 % against sequential reshaping 80.0 %.
+
+Faulty sensors (chip life, L-elfar chips; per-job success):
+
+| track | ours | ours + self-calibration (`hv-calibrated-chip`) | health-aware A* |
+|---|---|---|---|
+| L-elfar (correct sensor) | 27.1 % | 27.5 % | 23.4 % |
+| L-elfar-bm25 (reads 0.25 low) | 19.6 % | 27.7 % | 19.2 % |
+| L-elfar-bm40 (0.4 low) | 17.5 % | 27.9 % | 13.8 % |
+| L-elfar-bm25-sd15 (per electrode) | 20.8 % | 26.8 % | 18.4 % |
+| L-elfar-drift (drifts to 0.4 low) | 25.4 % | 27.6 % | 22.4 % |
+| L-elfar-x05 (gain 0.5) | 19.0 % | 26.8 % | 11.1 % |
+
 ## Not on the board yet
 
 - The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

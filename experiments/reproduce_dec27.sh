@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-224 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-225 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -189,5 +189,6 @@ run experiments/exp218_hidden_oracle.py           # ~1 min; needs 3 routers on V
 run experiments/exp219_known_model_boards.py      # ~1 min; needs hv-known-mean-k07/-k15 on V-*-m07/-m15 (~5 min)
 run experiments/exp220_realistic_board.py         # ~3 min; needs 5 routers on V-*-elfar-real and 3 on L-elfar-real (~30 min)
 run experiments/exp224_calibration_real.py        # seconds; needs 2 routers on L-elfar-real-bm25, 1 on L-elfar-real (~20 min)
+run experiments/exp225_known_offset.py            # seconds; needs hv-known-offset-p25 on 3 -bm25 life tracks (~25 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

@@ -56,6 +56,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   level over the life (Exp 199).
 - Realistic chip-life track (30 x 60, Elfar model, Shiro et al.'s diagonal rule), sensor 0.25 low: 35.4 to 37.5 %
   with calibration, the correct-sensor level, on 10 of 10 chips (Exp 224).
+- Against a router told the true offset (+0.25): level on L-elfar-30x60-bm25 and L-elfar-real-bm25, +0.8 above it
+  on L-elfar-bm25 (Exp 225). No room is left for a better estimator.
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

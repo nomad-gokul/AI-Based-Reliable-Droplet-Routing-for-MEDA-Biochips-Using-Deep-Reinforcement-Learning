@@ -414,6 +414,21 @@ class HealthAStarCalibratedChip(HVCalibratedChip):
     plan_cost = "health"
 
 
+@register
+class HVKnownOffset(_ShapePlanner):
+    """Ours told the sensor's true offset: plans on the reading + 0.25, the bias of the -bm25 tracks. An upper bound
+    for self-calibration there, not a usable router (Experiment 225)."""
+    name = "hv-known-offset-p25"
+    citation = "ours planning on the reading + 0.25, the true sensor offset of the -bm25 tracks (Experiment 225)"
+    cost, uses_health, reshapes = "health_time", True, True
+
+    def plan(self, chip, start, goal, budget):
+        proxy = FrontierChip(np.clip(chip.health + 0.25, 0.0, 1.0), chip.shapes, walls=chip.walls, bits=0)
+        proxy.unit_speed = chip.unit_speed
+        _copy_rules(proxy, chip)
+        return plan(proxy, start, goal, self.cost, self.reshapes)
+
+
 class _PowProxy(FrontierChip):
     """A planning proxy whose step probability is the frontier model's raised to k (Experiment 179)."""
     k = 1.0

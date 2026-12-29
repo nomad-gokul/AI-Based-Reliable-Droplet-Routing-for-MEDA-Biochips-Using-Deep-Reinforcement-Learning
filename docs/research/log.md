@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (116): self-calibration against a router told the true sensor offset (Experiment 225)
+
+New router hv-known-offset-p25: ours planning on the reading + 0.25, the true offset of the -bm25 tracks (an upper bound
+for self-calibration there; not usable on a real chip). Per-job success over 10 chips x 1,000 jobs:
+  | track | ours | ours + self-calibration | told the offset | correct sensor | calibrated minus told (95 % CI) |
+  |---|---|---|---|---|---|
+  | L-elfar-bm25 | 19.6 % | 27.8 % | 27.0 % | 27.1 % | +0.8 [+0.4, +1.3] |
+  | L-elfar-30x60-bm25 | 23.5 % | 31.5 % | 31.4 % | 31.5 % | +0.0 [-0.4, +0.5] |
+  | L-elfar-real-bm25 | 35.4 % | 37.5 % | 37.6 % | 37.5 % | -0.0 [-0.4, +0.4] |
+
+What this says
+- Self-calibration, which knows nothing about the fault, is as good as being told it: level with the told offset on
+  the 30 x 60 and realistic tracks and +0.8 [+0.4, +1.3] above it on L-elfar. It cannot beat the truth by luck over 10
+  chips; a likely reason, not tested, is that the bias is applied before the 3-bit rounding, so the best correction of
+  the rounded reading is not exactly +0.25 and the estimate finds a slightly better one.
+- So there is nothing left to gain from a better offset estimator on these tracks.
+
+Files: `medabench/routers.py` (hv-known-offset-p25), `experiments/exp225_known_offset.py`,
+`results/stale_health/SUMMARY_known_offset.md`, `results/benchmark/L-elfar*-bm25/hv-known-offset-p25.*`.
+
 ## 2026-12-29 (115): self-calibration on the realistic chip-life track (Experiment 224)
 
 Track (frozen) L-elfar-real-bm25: L-elfar-real (30 x 60, Elfar wear and move model, Shiro et al.'s diagonal rule) with

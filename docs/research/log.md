@@ -3,6 +3,17 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (46): the claims added after Exp 139 survive a Holm correction (Experiment 169)
+
+Exp 100's one-sided shifted bootstrap, Holm over 19 claims: ours against the four published planners on the
+60 x 60 Elfar boards (8), joint planning against the three sequential routers on M-hard-r-s60 (3), joint against
+both sequential routers over a chip's life with two and three droplets (4), and ours + self-calibration against
+health-aware A* + self-calibration on four sensors (4). All 19 hold (Holm p 0.00095 each); the smallest effect is
++1.5 points (two droplets over a chip's life).
+- With Exps 100, 102, 139 and 154: 110 of 110 claims hold.
+
+Files: `experiments/exp169_holm_late.py`, `results/holm/SUMMARY_late.md`.
+
 ## 2026-12-29 (45): with three droplets per job the joint-planning gain over a chip's life triples (Experiment 168)
 
 Exp 167's replay with three droplets per job (all six sites in use every job: three starts and three goals),

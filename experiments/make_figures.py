@@ -17,6 +17,9 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
 8. fig_robustness:      our lead over the next best router, with 95 % CIs, across chip sizes (Exp 143), the 30 x 60
                         chip (Exp 182), deadlines
                         under both move models (Exp 181) and a wrong move model under both (Exps 176, 178).
+9. fig_bioassays:       bioassay chip life (runs before the first late run, mean over 20 chips with 95 % bootstrap
+                        CI) on 24 x 24 and on the fabricated chip's 30 x 60, ours, health-aware A*, Shiro 2022, A*
+                        (Exps 66, 187).
 """
 import os
 import re
@@ -277,6 +280,39 @@ def fig_robustness():
     plt.close(fig)
 
 
+def _runs(track, r):
+    ok = np.load(os.path.join(RES, "benchmark", track, f"{r}.npz"))["success"].astype(bool)
+    return np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in ok], float)
+
+
+def fig_bioassays():
+    routers = (("hv-reshaping", "ours", C["ours"]), ("health-astar", "health-aware A*", C["health-astar"]),
+               ("shiro2022", "Shiro 2022", C["shiro2022"]), ("astar", "A*", C["astar"]))
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.5))
+    rng = np.random.default_rng(0)
+    for ax, (a, title) in zip(axes, (("pcr", "PCR"), ("invitro", "in-vitro"), ("protein", "protein"))):
+        for j, (r, lab, col) in enumerate(routers):
+            m, lo, hi = [], [], []
+            for t in (f"A-{a}-c20", f"A-{a}-30x60"):
+                x = _runs(t, r)
+                b = [x[rng.integers(0, len(x), len(x))].mean() for _ in range(2000)]
+                m.append(x.mean())
+                lo.append(x.mean() - np.percentile(b, 2.5))
+                hi.append(np.percentile(b, 97.5) - x.mean())
+            xs = np.arange(2) + (j - 1.5) * 0.2
+            ax.bar(xs, m, 0.18, color=col, label=lab, zorder=2)
+            ax.errorbar(xs, m, yerr=[lo, hi], fmt="none", ecolor=INK, lw=0.8, capsize=1.5, zorder=3)
+        ax.set_xticks([0, 1], ["24 x 24", "30 x 60"])
+        ax.set_title(title, fontsize=9, color=INK)
+    axes[0].set_ylabel("runs before the first late run")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(OUT, f"fig_bioassays.{ext}"), dpi=200)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -287,6 +323,7 @@ def main():
     fig_ablation()
     fig_sudden_fault()
     fig_robustness()
+    fig_bioassays()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

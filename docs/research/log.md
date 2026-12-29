@@ -3,6 +3,23 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (41): self-calibration pays from the first hundred jobs, most in mid-life (Experiment 164)
+
+Per-job success, hv-calibrated-chip minus ours, by 100-job block (10 chips):
+  | track | 1-100 | 101-200 | 201-300 | 301-400 | 401-500 | 501-600 |
+  |---|---|---|---|---|---|---|
+  | L-elfar (correct sensor) | +0.3 | -0.1 | +2.4 | +1.9 | -0.6 | +0.2 |
+  | L-elfar-bm25 (0.25 low) | +11.2 | +27.1 | +23.9 | +11.5 | +4.2 | +1.7 |
+  | L-elfar-bm40 (0.4 low) | +15.5 | +31.0 | +28.3 | +17.8 | +7.8 | +2.0 |
+(ours alone with the sensor 0.25 low: 88.3 % in jobs 1-100, 30.0 % in jobs 201-300.)
+
+What this says
+- The estimate is useful within the first hundred jobs (+11 to +16 points), so a chip does not have to be run
+  long before calibration helps; the gain is largest in jobs 101-300, where worn electrodes make the route choice
+  matter most, and fades once the sites are worn out (Exp 135).
+
+Files: `experiments/exp164_calibration_by_age.py`, `results/stale_health/SUMMARY_calibration_age.md`.
+
 ## 2026-12-29 (40): the learned Elfar 2023 router with a faulty sensor (Experiment 163)
 
 Rebuilt Elfar 2023 policy (Exp 34) on L-elfar with a correct sensor, reading 0.25 low, gain 0.5 and 1 bit; per-job

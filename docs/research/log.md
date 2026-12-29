@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (14): on 60 x 60 and 90 x 90 chips ours is still within 1 point of the optimum (Experiment 137)
+
+Exp 56's exact values (no dice: the deadline-aware DP's on-time probability at the start, and each planner's fixed
+route evaluated exactly) on Exp 127's large tracks; headline settings from each track's own results:
+  | track | optimum | ours (share) | next best (share) | health-aware A* | A* |
+  |---|---|---|---|---|---|
+  | V-soft 60 x 60 | 27.4 % | 26.4 % (96 %) | health-aware A* 15.6 % (57 %) | 15.6 % | 4.8 % |
+  | V-hard 60 x 60 | 59.3 % | 58.9 % (99 %) | Shiro 2022 49.7 % (84 %) | 35.0 % | 23.2 % |
+  | V-soft 90 x 90 | 45.9 % | 44.9 % (98 %) | health-aware A* 24.4 % (53 %) | 24.4 % | 5.8 % |
+  | V-hard 90 x 90 | 70.6 % | 70.1 % (99 %) | Shiro 2022 55.6 % (79 %) | 36.7 % | 20.6 % |
+(30 x 30, Exp 56: ours 98 % and 99 %.)
+
+What this says
+- The gap of ours to the provable best stays at 0.4-1.0 points from 30 x 30 to 90 x 90, while every other router's
+  share of the optimum falls as the chip grows (health-aware A* 80 to 53 % without walls, Shiro 2022 89 to 79 % with
+  walls). Statement 1's "98-99 % of the optimum" holds on large chips as 96-99 %, and the lead found in Exp 127 is
+  close to all the lead there is.
+
+Files: `experiments/exp137_optimum_large.py`, `results/chip_size/SUMMARY_optimum.md`, `results/chip_size/V-*-s60_exact.npy`,
+`V-*-s90_exact.npy`.
+
 ## 2026-12-29 (13): a spare position per site gives 8-11 % more jobs with any router (Experiment 136)
 
 Replay of the L-elfar and L-simple chips (the tracks' 10 chips, jobs, executor numbers and wear; the fixed-site runs

@@ -3,6 +3,23 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (19): joint planning's lead follows the number of droplets, not area crowding (Experiment 142)
+
+Every setting of the stored multi-droplet tracks (M-2to1, M-k4, M-hard, M-hard-r, M-hard-r2 on 30 x 30, M-hard-r-s60),
+on time at 2 x, joint planning minus sequential reshaping, against crowding = droplet area / free electrodes:
+- Spearman rho over all 43 settings -0.08 [-0.40, +0.26]; over the 38 settings where the better of the two is on
+  time at least 20 % of the time (on the others nobody can deliver) +0.31 [-0.02, +0.56]. Area crowding explains
+  little.
+- By droplet count (those 38 settings): 2 droplets +11.8 points (18 settings), 3 droplets +26.9 (17), 4 droplets
+  +32.7 (3). Walled tracks: 2 droplets +14.6 on 30 x 30 and +13.0 on 60 x 60; 3 droplets +32.6 and +24.0.
+
+What this says
+- The lead is set mainly by how many droplets must share the chip, and only partly by how much room they have:
+  with two droplets the chip size makes no difference, with three the larger chip removes about a quarter of the
+  lead. This refines Exp 141's reading ("crowding"): the paper should state the lead per droplet count.
+
+Files: `experiments/exp142_crowding.py`, `results/m_hard/SUMMARY_crowding.md`.
+
 ## 2026-12-29 (18): with the same droplets on a 60 x 60 chip, joint planning's lead shrinks but stays large (Experiment 141)
 
 Track M-hard-r-s60 (frozen): M-hard-r (routable tasks only) with walls 6 and 8 % on a 60 x 60 chip, 2 or 3

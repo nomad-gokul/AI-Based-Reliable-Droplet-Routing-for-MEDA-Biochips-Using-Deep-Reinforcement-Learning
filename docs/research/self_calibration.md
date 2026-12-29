@@ -52,6 +52,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   4.0 -> 5.0, protein 2.0 -> 3.0 (Exp 188).
 - Under Shiro et al.'s diagonal rule (h + w): the low sensor costs ours only 1.1 points there; calibration restores
   it (32.1 % against 32.0 % correct) (Exp 198).
+- Sudden fault on the 30 x 60 chip: +5.2 (window 2,000) and +5.4 (window 500), both back to the correct-sensor
+  level over the life (Exp 199).
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

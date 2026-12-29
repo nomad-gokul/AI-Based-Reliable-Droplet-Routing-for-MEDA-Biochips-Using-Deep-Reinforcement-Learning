@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (78): a sudden sensor fault on the 30 x 60 chip (Experiment 199)
+
+Track L-elfar-30x60-step (frozen): L-elfar-30x60 with the sensor correct for the first 150 jobs, then 0.25 low.
+Per-job success over 10 chips x 1,000 jobs:
+  | router | whole life | jobs 1-150 | jobs 151-200 | jobs 201-250 | jobs 251-300 | jobs 301-400 | jobs 401-1000 |
+  |---|---|---|---|---|---|---|---|
+  | ours | 26.4 % | 98.3 % | 72.2 % | 57.8 % | 41.4 % | 21.4 % | 1.6 % |
+  | ours + self-calibration | 31.6 % | 97.9 % | 84.0 % | 78.6 % | 61.0 % | 36.1 % | 3.5 % |
+  | ours + self-calibration, window 500 | 31.8 % | 98.2 % | 87.0 % | 79.6 % | 64.0 % | 35.1 % | 3.4 % |
+  | health-aware A* | 19.1 % | 93.1 % | 50.8 % | 25.6 % | 12.2 % | 5.5 % | 0.2 % |
+  | ours, sensor always correct (L-elfar-30x60) | 31.5 % | 98.3 % | 88.4 % | 77.6 % | 61.4 % | 34.6 % | 3.2 % |
+  
+  - ours + self-calibration minus ours, whole life: +5.2 [+4.4, +6.0], ahead on 10/10 chips
+  - ours + self-calibration, window 500 minus ours, whole life: +5.4 [+4.7, +6.2], ahead on 10/10 chips
+With a correct sensor (L-elfar-30x60) the calibrated routers score 31.8 % (window 2,000) and 31.7 % (window 500),
+against 31.5 % for ours.
+
+What this says
+- On the real chip's shape, self-calibration recovers from a sudden fault to the correct-sensor level over the whole
+  life (31.6 % and 31.8 % against 31.5 %), as on 30 x 30 (Exp 173), and it costs nothing when the sensor is right.
+- The shorter window again recovers faster just after the fault (87.0 % against 84.0 % in jobs 151-200; correct
+  sensor 88.4 %). Health-aware A* is 12.4 points below ours over the life even with the faulty sensor.
+
+Files: `medabench/tracks.py` (L-elfar-30x60-step), `medabench/tasks/L-elfar-30x60-step.json`,
+`experiments/exp199_sudden_fault_30x60.py`, `results/stale_health/SUMMARY_sudden_fault_30x60.md`,
+`results/benchmark/L-elfar-30x60-step/`, `results/benchmark/L-elfar-30x60/hv-calibrated-chip.*`.
+
 ## 2026-12-29 (77): self-calibration under Shiro et al.'s diagonal rule (Experiment 198)
 
 Track L-elfar-ds-bm25 (frozen): L-elfar-ds with the sensor 0.25 low. The calibrated routers' planning copies of the chip

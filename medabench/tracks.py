@@ -351,6 +351,9 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):             # Experiment 176
 TRACKS["L-elfar-step"] = _replace(TRACKS["L-elfar"], name="L-elfar-step", bias_step=(150, -0.25),
                                   description=TRACKS["L-elfar"].description + " The health sensor is correct for "
                                   "the first 150 jobs, then reads 0.25 low (Experiment 173).")
+TRACKS["L-elfar-30x60-step"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-30x60-step", bias_step=(150, -0.25),
+                                        description=TRACKS["L-elfar-30x60"].description + " The health sensor is "
+                                        "correct for the first 150 jobs, then reads 0.25 low (Experiment 199).")
 TRACKS["L-elfar-bm25"] = _replace(TRACKS["L-elfar"], name="L-elfar-bm25", bias=-0.25,
                                   description=TRACKS["L-elfar"].description + " The health sensor reads 0.25 low "
                                   "(before rounding; Experiment 148).")

@@ -54,6 +54,15 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (79): Holm with the claims of Experiments 198 and 199
+
+Exp 177 now also tests self-calibration (window 500) against ours on L-elfar-ds-bm25 (+1.2 points) and on
+L-elfar-30x60-step (+5.4 points). Both hold: 107 of 107 claims from Exps 172-199 hold after Holm at 0.05, and with
+Exps 100, 102, 139, 154 and 169, 218 of 218. (Exps 194-197 are an optimum comparison and ablation main effects, not
+"ours beats X" claims; their intervals are in their own summaries.)
+
+Files: `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (78): a sudden sensor fault on the 30 x 60 chip (Experiment 199)
 
 Track L-elfar-30x60-step (frozen): L-elfar-30x60 with the sensor correct for the first 150 jobs, then 0.25 low.

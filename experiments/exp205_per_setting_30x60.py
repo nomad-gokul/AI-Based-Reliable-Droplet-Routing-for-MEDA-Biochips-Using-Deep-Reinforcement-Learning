@@ -23,14 +23,15 @@ FILES = [(f"{b}-30x60", os.path.join(ROOT, "results", "chip_size", f"{b}-30x60_r
         [(f"{b}-30x60-alt1", os.path.join(ROOT, "results", "fresh_task_sets", f"{b}-30x60-alt1_long.csv")) for b in B4]
 
 
-def main():
+def main(files=FILES, out="SUMMARY_30x60.md",
+         title="205: ours against each other planner on every single setting (30 x 60, diagonal rule, fresh sets)"):
     rng = np.random.default_rng(0)
-    md = ["# Experiment 205: ours against each other planner on every single setting (30 x 60, diagonal rule, fresh sets)",
+    md = [f"# Experiment {title}",
           "", "| board | settings | pairs ahead (CI > 0) | level (CI spans 0) | behind (CI < 0) | worst pair |",
           "|---|---|---|---|---|---|"]
     tot = [0, 0, 0]
     behind = []
-    for name, f in FILES:
+    for name, f in files:
         data = scoring.load(f)
         tiers = scoring.tiers_from_results(data, 1.5)
         cnt, worst = [0, 0, 0], None
@@ -53,7 +54,7 @@ def main():
                   f"{100 * w[0]:+.1f} [{100 * w[1]:+.1f}, {100 * w[2]:+.1f}] |")
     md += ["", f"All boards: {tot[0]} pairs ahead, {tot[1]} level, {tot[2]} behind.", ""]
     md += ["Pairs where ours is behind:"] + (["- " + b for b in behind] if behind else ["- none"])
-    open(os.path.join(OUT, "SUMMARY_30x60.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(OUT, out), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

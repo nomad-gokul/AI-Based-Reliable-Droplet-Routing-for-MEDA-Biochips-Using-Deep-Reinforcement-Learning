@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (89): the per-setting check on the frozen 30 x 30 boards (Experiment 206)
+
+Exp 205's check on the frozen benchmark boards (results/published_v1; all six single-droplet planners, the rebuilt
+Elfar 2023 included) and Exp 41's fresh task sets (five planners there): ours minus each other planner on every
+blockage level, 95 % paired bootstrap CI over that level's tasks, no multiple-testing correction:
+  | board | settings | pairs ahead (CI > 0) | level (CI spans 0) | behind (CI < 0) | worst pair |
+  |---|---|---|---|---|---|
+  | V-soft | 9 | 33 | 21 | 0 | b0.70 (stress) vs Health-aware A*: +0.0 [+0.0, +0.0] |
+  | V-hard | 8 | 40 | 8 | 0 | b0.15 (excluded) vs Shiro 2022: +0.0 [-1.0, +1.0] |
+  | V-soft-elfar | 9 | 28 | 26 | 0 | b0.60 (stress) vs A*: +0.0 [+0.0, +0.0] |
+  | V-hard-elfar | 8 | 40 | 8 | 0 | b0.20 (excluded) vs Health-aware A*: -0.3 [-1.7, +0.7] |
+  | V-soft-alt1 | 9 | 26 | 19 | 0 | b0.60 (stress) vs Health-aware A*: +0.0 [-1.7, +1.7] |
+  | V-soft-alt2 | 9 | 29 | 16 | 0 | b0.80 (stress) vs A*: +0.0 [+0.0, +0.0] |
+  | V-hard-alt1 | 8 | 31 | 9 | 0 | b0.20 (excluded) vs Keszocze 2017: +0.0 [+0.0, +0.0] |
+  | V-hard-alt2 | 8 | 33 | 7 | 0 | b0.20 (excluded) vs Keszocze 2017: +0.3 [+0.0, +1.0] |
+All boards: 260 (level, planner) pairs ahead, 114 level, 0 behind.
+
+What this says
+- On the benchmark as frozen, too, ours is never behind any published planner on any single setting (68 settings,
+  374 comparisons, every tier). With Exp 205 that is 782 comparisons over 170 settings and none behind.
+
+Files: `experiments/exp206_per_setting_30x30.py`, `experiments/exp205_per_setting_30x60.py` (now takes the file list),
+`results/gain_by_level/SUMMARY_30x30.md`.
+
 ## 2026-12-29 (88): is ours ever behind on a single setting of the 30 x 60 boards? (Experiment 205)
 
 Every blockage level of the four 30 x 60 boards (Exp 182), the four boards with Shiro et al.'s diagonal rule (Exp 190)

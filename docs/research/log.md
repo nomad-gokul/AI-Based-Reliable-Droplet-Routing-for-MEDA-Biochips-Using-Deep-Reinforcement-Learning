@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (6): the lead grows with route length (Experiment 129)
+
+All V-soft and V-hard tasks at 30 x 30, 60 x 60 and 90 x 90 (Exps 45, 127) pooled and binned by the least possible
+time T (a proxy for route length); tasks no router delivers on time (unroutable ones carry T = 1) left out. On-time
+rate (t <= ceil(1.5 T)), paired bootstrap 95 % CI:
+  | T | V-soft: ours / health-aware A* / difference | V-hard: ours / Shiro 2022 / difference |
+  |---|---|---|
+  | 0-40 | 95.2 / 87.9 % / +7.2 [+4.3, +10.2] | 95.0 / 90.2 % / +4.8 [+2.0, +7.5] |
+  | 40-80 | 96.0 / 85.9 % / +10.1 | 95.6 / 86.7 % / +8.9 |
+  | 80-120 | 97.6 / 85.6 % / +12.0 | 95.7 / 82.0 % / +13.7 |
+  | 120-160 | 97.7 / 85.5 % / +12.2 | 95.7 / 81.0 % / +14.7 |
+  | 160-240 | 98.8 / 84.7 % / +14.1 | 96.9 / 78.1 % / +18.8 [+14.7, +23.0] |
+  | 240+ | 98.5 / 82.4 % / +16.2 [+7.4, +26.5] (68 tasks) | 98.4 / 75.9 % / +22.4 [+17.1, +28.2] |
+
+What this says
+- Ours keeps a near-constant 95-99 % on-time rate however long the route, while the best other router loses
+  ground on every longer bin. This is the mechanism behind Exps 127-128: larger chips have longer routes, and on a
+  long route a planner that ignores health, speed or shape has more chances to lose time.
+
+Files: `experiments/exp129_route_length.py`, `results/chip_size/SUMMARY_route_length.md`.
+
 ## 2026-12-29 (5): chip life on a 60 x 60 chip (Experiment 128)
 
 `make_lifetime` now takes the chip side from the track (30 for every frozen lifetime track; fingerprints unchanged).

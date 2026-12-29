@@ -10,7 +10,8 @@ Exp 184: joint planning against the three sequential routers on M-hard-r-30x60; 
 life, runs before the first late run, on A-*-30x60;
 Exp 188: self-calibration against ours on A-*-30x60-bm25, runs; Exp 189: joint planning against the three sequential routers on M-hard-r-elfar-30x60; Exp 190: ours against the other planners under Shiro et al.'s diagonal rule, four
 boards and chip life; Exp 193: ours against Shiro 2022 on the bioassays at 30 x 60 with that rule, runs; Exp 198: self-calibration against
-ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on L-elfar-30x60-step). Exp 100's one-sided shifted bootstrap.
+ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on L-elfar-30x60-step; Exp 202: ours against health-aware A* with
+sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -46,6 +47,15 @@ def main():
     for t in ("L-elfar-ds-bm25", "L-elfar-30x60-step"):                                      # Exps 198, 199
         claims.append((t, "ours (calibrated, window 500)",
                        *e100.pvalue([(life(t, "hv-calibrated-chip-w500-e8"), life(t, "hv-reshaping"))], rng)))
+    claims.append(("L-elfar-30x60-h03", "health-aware A*",                                   # Exp 202
+                   *e100.pvalue([(life("L-elfar-30x60-h03", "hv-reshaping"), life("L-elfar-30x60-h03", "health-astar"))], rng)))
+    for b in ("V-soft-elfar-30x60", "V-hard-elfar-30x60"):
+        SH = os.path.join(ROOT, "results", "stale_health")
+        tiers = scoring.tiers_from_results(scoring.load(os.path.join(SH, f"{b}_long.csv")), 1.5)
+        data = scoring.load(os.path.join(SH, f"{b}-h03_hid_long.csv"))
+        S = [x for x in sorted(data) if tiers[x] in scoring.HEADLINE_TIERS]
+        claims.append((f"{b}-h03", "Health-aware A*", *e100.pvalue([(scoring.on_time(data[x][OURS], 1.5),
+                                                                    scoring.on_time(data[x]["Health-aware A*"], 1.5)) for x in S], rng)))
     for t in ("L-elfar-m07", "L-elfar-m15", "L-simple-m07", "L-simple-m15"):
         claims.append((t, "health-aware A*", *e100.pvalue([(life(t, "hv-reshaping"), life(t, "health-astar"))], rng)))
     for b in ("V-soft-elfar", "V-hard-elfar", "V-soft", "V-hard"):
@@ -92,7 +102,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-199)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-202)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

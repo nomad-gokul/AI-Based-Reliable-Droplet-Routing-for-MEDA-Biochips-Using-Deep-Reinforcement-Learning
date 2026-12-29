@@ -54,6 +54,14 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (83): Holm with the claims of Experiment 202
+
+Exp 177 now also tests ours against health-aware A* with sensor-missed defects on V-soft-elfar-30x60-h03 (+14.3),
+V-hard-elfar-30x60-h03 (+6.7) and over chip life on L-elfar-30x60-h03 (+8.1). All hold: 110 of 110 claims from Exps
+172-202 after Holm at 0.05, and 221 of 221 with Exps 100, 102, 139, 154 and 169.
+
+Files: `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (82): defects the sensor misses, on the 30 x 60 chip (Experiment 202)
 
 Tracks (frozen) V-soft-elfar-30x60-h03, V-hard-elfar-30x60-h03 and L-elfar-30x60-h03: 3 % of the working electrodes

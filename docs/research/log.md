@@ -3,6 +3,34 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (23): a biased health sensor; under-reading costs most, ours stays ahead (Experiment 146)
+
+New `bias` on the frontier model (`FrontierChip`, Track field): every health reading is shifted before clipping and
+rounding to 3 bits; execution uses true health. Tracks V-soft-elfar and V-hard-elfar -bp25 (reads +0.25: worn
+electrodes look healthier) and -bm25 (reads -0.25), same tasks and executor, frozen. v1.0 scoring on the unbiased
+board's headline settings:
+  | track | sensor | ours | health-aware A* | Shiro 2022 | ours minus health-aware A* | ours minus Shiro 2022 |
+  |---|---|---|---|---|---|---|
+  | V-soft-elfar | unbiased | 46.4 % | 37.2 % | 25.4 % | +9.2 [+6.8, +11.7] | +21.0 |
+  | V-soft-elfar | +0.25 | 45.6 % | 36.6 % | 25.4 % | +9.0 [+6.4, +11.4] | +20.1 |
+  | V-soft-elfar | -0.25 | 41.2 % | 37.8 % | 25.4 % | +3.4 [+0.8, +6.1] | +15.8 |
+  | V-hard-elfar | unbiased | 30.9 % | 21.9 % | 19.5 % | +8.9 [+7.1, +10.7] | +11.4 |
+  | V-hard-elfar | +0.25 | 30.5 % | 22.2 % | 19.5 % | +8.3 [+6.6, +10.0] | +11.0 |
+  | V-hard-elfar | -0.25 | 22.7 % | 19.5 % | 19.5 % | +3.2 [+1.4, +5.0] | +3.2 [+1.3, +5.1] |
+
+What this says
+- Reading health too high hardly matters (within 0.8 points): the 3-bit sensor already rounds down, and a
+  too-hopeful map still ranks electrodes in the right order. Reading it too low costs ours 5 points without walls
+  and 8 with walls, because electrodes that still work read as dead and the planner detours or refuses the short
+  path; health-aware A* loses less (it never reshapes through them). Ours stays significantly ahead of every
+  router under both biases.
+- Practical note for the paper: a calibrated or optimistic health reading is safer than a pessimistic one, in line
+  with the bin-midpoint result (Exps 49, 113).
+
+Files: `medaroute/shapes.py` (FrontierChip bias), `medabench/tracks.py` (bias; V-*-elfar-bp25, -bm25),
+`medabench/tasks/V-*-elfar-b?25.json`, `experiments/exp146_sensor_bias.py`, `results/stale_health/SUMMARY_bias.md`,
+`results/benchmark/V-*-elfar-b?25/`.
+
 ## 2026-12-29 (22): under Elfar's model the health-blind routers also lose droplets (Experiment 145)
 
 Exp 131's breakdown on V-soft-elfar and V-hard-elfar, 30 x 30 and 60 x 60 pooled, tasks some router delivers on

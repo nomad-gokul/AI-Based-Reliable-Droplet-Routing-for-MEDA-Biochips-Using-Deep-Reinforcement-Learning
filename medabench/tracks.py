@@ -60,6 +60,7 @@ class Track:
     noise: float = 0.0            # frontier model: sensor noise, N(0, noise) per electrode and reading (Experiment 55)
     wear_scale: float = 1.0       # lifetime, frontier model: Elfar's c multiplied by this (smaller = faster wear, Exp 103)
     tau: tuple = (0.5, 0.7)       # lifetime, frontier model: range of Elfar's tau (smaller = deeper wear, Exp 104)
+    bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
     quick: dict = field(default_factory=dict)
@@ -152,6 +153,12 @@ for _base in ("V-soft", "V-hard"):
         TRACKS[f"{_base}-s{_n}"] = _sized(TRACKS[_base], f"{_base}-s{_n}", _n)
     for _n in (60, 90):                          # Experiment 127
         TRACKS[f"{_base}-s{_n}"] = _sized(TRACKS[_base], f"{_base}-s{_n}", _n)
+for _base in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 146: a biased health sensor
+    for _b, _sfx in ((0.25, "bp25"), (-0.25, "bm25")):
+        from dataclasses import replace as _rp
+        TRACKS[f"{_base}-{_sfx}"] = _rp(TRACKS[_base], name=f"{_base}-{_sfx}", bias=_b,
+                                             description=TRACKS[_base].description + f" The health sensor reads "
+                                             f"{_b:+g} off (before rounding to 3 bits).")
 for _base in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 140
     TRACKS[f"{_base}-s60"] = _sized(TRACKS[_base], f"{_base}-s60", 60)
 
@@ -310,7 +317,8 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
             health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
     walls = blocked if track.mode == "hard" else None
     if track.model == "elfar":
-        chip = FrontierChip(health, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17)
+        chip = FrontierChip(health, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
+                            bias=track.bias)
     else:
         chip = ShapeChip(health, shapes, walls=walls)
     chip.unit_speed = track.unit_speed
@@ -445,7 +453,8 @@ def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
         blocked[y:y + hh, x:x + ww] = False
         health[y:y + hh, x:x + ww] = np.maximum(health[y:y + hh, x:x + ww], 0.5)
     if track.model == "elfar":                   # frontier moves and a b-bit health sensor (Experiment 88)
-        chip = FrontierChip(health, shapes, walls=blocked, bits=track.bits, noise=track.noise, noise_seed=seed + 17)
+        chip = FrontierChip(health, shapes, walls=blocked, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
+                            bias=track.bias)
     else:
         chip = ShapeChip(health, shapes, walls=blocked)
     Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]

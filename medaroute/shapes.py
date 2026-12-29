@@ -122,9 +122,10 @@ class FrontierChip(ShapeChip):
     * the controller senses health with a b-bit health sensor, so routers plan
       with D rounded down to multiples of 1 / 2**b; execution uses the true D."""
 
-    def __init__(self, health, shapes, walls=None, bits=3, noise=0.0, noise_seed=0):
+    def __init__(self, health, shapes, walls=None, bits=3, noise=0.0, noise_seed=0, bias=0.0):
         self.bits = bits
         self.noise = noise                 # sensor noise: N(0, noise) per electrode and reading (Experiment 55)
+        self.bias = bias                   # sensor bias: added to every reading before clipping (Experiment 146)
         self.noise_seed = noise_seed
         self._reads = 0
         super().__init__(health, shapes, walls)
@@ -137,6 +138,8 @@ class FrontierChip(ShapeChip):
             rng = np.random.default_rng([int(self.noise_seed), self._reads])
             seen = np.clip(self.h + rng.normal(0.0, self.noise, self.h.shape), 0.0, 1.0)
             self._reads += 1
+        if self.bias:
+            seen = np.clip(seen + self.bias, 0.0, 1.0)
         self.obs = np.floor(seen * q) / q if q else seen.copy()
         self._cs = {}
         for name, D in (("true", self.h), ("obs", self.obs)):

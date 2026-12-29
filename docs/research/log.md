@@ -54,6 +54,78 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (61): the fabricated chip's shape, 30 x 60 (Experiment 182); Holm 63 of 63
+
+Every track so far is square. The fabricated MEDA biochip in Liang et al. (TCAD 2020, Fig. 1) has 60 x 30
+microelectrodes, and their simulations use a 30 x 60 chip. New `Track.width` (0 = square; square tracks draw exactly
+as before) and boards V-soft-30x60, V-hard-30x60, V-soft-elfar-30x60, V-hard-elfar-30x60 (frozen), the five planners,
+v1.0 scoring with each board's own tiers:
+  ## V-soft
+  
+  | router | 30 x 30 (frozen) | 30 x 60 |
+  |---|---|---|
+  | Health- and velocity-aware reshaping (ours) | 47.1 % | 43.3 % |
+  | Health-aware A* | 37.6 % | 30.7 % |
+  | Shiro 2022 | 32.9 % | 27.3 % |
+  | A* | 21.2 % | 13.3 % |
+  | Keszocze 2017 | 21.2 % | 13.3 % |
+  
+  Kendall tau against the frozen board: 1.00
+  Lead of our router over the next best: 30 x 30: +9.6 [+7.2, +11.9] vs Health-aware A*; 30 x 60: +12.7 [+10.3, +15.1] vs Health-aware A*
+  
+  ## V-hard
+  
+  | router | 30 x 30 (frozen) | 30 x 60 |
+  |---|---|---|
+  | Health- and velocity-aware reshaping (ours) | 52.1 % | 57.5 % |
+  | Shiro 2022 | 48.1 % | 49.1 % |
+  | Health-aware A* | 38.2 % | 38.1 % |
+  | Keszocze 2017 | 37.9 % | 33.9 % |
+  | A* | 31.1 % | 27.8 % |
+  
+  Kendall tau against the frozen board: 1.00
+  Lead of our router over the next best: 30 x 30: +4.0 [+2.8, +5.2] vs Shiro 2022; 30 x 60: +8.4 [+6.8, +10.1] vs Shiro 2022
+  
+  ## V-soft-elfar
+  
+  | router | 30 x 30 (frozen) | 30 x 60 |
+  |---|---|---|
+  | Health- and velocity-aware reshaping (ours) | 46.4 % | 48.0 % |
+  | Health-aware A* | 37.2 % | 26.7 % |
+  | Shiro 2022 | 25.4 % | 14.0 % |
+  | A* | 6.7 % | 2.3 % |
+  | Keszocze 2017 | 6.7 % | 2.3 % |
+  
+  Kendall tau against the frozen board: 1.00
+  Lead of our router over the next best: 30 x 30: +9.2 [+6.8, +11.7] vs Health-aware A*; 30 x 60: +21.3 [+15.7, +27.0] vs Health-aware A*
+  
+  ## V-hard-elfar
+  
+  | router | 30 x 30 (frozen) | 30 x 60 |
+  |---|---|---|
+  | Health- and velocity-aware reshaping (ours) | 30.9 % | 26.1 % |
+  | Health-aware A* | 21.9 % | 14.8 % |
+  | Shiro 2022 | 19.5 % | 12.9 % |
+  | Keszocze 2017 | 8.7 % | 5.5 % |
+  | A* | 7.1 % | 4.3 % |
+  
+  Kendall tau against the frozen board: 1.00
+  Lead of our router over the next best: 30 x 30: +8.9 [+7.1, +10.7] vs Health-aware A*; 30 x 60: +11.3 [+9.5, +13.2] vs Health-aware A*
+
+What this says
+- On the real chip's shape the order of the five planners is the same as on 30 x 30 on all four boards (Kendall
+  tau 1.00), and our lead is larger on every board: +12.7 (V-soft), +8.4 (V-hard), +21.3 (V-soft-elfar), +11.3
+  (V-hard-elfar), against +4.0 to +9.6 on 30 x 30. The longer routes a 60-wide chip allows fit Exp 129 (the lead
+  grows with route length).
+- Exp 177 rerun with these 16 claims (ours against each other planner on the four boards): 63 of 63 hold; with
+  Exps 100, 102, 139, 154 and 169, 174 of 174 claims hold.
+
+Files: `medabench/tracks.py` (Track.width, V-*-30x60), `medabench/tasks/V-*-30x60.json`, `experiments/exp182_chip_30x60.py`,
+`results/chip_size/SUMMARY_30x60.md`, `results/chip_size/*_rc_long.csv`, `results/benchmark/V-*-30x60/`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+Source: Liang, Chakrabarty et al., "Multi-target sample preparation ... MEDA biochips", TCAD 2020 (Fig. 1 and its
+simulation set-up), read from the Duke CPSL copy.
+
 ## 2026-12-29 (60): the lead by deadline on v1.0's own measure (Experiment 181)
 
 Exps 132 and 144 measured the lead by deadline over every task some router meets at that deadline, which is not

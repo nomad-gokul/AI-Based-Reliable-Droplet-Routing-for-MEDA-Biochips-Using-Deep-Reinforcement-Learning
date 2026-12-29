@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "astar",
+  "citation": "",
+  "uses_health": false,
+  "reshapes": false,
+  "track": "V-hard-elfar-30x60",
+  "quick": false,
+  "seconds": 7.0,
+  "commit": "3641218",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 14,
+   "on_time_ci95": [
+    0.02799867455083086,
+    0.07679803531378282
+   ],
+   "delivered": 295,
+   "delivered_ci95": [
+    0.9615840563782944,
+    0.9928606279572277
+   ],
+   "mean_time_delivered": 223.0542372881356,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 17,
+   "on_time_ci95": [
+    0.03567717591318777,
+    0.08886666535147117
+   ],
+   "delivered": 288,
+   "delivered_ci95": [
+    0.9313951365400219,
+    0.9769729078620613
+   ],
+   "mean_time_delivered": 239.11111111111111,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 17,
+   "on_time_ci95": [
+    0.03567717591318777,
+    0.08886666535147117
+   ],
+   "delivered": 225,
+   "delivered_ci95": [
+    0.6980473999132474,
+    0.7956308850878847
+   ],
+   "mean_time_delivered": 244.1911111111111,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 8,
+   "on_time_ci95": [
+    0.013572906766976815,
+    0.051729540297546284
+   ],
+   "delivered": 104,
+   "delivered_ci95": [
+    0.29505763866563084,
+    0.40215301320034147
+   ],
+   "mean_time_delivered": 203.9903846153846,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 9,
+   "on_time_ci95": [
+    0.015861673205964575,
+    0.05602315099190695
+   ],
+   "delivered": 53,
+   "delivered_ci95": [
+    0.13767606902581717,
+    0.2238333490393852
+   ],
+   "mean_time_delivered": 132.0,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.0018301100329710784,
+    0.023978074231461442
+   ],
+   "delivered": 15,
+   "delivered_ci95": [
+    0.030531367290852585,
+    0.08084771970710952
+   ],
+   "mean_time_delivered": 100.73333333333333,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.0034065567627181124,
+    0.028984004635062833
+   ],
+   "delivered": 13,
+   "delivered_ci95": [
+    0.025496203603204263,
+    0.07271812912806098
+   ],
+   "mean_time_delivered": 67.61538461538461,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 1,
+   "on_time_ci95": [
+    0.0005886425761407379,
+    0.018637164554943353
+   ],
+   "delivered": 3,
+   "delivered_ci95": [
+    0.0034065567627181124,
+    0.028984004635062833
+   ],
+   "mean_time_delivered": 56.0,
+   "reshapes_per_task": 0.0
+  }
+ ]
+}

@@ -4,7 +4,8 @@ four other wear settings with the sensor 0.25 low (Exp 172) and after a sudden f
 against health-aware A* over chip life with a wrong move model (Exp 175); ours against the four other planners on the
 four single-droplet boards with a wrong move model (Exp 176), and the same under the mean-health model (Exp 178:
 four boards and chip life on L-simple) and with several droplets (Exp 180: joint planning against the three
-sequential routers on M-hard-r-m07/-m15, all settings, 2 x deadline). Exp 100's one-sided shifted bootstrap.
+sequential routers on M-hard-r-m07/-m15, all settings, 2 x deadline), and on the fabricated chip's 30 x 60 shape (Exp 182: ours against the four other planners on
+four boards). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -38,9 +39,11 @@ def main():
     for t in ("L-elfar-m07", "L-elfar-m15", "L-simple-m07", "L-simple-m15"):
         claims.append((t, "health-aware A*", *e100.pvalue([(life(t, "hv-reshaping"), life(t, "health-astar"))], rng)))
     for b in ("V-soft-elfar", "V-hard-elfar", "V-soft", "V-hard"):
-        for sfx in ("m07", "m15"):
+        for sfx in ("m07", "m15", "30x60"):
             tr = f"{b}-{sfx}"
-            data = scoring.load(os.path.join(ROOT, "results", "stale_health", f"{tr}_mm_long.csv"))
+            f = os.path.join(ROOT, "results", "stale_health", f"{tr}_mm_long.csv") if sfx != "30x60" else \
+                os.path.join(ROOT, "results", "chip_size", f"{tr}_rc_long.csv")
+            data = scoring.load(f)
             tiers = scoring.tiers_from_results(data, 1.5)
             S = [s for s in sorted(data) if tiers[s] in scoring.HEADLINE_TIERS]
             for o in sorted({r for s in S for r in data[s]} - {OURS}):
@@ -57,7 +60,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-180)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-182)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         md.append(f"| {tr} | {o} | {100 * pt:+.1f} pts | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")

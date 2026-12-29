@@ -63,6 +63,7 @@ class Track:
     bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
+    width: int = 0                # single droplet: chip width (0 = square, width = size; Experiment 182)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
@@ -294,6 +295,10 @@ for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):          # Experiment 175: the mov
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", move_exp=_m,
                                          description=TRACKS["L-elfar"].description + f" A step succeeds with "
                                          f"probability p ** {_m:g}, p the frontier model's (Experiment 175).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):    # Experiment 182: the fabricated chip's shape
+    TRACKS[f"{_b}-30x60"] = _replace(TRACKS[_b], name=f"{_b}-30x60", size=30, width=60,
+                                     description=TRACKS[_b].description + " Chip 30 x 60, the size of the fabricated "
+                                     "MEDA biochip (Liang et al., TCAD 2020; Experiment 182).")
 for _b in ("V-soft", "V-hard", "L-simple", "M-hard-r"):  # Experiments 178, 180: mean-health model
     for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):
         TRACKS[f"{_b}-{_sfx}"] = _replace(TRACKS[_b], name=f"{_b}-{_sfx}", move_exp=_m,
@@ -360,18 +365,23 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
     b = track.levels[level_index]
     seed = single_seed(level_index, i) + track.seed_offset + 10_000_000 * _attempt
     size = track.size
+    H, W = size, (track.width or size)           # rectangular chips (Experiment 182); square unless width is set
     rng = np.random.default_rng(seed)
-    blocked = rng.random((size, size)) < b
+    blocked = rng.random((H, W)) < b
     if track.mode == "hard":
-        degr = rng.random((size, size)) < 0.5
-        decay = np.where(degr, rng.uniform(0.6, 1.0, (size, size)), 1.0)
-        health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (size, size)))
+        degr = rng.random((H, W)) < 0.5
+        decay = np.where(degr, rng.uniform(0.6, 1.0, (H, W)), 1.0)
+        health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (H, W)))
     else:
         health = np.where(blocked, 0.0, 1.0)
     hh, ww = shapes[base]
     while True:
-        s = tuple(int(v) for v in rng.integers(0, size - max(hh, ww), 2))
-        g = tuple(int(v) for v in rng.integers(0, size - max(hh, ww), 2))
+        if track.width:
+            s = (int(rng.integers(0, H - max(hh, ww))), int(rng.integers(0, W - max(hh, ww))))
+            g = (int(rng.integers(0, H - max(hh, ww))), int(rng.integers(0, W - max(hh, ww))))
+        else:
+            s = tuple(int(v) for v in rng.integers(0, size - max(hh, ww), 2))
+            g = tuple(int(v) for v in rng.integers(0, size - max(hh, ww), 2))
         if max(abs(s[0] - g[0]), abs(s[1] - g[1])) >= 6:
             break
     if track.mode == "hard":                     # start and goal electrodes are usable
@@ -381,7 +391,7 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
     walls = blocked if track.mode == "hard" else None
     hidden = None
     if track.hidden:                             # dead electrodes that still read as they did (Experiment 159)
-        hidden = np.random.default_rng(seed + 41).random((size, size)) < track.hidden
+        hidden = np.random.default_rng(seed + 41).random((H, W)) < track.hidden
         for (y, x) in (s, g):
             hidden[y:y + hh, x:x + ww] = False
         hidden &= health > 0

@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (45): with three droplets per job the joint-planning gain over a chip's life triples (Experiment 168)
+
+Exp 167's replay with three droplets per job (all six sites in use every job: three starts and three goals),
+300 jobs per chip (`K=3 python experiments/exp167_multi_life.py`):
+  | router | all 300 jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) |
+  |---|---|---|---|---|---|
+  | joint-on-time-fast | 42.7 % | 97.4 % | 30.4 % | 0.3 % | |
+  | sequential reshaping | 37.9 % | 86.7 % | 26.8 % | 0.2 % | +4.8 [+3.3, +6.0], 9/10 chips |
+  | sequential health-aware A* | 31.3 % | 79.9 % | 13.8 % | 0.1 % | +11.4 [+10.4, +12.5], 10/10 chips |
+
+What this says
+- With three droplets the joint-planning gain over a chip's life rises from +1.5 (two droplets, Exp 167) to +4.8
+  points, and +10.7 in the first 100 jobs, when the chip is fresh and conflicts rather than wear decide; as with
+  the M tracks (Exp 142), the gain follows the number of droplets. Three droplets per job use the chip up within
+  about 200 jobs.
+
+Files: `experiments/exp167_multi_life.py` (K), `results/multi_life/k3/`.
+
 ## 2026-12-29 (44): two droplets per job over a chip's life (Experiment 167)
 
 `MultiActuator` and `run_multi` take an optional wear hook (called after every attempt; earlier multi-droplet

@@ -6,6 +6,7 @@ every attempt of either droplet (MultiActuator's wear hook). 500 jobs per chip. 
 against sequential reshaping and sequential health-aware A*: per-job on-time success, paired over chips.
 
     python experiments/exp167_multi_life.py
+    K=3 python experiments/exp167_multi_life.py   # Experiment 168: three droplets per job, 300 jobs
 """
 import math
 import os
@@ -24,7 +25,8 @@ from medaroute.shapes import plan                                 # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "multi_life")
 ROUTERS = ["joint-on-time-fast", "seq-hv-reshaping", "seq-health-astar"]
-JOBS = 500
+K = int(os.environ.get("K", "2"))            # droplets per job (Experiment 168: 3)
+JOBS = 500 if K == 2 else 300
 
 
 def chip_run(rname, c):
@@ -34,8 +36,9 @@ def chip_run(rname, c):
     router = get_router(rname)
     ok = []
     for n in range(JOBS):
-        a, b, d, e = (int(x) for x in pick.choice(len(ports), 4, replace=False))
-        S, G = [(*ports[a], base), (*ports[b], base)], [(*ports[d], base), (*ports[e], base)]
+        idx = [int(x) for x in pick.choice(len(ports), 2 * K, replace=False)]
+        S = [(*ports[j], base) for j in idx[:K]]
+        G = [(*ports[j], base) for j in idx[K:]]
         T = 0
         for s, g in zip(S, G):
             ref = plan(W.chip, s, g, "time", True)
@@ -48,14 +51,15 @@ def chip_run(rname, c):
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True)
+    out = OUT if K == 2 else os.path.join(OUT, f"k{K}")
+    os.makedirs(out, exist_ok=True)
     chips = get_track("L-elfar").chips
     jobs = [(r, c) for r in ROUTERS for c in chips]
     with Pool(4) as pool:
         res = pool.starmap(chip_run, jobs)
     R = {r: np.array([x for (r2, _), x in zip(jobs, res) if r2 == r]) for r in ROUTERS}
-    np.savez(os.path.join(OUT, "success.npz"), **{r.replace("-", "_"): R[r] for r in ROUTERS})
-    md = [f"# Experiment 167: two droplets per job over a chip's life (L-elfar chips, {JOBS} jobs, 10 chips)", "",
+    np.savez(os.path.join(out, "success.npz"), **{r.replace("-", "_"): R[r] for r in ROUTERS})
+    md = [f"# Experiment {167 if K == 2 else 168}: {K} droplets per job over a chip's life (L-elfar chips, {JOBS} jobs, 10 chips)", "",
           "| router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |",
           "|---|---|---|---|---|---|---|"]
     J = R["joint-on-time-fast"].mean(1)
@@ -65,7 +69,7 @@ def main():
             *[100 * x for x in ss.bootstrap_chips([(J, m)])], int((J > m).sum()))
         md.append(f"| {r} | {100 * m.mean():.1f} % | " + " | ".join(f"{100 * R[r][:, i:i + 100].mean():.1f} %" for i in (0, 100, 200))
                   + f" | {cell or ' |'} |")
-    open(os.path.join(OUT, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(out, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

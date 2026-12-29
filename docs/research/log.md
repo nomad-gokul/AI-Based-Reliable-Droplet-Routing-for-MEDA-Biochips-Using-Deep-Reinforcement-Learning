@@ -54,6 +54,40 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (65): ours is at 98-99 % of the exact optimum on the 30 x 60 chip (Experiment 186)
+
+Exp 137's exact values (no dice: the deadline-aware DP's on-time probability, each planner's fixed route evaluated
+exactly) on V-soft-30x60 and V-hard-30x60, headline settings from each board's own results:
+  ## V-soft-30x60 (headline settings: 30%, 40%, 50%)
+  
+  | router | expected headline on time | gap to the optimum (pts) | share of the optimum |
+  |---|---|---|---|
+  | optimum (deadline-aware DP) | 47.1 % | 0.0 | 100 % |
+  | Health- and velocity-aware reshaping (ours) | 46.1 % | 1.0 | 98 % |
+  | Health-aware A* | 33.0 % | 14.1 | 70 % |
+  | Shiro 2022 | 29.0 % | 18.1 | 62 % |
+  | A* | 14.2 % | 32.9 | 30 % |
+  | Keszocze 2017 | 14.2 % | 32.9 | 30 % |
+  
+  ## V-hard-30x60 (headline settings: 2%, 4%, 6%, 8%, 10%)
+  
+  | router | expected headline on time | gap to the optimum (pts) | share of the optimum |
+  |---|---|---|---|
+  | optimum (deadline-aware DP) | 57.6 % | 0.0 | 100 % |
+  | Health- and velocity-aware reshaping (ours) | 57.2 % | 0.5 | 99 % |
+  | Shiro 2022 | 49.5 % | 8.2 | 86 % |
+  | Health-aware A* | 37.9 % | 19.7 | 66 % |
+  | Keszocze 2017 | 33.0 % | 24.6 | 57 % |
+  | A* | 26.6 % | 31.0 | 46 % |
+
+What this says
+- On the fabricated chip's shape ours is 1.0 and 0.5 points from the best possible headline (98 % and 99 % of it),
+  as on every square size from 30 x 30 to 90 x 90 (96-99 %, Exps 56, 137). The next best routers reach 70 % and
+  86 %.
+
+Files: `experiments/exp186_optimum_30x60.py`, `results/chip_size/SUMMARY_optimum_30x60.md`,
+`results/chip_size/V-*-30x60_exact.npy`.
+
 ## 2026-12-29 (64): self-calibration on the 30 x 60 chip (Experiment 185); Holm 73 of 73
 
 Track L-elfar-30x60-bm25 (frozen): L-elfar-30x60 with the sensor reading 0.25 low. Per-job success over 10 chips x

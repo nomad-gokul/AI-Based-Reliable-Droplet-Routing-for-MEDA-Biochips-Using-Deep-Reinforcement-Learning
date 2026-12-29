@@ -3,6 +3,23 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (2): regression check of the analysis scripts (Experiment 125)
+
+All 35 analysis-only scripts of `experiments/reproduce_dec27.sh` (those not marked "runs" and not needing extra
+router results) were re-run on the current code, after the code changes of Exps 84-124 (node limits, the fallback
+cap, the die option, routable-only tracks, the size and seed-offset options of make_multi).
+- Every script ran without error.
+- No stored number changed. Seven summary files differed only in layout: sections that a later experiment appends
+  (for example Exp 86's 5-dice table in results/m_hard/SUMMARY.md) were dropped because the base script rewrote the
+  file without its appending successor being re-run, and two tables gained rows for routers added after they were
+  first written. In a full run of the script, in its order, the sections are appended again; the stored files are
+  kept as they were.
+
+What this says
+- The code changes since 27 December left every earlier result reproducible.
+
+Files: none changed (results restored after the check).
+
 ## 2026-12-29 (1): the frozen Elfar-model boards with 3 dice (Experiment 124)
 
 V-soft-elfar and V-hard-elfar scored with `--die 1` and `--die 2` (7 routers); v1.0 headline levels of the stored

@@ -3,6 +3,34 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (11): a chip does 16-48 % more successful jobs over its whole life with ours (Experiment 134)
+
+Tracks L-simple-3k and L-elfar-3k (frozen): the L tracks with 3,000 jobs per chip; the first 1,000 jobs reproduce
+L-simple and L-elfar exactly (checked for all four routers). Per-job success by 1,000-job block (ours against each
+router, 95 % CI over 10 chips, chips ours ahead):
+  | track, jobs | ours | health-aware A* | Shiro 2022 | A* |
+  |---|---|---|---|---|
+  | L-simple 1-1000 | 48.7 % | 38.9 % (+9.8, 10/10) | 36.4 % (+12.3, 10/10) | 20.6 % (+28.2, 10/10) |
+  | L-simple 1001-2000 | 23.0 % | 16.9 % (+6.2 [+5.0, +7.4], 10/10) | 13.8 % (+9.2, 10/10) | 6.3 % (+16.7, 10/10) |
+  | L-simple 2001-3000 | 20.6 % | 14.7 % (+5.9 [+5.0, +6.9], 10/10) | 12.1 % (+8.4, 10/10) | 5.5 % (+15.1, 10/10) |
+  | L-elfar 1001-3000 | 0.0 % | 0.0 % | 0.0 % | 0.0 % |
+Successful jobs in all 3,000 (mean over chips; ratio ours / theirs, its range over chips) and mean index of the
+last successful job:
+  | track | ours | health-aware A* | Shiro 2022 | A* |
+  |---|---|---|---|---|
+  | L-simple | 923, last 2996 | 704 (x 1.33, 1.22-1.54), last 2988 | 624 (x 1.48), last 2993 | 324 (x 3.04), last 2980 |
+  | L-elfar | 271, last 694 | 234 (x 1.16, 1.05-1.26), last 611 | 217 (x 1.25), last 648 | 108 (x 2.56), last 325 |
+
+What this says
+- Under Elfar wear every chip is used up within about 700 jobs whatever the router, so the 1,000-job L-elfar track
+  already covers the whole life; ours keeps its chip useful longest (last success at job 694 against 611 for
+  health-aware A*) and gets 16 % more successful jobs out of it (25 % more than Shiro 2022, 2.6 x A*).
+- Under the simple wear model chips keep working at a low rate; ours stays ahead on every chip in every block
+  and finishes 33 % more jobs over 3,000. The per-chip gain is a gain in useful life, not only in early success.
+
+Files: `medabench/tracks.py` (L-simple-3k, L-elfar-3k), `medabench/tasks/L-*-3k.json`,
+`experiments/exp134_life_3k.py`, `results/wear_rate/SUMMARY_3k.md`, `results/benchmark/L-*-3k/`.
+
 ## 2026-12-29 (10): with walls, joint planning's lead does not depend on the deadline (Experiment 133)
 
 Stored results of M (2-3 droplets), M-k4, M-hard and M-hard-r2. On time: every droplet delivered, none merged,

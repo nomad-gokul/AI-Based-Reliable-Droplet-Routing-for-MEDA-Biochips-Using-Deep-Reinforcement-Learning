@@ -233,6 +233,9 @@ TRACKS["V-hard-elfar-r"] = _replace(TRACKS["V-hard-elfar"], name="V-hard-elfar-r
                                     description=TRACKS["V-hard-elfar"].description + " Only routable tasks "
                                                 "(Experiment 120).")
 for _b in ("L-simple", "L-elfar"):
+    TRACKS[f"{_b}-3k"] = _replace(TRACKS[_b], name=f"{_b}-3k", tasks=3000,
+                                  description=TRACKS[_b].description + " 3,000 jobs per chip; the first 1,000 are "
+                                  "the base track's (Experiment 134).")
     TRACKS[f"{_b}-s60"] = _replace(TRACKS[_b], name=f"{_b}-s60", size=60,
                                    description=TRACKS[_b].description + " Chip 60 x 60 (Experiment 128).")
 

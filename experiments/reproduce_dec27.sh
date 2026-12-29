@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-133 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-134 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -100,3 +100,4 @@ run experiments/exp130_ablation_length.py          # ~1 min; needs abl-* scored 
 run experiments/exp131_late_or_lost.py             # seconds, after exps 45 and 127
 run experiments/exp132_deadline_size.py            # seconds, after exps 45 and 127
 run experiments/exp133_multi_deadline.py           # ~1 min, stored multi-droplet results
+run experiments/exp134_life_3k.py                  # needs the L-*-3k router results (~20 min to score)

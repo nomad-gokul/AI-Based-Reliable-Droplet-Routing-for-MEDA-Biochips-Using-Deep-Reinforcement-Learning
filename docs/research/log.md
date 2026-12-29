@@ -71,7 +71,7 @@ M-hard-r on a 30 x 60 chip, 50 tasks per setting. Mean on time over all settings
 What this says
 - Joint planning's lead over the best sequential router holds on the real chip's shape: +20.5 [+17.0, +24.2] over
   sequential reshaping, against +25.1 on 30 x 30 (the intervals overlap). With twice the room every sequential
-  router gains 7-9 points, so the gap narrows a little; the order is the same. The plan-choosing joint router is
+  router gains 6.6 to 9.4 points, so the gap narrows a little; the order is the same. The plan-choosing joint router is
   level with joint planning here (+0.8 [-0.5, +2.0]).
 - Exp 177 rerun with these 3 claims: 72 of 72 hold; with Exps 100, 102, 139, 154 and 169, 183 of 183 claims hold.
 

@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (30): with a 1-bit sensor, self-calibration finds the midpoint correction by itself (Experiment 153)
+
+L-elfar-b1 (L-elfar with a 1-bit sensor), 10 chips x 1,000 jobs, per-job success:
+  | router | per-job success | self-calibrating minus this (95 % CI over chips) |
+  |---|---|---|
+  | ours (plans on the bin's lower edge) | 17.8 % | +7.8 [+6.9, +8.8], 10/10 chips |
+  | ours with the bin midpoint (Exp 49) | 25.3 % | +0.3 [-0.6, +1.2], 4/10 |
+  | self-calibrating (per chip) | 25.6 % | |
+  | health-aware A* | 19.6 % | +6.0 |
+  | health-aware A* with the midpoint | 21.4 % | +4.2 |
+
+What this says
+- A 1-bit reading is a sensor that reads low by up to half a bin. Without being told the sensor's resolution, the
+  self-calibrating router learns an offset from its moves that does as well as the hand-made midpoint rule
+  (level, CI includes 0). So one mechanism covers both the quantisation loss (Exps 49, 113) and the
+  miscalibration loss (Exps 146-152).
+
+Files: `experiments/exp153_calibration_1bit.py`, `results/stale_health/SUMMARY_calibration_1bit.md`,
+`results/benchmark/L-elfar-b1/hv-calibrated-chip.*`.
+
 ## 2026-12-29 (29): self-calibration follows a drifting sensor (Experiment 152)
 
 New Track field `bias_drift` (`WearingChip.refresh`, called once after every job, adds it to the sensor offset).

@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (108): ours told the true move model, on the wrong-model boards (Experiment 219)
+
+New routers hv-known-mean-k07 / -k15: ours planning with p ** k on the mean-health model, the true model of the V-*-m07
+/ -m15 boards (Exp 178). (A first try used hv-known-k07 / -k15 from Exp 179, which plan on the frontier model and so
+are only valid on Elfar-model tracks; those runs were deleted before any result was kept.) Headline settings from
+each board's five-planner results:
+  | board | ours | ours, told the true model | best other | oracle minus ours | ours minus best other | oracle minus best other |
+  |---|---|---|---|---|---|---|
+  | V-soft-m07 | 45.1 % | 46.8 % | Health-aware A*: 36.6 % | +1.7 [+0.3, +3.0] | +8.6 [+6.2, +10.9] | +10.2 [+7.9, +12.6] |
+  | V-soft-m15 | 47.2 % | 47.7 % | Health-aware A*: 41.6 % | +0.4 [-0.9, +1.8] | +5.7 [+3.6, +7.8] | +6.1 [+3.9, +8.4] |
+  | V-hard-m07 | 42.3 % | 42.3 % | Shiro 2022: 41.1 % | +0.0 [-0.2, +0.2] | +1.1 [+0.5, +1.8] | +1.1 [+0.5, +1.8] |
+  | V-hard-m15 | 31.7 % | 31.3 % | Shiro 2022: 24.9 % | -0.4 [-1.2, +0.4] | +6.7 [+5.3, +8.2] | +6.3 [+4.8, +7.9] |
+
+What this says
+- The wrong move model costs ours little: knowing the true one adds at most +1.7 points (steps easier than modelled,
+  soft board) and nothing that holds elsewhere.
+- The narrowest lead in limits.md (V-hard with steps easier than modelled, +1.1 over Shiro 2022) is a property of
+  that board, not of the model error: told the true model, ours is still +1.1 ahead. With easy steps on walled
+  chips the hard settings come down to whether a route exists, as at loose deadlines (limit 1).
+
+Files: `medabench/routers.py` (hv-known-mean-k07/-k15), `experiments/exp219_known_model_boards.py`,
+`results/stale_health/SUMMARY_known_model_boards.md`, `results/stale_health/V-*-m*_known_long.csv`,
+`results/benchmark/V-*-m*/hv-known-mean-*`.
+
 ## 2026-12-29 (107): sensor-missed defects against an oracle that sees them (Experiment 218)
 
 Track option `hidden_known` (default off): the same chips, tasks and hidden defects as V-*-elfar-h03, but the sensor

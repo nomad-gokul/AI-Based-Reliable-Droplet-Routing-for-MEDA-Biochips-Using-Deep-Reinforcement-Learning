@@ -211,6 +211,31 @@ class HVReshapingShiroModel(_ShapePlanner):
         return plan(proxy, start, goal, self.cost, self.reshapes)
 
 
+class _KnownExpShape:
+    """Factory for a mean-health planning proxy whose planned step success is p ** k (Experiment 219)."""
+    @staticmethod
+    def make(chip, k):
+        from medaroute.shapes import ShapeChip
+
+        class _P(ShapeChip):
+            def step_prob(self, u, v, true=True):
+                return max(ShapeChip.step_prob(self, u, v, False), 0.0) ** k
+        proxy = _P(chip.health, chip.shapes, walls=chip.walls)
+        proxy.unit_speed = chip.unit_speed
+        _copy_rules(proxy, chip)
+        return proxy
+
+
+for _k, _sfx in ((0.7, "07"), (1.5, "15")):
+    def _plan(self, chip, start, goal, budget, _k=_k):
+        return plan(_KnownExpShape.make(chip, _k), start, goal, self.cost, self.reshapes)
+    register(type(f"HVKnownMeanK{_sfx}", (_ShapePlanner,),
+                  {"name": f"hv-known-mean-k{_sfx}", "cost": "health_time", "uses_health": True, "reshapes": True,
+                   "plan": _plan,
+                   "citation": f"ours planning with p ** {_k:g} on mean-health chips, the true move model of "
+                               f"V-*-m{_sfx} (Experiment 219)"}))
+
+
 # ---------------------------------------------------------------- usage-spreading (Experiment 67)
 class _HVWear(Router):
     """Our router plus a penalty on electrodes it has already actuated often on this chip: step cost

@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (48): self-calibration extends to joint planning of several droplets (Experiment 171)
+
+New multi-droplet router `joint-on-time-fast-calibrated` (`medabench/multi.py`): joint-on-time-fast planning on the
+sensed health shifted by one chip-wide offset, estimated from the outcomes of every droplet's attempts exactly as
+hv-calibrated-chip does (grid -0.5 to +0.5, last 2,000 attempts, update every 8); one router object per chip.
+Exp 170's replay (two droplets per job, L-elfar chips, sensor 0.25 low, 500 jobs; `CAL=1 TRACK=L-elfar-bm25`):
+  | router | sensor 0.25 low | jobs 1-100 | 101-200 | 201-300 | correct sensor (Exp 167) |
+  |---|---|---|---|---|---|
+  | joint-on-time-fast-calibrated | 39.4 % | 99.7 % | 77.3 % | 19.0 % | |
+  | joint-on-time-fast | 33.6 % | 98.9 % | 61.5 % | 7.6 % | 39.5 % |
+Calibrated minus plain: +5.8 [+5.1, +6.5], ahead on 10/10 chips.
+
+What this says
+- Learning the offset from all droplets' moves gives the joint planner back the whole chip-life loss of a
+  low-reading sensor (39.4 % against 39.5 % with a correct sensor). The calibration step works the same way for one
+  droplet and for several, so it can sit under any health-aware planner (with Exp 157).
+- Not yet run with a correct sensor for this router (the single-droplet version costs nothing there, Exp 148).
+
+Files: `medabench/multi.py` (JointOnTimeFastCalibrated), `experiments/exp167_multi_life.py` (CAL),
+`results/multi_life/L-elfar-bm25/calibrated/`.
+
 ## 2026-12-29 (47): a low-reading sensor costs joint planning as much as single-droplet routing (Experiment 170)
 
 Exp 167's two-droplet chip-life replay on L-elfar-bm25 (sensor 0.25 low; `TRACK=L-elfar-bm25`):

@@ -1,4 +1,4 @@
-# Experiment 167 / 170: 2 droplets per job over a chip's life (L-elfar-bm25 chips, 500 jobs, 10 chips)
+# Experiment 170: 2 droplets per job over a chip's life (L-elfar-bm25 chips, 500 jobs, 10 chips)
 
 | router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |
 |---|---|---|---|---|---|---|

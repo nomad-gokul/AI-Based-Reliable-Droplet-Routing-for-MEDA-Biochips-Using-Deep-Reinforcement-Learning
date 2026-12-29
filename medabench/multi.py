@@ -627,3 +627,51 @@ class JointOnTimeFastMidpoint(JointOnTimeFast):
     def _cbs(self, chip, S, G):
         proxy = _midpoint_proxy(chip)
         return super()._cbs(proxy if proxy is not None else chip, S, G)
+
+
+@register
+class JointOnTimeFastCalibrated(JointOnTimeFast):
+    """joint-on-time-fast planning on the sensed health shifted by one chip-wide offset d, estimated from the
+    outcomes of every droplet's move attempts as hv-calibrated-chip does (Experiment 171): each attempt's outcome
+    log-likelihood is stored for every offset on the grid as predicted when it started, and every 8 attempts d is
+    set to the most likely offset over the last 2,000. The estimate is kept across reset() (one router object per
+    chip); create a new router for a new chip. Not a reference router."""
+
+    name = "joint-on-time-fast-calibrated"
+    citation = "joint-on-time-fast with a per-chip sensor-offset estimate from move outcomes (Experiment 171)"
+    grid = np.round(np.arange(-0.5, 0.501, 0.05), 2)
+    every, window = 8, 2000
+
+    def _proxy(self, chip, d):
+        from medaroute.shapes import FrontierChip
+        px = FrontierChip(np.clip(chip.health + d, 0.0, 1.0), chip.shapes, walls=chip.walls, bits=0)
+        px.unit_speed = getattr(chip, "unit_speed", False)
+        return px
+
+    def _cbs(self, chip, S, G):
+        return super()._cbs(self._proxy(chip, getattr(self, "_d", 0.0)), S, G)
+
+    def begin(self, chip, starts, goals, budget):
+        if not hasattr(self, "_ll"):
+            self._ll, self._d, self._n = [], 0.0, 0
+        self._px = {g: self._proxy(chip, g) for g in self.grid}
+        self._pend = [None] * len(starts)
+        super().begin(chip, starts, goals, budget)
+
+    def step(self, chip, act, t):
+        for i, pd in enumerate(self._pend):                 # attempts that finished since the last step
+            if pd is not None and not act.busy(i):
+                v, lp, lq = pd
+                self._ll.append(lp if act.pos[i] == v else lq)
+                self._ll = self._ll[-self.window:]
+                self._pend[i] = None
+                self._n += 1
+                if self._n % self.every == 0:
+                    self._d = float(self.grid[int(np.argmax(np.sum(self._ll, axis=0)))])
+        before = list(act.pos)
+        super().step(chip, act, t)
+        for i in range(len(self._pend)):                     # attempts that started in this step
+            if self._pend[i] is None and act.busy(i):
+                u, v = before[i], act.target(i)
+                p = np.clip([self._px[g].step_prob(u, v) for g in self.grid], 1e-3, 1 - 1e-3)
+                self._pend[i] = (v, np.log(p), np.log(1 - p))

@@ -8,6 +8,7 @@ against sequential reshaping and sequential health-aware A*: per-job on-time suc
     python experiments/exp167_multi_life.py
     K=3 python experiments/exp167_multi_life.py   # Experiment 168: three droplets per job, 300 jobs
     TRACK=L-elfar-bm25 python experiments/exp167_multi_life.py   # Experiment 170: sensor 0.25 low
+    CAL=1 TRACK=L-elfar-bm25 python experiments/exp167_multi_life.py   # Experiment 171: self-calibrating joint planner
 """
 import math
 import os
@@ -26,6 +27,8 @@ from medaroute.shapes import plan                                 # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "multi_life")
 ROUTERS = ["joint-on-time-fast", "seq-hv-reshaping", "seq-health-astar"]
+if os.environ.get("CAL"):                       # Experiment 171: add the self-calibrating joint planner
+    ROUTERS = ["joint-on-time-fast-calibrated", "joint-on-time-fast"]
 K = int(os.environ.get("K", "2"))            # droplets per job (Experiment 168: 3)
 JOBS = 500 if K == 2 else 300
 TRACK = os.environ.get("TRACK", "L-elfar")    # Experiment 170: L-elfar-bm25 (sensor 0.25 low)
@@ -56,6 +59,8 @@ def main():
     out = OUT if K == 2 else os.path.join(OUT, f"k{K}")
     if TRACK != "L-elfar":
         out = os.path.join(out, TRACK)
+    if os.environ.get("CAL"):
+        out = os.path.join(out, "calibrated")
     os.makedirs(out, exist_ok=True)
     chips = get_track("L-elfar").chips
     jobs = [(r, c) for r in ROUTERS for c in chips]
@@ -63,10 +68,11 @@ def main():
         res = pool.starmap(chip_run, jobs)
     R = {r: np.array([x for (r2, _), x in zip(jobs, res) if r2 == r]) for r in ROUTERS}
     np.savez(os.path.join(out, "success.npz"), **{r.replace("-", "_"): R[r] for r in ROUTERS})
-    md = [f"# Experiment {167 if K == 2 else 168}{'' if TRACK == 'L-elfar' else ' / 170'}: {K} droplets per job over a chip's life ({TRACK} chips, {JOBS} jobs, 10 chips)", "",
+    exp = 171 if os.environ.get("CAL") else (170 if TRACK != "L-elfar" else (167 if K == 2 else 168))
+    md = [f"# Experiment {exp}: {K} droplets per job over a chip's life ({TRACK} chips, {JOBS} jobs, 10 chips)", "",
           "| router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |",
           "|---|---|---|---|---|---|---|"]
-    J = R["joint-on-time-fast"].mean(1)
+    J = R[ROUTERS[0]].mean(1)
     for r in ROUTERS:
         m = R[r].mean(1)
         cell = "" if r == ROUTERS[0] else "{:+.1f} [{:+.1f}, {:+.1f}] | {}/10".format(

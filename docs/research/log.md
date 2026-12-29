@@ -54,6 +54,31 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (63): several droplets on the 30 x 60 chip (Experiment 184); Holm 72 of 72
+
+Track M-hard-r-30x60 (frozen; `Track.width` now also in the walled multi-droplet tasks, square tracks unchanged):
+M-hard-r on a 30 x 60 chip, 50 tasks per setting. Mean on time over all settings at the 2 x deadline:
+  | router | 30 x 30 (frozen) | 30 x 60 |
+  |---|---|---|
+  | Joint-on-time, CBS limit 5 | 95.7 % (+2.0 [+0.9, +3.2]) | 97.8 % (+0.8 [-0.5, +2.0]) |
+  | Joint planning (ours) | 93.8 % | 97.0 % |
+  | Sequential reshaping (ours) | 68.6 % (-25.1 [-28.0, -22.2]) | 76.5 % (-20.5 [-24.2, -17.0]) |
+  | Shiro 2022 (sequential) | 66.6 % (-27.1 [-30.1, -24.1]) | 76.0 % (-21.0 [-25.0, -17.2]) |
+  | Health-aware A* (sequential) | 48.9 % (-44.9 [-48.1, -41.6]) | 55.5 % (-41.5 [-45.8, -37.2]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+
+What this says
+- Joint planning's lead over the best sequential router holds on the real chip's shape: +20.5 [+17.0, +24.2] over
+  sequential reshaping, against +25.1 on 30 x 30 (the intervals overlap). With twice the room every sequential
+  router gains 7-9 points, so the gap narrows a little; the order is the same. The plan-choosing joint router is
+  level with joint planning here (+0.8 [-0.5, +2.0]).
+- Exp 177 rerun with these 3 claims: 72 of 72 hold; with Exps 100, 102, 139, 154 and 169, 183 of 183 claims hold.
+
+Files: `medaroute/multi.py` (sample_task width), `medabench/tracks.py` (M-hard-r-30x60), `medabench/tasks/M-hard-r-30x60.json`,
+`experiments/exp184_multi_30x60.py`, `results/m_hard/SUMMARY_multi_30x60.md`, `results/m_hard/M-hard-r*_rc_long.csv`,
+`results/benchmark/M-hard-r-30x60/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (62): chip life on the 30 x 60 chip (Experiment 183); Holm 69 of 69
 
 Tracks L-simple-30x60 and L-elfar-30x60 (frozen; `Track.width` now also in `WearingChip` and the site placement, and

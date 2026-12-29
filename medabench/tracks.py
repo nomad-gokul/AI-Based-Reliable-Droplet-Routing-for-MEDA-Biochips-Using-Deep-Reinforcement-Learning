@@ -63,7 +63,7 @@ class Track:
     bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
-    width: int = 0                # single droplet and lifetime: chip width (0 = square, width = size; Experiment 182)
+    width: int = 0                # single droplet, lifetime, walled multi: chip width (0 = square, width = size; Experiment 182)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
@@ -299,6 +299,9 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-el
     TRACKS[f"{_b}-30x60"] = _replace(TRACKS[_b], name=f"{_b}-30x60", size=30, width=60,
                                      description=TRACKS[_b].description + " Chip 30 x 60, the size of the fabricated "
                                      "MEDA biochip (Liang et al., TCAD 2020; Experiment 182).")
+TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", size=30, width=60, n=50,
+                                   description=TRACKS["M-hard-r"].description + " Chip 30 x 60, the size of the "
+                                   "fabricated MEDA biochip (Liang et al., TCAD 2020); 50 tasks per setting (Exp 184).")
 for _b in ("V-soft", "V-hard", "L-simple", "M-hard-r"):  # Experiments 178, 180: mean-health model
     for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):
         TRACKS[f"{_b}-{_sfx}"] = _replace(TRACKS[_b], name=f"{_b}-{_sfx}", move_exp=_m,
@@ -557,11 +560,12 @@ def make_multi(track: Track, k: int, level_index: int, i: int):
 
 def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
     from medaroute.multi import sample_task
-    blocked = rng.random((N, N)) < b
-    degr = rng.random((N, N)) < 0.5
-    decay = np.where(degr, rng.uniform(0.6, 1.0, (N, N)), 1.0)
-    health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (N, N)))
-    S, G = sample_task(rng, k, N, ShapeChip(np.ones((N, N)), shapes), base)
+    W = track.width or N                         # rectangular chips (Experiment 184)
+    blocked = rng.random((N, W)) < b
+    degr = rng.random((N, W)) < 0.5
+    decay = np.where(degr, rng.uniform(0.6, 1.0, (N, W)), 1.0)
+    health = np.where(blocked, 0.0, decay ** rng.integers(0, 16, (N, W)))
+    S, G = sample_task(rng, k, N, ShapeChip(np.ones((N, W)), shapes), base, width=track.width or None)
     hh, ww = shapes[base]
     for (y, x, _) in list(S) + list(G):           # start and goal electrodes are usable
         blocked[y:y + hh, x:x + ww] = False

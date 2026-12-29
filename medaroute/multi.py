@@ -62,10 +62,11 @@ def overlap_table(chip, mask):
     return [(c[h:, w:] - c[:-h, w:] - c[h:, :-w] + c[:-h, :-w]) > 0 for h, w in chip.shapes]
 
 
-def sample_task(rng, k, size, chip, base):
+def sample_task(rng, k, size, chip, base, width=None):
+    w = width or size                                 # rectangular chips (Experiment 184)
     for _ in range(10_000):
-        S = [(int(rng.integers(0, size - 4)), int(rng.integers(0, size - 4)), base) for _ in range(k)]
-        G = [(int(rng.integers(0, size - 4)), int(rng.integers(0, size - 4)), base) for _ in range(k)]
+        S = [(int(rng.integers(0, size - 4)), int(rng.integers(0, w - 4)), base) for _ in range(k)]
+        G = [(int(rng.integers(0, size - 4)), int(rng.integers(0, w - 4)), base) for _ in range(k)]
         if all(not too_close(chip, S[i], S[j], 2) and not too_close(chip, G[i], G[j], 2)
                and not too_close(chip, S[i], G[j], 2)
                for i in range(k) for j in range(k) if i != j) and \

@@ -54,6 +54,14 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (57): Holm extended to Exp 178: 41 of 41 hold (Experiment 177, rerun)
+
+Exp 177 rerun with Exp 178's 18 claims added (ours against the four other planners on V-soft/V-hard-m07/-m15, and
+against health-aware A* over chip life on L-simple-m07/-m15). All 41 hold, the narrowest being V-hard-m07 against
+Shiro 2022 (+1.1 points). With Exps 100, 102, 139, 154 and 169: 152 of 152 claims hold.
+
+Files: `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (55): Holm over the claims of Exps 172-176: 23 of 23 hold (Experiment 177)
 
 Exp 100's one-sided shifted bootstrap, Holm over 23 claims: self-calibration beats ours under the four other wear

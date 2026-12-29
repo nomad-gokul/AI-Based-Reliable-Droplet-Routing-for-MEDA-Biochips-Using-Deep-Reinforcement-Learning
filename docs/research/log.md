@@ -3,6 +3,33 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (51): a sensor that fails suddenly; a shorter calibration window recovers faster (Experiment 173)
+
+Track L-elfar-step (frozen): L-elfar with the health sensor correct for each chip's first 150 jobs, then reading 0.25
+low; 10 chips x 1,000 jobs, per-job success:
+  | router | whole life | jobs 1-150 | 151-200 | 201-250 | 251-300 | 301-400 | 401-1000 |
+  |---|---|---|---|---|---|---|---|
+  | ours | 22.8 % | 97.4 % | 55.6 % | 41.2 % | 24.2 % | 15.5 % | 0.9 % |
+  | ours + self-calibration (window 2,000) | 27.2 % | 97.6 % | 70.2 % | 63.6 % | 42.2 % | 26.0 % | 2.0 % |
+  | ours + self-calibration, window 500 | 28.0 % | 98.1 % | 79.0 % | 68.0 % | 44.0 % | 25.5 % | 2.0 % |
+  | health-aware A* | 19.9 % | 94.5 % | 52.2 % | 27.4 % | 15.0 % | 7.7 % | 0.4 % |
+  | ours, sensor always correct (L-elfar) | 27.1 % | 97.4 % | 80.4 % | 62.0 % | 39.0 % | 22.9 % | 1.9 % |
+- Calibrated minus ours, whole life: +4.5 [+3.8, +5.1] (window 2,000), +5.3 [+4.6, +6.1] (window 500), 10/10 chips.
+- Window 500 minus window 2,000: jobs 151-200 +8.8 [+4.8, +12.8] (8/10 chips), jobs 151-250 +6.6 [+3.8, +9.5]
+  (10/10), whole life +0.8 [+0.4, +1.2].
+- Window 500 with a correct sensor (L-elfar): 27.8 %, +0.3 [-0.3, +0.8] against window 2,000 and +0.7 [+0.1, +1.2]
+  against ours (8/10 chips); on a steady fault or a slow drift the two windows are within 0.2 points (Exp 158).
+
+What this says
+- After a sudden fault, ours alone drops from 80 to 56 % in the next 50 jobs. With self-calibration it recovers to
+  the correct-sensor level, but the default window of 2,000 attempts lags for about 50 jobs (70 % against 80 %).
+  A window of 500 attempts closes most of that gap (79 %) and costs nothing on a correct, steady or drifting
+  sensor, so 500 is the better default. Over the whole life both stay at or above the correct-sensor level.
+
+Files: `medabench/tracks.py` (Track.bias_step, L-elfar-step), `medabench/tasks/L-elfar-step.json`,
+`experiments/exp173_sudden_fault.py`, `results/stale_health/SUMMARY_sudden_fault.md`,
+`results/benchmark/L-elfar-step/`, `results/benchmark/L-elfar/hv-calibrated-chip-w500-e8.*`.
+
 ## 2026-12-29 (50): first figures for the main findings (backlog T3)
 
 `experiments/make_figures.py` rebuilds six figures (PNG at 200 dpi and PDF, in `figures/`) from stored results only:

@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (37): a per-electrode defect belief does not help either (Experiment 160, negative)
+
+New router `hv-defect-posterior`: ours with a per-electrode probability (prior 2 %) that an electrode is a dead
+electrode the sensor misses, updated by Bayes' rule after every attempt from the electrodes the move adds (one
+electrode at a time, the others as read); it plans on reading x P(alive) and re-plans once an electrode of a
+failing move is more likely dead than alive (re-planning after every failure was too slow on dense chips).
+On Exp 159's tracks and the defect-free boards:
+  | track | ours | defect posterior | health-aware A* | posterior minus ours |
+  |---|---|---|---|---|
+  | V-soft-elfar | 46.4 % | 46.2 % | 37.2 % | -0.2 [-1.4, +1.0] |
+  | V-soft-elfar-h03 | 38.9 % | 36.8 % | 29.0 % | -2.1 [-3.7, -0.6] |
+  | V-hard-elfar | 30.9 % | 30.6 % | 21.9 % | -0.3 [-0.9, +0.3] |
+  | V-hard-elfar-h03 | 25.0 % | 24.3 % | 18.7 % | -0.7 [-1.3, -0.1] |
+
+What this says
+- Within one task there are too few attempts per electrode to tell a dead electrode from bad luck, and acting on
+  the belief sends the droplet on detours that cost more than the defects do. With Exp 159 this closes the
+  hidden-defect line for single tasks: ours as it is keeps its lead, and the defect cost is shared by every router.
+  A belief carried over a chip's life (as self-calibration is) would see far more attempts; not tried.
+
+Files: `medabench/routers.py` (HVDefectPosterior), `experiments/exp160_defect_posterior.py`,
+`results/stale_health/SUMMARY_defect_posterior.md`, `results/benchmark/V-*-elfar*/hv-defect-posterior.*`.
+
 ## 2026-12-29 (36): defects the sensor misses cost every router alike; marking them after failures does not help (Experiment 159, partly negative)
 
 New hidden defects (`FrontierChip(hidden=, hidden_reads=)`, Track field `hidden`): a share of the working

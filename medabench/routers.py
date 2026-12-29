@@ -425,3 +425,55 @@ class HVFailAware(Router):
                         break
                 if marked:
                     break
+
+
+@register
+class HVDefectPosterior(Router):
+    """Our router with a per-electrode belief that an electrode is a defect the sensor misses (Experiment 160).
+    Each electrode starts with prior probability `prior` of being dead whatever it reads. After every attempt, the
+    electrodes the move adds (its frontier F, readings r) are updated by Bayes' rule, one electrode at a time with
+    the others assumed as read: success has probability mean(r over F), or that mean without e if e is dead. The
+    planner uses r x P(alive), and re-plans from where the droplet is once an electrode of a failing move is more
+    likely dead than alive. Not a published router."""
+    name = "hv-defect-posterior"
+    citation = "ours with a per-electrode Bayesian belief in sensor-missed defects (Experiment 160)"
+    uses_health, reshapes = True, True
+    prior = 0.02
+
+    def route(self, chip, start, goal, act):
+        r = chip.health.astype(float)
+        lo = np.full(r.shape, np.log(self.prior / (1 - self.prior)))          # log-odds of "dead"
+        while act.state != goal:
+            alive = 1.0 / (1.0 + np.exp(lo))
+            px = FrontierChip(r * alive, chip.shapes, walls=chip.walls, bits=0)
+            px.unit_speed = chip.unit_speed
+            path = plan(px, act.state, goal, "health_time", True)
+            if path is None:
+                return
+            failed = False
+            for v, _, _ in path:
+                while True:
+                    u = act.state
+                    res = act.attempt(v)
+                    if res is None:
+                        return
+                    F = np.zeros(r.shape, bool)
+                    F[chip.footprint(v)] = True
+                    F[chip.footprint(u)] = False
+                    if F.any():
+                        rf = r[F]
+                        n, tot = len(rf), rf.sum()
+                        p_alive = np.clip(tot / n, 1e-4, 1 - 1e-4)
+                        p_dead = np.clip((tot - rf) / n, 1e-4, 1 - 1e-4)
+                        if res:
+                            lo[F] += np.log(p_dead / p_alive)
+                        else:
+                            lo[F] += np.log((1 - p_dead) / (1 - p_alive))
+                        lo[F] = np.clip(lo[F], -20, 20)
+                    if res:
+                        break
+                    if F.any() and (1.0 / (1.0 + np.exp(lo[F]))).min() < 0.5:   # re-plan once a suspect is likely dead
+                        failed = True
+                        break
+                if failed:
+                    break

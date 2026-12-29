@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "router": "hv-defect-posterior",
+  "citation": "ours with a per-electrode Bayesian belief in sensor-missed defects (Experiment 160)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "V-soft-elfar-h03",
+  "quick": false,
+  "seconds": 92.7,
+  "commit": "a144f71",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 260,
+   "on_time_ci95": [
+    0.8235273610289742,
+    0.9005341236393531
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 60.776666666666664,
+   "reshapes_per_task": 0.98
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 195,
+   "on_time_ci95": [
+    0.594438067475952,
+    0.7017689035247274
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 70.00333333333333,
+   "reshapes_per_task": 1.0866666666666667
+  },
+  {
+   "blockage": 0.3,
+   "n": 300,
+   "on_time": 98,
+   "on_time_ci95": [
+    0.27607755922349825,
+    0.38163882984238345
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 85.05333333333333,
+   "reshapes_per_task": 1.2266666666666666
+  },
+  {
+   "blockage": 0.4,
+   "n": 300,
+   "on_time": 38,
+   "on_time_ci95": [
+    0.09369172511697449,
+    0.16908203594800147
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 107.42333333333333,
+   "reshapes_per_task": 1.4333333333333333
+  },
+  {
+   "blockage": 0.5,
+   "n": 300,
+   "on_time": 6,
+   "on_time_ci95": [
+    0.009197506067771085,
+    0.042940186730055147
+   ],
+   "delivered": 298,
+   "delivered_ci95": [
+    0.9760219257685385,
+    0.9981698899670288
+   ],
+   "mean_time_delivered": 144.18791946308724,
+   "reshapes_per_task": 1.8
+  },
+  {
+   "blockage": 0.6,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 282,
+   "delivered_ci95": [
+    0.90715983751747,
+    0.9617139440845225
+   ],
+   "mean_time_delivered": 197.4290780141844,
+   "reshapes_per_task": 2.22
+  },
+  {
+   "blockage": 0.7,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 166,
+   "delivered_ci95": [
+    0.4967541991380484,
+    0.6085638349955265
+   ],
+   "mean_time_delivered": 261.4096385542169,
+   "reshapes_per_task": 2.78
+  },
+  {
+   "blockage": 0.8,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 17,
+   "delivered_ci95": [
+    0.03567717591318777,
+    0.08886666535147117
+   ],
+   "mean_time_delivered": 272.94117647058823,
+   "reshapes_per_task": 1.27
+  },
+  {
+   "blockage": 0.9,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 0,
+   "delivered_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "mean_time_delivered": null,
+   "reshapes_per_task": 0.38333333333333336
+  }
+ ]
+}

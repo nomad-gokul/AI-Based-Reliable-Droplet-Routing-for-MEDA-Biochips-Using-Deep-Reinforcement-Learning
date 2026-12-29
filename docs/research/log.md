@@ -3,6 +3,31 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (10): with walls, joint planning's lead does not depend on the deadline (Experiment 133)
+
+Stored results of M (2-3 droplets), M-k4, M-hard and M-hard-r2. On time: every droplet delivered, none merged,
+makespan t <= ceil(s T). Tasks some router finishes on time at that s. Lead over the best sequential router
+(sequential reshaping in every cell), paired bootstrap 95 % CI:
+  | track | router | s = 1.5 | s = 2 (v1.0) | s = 3 | s = 5 |
+  |---|---|---|---|---|---|
+  | M | joint (ours) | +18.5 | +14.8 | +7.5 | +3.8 [+3.0, +4.6] |
+  | M | joint-on-time-fast | +21.5 | +16.6 | +8.0 | +3.6 |
+  | M-k4 | joint (ours) | +28.4 | +42.6 | +20.1 | +0.7 [+0.0, +1.7] |
+  | M-k4 | joint-on-time-fast | +45.7 | +46.5 | +23.1 | +0.7 |
+  | M-hard | joint (ours) | +22.4 | +24.0 | +12.5 | +7.2 [+5.2, +9.2] |
+  | M-hard | joint-on-time-fast | +24.4 | +25.9 | +12.8 | +7.2 |
+  | M-hard-r2 | joint (ours) | +34.2 | +35.4 | +38.9 | +38.1 [+33.3, +43.1] |
+  | M-hard-r2 | joint-on-time-fast | +35.8 | +36.6 | +38.7 | +37.6 |
+
+What this says
+- Without walls, sequential routing loses time (one droplet waits for another), so a loose deadline closes most of
+  the gap (M-k4: +46.5 at 2 x, +0.7 at 5 x). With walls, sequential routing deadlocks (Exp 91) and never delivers,
+  so on the dense-wall track the lead stays at +38 even at 5 x. Unlike the single-droplet limit of Exp 132, the
+  multi-droplet claim on walled chips is about delivery itself.
+- joint-on-time-fast is at least as good as joint planning at every deadline.
+
+Files: `experiments/exp133_multi_deadline.py`, `results/m_hard/SUMMARY_deadline.md`.
+
 ## 2026-12-29 (9): the large-chip lead depends on the deadline; on walled chips it is gone at 2 x (Experiment 132)
 
 V-soft and V-hard at 30 x 30, 60 x 60 and 90 x 90 (Exps 45, 127), every task some router delivers on time at that

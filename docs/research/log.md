@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (112): several droplets with every realism option (Experiment 222)
+
+Track (frozen) M-hard-r-real: M-hard-r-elfar-30x60 (frontier model, 30 x 60, 2 and 3 droplets, 50 tasks per setting)
+with Shiro et al.'s diagonal rule and walls in 2 x 2 clusters. Mean on time over all settings at the 2 x deadline:
+  | router | 30 x 60, Elfar model | + h + w diagonals, 2 x 2 walls |
+  |---|---|---|
+  | Joint planning (ours) | 84.5 % | 98.3 % |
+  | Sequential reshaping (ours) | 66.8 % (-17.8 [-22.0, -13.7]) | 89.8 % (-8.5 [-11.5, -5.8]) |
+  | Health-aware A* (sequential) | 35.5 % (-49.0 [-54.0, -43.8]) | 45.0 % (-53.2 [-58.2, -48.5]) |
+  | Shiro 2022 (sequential) | 31.8 % (-52.8 [-57.8, -47.5]) | 74.2 % (-24.0 [-28.2, -20.0]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+Per setting (Exp 207 with this set): 24 comparisons, 20 ahead, 4 level, 0 behind; over the twelve multi-droplet sets
+249 ahead, 15 level, 0 behind. Holm with the 3 claims: 196 of 196, 307 of 307 in all.
+
+What this says
+- Joint planning stays first with every realism option, but this board is easier: joint planning is on time 98.3 %
+  (84.5 % without the diagonal rule and clusters), so its lead over sequential reshaping, the next best, shrinks to
+  +8.5 [+5.8, +11.5] (from +17.8). Near the ceiling there is less to coordinate. Unlike the single-droplet realistic
+  board (Exp 220), the options do not compound here. Which option makes the tasks easier was not checked.
+- Shiro 2022 gains most from the realistic options (31.8 to 74.2 %) but stays 24 points behind.
+
+Files: `medabench/tracks.py` (M-hard-r-real), `medabench/tasks/M-hard-r-real.json`, `experiments/exp222_multi_real.py`,
+`results/m_hard/SUMMARY_multi_real.md`, `results/m_hard/M-hard-r*_real_long.csv`, `results/benchmark/M-hard-r-real/`,
+`experiments/exp207_per_setting_multi.py`, `results/gain_by_level/SUMMARY_multi.md`, `experiments/exp177_holm_dec29.py`,
+`results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (111): the realistic settings over a chip's life (Experiment 221)
 
 Track (frozen) L-elfar-real: L-elfar-30x60 (Elfar wear and move model on the 30 x 60 chip) with Shiro et al.'s

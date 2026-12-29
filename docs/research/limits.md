@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 221)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 222)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -53,11 +53,14 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     needs the paper's definition.
 11. **Several droplets.** The remaining headroom is coordination, not routing (Exp 60), and under the frontier model
     choosing the joint plan by its on-time probability adds little (+1.6, not significant; Exp 112).
+    With every realism option the multi-droplet board is near the ceiling (joint planning 98.3 % on time) and joint
+    planning's lead over sequential reshaping shrinks to +8.5 (from +17.8 without the diagonal rule and clusters;
+    Exp 222).
 
 ## What did not turn out to be a limit
 
-Ours is behind no published router on any single setting in 2,518 comparisons (every tier, 30 x 30 and 30 x 60, both
+Ours is behind no published router on any single setting in 2,542 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board; Exps 205-220), and all 304 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board; Exps 205-220), and all 307 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220), and +10.2 over a chip's life (Exp 221).

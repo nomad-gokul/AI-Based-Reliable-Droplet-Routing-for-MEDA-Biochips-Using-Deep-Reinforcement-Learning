@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (27): self-calibration with per-electrode sensor errors (Experiment 150)
+
+New Track field `bias_sd`: each electrode's reading is off by a fixed amount drawn from N(bias, bias_sd) for the
+chip (`WearingChip`; `FrontierChip` takes an array bias). Tracks L-elfar-bm25-sd15 (N(-0.25, 0.15)) and
+L-elfar-sd20 (N(0, 0.2)), frozen; 10 chips x 1,000 jobs, per-job success:
+  | reading error | ours | self-calibrating (per chip) | health-aware A* | calibrated minus ours | chips ahead |
+  |---|---|---|---|---|---|
+  | none | 27.1 % | 27.5 % | 23.4 % | +0.4 [-0.3, +1.0] | 7/10 |
+  | -0.25 everywhere | 19.6 % | 27.7 % | 19.2 % | +8.1 [+7.5, +8.8] | 10/10 |
+  | N(-0.25, 0.15) per electrode | 20.8 % | 26.8 % | 18.4 % | +6.0 [+5.4, +6.7] | 10/10 |
+  | N(0, 0.2) per electrode | 25.7 % | 26.6 % | 22.4 % | +0.9 [+0.2, +1.5] | 9/10 |
+
+What this says
+- One chip-wide offset still removes most of a low average error when electrodes differ (+6.0 of the 6.3 points
+  lost), and does no harm, even a little good, when the errors average zero. What is left (about 0.5-1 point
+  below the unbiased chip) is the per-electrode spread, which a single offset cannot learn; a per-region or
+  per-electrode estimate is the next step if the paper wants it.
+- Ours stays ahead of health-aware A* under every sensor error tested; with self-calibration the lead is +3.2 to
+  +8.5 points.
+
+Files: `medaroute/shapes.py` (array bias), `medabench/tracks.py` (bias_sd; L-elfar-bm25-sd15, L-elfar-sd20),
+`medabench/tasks/L-elfar-*sd*.json`, `experiments/exp150_calibration_per_electrode.py`,
+`results/stale_health/SUMMARY_calibration_per_electrode.md`, `results/benchmark/L-elfar-*sd*/`.
+
 ## 2026-12-29 (26): per-chip self-calibration holds from -0.4 to +0.25 sensor offset (Experiment 149)
 
 Tracks L-elfar-bm40, -bm10 and -bp25 (frozen; L-elfar with the sensor reading -0.4, -0.1, +0.25 off), with Exp 148's

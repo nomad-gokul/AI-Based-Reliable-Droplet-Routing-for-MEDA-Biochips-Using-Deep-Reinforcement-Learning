@@ -138,7 +138,7 @@ class FrontierChip(ShapeChip):
             rng = np.random.default_rng([int(self.noise_seed), self._reads])
             seen = np.clip(self.h + rng.normal(0.0, self.noise, self.h.shape), 0.0, 1.0)
             self._reads += 1
-        if self.bias:
+        if np.any(self.bias):
             seen = np.clip(seen + self.bias, 0.0, 1.0)
         self.obs = np.floor(seen * q) / q if q else seen.copy()
         self._cs = {}

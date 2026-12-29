@@ -909,7 +909,7 @@ Routable headline tasks of M-hard, one die (stored delivery times), on time at s
   | joint, speed ignored | 37.7 % | 86.6 % | 95.8 % | 96.6 % |
   | joint planning (ours) | 44.2 % | 87.0 % | 95.8 % | 96.6 % |
   | joint-on-time | 46.2 % | 92.0 % | 96.6 % | 96.6 % |
-Differences against joint planning with 95 % CIs are in `results/m_hard/SUMMARY_multi_deadline.md`.
+Differences against joint planning with 95 % CIs are in `results/m_hard/SUMMARY_deadline.md`.
 
 What this says
 - The ranking of the main routers is the same at every deadline; sequential routing never catches up (it still
@@ -919,7 +919,7 @@ What this says
   2 x and above they are within noise, as Exp 84 found at 2 x. Reshaping matters at every deadline.
 - The deadline-aware plan choice gains most at 2 x (+5.0 [+1.9, +8.8] on routable tasks), matching Exp 85.
 
-Files: `experiments/exp90_m_hard_deadline.py`, `results/m_hard/SUMMARY_multi_deadline.md`.
+Files: `experiments/exp90_m_hard_deadline.py`, `results/m_hard/SUMMARY_deadline.md`.
 
 ## 2026-12-28 (54): the single-droplet walled board on routable tasks only (Experiment 89)
 

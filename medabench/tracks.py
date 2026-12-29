@@ -63,7 +63,7 @@ class Track:
     bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
-    move_exp: float = 1.0         # lifetime, frontier model: true step success is p ** move_exp (model mismatch, Exp 175)
+    move_exp: float = 1.0         # frontier model: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
     hidden: float = 0.0           # single droplet, frontier model: share of electrodes with a defect the sensor misses (Exp 159)
@@ -294,6 +294,11 @@ for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):          # Experiment 175: the mov
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", move_exp=_m,
                                          description=TRACKS["L-elfar"].description + f" A step succeeds with "
                                          f"probability p ** {_m:g}, p the frontier model's (Experiment 175).")
+for _b in ("V-soft-elfar", "V-hard-elfar"):             # Experiment 176
+    for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):
+        TRACKS[f"{_b}-{_sfx}"] = _replace(TRACKS[_b], name=f"{_b}-{_sfx}", move_exp=_m,
+                                          description=TRACKS[_b].description + f" A step succeeds with "
+                                          f"probability p ** {_m:g}, p the frontier model's (Experiment 176).")
 TRACKS["L-elfar-step"] = _replace(TRACKS["L-elfar"], name="L-elfar-step", bias_step=(150, -0.25),
                                   description=TRACKS["L-elfar"].description + " The health sensor is correct for "
                                   "the first 150 jobs, then reads 0.25 low (Experiment 173).")
@@ -378,7 +383,7 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
     if track.model == "elfar":
         true = np.where(hidden, 0.0, health) if hidden is not None else health
         chip = FrontierChip(true, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
-                            bias=track.bias, hidden=hidden, hidden_reads=health)
+                            bias=track.bias, hidden=hidden, hidden_reads=health, move_exp=track.move_exp)
     else:
         chip = ShapeChip(health, shapes, walls=walls)
     chip.unit_speed = track.unit_speed

@@ -262,6 +262,10 @@ for _b, _sd, _sfx in ((-0.25, 0.15, "bm25-sd15"), (0.0, 0.2, "sd20")):     # Exp
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", bias=_b, bias_sd=_sd,
                                          description=TRACKS["L-elfar"].description + f" Each electrode's reading is "
                                          f"off by a fixed amount drawn from N({_b:g}, {_sd:g}) (Experiment 150).")
+for _b in ("A-pcr-c20", "A-invitro-c20", "A-protein-c20"):     # Experiment 151
+    TRACKS[f"{_b}-bm25"] = _replace(TRACKS[_b], name=f"{_b}-bm25", bias=-0.25,
+                                    description=TRACKS[_b].description + " The health sensor reads 0.25 low "
+                                    "(before rounding; Experiment 151).")
 TRACKS["L-elfar-bm25"] = _replace(TRACKS["L-elfar"], name="L-elfar-bm25", bias=-0.25,
                                   description=TRACKS["L-elfar"].description + " The health sensor reads 0.25 low "
                                   "(before rounding; Experiment 148).")
@@ -492,7 +496,7 @@ def make_bioassay(track: Track, chip_id: int):
     size = track.assay_size or ASSAY_SIZE
     ideal = ideal_time(dag, shapes, base, size)
     limit = math.ceil(track.slack * ideal)
-    E = ElfarChip(50_000 + chip_id, size, shapes)
+    E = ElfarChip(50_000 + chip_id, size, shapes, track.bias)
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:
         graph = f.read()

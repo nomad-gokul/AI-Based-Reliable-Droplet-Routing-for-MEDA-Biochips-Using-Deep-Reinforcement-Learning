@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-150 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-151 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -118,3 +118,4 @@ run experiments/exp147_self_calibrating.py         # seconds; needs hv-calibrate
 run experiments/exp148_calibrated_life.py          # seconds; needs the L-elfar-bm25 runs and hv-calibrated-chip on L-elfar (~10 min)
 run experiments/exp149_calibration_bias_sizes.py   # seconds; needs the L-elfar-bm40/-bm10/-bp25 runs (~15 min)
 run experiments/exp150_calibration_per_electrode.py  # seconds; needs the L-elfar-*sd* runs (~10 min)
+run experiments/exp151_calibration_assays.py       # seconds; needs the A-*-c20(-bm25) runs (~15 min)

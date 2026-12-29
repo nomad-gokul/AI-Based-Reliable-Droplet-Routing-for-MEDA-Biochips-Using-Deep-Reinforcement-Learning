@@ -86,12 +86,12 @@ def layout(fluids, size, shapes, base):
 class ElfarChip:
     """A chip on Elfar et al.'s degradation model that wears with use."""
 
-    def __init__(self, seed, size, shapes):
+    def __init__(self, seed, size, shapes, bias=0.0):
         rng = np.random.default_rng(seed)
         self.tau, self.c = elfar_degradation(rng, size, size)
         self.n = np.zeros((size, size))
         self.health = np.ones((size, size))
-        self.chip = FrontierChip(self.health, shapes, bits=3)
+        self.chip = FrontierChip(self.health, shapes, bits=3, bias=bias)   # bias: Experiment 151
 
     def wear(self, cur, v, dur):
         ys, xs = self.chip.footprint(v)

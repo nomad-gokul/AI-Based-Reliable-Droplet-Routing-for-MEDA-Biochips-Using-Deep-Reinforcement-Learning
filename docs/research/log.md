@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (28): self-calibration on the published bioassays (Experiment 151)
+
+`ElfarChip` (bioassays) takes the sensor bias; tracks A-pcr/A-invitro/A-protein-c20-bm25 (frozen; Exp 66's 20-chip
+assay tracks with the sensor reading 0.25 low). Chip life in runs before the first late run:
+  | assay | sensor | ours | self-calibrating (per chip) | health-aware A* | calibrated minus ours | chips ahead / level |
+  |---|---|---|---|---|---|---|
+  | PCR | unbiased | 13.2 | 13.3 | 11.5 | +0.1 [-0.2, +0.4] | 5 / 13 |
+  | PCR | 0.25 low | 10.2 | 13.2 | 10.4 | +2.9 [+2.4, +3.5] | 20 / 0 |
+  | in-vitro | unbiased | 3.0 | 3.0 | 3.0 | +0.0 | 0 / 20 |
+  | in-vitro | 0.25 low | 2.3 | 3.0 | 2.5 | +0.7 [+0.5, +0.9] | 14 / 6 |
+  | protein | unbiased | 2.0 | 2.0 | 2.0 | +0.0 | 0 / 20 |
+  | protein | 0.25 low | 1.8 | 2.0 | 1.5 | +0.2 [+0.1, +0.4] | 4 / 16 |
+
+What this says
+- On the real assays a low-reading sensor takes ours below health-aware A* on PCR (10.2 against 10.4 runs);
+  self-calibration restores the unbiased chip life on all three assays (13.2, 3.0, 2.0 runs) and changes nothing
+  with an unbiased sensor (no chip worse). The result of Exps 148-150 carries to the bioassay tracks.
+
+Files: `medabench/bioassay.py` (ElfarChip bias), `medabench/tracks.py` (A-*-c20-bm25), `medabench/tasks/A-*-c20-bm25.json`,
+`experiments/exp151_calibration_assays.py`, `results/stale_health/SUMMARY_calibration_assays.md`,
+`results/benchmark/A-*-c20-bm25/`, `results/benchmark/A-*-c20/hv-calibrated-chip.*`.
+
 ## 2026-12-29 (27): self-calibration with per-electrode sensor errors (Experiment 150)
 
 New Track field `bias_sd`: each electrode's reading is off by a fixed amount drawn from N(bias, bias_sd) for the

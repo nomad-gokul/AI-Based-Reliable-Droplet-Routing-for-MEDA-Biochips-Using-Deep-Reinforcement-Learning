@@ -24,7 +24,8 @@ FILES = [(f"{b}-30x60", os.path.join(ROOT, "results", "chip_size", f"{b}-30x60_r
 
 
 def main(files=FILES, out="SUMMARY_30x60.md",
-         title="205: ours against each other planner on every single setting (30 x 60, diagonal rule, fresh sets)"):
+         title="205: ours against each other planner on every single setting (30 x 60, diagonal rule, fresh sets)",
+         ours=OURS, slack=1.5, others=None):
     rng = np.random.default_rng(0)
     md = [f"# Experiment {title}",
           "", "| board | settings | pairs ahead (CI > 0) | level (CI spans 0) | behind (CI < 0) | worst pair |",
@@ -33,12 +34,14 @@ def main(files=FILES, out="SUMMARY_30x60.md",
     behind = []
     for name, f in files:
         data = scoring.load(f)
-        tiers = scoring.tiers_from_results(data, 1.5)
+        tiers = scoring.tiers_from_results(data, slack)
         cnt, worst = [0, 0, 0], None
         for st in sorted(data):
-            a = scoring.on_time(data[st][OURS], 1.5).astype(float)
-            for o in sorted(set(data[st]) - {OURS}):
-                b = scoring.on_time(data[st][o], 1.5).astype(float)
+            a = scoring.on_time(data[st][ours], slack).astype(float)
+            for o in sorted(set(data[st]) - {ours}):
+                if others is not None and o not in others:
+                    continue
+                b = scoring.on_time(data[st][o], slack).astype(float)
                 d = a - b
                 bs = np.array([d[rng.integers(0, len(d), len(d))].mean() for _ in range(2000)])
                 lo, hi = np.percentile(bs, [2.5, 97.5])

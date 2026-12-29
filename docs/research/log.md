@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (91): the per-setting check with several droplets (Experiment 207)
+
+Joint planning (ours) against the three sequential routers (health-aware A*, Shiro 2022 and our single-droplet
+router, each run droplet by droplet) on every setting (2 or 3 droplets x wall level) of nine stored multi-droplet
+sets, on time at the 2 x deadline, 95 % paired bootstrap CI over that setting's tasks, no correction:
+  | board | settings | pairs ahead (CI > 0) | level (CI spans 0) | behind (CI < 0) | worst pair |
+  |---|---|---|---|---|---|
+  | M-hard | 8 | 24 | 0 | 0 | k2_b0.08 (medium) vs Sequential reshaping (ours): +9.0 [+4.0, +15.0] |
+  | M-hard-r | 8 | 24 | 0 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +11.0 [+5.0, +18.0] |
+  | M-hard-r2 | 4 | 12 | 0 | 0 | k2_b0.10 (easy) vs Sequential reshaping (ours): +22.0 [+13.0, +31.0] |
+  | M-hard-r-s60 | 4 | 12 | 0 | 0 | k2_b0.06 (easy) vs Shiro 2022 (sequential): +12.0 [+4.0, +22.0] |
+  | M-hard-r-m07 | 8 | 24 | 0 | 0 | k2_b0.02 (easy) vs Shiro 2022 (sequential): +8.0 [+3.0, +13.0] |
+  | M-hard-r-m15 | 8 | 23 | 1 | 0 | k2_b0.02 (medium) vs Sequential reshaping (ours): +8.0 [+0.0, +16.0] |
+  | M-hard-r-30x60 | 8 | 20 | 4 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +4.0 [+0.0, +10.0] |
+  | M-hard-r-elfar-30x60 | 8 | 22 | 2 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +8.0 [+2.0, +16.0] |
+  | M-hard-r-30x60-alt1 | 8 | 20 | 4 | 0 | k2_b0.02 (easy) vs Sequential reshaping (ours): +2.0 [+0.0, +6.0] |
+All sets: 181 (setting, router) pairs ahead, 11 level, 0 behind.
+
+What this says
+- Joint planning is never behind a sequential router on any multi-droplet setting (64 settings, 192 comparisons),
+  on 30 x 30, 60 x 60 and 30 x 60, under both move models, with a wrong move model and on fresh task sets. The
+  smallest gain anywhere is +2.0 [+0.0, +6.0] on the easiest 30 x 60 setting, where nearly every router is on time.
+
+Files: `experiments/exp207_per_setting_multi.py`, `experiments/exp205_per_setting_30x60.py` (takes the router, deadline
+and comparison set), `results/gain_by_level/SUMMARY_multi.md`.
+
 ## 2026-12-29 (90): regression check of the analysis scripts added since Experiment 195
 
 Reran exps 196-200 and 202-206, the Holm script (Exp 177) and `make_figures.py` from a clean tree: every script

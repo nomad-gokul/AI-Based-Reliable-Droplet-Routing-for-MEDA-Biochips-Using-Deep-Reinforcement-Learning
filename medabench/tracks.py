@@ -349,6 +349,10 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 2
     TRACKS[f"{_b}-c2"] = _replace(TRACKS[_b], name=f"{_b}-c2", cluster=2,
                                   description=TRACKS[_b].description + " Dead electrodes come in aligned 2 x 2 "
                                   "blocks of the same density (Elfar et al., TCAD 2022 Sec. VII; Experiment 210).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 211: clusters on 30 x 60
+    TRACKS[f"{_b}-30x60-c2"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-30x60-c2", cluster=2,
+                                        description=TRACKS[f"{_b}-30x60"].description + " Dead electrodes come in "
+                                        "aligned 2 x 2 blocks of the same density (Experiment 211).")
 TRACKS["M-hard-r-ds"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-ds", diag_sum=True,
                                  description=TRACKS["M-hard-r"].description + " A diagonal move takes h + w steps "
                                  "(Shiro et al.'s rule; Experiment 209).")

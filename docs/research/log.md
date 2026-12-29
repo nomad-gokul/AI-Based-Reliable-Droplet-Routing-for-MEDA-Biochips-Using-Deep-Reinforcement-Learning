@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (96): 2 x 2 fault clusters on the 30 x 60 chip (Experiment 211)
+
+Tracks (frozen) V-soft-30x60-c2, V-hard-30x60-c2, V-soft-elfar-30x60-c2 and V-hard-elfar-30x60-c2, scored and
+reported with Exp 210 (`experiments/exp210_clusters.py` now covers both chip shapes):
+  | board | ours, scattered -> clusters | lead, scattered | lead, 2 x 2 clusters |
+  |---|---|---|---|
+  | V-soft-30x60 | 43.3 -> 51.9 % | +12.7 [+10.3, +15.1] vs health-aware A* | +9.3 [+6.9, +11.8] vs health-aware A* |
+  | V-hard-30x60 | 57.5 -> 62.0 % | +8.4 [+6.8, +10.1] vs Shiro 2022 | +10.5 [+9.2, +11.9] vs Shiro 2022 |
+  | V-soft-elfar-30x60 | 48.0 -> 52.8 % | +21.3 [+15.7, +27.0] vs health-aware A* | +13.0 [+10.3, +15.7] vs health-aware A* |
+  | V-hard-elfar-30x60 | 26.1 -> 34.2 % | +11.3 [+9.5, +13.2] vs health-aware A* | +15.0 [+13.1, +16.8] vs health-aware A* |
+Router order unchanged on three boards (tau 1.00); on V-hard-elfar-30x60 only Keszocze 2017 and A* swap, tied at
+4.0 % (tau 0.80). Per setting: with the four 30 x 30 boards, 272 comparisons, 213 ahead, 59 level, 0 behind (worst
+-0.3 [-1.0, +0.0], one task at 70 % on V-soft-30x60-c2). Holm with these 16 claims: 164 of 164, 275 of 275 in all.
+
+What this says
+- The clustered-fault result holds on the real chip's shape too: ours first everywhere, with the same pattern as on
+  30 x 30 (the lead narrows on soft boards and widens on walled ones).
+- The chip-life tracks have no faults at the start (only wear), so clustering does not apply to them.
+
+Files: `medabench/tracks.py` (V-*-30x60-c2), `medabench/tasks/V-*-30x60-c2.json`, `experiments/exp210_clusters.py`,
+`results/clusters/`, `results/benchmark/V-*-30x60-c2/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (95): dead electrodes in 2 x 2 clusters (Experiment 210)
 
 Track option `cluster` (default 1, so every frozen track is unchanged): dead electrodes come in aligned c x c blocks of

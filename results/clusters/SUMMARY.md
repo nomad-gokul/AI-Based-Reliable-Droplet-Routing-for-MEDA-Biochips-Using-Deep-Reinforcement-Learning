@@ -52,3 +52,55 @@ Lead of our router over the next best: scattered: +9.2 [+6.8, +11.7] vs Health-a
 Kendall tau scattered vs clustered: 1.00
 Lead of our router over the next best: scattered: +8.9 [+7.1, +10.7] vs Health-aware A*; clustered: +6.5 [+5.1, +8.1] vs Health-aware A*
 
+## V-soft-30x60
+
+| router | scattered (frozen) | 2 x 2 clusters |
+|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 43.3 % | 51.9 % |
+| Health-aware A* | 30.7 % | 42.6 % |
+| Shiro 2022 | 27.3 % | 21.1 % |
+| A* | 13.3 % | 11.9 % |
+| Keszocze 2017 | 13.3 % | 11.9 % |
+
+Kendall tau scattered vs clustered: 1.00
+Lead of our router over the next best: scattered: +12.7 [+10.3, +15.1] vs Health-aware A*; clustered: +9.3 [+6.9, +11.8] vs Health-aware A*
+
+## V-hard-30x60
+
+| router | scattered (frozen) | 2 x 2 clusters |
+|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 57.5 % | 62.0 % |
+| Shiro 2022 | 49.1 % | 51.5 % |
+| Health-aware A* | 38.1 % | 45.8 % |
+| Keszocze 2017 | 33.9 % | 28.7 % |
+| A* | 27.8 % | 28.5 % |
+
+Kendall tau scattered vs clustered: 1.00
+Lead of our router over the next best: scattered: +8.4 [+6.8, +10.1] vs Shiro 2022; clustered: +10.5 [+9.2, +11.9] vs Shiro 2022
+
+## V-soft-elfar-30x60
+
+| router | scattered (frozen) | 2 x 2 clusters |
+|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 48.0 % | 52.8 % |
+| Health-aware A* | 26.7 % | 39.8 % |
+| Shiro 2022 | 14.0 % | 17.4 % |
+| A* | 2.3 % | 5.8 % |
+| Keszocze 2017 | 2.3 % | 5.8 % |
+
+Kendall tau scattered vs clustered: 1.00
+Lead of our router over the next best: scattered: +21.3 [+15.7, +27.0] vs Health-aware A*; clustered: +13.0 [+10.3, +15.7] vs Health-aware A*
+
+## V-hard-elfar-30x60
+
+| router | scattered (frozen) | 2 x 2 clusters |
+|---|---|---|
+| Health- and velocity-aware reshaping (ours) | 26.1 % | 34.2 % |
+| Health-aware A* | 14.8 % | 19.2 % |
+| Shiro 2022 | 12.9 % | 16.3 % |
+| Keszocze 2017 | 5.5 % | 4.0 % |
+| A* | 4.3 % | 4.0 % |
+
+Kendall tau scattered vs clustered: 0.80
+Lead of our router over the next best: scattered: +11.3 [+9.5, +13.2] vs Health-aware A*; clustered: +15.0 [+13.1, +16.8] vs Health-aware A*
+

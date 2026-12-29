@@ -1,11 +1,11 @@
 """
-Experiment 210: dead electrodes in aligned 2 x 2 clusters of the same density (Elfar et al., TCAD 2022 Sec. VII)
+Experiment 210 (and 211 on 30 x 60): dead electrodes in aligned 2 x 2 clusters of the same density (Elfar et al., TCAD 2022 Sec. VII)
 instead of scattered ones, on V-soft, V-hard, V-soft-elfar and V-hard-elfar (-c2: same starts, goals and wear;
 least times recomputed), the five planners, v1.0 scoring with tiers from each set's own results. Reports
 each router's headline on both sets, Kendall's tau between the two orders, and our lead over the next best router.
 
     python -m medabench.score --router R --track V-<soft|hard>[-elfar]-c2
-        (R = hv-reshaping, health-astar, shiro2022, astar, keszocze2017)
+        (R = hv-reshaping, health-astar, shiro2022, astar, keszocze2017; also V-<soft|hard>[-elfar]-30x60-c2)
     python experiments/exp210_clusters.py
 """
 import os
@@ -19,12 +19,14 @@ import exp34_published_routers as e34                            # noqa: E402
 from exp41_fresh_task_sets import kendall                        # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "clusters")
+BASES = ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "V-soft-30x60", "V-hard-30x60", "V-soft-elfar-30x60",
+         "V-hard-elfar-30x60")
 ROUTERS = ["astar", "health-astar", "keszocze2017", "shiro2022", "hv-reshaping"]
 
 
 def main():
     md = ["# Experiment 210: 2 x 2 fault clusters", ""]
-    for base in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):
+    for base in BASES:
         heads, orders, leads = {}, [], []
         for track in (base, f"{base}-c2"):
             rows, _ = e34.single_long(track, routers=ROUTERS)
@@ -53,7 +55,7 @@ def main():
     print("\n".join(md))
     import exp205_per_setting_30x60 as e205                      # the per-setting check of Exp 205 on the -c2 boards
     e205.OUT = OUT
-    e205.main([(f"{b}-c2", os.path.join(OUT, f"{b}-c2_long.csv")) for b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar")],
+    e205.main([(f"{b}-c2", os.path.join(OUT, f"{b}-c2_long.csv")) for b in BASES],
               "SUMMARY_per_setting.md", "210: ours against each other planner on every single setting (2 x 2 fault clusters)")
 
 

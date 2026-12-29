@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (117): regression check of Experiments 220-225
+
+Reran exps 220 and 222-225, the multi-droplet per-setting check, the Holm script, the frozen-task check and
+`make_figures.py` from a clean tree: all exited without error and every stored output and PNG rebuilt byte for byte
+(PDFs differ only in their creation date); all 197 frozen tracks still build the same tasks (2,030 fingerprints, 0
+mismatches).
+
 ## 2026-12-29 (116): self-calibration against a router told the true sensor offset (Experiment 225)
 
 New router hv-known-offset-p25: ours planning on the reading + 0.25, the true offset of the -bm25 tracks (an upper bound

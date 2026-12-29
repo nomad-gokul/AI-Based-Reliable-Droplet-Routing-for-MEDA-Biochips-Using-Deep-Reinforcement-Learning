@@ -3,6 +3,25 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (40): the learned Elfar 2023 router with a faulty sensor (Experiment 163)
+
+Rebuilt Elfar 2023 policy (Exp 34) on L-elfar with a correct sensor, reading 0.25 low, gain 0.5 and 1 bit; per-job
+success, 10 chips x 1,000 jobs:
+  | sensor | Elfar 2023 (learned) | health-aware A* | ours | ours + self-calibration |
+  |---|---|---|---|---|
+  | correct | 9.0 % | 23.4 % | 27.1 % | 27.5 % |
+  | 0.25 low | 8.0 % | 19.2 % | 19.6 % | 27.7 % |
+  | gain 0.5 | 6.5 % | 11.1 % | 19.0 % | 26.8 % |
+  | 1 bit | 8.0 % | 19.6 % | 17.8 % | 25.6 % |
+
+What this says
+- The learned policy is far below the planners whatever the sensor and loses 1.0-2.5 points to a faulty one; it
+  was trained on a correct sensor and has no way to notice the fault. Self-calibrated ours is 3-4 x its chip life
+  under every sensor.
+
+Files: `experiments/exp163_learned_faulty_sensor.py`, `results/stale_health/SUMMARY_learned_sensor.md`,
+`results/benchmark/L-elfar-{bm25,x05}/elfar2023.*`.
+
 ## 2026-12-29 (39): regression check after today's code changes (Experiment 162)
 
 Every analysis script of today that reads stored results (Exps 127-134, 138-161; not the replays 135-137, which

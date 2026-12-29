@@ -8,7 +8,8 @@ sequential routers on M-hard-r-m07/-m15, all settings, 2 x deadline), and on the
 four boards; Exp 183: ours against the three others over chip life on L-simple-30x60 and L-elfar-30x60;
 Exp 184: joint planning against the three sequential routers on M-hard-r-30x60; Exp 187: ours against health-aware A* in bioassay chip
 life, runs before the first late run, on A-*-30x60;
-Exp 188: self-calibration against ours on A-*-30x60-bm25, runs; Exp 189: joint planning against the three sequential routers on M-hard-r-elfar-30x60). Exp 100's one-sided shifted bootstrap.
+Exp 188: self-calibration against ours on A-*-30x60-bm25, runs; Exp 189: joint planning against the three sequential routers on M-hard-r-elfar-30x60; Exp 190: ours against the other planners under Shiro et al.'s diagonal rule, four
+boards and chip life). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -44,19 +45,21 @@ def main():
     for t in ("L-elfar-m07", "L-elfar-m15", "L-simple-m07", "L-simple-m15"):
         claims.append((t, "health-aware A*", *e100.pvalue([(life(t, "hv-reshaping"), life(t, "health-astar"))], rng)))
     for b in ("V-soft-elfar", "V-hard-elfar", "V-soft", "V-hard"):
-        for sfx in ("m07", "m15", "30x60"):
+        for sfx in ("m07", "m15", "30x60", "ds"):
             tr = f"{b}-{sfx}"
-            f = os.path.join(ROOT, "results", "stale_health", f"{tr}_mm_long.csv") if sfx != "30x60" else \
-                os.path.join(ROOT, "results", "chip_size", f"{tr}_rc_long.csv")
+            f = {"30x60": os.path.join(ROOT, "results", "chip_size", f"{tr}_rc_long.csv"),
+                 "ds": os.path.join(ROOT, "results", "chip_size", f"{tr}_ds_long.csv")}.get(
+                sfx, os.path.join(ROOT, "results", "stale_health", f"{tr}_mm_long.csv"))
             data = scoring.load(f)
             tiers = scoring.tiers_from_results(data, 1.5)
             S = [s for s in sorted(data) if tiers[s] in scoring.HEADLINE_TIERS]
             for o in sorted({r for s in S for r in data[s]} - {OURS}):
                 claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s][OURS], 1.5),
                                                      scoring.on_time(data[s][o], 1.5)) for s in S], rng)))
-    for t in ("L-simple-30x60", "L-elfar-30x60"):
+    for t in ("L-simple-30x60", "L-elfar-30x60", "L-simple-ds", "L-elfar-ds"):
         for r, lab in (("health-astar", "health-aware A*"), ("shiro2022", "Shiro 2022"), ("astar", "A*")):
-            claims.append((t, lab, *e100.pvalue([(life(t, "hv-reshaping"), life(t, r))], rng)))
+            if os.path.exists(os.path.join(RES, t, f"{r}.npz")):
+                claims.append((t, lab, *e100.pvalue([(life(t, "hv-reshaping"), life(t, r))], rng)))
     for a in ("pcr", "invitro", "protein"):
         t = f"A-{a}-30x60"
         runs = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in
@@ -80,7 +83,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-189)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-190)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

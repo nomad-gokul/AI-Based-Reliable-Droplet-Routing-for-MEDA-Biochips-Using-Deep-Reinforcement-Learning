@@ -11,7 +11,7 @@ solves the same objective exactly (ILP, SAT), an optimal search on the same mode
 | horizontal move of an A x B droplet | "B adjacent cells are activated, and the movement takes A time steps" | width w steps (moving along x) | yes, if A is the extent along the motion |
 | vertical move | "B time steps are required" | height h steps | yes, same reading |
 | velocity rule | proportional to the cells adjacent in the direction of motion, inversely to volume | time = extent along the motion = volume / frontier | yes |
-| diagonal move | "a combination of horizontal and vertical movements", A + B time steps | max(h, w) steps | **no**: ours is faster; tested in Exp 190 |
+| diagonal move | "a combination of horizontal and vertical movements", A + B time steps | max(h, w) steps | **no**: ours is faster. With their rule our lead is larger everywhere (Exp 190), so the deviation understates it |
 | reshape (morphing) | one operation; the text and its figure disagree on A or B steps | max of the new shape's sides | close; to check against the 2022 paper |
 
 ## Routers

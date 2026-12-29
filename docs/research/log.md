@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (7): all three parts gain on long routes; shape most on walled chips (Experiment 130)
+
+Exp 35's 2 x 2 x 2 ablation (health, speed, shape switches; eight routers) on V-soft and V-hard at 30 x 30,
+60 x 60 and 90 x 90 (the three ablation routers newly scored on the -s60 and -s90 tracks), tasks pooled and binned by
+least time T; tasks no router delivers on time left out. Main effect of a switch on the on-time rate (points,
+paired bootstrap 95 % CI):
+  | track, route length | tasks | ours | health | speed | shape |
+  |---|---|---|---|---|---|
+  | V-soft, T < 80 | 1634 | 95.5 % | +19.1 | +10.7 | +2.4 |
+  | V-soft, 80-160 | 1069 | 97.3 % | +26.5 | +14.3 | +4.1 |
+  | V-soft, T >= 160 | 480 | 98.8 % | +26.8 [+23.9, +30.1] | +15.5 [+13.3, +17.7] | +4.2 [+3.0, +5.5] |
+  | V-hard, T < 80 | 1286 | 94.9 % | +11.7 | +11.7 | +13.3 |
+  | V-hard, 80-160 | 918 | 95.2 % | +18.0 | +17.5 | +26.0 |
+  | V-hard, T >= 160 | 698 | 96.7 % | +19.8 [+17.7, +22.1] | +23.7 [+21.8, +25.6] | +36.9 [+34.1, +39.7] |
+
+What this says
+- Every part pays more on a longer route, so the growing lead of Exps 127-129 is not one mechanism. Without walls
+  health matters most at every length; with walls shape matters most and its effect nearly triples from short to
+  long routes (a long walled route passes more narrow gaps that need a reshape).
+
+Files: `experiments/exp130_ablation_length.py`, `results/ablation/SUMMARY_length.md`,
+`results/benchmark/V-*-s60/abl-*`, `-s90/abl-*`.
+
 ## 2026-12-29 (6): the lead grows with route length (Experiment 129)
 
 All V-soft and V-hard tasks at 30 x 30, 60 x 60 and 90 x 90 (Exps 45, 127) pooled and binned by the least possible

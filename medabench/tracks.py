@@ -299,6 +299,9 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-el
     TRACKS[f"{_b}-30x60"] = _replace(TRACKS[_b], name=f"{_b}-30x60", size=30, width=60,
                                      description=TRACKS[_b].description + " Chip 30 x 60, the size of the fabricated "
                                      "MEDA biochip (Liang et al., TCAD 2020; Experiment 182).")
+TRACKS["L-elfar-30x60-bm25"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-30x60-bm25", bias=-0.25,
+                                        description=TRACKS["L-elfar-30x60"].description + " The health sensor reads "
+                                        "0.25 low (Experiment 185).")
 TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", size=30, width=60, n=50,
                                    description=TRACKS["M-hard-r"].description + " Chip 30 x 60, the size of the "
                                    "fabricated MEDA biochip (Liang et al., TCAD 2020); 50 tasks per setting (Exp 184).")

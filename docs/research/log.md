@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (64): self-calibration on the 30 x 60 chip (Experiment 185); Holm 73 of 73
+
+Track L-elfar-30x60-bm25 (frozen): L-elfar-30x60 with the sensor reading 0.25 low. Per-job success over 10 chips x
+1,000 jobs:
+  | sensor | ours | ours + self-calibration (window 500) | health-aware A* | calibrated minus ours (95 % CI, chips ahead) |
+  |---|---|---|---|---|
+  | correct | 31.5 % | 31.7 % | 22.9 % | +0.2 [-0.4, +0.8], 5/10 |
+  | 0.25 low | 23.5 % | 31.5 % | 18.4 % | +8.0 [+7.1, +8.8], 10/10 |
+
+What this says
+- On the real chip's shape the low-reading sensor costs ours 8 points (31.5 to 23.5 %), and self-calibration with a
+  500-attempt window brings it back exactly (31.5 %, +8.0 [+7.1, +8.8], 10/10 chips). With a correct sensor it
+  costs nothing (+0.2 [-0.4, +0.8]).
+- Exp 177 rerun with this claim: 73 of 73 hold; 184 of 184 in all.
+
+Files: `medabench/tracks.py` (L-elfar-30x60-bm25), `medabench/tasks/L-elfar-30x60-bm25.json`,
+`experiments/exp185_calibration_30x60.py`, `results/stale_health/SUMMARY_calibration_30x60.md`,
+`results/benchmark/L-elfar-30x60*/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (63): several droplets on the 30 x 60 chip (Experiment 184); Holm 72 of 72
 
 Track M-hard-r-30x60 (frozen; `Track.width` now also in the walled multi-droplet tasks, square tracks unchanged):

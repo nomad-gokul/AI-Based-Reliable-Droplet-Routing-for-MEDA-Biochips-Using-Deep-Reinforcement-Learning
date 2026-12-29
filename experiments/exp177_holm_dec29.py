@@ -35,6 +35,8 @@ def main():
     claims = []
     for t in ("L-elfar-w05-bm25", "L-elfar-w2-bm25", "L-elfar-t35-bm25", "L-elfar-t79-bm25"):
         claims.append((t, "ours (calibrated beats it)", *e100.pvalue([(life(t, "hv-calibrated-chip"), life(t, "hv-reshaping"))], rng)))
+    claims.append(("L-elfar-30x60-bm25", "ours (calibrated, window 500; Exp 185)",
+                   *e100.pvalue([(life("L-elfar-30x60-bm25", "hv-calibrated-chip-w500-e8"), life("L-elfar-30x60-bm25", "hv-reshaping"))], rng)))
     claims.append(("L-elfar-step", "ours (calibrated, window 500)",
                    *e100.pvalue([(life("L-elfar-step", "hv-calibrated-chip-w500-e8"), life("L-elfar-step", "hv-reshaping"))], rng)))
     for t in ("L-elfar-m07", "L-elfar-m15", "L-simple-m07", "L-simple-m15"):
@@ -64,7 +66,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-184)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-185)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         md.append(f"| {tr} | {o} | {100 * pt:+.1f} pts | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")

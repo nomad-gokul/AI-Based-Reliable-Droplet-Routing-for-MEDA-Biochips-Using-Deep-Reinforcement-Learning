@@ -1,6 +1,6 @@
 """
 Experiment 209: several droplets under Shiro et al.'s diagonal rule. M-hard-r-ds: M-hard-r (mean-health model,
-routable tasks only, walls 2-8 %, 2 and 3 droplets) on a 30 x 60 chip, 50 tasks per setting. Mean on time over all
+routable tasks only, walls 2-8 %, 2 and 3 droplets; 30 x 30, 100 tasks per setting). Mean on time over all
 settings at the 2 x deadline, against joint planning, 95 % paired CI, next to the frozen M-hard-r; a diagonal move takes h + w steps.
 
     python -m medabench.score --router R --track M-hard-r-ds   (for every router below)

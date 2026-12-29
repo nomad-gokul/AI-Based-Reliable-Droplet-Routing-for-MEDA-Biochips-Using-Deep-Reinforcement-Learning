@@ -54,6 +54,15 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (99): the robustness figure now shows fault clusters
+
+`figures/fig_robustness.*` gains two groups, "faults in clusters" under the mean-health and the Elfar move model,
+with the lead of ours over the next best router at 2 x 2 and 4 x 4 clusters (Exp 212), read from
+`results/clusters/SUMMARY_size.md`. Also corrected the docstring of `experiments/exp209_multi_ds.py`, which named the
+wrong chip size and task count (M-hard-r is 30 x 30 with 100 tasks per setting; the results were not affected).
+
+Files: `experiments/make_figures.py`, `figures/fig_robustness.png`, `figures/fig_robustness.pdf`, `experiments/exp209_multi_ds.py`.
+
 ## 2026-12-29 (98): why the soft-chip lead narrows with clustered faults (Experiment 213)
 
 Exp 35's eight corners (the three ablation routers added) on the four 4 x 4-cluster boards, tiers from Exp 212's

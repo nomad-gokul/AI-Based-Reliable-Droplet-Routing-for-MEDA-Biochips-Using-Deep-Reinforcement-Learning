@@ -16,7 +16,8 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
                         self-calibration (windows 2,000 and 500), and ours with a correct sensor.
 8. fig_robustness:      our lead over the next best router, with 95 % CIs, across chip sizes (Exp 143), the 30 x 60
                         chip (Exp 182), deadlines
-                        under both move models (Exp 181) and a wrong move model under both (Exps 176, 178).
+                        under both move models (Exp 181), a wrong move model under both (Exps 176, 178), Shiro et
+                        al.'s diagonal rule (Exp 190) and faults in 2 x 2 and 4 x 4 clusters (Exp 212).
 9. fig_bioassays:       bioassay chip life (runs before the first late run, mean over 20 chips with 95 % bootstrap
                         CI) on 24 x 24 and on the fabricated chip's 30 x 60, ours, health-aware A*, Shiro 2022, A*
                         (Exps 66, 187).
@@ -245,7 +246,8 @@ def fig_robustness():
     me = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_boards.md"))
     rc = _lead_lines(os.path.join(RES, "chip_size", "SUMMARY_30x60.md"))
     ds = _lead_lines(os.path.join(RES, "chip_size", "SUMMARY_diagonal_rule.md"))
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 5.5), sharey=True)
+    cl = {(r[0], r[1]): CI.search(r[5]).groups() for r in table(os.path.join(RES, "clusters", "SUMMARY_size.md"))[1:]}
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 6.0), sharey=True)
     for ax, base, col in zip(axes, ("V-soft", "V-hard"), (C["ours"], C["shiro2022"])):
         rows = []
         rows += [("chip size", f"{r[1]} x {r[1]}", CI.search(r[2]).groups()) for r in scal
@@ -254,6 +256,8 @@ def fig_robustness():
                  (("mean-health", base), ("Elfar model", base + "-elfar"))]
         rows += [("diagonal takes h + w (Shiro)", lab, ds[b][1]) for lab, b in
                  (("mean-health", base), ("Elfar model", base + "-elfar"))]
+        rows += [("faults in clusters, mean-health", lab, cl[(base, lab)]) for lab in ("2 x 2", "4 x 4")]
+        rows += [("faults in clusters, Elfar", lab, cl[(base + "-elfar", lab)]) for lab in ("2 x 2", "4 x 4")]
         rows += [("deadline, mean-health", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base])]
         rows += [("deadline, Elfar model", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base + "-elfar"])]
         rows += [("move model off, mean-health", lab, v) for lab, v in zip(("true p^0.7", "true p", "true p^1.5"), mm[base])]

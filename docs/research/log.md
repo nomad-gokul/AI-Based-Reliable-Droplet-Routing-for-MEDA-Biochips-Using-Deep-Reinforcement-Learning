@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (113): which realistic option makes the multi-droplet board easier (Experiment 223)
+
+Tracks (frozen) M-hard-r-elfar-30x60-ds (only the diagonal rule) and M-hard-r-elfar-30x60-c2 (only the 2 x 2 walls).
+Mean on time over all settings at the 2 x deadline:
+  | track | joint planning | sequential reshaping | joint minus sequential |
+  |---|---|---|---|
+  | M-hard-r-elfar-30x60 (neither option) | 84.5 % | 66.8 % | +17.8 [+13.7, +22.0] |
+  | M-hard-r-elfar-30x60-ds (diagonal rule only) | 92.5 % | 71.2 % | +21.3 [+17.5, +25.2] |
+  | M-hard-r-elfar-30x60-c2 (2 x 2 walls only) | 92.5 % | 79.2 % | +13.2 [+9.7, +16.8] |
+  | M-hard-r-real (both) | 98.3 % | 89.8 % | +8.5 [+5.8, +11.5] |
+
+What this says
+- Each option alone makes the board easier (joint planning 84.5 to 92.5 % either way), and together they bring it
+  near the ceiling (98.3 %). Alone, the diagonal rule widens joint planning's lead (+21.3) and clustered walls narrow
+  it (+13.2, as with one droplet on soft chips, Exp 212). The small lead on M-hard-r-real (+8.5) is the two together
+  pushing every router towards the ceiling, not either option hurting joint planning. Why the diagonal rule makes
+  tasks easier was not checked; a likely reason is that the deadline is set from the least time under the same rule,
+  so it grows with it.
+
+Files: `medabench/tracks.py` (M-hard-r-elfar-30x60-ds/-c2), `medabench/tasks/M-hard-r-elfar-30x60-*.json`,
+`experiments/exp223_multi_real_parts.py`, `results/m_hard/SUMMARY_multi_real_parts.md`, `results/m_hard/*_parts_long.csv`,
+`results/benchmark/M-hard-r-elfar-30x60-{ds,c2}/`.
+
 ## 2026-12-29 (112): several droplets with every realism option (Experiment 222)
 
 Track (frozen) M-hard-r-real: M-hard-r-elfar-30x60 (frontier model, 30 x 60, 2 and 3 droplets, 50 tasks per setting)

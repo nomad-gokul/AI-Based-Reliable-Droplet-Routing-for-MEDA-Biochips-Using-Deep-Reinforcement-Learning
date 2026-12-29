@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 222)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 223)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -55,7 +55,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     choosing the joint plan by its on-time probability adds little (+1.6, not significant; Exp 112).
     With every realism option the multi-droplet board is near the ceiling (joint planning 98.3 % on time) and joint
     planning's lead over sequential reshaping shrinks to +8.5 (from +17.8 without the diagonal rule and clusters;
-    Exp 222).
+    Exp 222). Both options make the tasks easier; alone, the diagonal rule widens the lead (+21.3) and clustered
+    walls narrow it (+13.2) (Exp 223).
 
 ## What did not turn out to be a limit
 

@@ -83,7 +83,7 @@ def main():
     md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-188)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
-        lead = f"{pt:+.1f} runs" if "(runs)" in o else f"{100 * pt:+.1f} pts"
+        lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"
         md.append(f"| {tr} | {o} | {lead} | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")
     md += ["", f"{int((adj < 0.05).sum())} of {m} hold after Holm at 0.05."]
     open(os.path.join(OUT, "SUMMARY_dec29b.md"), "w").write("\n".join(md) + "\n")

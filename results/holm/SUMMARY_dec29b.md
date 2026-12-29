@@ -67,11 +67,11 @@
 | L-elfar-30x60 | Shiro 2022 | +10.2 pts | 0.00005 | 0.00395 | yes |
 | L-elfar-30x60 | A* | +21.4 pts | 0.00005 | 0.00395 | yes |
 | A-pcr-30x60 | health-aware A* (runs) | +5.8 runs | 0.00005 | 0.00395 | yes |
-| A-pcr-30x60-bm25 | ours (calibrated beats it; runs) | +400.0 pts | 0.00005 | 0.00395 | yes |
+| A-pcr-30x60-bm25 | ours (calibrated beats it; runs) | +4.0 runs | 0.00005 | 0.00395 | yes |
 | A-invitro-30x60 | health-aware A* (runs) | +1.2 runs | 0.00005 | 0.00395 | yes |
-| A-invitro-30x60-bm25 | ours (calibrated beats it; runs) | +105.0 pts | 0.00005 | 0.00395 | yes |
+| A-invitro-30x60-bm25 | ours (calibrated beats it; runs) | +1.1 runs | 0.00005 | 0.00395 | yes |
 | A-protein-30x60 | health-aware A* (runs) | +0.8 runs | 0.00005 | 0.00395 | yes |
-| A-protein-30x60-bm25 | ours (calibrated beats it; runs) | +95.0 pts | 0.00005 | 0.00395 | yes |
+| A-protein-30x60-bm25 | ours (calibrated beats it; runs) | +0.9 runs | 0.00005 | 0.00395 | yes |
 | M-hard-r-m07 | Sequential reshaping (ours) | +25.1 pts | 0.00005 | 0.00395 | yes |
 | M-hard-r-m07 | Shiro 2022 (sequential) | +26.6 pts | 0.00005 | 0.00395 | yes |
 | M-hard-r-m07 | Health-aware A* (sequential) | +44.2 pts | 0.00005 | 0.00395 | yes |

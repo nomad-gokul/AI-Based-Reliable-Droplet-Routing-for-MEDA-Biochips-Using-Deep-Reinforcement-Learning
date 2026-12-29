@@ -253,6 +253,10 @@ for _b, _runs in (("A-pcr", 40), ("A-invitro", 15), ("A-protein", 15)):
     TRACKS[f"{_b}-s48-c20"] = _replace(TRACKS[f"{_b}-s48"], name=f"{_b}-s48-c20", chips=tuple(range(20)), runs=_runs,
                                        description=TRACKS[f"{_b}-s48"].description + f" 20 chips, {_runs} runs each.")
 
+for _b, _sfx in ((-0.1, "bm10"), (0.25, "bp25"), (-0.4, "bm40")):     # Experiment 149
+    TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", bias=_b,
+                                         description=TRACKS["L-elfar"].description + f" The health sensor reads "
+                                         f"{_b:+g} off (before rounding; Experiment 149).")
 TRACKS["L-elfar-bm25"] = _replace(TRACKS["L-elfar"], name="L-elfar-bm25", bias=-0.25,
                                   description=TRACKS["L-elfar"].description + " The health sensor reads 0.25 low "
                                   "(before rounding; Experiment 148).")

@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (26): per-chip self-calibration holds from -0.4 to +0.25 sensor offset (Experiment 149)
+
+Tracks L-elfar-bm40, -bm10 and -bp25 (frozen; L-elfar with the sensor reading -0.4, -0.1, +0.25 off), with Exp 148's
+-0.25 and the unbiased L-elfar; per-job success over 10 chips x 1,000 jobs:
+  | sensor offset | ours | self-calibrating (per chip) | health-aware A* | calibrated minus ours (95 % CI) | chips ahead |
+  |---|---|---|---|---|---|
+  | -0.40 | 17.5 % | 27.9 % | 13.8 % | +10.4 [+9.6, +11.4] | 10/10 |
+  | -0.25 | 19.6 % | 27.7 % | 19.2 % | +8.1 [+7.5, +8.8] | 10/10 |
+  | -0.10 | 25.6 % | 27.6 % | 22.8 % | +2.0 [+1.5, +2.4] | 10/10 |
+  | 0 | 27.1 % | 27.5 % | 23.4 % | +0.4 [-0.3, +1.0] | 7/10 |
+  | +0.25 | 27.4 % | 26.8 % | 21.0 % | -0.7 [-1.2, -0.2] | 2/10 |
+
+What this says
+- The self-calibrating router keeps 26.8-27.9 % at every offset tested, flat to within about 1 point, while ours
+  falls to 17.5 % with a sensor 0.4 low and health-aware A* to 13.8 %. Its only cost is 0.7 points when the sensor
+  reads high, which costs ours nothing anyway. A sensor that reads low by 0.1, a modest miscalibration, already
+  costs ours 1.5 points that self-calibration recovers.
+- The method claim stands for constant offsets on one wear model; noise that drifts or differs per electrode is
+  not tested.
+
+Files: `medabench/tracks.py` (L-elfar-bm10, -bp25, -bm40), `medabench/tasks/L-elfar-b*.json`,
+`experiments/exp149_calibration_bias_sizes.py`, `results/stale_health/SUMMARY_calibration_sizes.md`,
+`results/benchmark/L-elfar-b*/`.
+
 ## 2026-12-29 (25): carried across a chip's life, the offset estimate removes a biased sensor's whole cost (Experiment 148)
 
 `hv-calibrated` now stores, for each attempt, the outcome's log-likelihood under every grid offset as predicted at

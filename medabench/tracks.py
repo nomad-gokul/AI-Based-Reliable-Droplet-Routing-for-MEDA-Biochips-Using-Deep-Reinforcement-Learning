@@ -152,6 +152,8 @@ for _base in ("V-soft", "V-hard"):
         TRACKS[f"{_base}-s{_n}"] = _sized(TRACKS[_base], f"{_base}-s{_n}", _n)
     for _n in (60, 90):                          # Experiment 127
         TRACKS[f"{_base}-s{_n}"] = _sized(TRACKS[_base], f"{_base}-s{_n}", _n)
+for _base in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 140
+    TRACKS[f"{_base}-s60"] = _sized(TRACKS[_base], f"{_base}-s60", 60)
 
 def _unit(t, name):
     """Track t with unit speed: every move and reshape takes one time step (Experiment 46: does the

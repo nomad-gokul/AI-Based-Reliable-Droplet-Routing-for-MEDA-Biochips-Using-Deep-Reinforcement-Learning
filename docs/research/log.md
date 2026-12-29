@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (17): under Elfar's move model the lead also grows on a 60 x 60 chip (Experiment 140)
+
+Tracks V-soft-elfar-s60 and V-hard-elfar-s60 (frozen): the Elfar-model boards (frontier move model, 3-bit sensor) on
+a 60 x 60 chip, the five planners, v1.0 protocol with each set's own tiers:
+  | router | V-soft-elfar 30 / 60 | V-hard-elfar 30 / 60 |
+  |---|---|---|
+  | ours | 46.4 / 49.7 % | 30.9 / 24.3 % |
+  | health-aware A* | 37.2 / 30.3 % | 21.9 / 12.6 % |
+  | Shiro 2022 | 25.4 / 11.7 % | 19.5 / 10.4 % |
+  | A* / Keszocze 2017 | 6.7 / 0.3 % | 7.1-8.7 / 2.1-2.6 % |
+Ranking identical (Kendall tau 1.00). Lead over health-aware A*: soft +9.2 to +19.3 [+14.0, +24.7], walls +8.9 to
++11.8 [+9.7, +13.9].
+
+What this says
+- The growth of the lead with chip size (Exp 127) is not a feature of the mean-health model: under Elfar's model
+  it roughly doubles without walls and grows by a third with walls. Health-blind planners nearly vanish on the
+  larger chip (A* 0.3 % without walls).
+
+Files: `medabench/tracks.py` (V-soft-elfar-s60, V-hard-elfar-s60), `medabench/tasks/V-*-elfar-s60.json`,
+`experiments/exp140_elfar_large.py`, `results/chip_size/SUMMARY_elfar_s60.md`, `results/benchmark/V-*-elfar-s60/`.
+
 ## 2026-12-29 (16): every claim added today survives a Holm correction (Experiment 139)
 
 Exp 100's one-sided shifted bootstrap (20,000 resamples) for "ours beats router X" on the tracks added today, Holm

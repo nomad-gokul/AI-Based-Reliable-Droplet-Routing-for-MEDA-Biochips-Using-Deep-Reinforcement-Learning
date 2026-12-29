@@ -7,6 +7,7 @@ against sequential reshaping and sequential health-aware A*: per-job on-time suc
 
     python experiments/exp167_multi_life.py
     K=3 python experiments/exp167_multi_life.py   # Experiment 168: three droplets per job, 300 jobs
+    TRACK=L-elfar-bm25 python experiments/exp167_multi_life.py   # Experiment 170: sensor 0.25 low
 """
 import math
 import os
@@ -27,10 +28,11 @@ OUT = os.path.join(ROOT, "results", "multi_life")
 ROUTERS = ["joint-on-time-fast", "seq-hv-reshaping", "seq-health-astar"]
 K = int(os.environ.get("K", "2"))            # droplets per job (Experiment 168: 3)
 JOBS = 500 if K == 2 else 300
+TRACK = os.environ.get("TRACK", "L-elfar")    # Experiment 170: L-elfar-bm25 (sensor 0.25 low)
 
 
 def chip_run(rname, c):
-    track = get_track("L-elfar")
+    track = get_track(TRACK)
     W, ports, _, base, rng, _ = make_lifetime(track, c, 1)
     pick = np.random.default_rng(70_000 + c)
     router = get_router(rname)
@@ -52,6 +54,8 @@ def chip_run(rname, c):
 
 def main():
     out = OUT if K == 2 else os.path.join(OUT, f"k{K}")
+    if TRACK != "L-elfar":
+        out = os.path.join(out, TRACK)
     os.makedirs(out, exist_ok=True)
     chips = get_track("L-elfar").chips
     jobs = [(r, c) for r in ROUTERS for c in chips]
@@ -59,7 +63,7 @@ def main():
         res = pool.starmap(chip_run, jobs)
     R = {r: np.array([x for (r2, _), x in zip(jobs, res) if r2 == r]) for r in ROUTERS}
     np.savez(os.path.join(out, "success.npz"), **{r.replace("-", "_"): R[r] for r in ROUTERS})
-    md = [f"# Experiment {167 if K == 2 else 168}: {K} droplets per job over a chip's life (L-elfar chips, {JOBS} jobs, 10 chips)", "",
+    md = [f"# Experiment {167 if K == 2 else 168}{'' if TRACK == 'L-elfar' else ' / 170'}: {K} droplets per job over a chip's life ({TRACK} chips, {JOBS} jobs, 10 chips)", "",
           "| router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |",
           "|---|---|---|---|---|---|---|"]
     J = R["joint-on-time-fast"].mean(1)

@@ -3,6 +3,22 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (47): a low-reading sensor costs joint planning as much as single-droplet routing (Experiment 170)
+
+Exp 167's two-droplet chip-life replay on L-elfar-bm25 (sensor 0.25 low; `TRACK=L-elfar-bm25`):
+  | router | correct sensor (Exp 167) | sensor 0.25 low | joint minus this, 0.25 low (95 % CI over chips) |
+  |---|---|---|---|
+  | joint-on-time-fast | 39.5 % | 33.6 % | |
+  | sequential reshaping | 38.0 % | 32.0 % | +1.6 [+1.0, +2.3], 9/10 chips |
+  | sequential health-aware A* | 32.0 % | 28.2 % | +5.4 [+4.3, +6.4], 10/10 chips |
+
+What this says
+- The fault costs joint planning 5.9 points and sequential reshaping 6.0, so the joint-planning gain is unaffected
+  but the chip-life loss is as large as with one droplet; a multi-droplet version of self-calibration (sharing one
+  chip offset with the joint planner) is the natural next step and is not built yet.
+
+Files: `experiments/exp167_multi_life.py` (TRACK), `results/multi_life/L-elfar-bm25/`.
+
 ## 2026-12-29 (46): the claims added after Exp 139 survive a Holm correction (Experiment 169)
 
 Exp 100's one-sided shifted bootstrap, Holm over 19 claims: ours against the four published planners on the

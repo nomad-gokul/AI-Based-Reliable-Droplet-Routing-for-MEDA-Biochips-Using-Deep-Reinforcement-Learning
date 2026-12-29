@@ -338,7 +338,7 @@ The fabricated chip's shape, 30 x 60 (Exps 182-183; proposal 18), headline on ti
 | M-hard-r-30x60 (joint planning, 2 x deadline, Exp 184) | 97.0 % | sequential reshaping 76.5 % | +20.5 |
 | M-hard-r-30x60-alt1 (fresh task set, Exp 204) | 98.0 % | sequential reshaping 79.5 % | +18.5 |
 
-Shiro et al.'s diagonal rule, a diagonal move takes h + w steps (Exp 190; proposal 19), headline on time:
+Shiro et al.'s diagonal rule, a diagonal move takes h + w steps (Exp 190; proposal 20), headline on time:
 
 | track | ours | next best | lead |
 |---|---|---|---|

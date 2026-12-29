@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (8): the other routers fail by arriving late, not by losing the droplet (Experiment 131)
+
+V-soft and V-hard at 30 x 30, 60 x 60 and 90 x 90 pooled (Exps 45, 127), tasks some router delivers on time, by
+least time T. Share on time / late (after ceil(1.5 T)) / not delivered, and median t / T of the late deliveries:
+  | router | V-soft, T >= 160 | V-hard, T < 80 | V-hard, T >= 160 |
+  |---|---|---|---|
+  | ours | 98.8 / 1.2 / 0.0 % (1.52) | 95.4 / 4.6 / 0.0 % (1.58) | 97.4 / 2.6 / 0.0 % (1.52) |
+  | Shiro 2022 | 76.5 / 23.5 / 0.0 % (1.64) | 87.8 / 12.2 / 0.0 % (1.61) | 77.3 / 22.7 / 0.0 % (1.56) |
+  | health-aware A* | 84.4 / 15.6 / 0.0 % (1.59) | 73.7 / 17.2 / 9.1 % (1.61) | 35.9 / 35.1 / 29.0 % (1.63) |
+  | Keszocze 2017 | 51.5 / 48.5 / 0.0 % (1.73) | 67.8 / 32.2 / 0.0 % (1.64) | 35.5 / 64.5 / 0.0 % (1.61) |
+  | A* | 51.5 / 48.5 / 0.0 % (1.73) | 59.2 / 31.7 / 9.1 % (1.68) | 16.7 / 54.3 / 29.0 % (1.68) |
+(full table, all three length bins, in the summary file.)
+
+What this says
+- Apart from the fixed-shape planners on walled chips (A*, health-aware A*: 9 % of short and 29 % of long walled
+  tasks never delivered, because the droplet cannot pass a gap), every router delivers every droplet; the loss is
+  time. Late deliveries take a median 1.5-1.7 x the least time, just past the 1.5 x deadline, and the late share of
+  every other router grows with route length while ours falls (4.3 to 1.2 % soft, 4.6 to 2.6 % walled).
+- So the benchmark's on-time metric is what separates the routers here; a delivery-only metric would show ours
+  level with Shiro 2022 and Keszocze 2017 on these tracks.
+
+Files: `experiments/exp131_late_or_lost.py`, `results/chip_size/SUMMARY_late_or_lost.md`.
+
 ## 2026-12-29 (7): all three parts gain on long routes; shape most on walled chips (Experiment 130)
 
 Exp 35's 2 x 2 x 2 ablation (health, speed, shape switches; eight routers) on V-soft and V-hard at 30 x 30,

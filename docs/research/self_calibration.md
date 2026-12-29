@@ -48,7 +48,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   on a correct, steady or drifting sensor; 500 is the better default (Exp 173). Across 12 sensors the 500
   window is within -0.4 to +0.8 points of 2,000 and never significantly worse (Exp 174).
 - On the fabricated chip's 30 x 60 shape, sensor 0.25 low: 23.5 -> 31.5 % (correct sensor 31.5 %), 10/10 chips;
-  no cost with a correct sensor (Exp 185).
+  no cost with a correct sensor (Exp 185); on the bioassays there, PCR 15.1 -> 19.1 runs (correct 19.2), in-vitro
+  4.0 -> 5.0, protein 2.0 -> 3.0 (Exp 188).
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

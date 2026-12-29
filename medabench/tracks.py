@@ -303,6 +303,10 @@ for _a in ("pcr", "invitro", "protein"):                # Experiment 187: bioass
     TRACKS[f"A-{_a}-30x60"] = _replace(TRACKS[f"A-{_a}-c20"], name=f"A-{_a}-30x60", assay_size=30, width=60,
                                        description=TRACKS[f"A-{_a}-c20"].description + " Chip 30 x 60, the size of "
                                        "the fabricated MEDA biochip (Liang et al., TCAD 2020; Experiment 187).")
+for _a in ("pcr", "invitro", "protein"):                # Experiment 188
+    TRACKS[f"A-{_a}-30x60-bm25"] = _replace(TRACKS[f"A-{_a}-30x60"], name=f"A-{_a}-30x60-bm25", bias=-0.25,
+                                            description=TRACKS[f"A-{_a}-30x60"].description + " The health sensor "
+                                            "reads 0.25 low (Experiment 188).")
 TRACKS["L-elfar-30x60-bm25"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-30x60-bm25", bias=-0.25,
                                         description=TRACKS["L-elfar-30x60"].description + " The health sensor reads "
                                         "0.25 low (Experiment 185).")

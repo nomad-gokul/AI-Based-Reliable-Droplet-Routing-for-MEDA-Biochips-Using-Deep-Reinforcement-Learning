@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (67): self-calibration on the bioassays at 30 x 60 (Experiment 188); Holm 79 of 79
+
+Tracks A-pcr/-invitro/-protein-30x60-bm25 (frozen): Exp 187's bioassay tracks with the sensor reading 0.25 low.
+Chip life in runs before the first late run, 20 chips, ours and ours + self-calibration (window 500):
+  | assay | ours, correct sensor | + calibration, correct | ours, 0.25 low | + calibration, 0.25 low | calibration gain, 0.25 low (runs, 95 % CI, chips ahead) | calibration gain, correct |
+  |---|---|---|---|---|---|---|
+  | pcr | 19.2 | 19.3 | 15.1 | 19.1 | +4.0 [+3.5, +4.5], 20/20 | +0.1 [-0.5, +0.8], 4/20 |
+  | invitro | 5.0 | 5.0 | 4.0 | 5.0 | +1.1 [+1.0, +1.1], 20/20 | +0.0 [+0.0, +0.0], 0/20 |
+  | protein | 2.9 | 3.0 | 2.0 | 3.0 | +0.9 [+0.8, +1.0], 19/20 | +0.1 [-0.1, +0.3], 3/20 |
+
+What this says
+- The low-reading sensor costs ours a fifth of its PCR chip life on the real chip's shape (19.2 to 15.1 runs) and
+  a run of the shorter assays; self-calibration gives all of it back (19.1, 5.0, 3.0 runs; 19-20 of 20 chips each)
+  and changes nothing with a correct sensor.
+- Exp 177 rerun with these 3 claims: 79 of 79 hold; with Exps 100, 102, 139, 154 and 169, 190 of 190 claims hold.
+
+Files: `medabench/tracks.py` (A-*-30x60-bm25), `medabench/tasks/A-*-30x60-bm25.json`,
+`experiments/exp188_assay_calibration_30x60.py`, `results/stale_health/SUMMARY_assay_calibration_30x60.md`,
+`results/benchmark/A-*-30x60*/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (66): the published bioassays on the 30 x 60 chip (Experiment 187); Holm 76 of 76
 
 Tracks A-pcr-30x60, A-invitro-30x60, A-protein-30x60 (frozen; `width` in `ElfarChip`, the bioassay layout and its

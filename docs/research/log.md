@@ -69,8 +69,9 @@ Corner tables and interactions: `results/ablation/SUMMARY_c4.md`.
 What this says
 - With large clusters on a soft chip, nearly all of the gain is from reading health (+23.6), and speed and shape add
   little (+3.1, +1.0). Health-aware A* already reads health, and the part of our lead over it that comes from speed
-  and shape is what shrinks. That explains Exp 212's narrowing (+9.6 to +2.7): the faults are few, large and easy to
-  route around once seen, so how fast or in which shape the droplet goes round them matters less.
+  and shape is what shrinks. That accounts for Exp 212's narrowing (+9.6 to +2.7). A likely reason, not tested: the
+  faults are few, large and easy to route around once seen, so how fast or in which shape the droplet goes round
+  them matters less.
 - On the walled boards clustering moves the gain from shape to speed (V-hard: shape +9.6 to +3.8, speed +5.8 to
   +11.9). Every part still helps on every board (all twelve effects clear of zero).
 

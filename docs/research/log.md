@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (109): regression check of Experiments 207-219
+
+Reran exps 207-210 and 212-219, the Holm script, the frozen-task check and `make_figures.py` from a clean tree: all
+exited without error, every stored summary, long table and PNG rebuilt byte for byte (PDFs differ only in their
+embedded creation date), and all 190 frozen tracks still build the same tasks (1,944 fingerprints, 0 mismatches).
+
 ## 2026-12-29 (108): ours told the true move model, on the wrong-model boards (Experiment 219)
 
 New routers hv-known-mean-k07 / -k15: ours planning with p ** k on the mean-health model, the true model of the V-*-m07

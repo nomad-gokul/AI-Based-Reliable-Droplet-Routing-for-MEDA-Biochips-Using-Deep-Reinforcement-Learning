@@ -45,7 +45,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   Exp 171), and costs nothing with a correct sensor (39.5 % both).
 - Sudden fault (correct for 150 jobs, then 0.25 low): +4.5 points over ours with the default window, +5.3 with a
   window of 500 attempts, which recovers within 50 jobs (79 % against 70 %; correct sensor 80 %) and costs nothing
-  on a correct, steady or drifting sensor; 500 is the better default (Exp 173).
+  on a correct, steady or drifting sensor; 500 is the better default (Exp 173). Across 12 sensors the 500
+  window is within -0.4 to +0.8 points of 2,000 and never significantly worse (Exp 174).
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

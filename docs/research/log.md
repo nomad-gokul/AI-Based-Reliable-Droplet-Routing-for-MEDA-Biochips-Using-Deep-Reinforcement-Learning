@@ -54,6 +54,36 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (88): is ours ever behind on a single setting of the 30 x 60 boards? (Experiment 205)
+
+Every blockage level of the four 30 x 60 boards (Exp 182), the four boards with Shiro et al.'s diagonal rule (Exp 190)
+and the four fresh 30 x 60 task sets (Exp 203), all tiers including easy, stress and excluded: ours minus each
+other planner, on time at the v1.0 deadline, 95 % paired bootstrap CI over that level's tasks (not corrected for
+multiple testing, which only makes "behind" easier to find):
+  | board | settings | pairs ahead (CI > 0) | level (CI spans 0) | behind (CI < 0) | worst pair |
+  |---|---|---|---|---|---|
+  | V-soft-30x60 | 9 | 20 | 16 | 0 | b0.60 (stress) vs Health-aware A*: +0.0 [-1.0, +1.0] |
+  | V-hard-30x60 | 8 | 22 | 10 | 0 | b0.15 (excluded) vs Health-aware A*: +0.0 [-1.0, +1.0] |
+  | V-soft-elfar-30x60 | 9 | 18 | 18 | 0 | b0.60 (stress) vs Health-aware A*: +0.0 [+0.0, +0.0] |
+  | V-hard-elfar-30x60 | 8 | 24 | 8 | 0 | b0.15 (excluded) vs Health-aware A*: +0.0 [-1.0, +1.0] |
+  | V-soft-ds | 9 | 19 | 17 | 0 | b0.10 (easy) vs Shiro 2022: +0.0 [+0.0, +0.0] |
+  | V-hard-ds | 8 | 27 | 5 | 0 | b0.20 (excluded) vs Shiro 2022: +0.0 [+0.0, +0.0] |
+  | V-soft-elfar-ds | 9 | 20 | 16 | 0 | b0.70 (stress) vs A*: +0.0 [+0.0, +0.0] |
+  | V-hard-elfar-ds | 8 | 27 | 5 | 0 | b0.15 (excluded) vs Shiro 2022: +0.0 [-1.7, +2.0] |
+  | V-soft-30x60-alt1 | 9 | 21 | 15 | 0 | b0.10 (easy) vs Health-aware A*: +0.0 [+0.0, +0.0] |
+  | V-hard-30x60-alt1 | 8 | 25 | 7 | 0 | b0.15 (excluded) vs Shiro 2022: +0.0 [+0.0, +0.0] |
+  | V-soft-elfar-30x60-alt1 | 9 | 18 | 18 | 0 | b0.70 (stress) vs A*: +0.0 [+0.0, +0.0] |
+  | V-hard-elfar-30x60-alt1 | 8 | 24 | 8 | 0 | b0.15 (excluded) vs Shiro 2022: -0.3 [-1.0, +0.0] |
+All boards: 265 (level, planner) pairs ahead, 143 level, 0 behind.
+
+What this says
+- Across 102 settings and 408 comparisons, ours is never behind any other planner on any single setting, easy or
+  stress levels included, with either diagonal rule and on a fresh task set. The worst pair anywhere is -0.3 points
+  [-1.0, +0.0] (one task) against Shiro 2022 at 15 % walls on the fresh V-hard-elfar set. Where ours is only level,
+  it is the easy levels (everyone on time) and the stress levels (no one on time).
+
+Files: `experiments/exp205_per_setting_30x60.py`, `results/gain_by_level/SUMMARY_30x60.md`.
+
 ## 2026-12-29 (87): Holm with the claims of Experiments 203 and 204
 
 Exp 177 now also tests ours against the four other planners on the four fresh 30 x 60 task sets (16 claims, leads

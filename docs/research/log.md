@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (106): the on-time optimum with clustered faults (Experiment 217)
+
+The deadline-aware DP (the on-time optimum for a known chip, Exp 56) scored with the benchmark's dice on V-soft-c2,
+V-soft-c4 and V-soft-elfar-c4 (scattered boards: stored runs); headline settings from each set's five-planner
+results:
+  | board | faults | optimum | ours | health-aware A* | ours / optimum | ours' share of the headroom over health-aware A* |
+  |---|---|---|---|---|---|---|
+  | V-soft | scattered | 48.7 % | 47.1 % | 37.6 % | 97 % | 86 % |
+  | V-soft | 2 x 2 | 51.1 % | 49.3 % | 43.0 % | 97 % | 78 % |
+  | V-soft | 4 x 4 | 41.9 % | 40.9 % | 38.2 % | 98 % | 73 % |
+  | V-soft-elfar | scattered | 47.6 % | 46.4 % | 37.2 % | 98 % | 89 % |
+  | V-soft-elfar | 4 x 4 | 45.2 % | 43.6 % | 40.0 % | 96 % | 68 % |
+
+What this says
+- The narrowing on clustered soft chips (Exp 212) is a ceiling, not a gap ours leaves open: with 4 x 4 clusters ours
+  still reaches 96-98 % of the optimum, and the whole room above health-aware A* is only 3.7 points (V-soft) and 5.2
+  (V-soft-elfar). Ours takes 68-73 % of that room, against 86-89 % with scattered faults; the 1-2 points it leaves are
+  the only gain any router could add there.
+
+Files: `experiments/exp217_optimum_clusters.py`, `results/clusters/SUMMARY_optimum.md`, `results/clusters/*_opt*_long.csv`,
+`results/benchmark/V-soft*-c*/deadline-dp.*`.
+
 ## 2026-12-29 (105): the loose-deadline limit on walled chips has no headroom
 
 Noted in `limits.md` from Exp 59's stored exact computation: on V-hard at a 2 x deadline the deadline-aware optimum

@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (21): under Elfar's move model the deadline limit of Exp 132 disappears (Experiment 144)
+
+Exp 132's analysis (every task some router delivers on time at s x T, ours minus the best other router at that s,
+paired bootstrap 95 % CI) on the Elfar-model boards at 30 x 30 and 60 x 60:
+  | track | s = 1.25 | s = 1.5 | s = 2 | s = 3 |
+  |---|---|---|---|---|
+  | V-soft-elfar 30 | +21.5 | +12.1 | +7.3 | +4.7 [+3.4, +6.0] |
+  | V-soft-elfar 60 | +25.9 | +13.5 | +7.8 | +5.6 [+4.3, +6.9] |
+  | V-hard-elfar 30 | +13.8 [+5.3, +22.2] | +25.0 | +23.2 [+20.7, +25.9] | +9.6 [+8.1, +11.3] (Shiro 2022) |
+  | V-hard-elfar 60 | +23.2 [+5.4, +39.3] | +43.1 | +30.3 [+27.4, +33.3] | +10.3 [+8.6, +12.1] (Shiro 2022) |
+(next best is health-aware A* in every cell except V-hard-elfar at 3 x.)
+
+What this says
+- On the mean-health boards Shiro 2022 catches ours on walled chips once the deadline is 2 x or looser (Exp 132).
+  Under Elfar's model, where a move succeeds only if the frontier electrodes fire and the health is read by a
+  3-bit sensor, a health-blind planner keeps failing moves however long it is given, and ours leads by +23 to +30
+  points at 2 x and +10 at 3 x on walled chips. So the limit belongs to the mean-health model; on the more
+  realistic model the claim holds at every deadline tested. The paper should report both.
+
+Files: `experiments/exp144_deadline_elfar.py`, `results/chip_size/SUMMARY_deadline_elfar.md`.
+
 ## 2026-12-29 (20): one scaling table (Experiment 143)
 
 From stored results only (`results/chip_size/SUMMARY_scaling.md`):

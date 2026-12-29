@@ -232,6 +232,9 @@ TRACKS["V-hard-r"] = _replace(TRACKS["V-hard"], name="V-hard-r", routable_only=T
 TRACKS["V-hard-elfar-r"] = _replace(TRACKS["V-hard-elfar"], name="V-hard-elfar-r", routable_only=True,
                                     description=TRACKS["V-hard-elfar"].description + " Only routable tasks "
                                                 "(Experiment 120).")
+for _b in ("L-simple", "L-elfar"):
+    TRACKS[f"{_b}-s60"] = _replace(TRACKS[_b], name=f"{_b}-s60", size=60,
+                                   description=TRACKS[_b].description + " Chip 60 x 60 (Experiment 128).")
 
 for _w, _sfx in ((0.5, "w05"), (2.0, "w2")):
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", wear_scale=_w,
@@ -370,8 +373,9 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     shapes, base = shapes_and_base(track.aspect)
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
-    W = WearingChip(20_000 + chip_id, SIZE, shapes, track.model, track.bits, track.noise, track.wear_scale, track.tau)
-    ports = make_ports(rng, SIZE, *shapes[base])
+    W = WearingChip(20_000 + chip_id, track.size, shapes, track.model, track.bits, track.noise, track.wear_scale,
+                    track.tau)                   # size 30 for every frozen lifetime track
+    ports = make_ports(rng, track.size, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)
     fp = _digest(W.fingerprint(), ports, order)

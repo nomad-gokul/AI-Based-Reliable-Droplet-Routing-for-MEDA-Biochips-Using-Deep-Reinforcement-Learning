@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (5): chip life on a 60 x 60 chip (Experiment 128)
+
+`make_lifetime` now takes the chip side from the track (30 for every frozen lifetime track; fingerprints unchanged).
+Tracks L-simple-s60 and L-elfar-s60 (frozen): the L tracks' construction on a 60 x 60 chip, 6 sites, 10 chips x
+1,000 jobs. Mean per-job success; ours against each router (95 % CI over chips, chips ours ahead):
+  | track | ours | health-aware A* | Shiro 2022 | A* |
+  |---|---|---|---|---|
+  | simple wear, 30 x 30 | 48.7 % | 38.9 % (+9.8, 10/10) | 36.4 % (+12.3, 10/10) | 20.6 % (+28.2, 10/10) |
+  | simple wear, 60 x 60 | 59.3 % | 42.8 % (+16.4 [+15.4, +17.5], 10/10) | 35.6 % (+23.7, 10/10) | 15.1 % (+44.1, 10/10) |
+  | Elfar wear, 30 x 30 | 27.1 % | 23.4 % (+3.7, 10/10) | 21.7 % (+5.5, 10/10) | 10.8 % (+16.3, 10/10) |
+  | Elfar wear, 60 x 60 | 37.9 % | 31.8 % (+6.1 [+5.3, +6.8], 10/10) | 24.6 % (+13.3, 10/10) | 10.1 % (+27.8, 10/10) |
+
+What this says
+- Over a chip's whole life the lead also grows with the chip (+9.8 to +16.4 over health-aware A* with simple
+  wear, +3.7 to +6.1 with Elfar wear), ours is ahead on every chip, and health-blind A* falls further behind on the
+  larger chip. Together with Exp 127 the gains are not an artefact of the small benchmark chip.
+
+Files: `medabench/tracks.py` (make_lifetime uses track.size; L-simple-s60, L-elfar-s60), `medabench/tasks/L-*-s60.json`,
+`experiments/exp128_life_s60.py`, `results/wear_rate/SUMMARY_s60.md`, `results/benchmark/L-*-s60/`.
+
 ## 2026-12-29 (4): the single-droplet boards on 60 x 60 and 90 x 90 chips (Experiment 127)
 
 Tracks V-soft/V-hard-s60 and -s90 (frozen; Exp 45's generator on larger chips), the five planners, v1.0 protocol

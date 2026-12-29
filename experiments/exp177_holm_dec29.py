@@ -8,7 +8,7 @@ sequential routers on M-hard-r-m07/-m15, all settings, 2 x deadline), and on the
 four boards; Exp 183: ours against the three others over chip life on L-simple-30x60 and L-elfar-30x60;
 Exp 184: joint planning against the three sequential routers on M-hard-r-30x60; Exp 187: ours against health-aware A* in bioassay chip
 life, runs before the first late run, on A-*-30x60;
-Exp 188: self-calibration against ours on A-*-30x60-bm25, runs). Exp 100's one-sided shifted bootstrap.
+Exp 188: self-calibration against ours on A-*-30x60-bm25, runs; Exp 189: joint planning against the three sequential routers on M-hard-r-elfar-30x60). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -69,7 +69,7 @@ def main():
               for r in ("hv-reshaping", "hv-calibrated-chip-w500-e8")}
         claims.append((tb, "ours (calibrated beats it; runs)",
                        *e100.pvalue([(rb["hv-calibrated-chip-w500-e8"], rb["hv-reshaping"])], rng)))
-    for tr in ("M-hard-r-m07", "M-hard-r-m15", "M-hard-r-30x60"):
+    for tr in ("M-hard-r-m07", "M-hard-r-m15", "M-hard-r-30x60", "M-hard-r-elfar-30x60"):
         data = scoring.load(os.path.join(ROOT, "results", "m_hard", f"{tr}_{'rc' if '30x60' in tr else 'mm'}_long.csv"))
         for o in ("Sequential reshaping (ours)", "Shiro 2022 (sequential)", "Health-aware A* (sequential)"):
             claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s]["Joint planning (ours)"], 2.0),
@@ -80,7 +80,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-188)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-189)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

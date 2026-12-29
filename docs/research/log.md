@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (68): several droplets on the 30 x 60 chip under Elfar's move model (Experiment 189); Holm 82 of 82
+
+Track M-hard-r-elfar-30x60 (frozen): Exp 184's track with Elfar's frontier move model and a 3-bit sensor, 50 tasks per
+setting. Mean on time over all settings at the 2 x deadline:
+  | router | mean-health model | Elfar's model |
+  |---|---|---|
+  | Joint-on-time, CBS limit 5 | 97.8 % (+0.8 [-0.5, +2.0]) | 88.7 % (+4.2 [+2.0, +6.7]) |
+  | Joint planning (ours) | 97.0 % | 84.5 % |
+  | Sequential reshaping (ours) | 76.5 % (-20.5 [-24.2, -17.0]) | 66.8 % (-17.8 [-22.0, -13.7]) |
+  | Shiro 2022 (sequential) | 76.0 % (-21.0 [-25.0, -17.2]) | 31.8 % (-52.8 [-57.8, -47.5]) |
+  | Health-aware A* (sequential) | 55.5 % (-41.5 [-45.8, -37.2]) | 35.5 % (-49.0 [-54.0, -43.8]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+
+What this says
+- Under Elfar's model joint planning leads sequential reshaping by +17.8 [+13.7, +22.0] on the real chip's shape, and
+  the health-blind Shiro 2022 falls to 31.8 % (from 76.0 % under the mean-health model), below health-aware A*.
+  Choosing the joint plan by its on-time probability gains +4.2 [+2.0, +6.7] here, more than under the mean-health
+  model (+0.8), as with harder moves in Exp 180.
+- Exp 177 rerun with these 3 claims: 82 of 82 hold; with Exps 100, 102, 139, 154 and 169, 193 of 193 claims hold.
+
+Files: `medabench/tracks.py` (M-hard-r-elfar-30x60), `medabench/tasks/M-hard-r-elfar-30x60.json`,
+`experiments/exp189_multi_elfar_30x60.py`, `results/m_hard/SUMMARY_multi_elfar_30x60.md`,
+`results/m_hard/M-hard-r*-30x60_rc_long.csv`, `results/benchmark/M-hard-r-elfar-30x60/`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (67): self-calibration on the bioassays at 30 x 60 (Experiment 188); Holm 79 of 79
 
 Tracks A-pcr/-invitro/-protein-30x60-bm25 (frozen): Exp 187's bioassay tracks with the sensor reading 0.25 low.

@@ -54,6 +54,38 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (73): ours is at 97-98 % of the exact optimum under Shiro et al.'s diagonal rule (Experiment 194)
+
+Exp 137's exact values (no dice) on V-soft-ds and V-hard-ds (a diagonal move takes h + w steps), headline settings from
+each board's own results:
+  ## V-soft-ds (headline settings: 30%, 40%, 50%)
+  
+  | router | expected headline on time | gap to the optimum (pts) | share of the optimum |
+  |---|---|---|---|
+  | optimum (deadline-aware DP) | 49.9 % | 0.0 | 100 % |
+  | Health- and velocity-aware reshaping (ours) | 48.3 % | 1.7 | 97 % |
+  | Shiro 2022 | 31.3 % | 18.6 | 63 % |
+  | Health-aware A* | 11.2 % | 38.8 | 22 % |
+  | A* | 5.1 % | 44.8 | 10 % |
+  | Keszocze 2017 | 5.1 % | 44.8 | 10 % |
+  
+  ## V-hard-ds (headline settings: 2%, 4%, 6%, 8%, 10%, 12%, 15%)
+  
+  | router | expected headline on time | gap to the optimum (pts) | share of the optimum |
+  |---|---|---|---|
+  | optimum (deadline-aware DP) | 47.7 % | 0.0 | 100 % |
+  | Health- and velocity-aware reshaping (ours) | 46.7 % | 1.1 | 98 % |
+  | Shiro 2022 | 41.3 % | 6.5 | 86 % |
+  | Keszocze 2017 | 14.4 % | 33.3 | 30 % |
+  | Health-aware A* | 13.9 % | 33.8 | 29 % |
+  | A* | 10.6 % | 37.2 | 22 % |
+
+What this says
+- With Shiro et al.'s own rule ours is 1.7 and 1.1 points from the best possible headline (97 % and 98 % of it), as
+  under the benchmark's rule (98-99 %); Shiro 2022 reaches 63 % and 86 %.
+
+Files: `experiments/exp194_optimum_ds.py`, `results/chip_size/SUMMARY_optimum_ds.md`, `results/chip_size/V-*-ds_exact.npy`.
+
 ## 2026-12-29 (72): the published bioassays on 30 x 60 under Shiro et al.'s diagonal rule (Experiment 193); Holm 105 of 105
 
 Tracks A-pcr/-invitro/-protein-30x60-ds (frozen; `diag_sum` now also in the bioassay chip and its ideal time): the most

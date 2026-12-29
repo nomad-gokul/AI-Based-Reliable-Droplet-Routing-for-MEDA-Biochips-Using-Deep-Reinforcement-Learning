@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (42): per-task self-calibration on 60 x 60 chips is still mixed (Experiment 165, mixed)
+
+Tracks V-soft-elfar-s60-bm25 and V-hard-elfar-s60-bm25 (frozen; Exp 140's 60 x 60 Elfar boards with the sensor
+reading 0.25 low). hv-calibrated (offset estimate per task, as in Exp 147) on the biased and correct tracks, on the
+correct tracks' headline settings:
+  | track | sensor | ours | self-calibrating | health-aware A* | calibrated minus ours | minus health-aware A* |
+  |---|---|---|---|---|---|---|
+  | V-soft-elfar-s60 | correct | 49.7 % | 46.7 % | 30.3 % | -3.0 [-6.0, -0.3] | +16.3 |
+  | V-soft-elfar-s60 | 0.25 low | 46.3 % | 45.3 % | 29.0 % | -1.0 [-5.0, +3.0] | +16.3 |
+  | V-hard-elfar-s60 | correct | 24.3 % | 23.4 % | 12.6 % | -0.9 [-2.2, +0.3] | +10.8 |
+  | V-hard-elfar-s60 | 0.25 low | 15.4 % | 20.2 % | 9.9 % | +4.7 [+3.0, +6.6] | +10.2 |
+
+What this says
+- Longer routes do not make a per-task estimate reliable: it still costs up to 3 points with a correct sensor and
+  gains only where the fault hurts most (walls, +4.7). Exp 147's reading holds on large chips; the estimate needs
+  to live across tasks (per chip, Exps 148-158). Without walls a low reading costs ours only 3.4 points here, much
+  less than on chip life, because these chips' health is mostly 0 or 1.
+
+Files: `medabench/tracks.py` (V-*-elfar-s60-bm25), `medabench/tasks/V-*-elfar-s60-bm25.json`,
+`experiments/exp165_calibration_large_chip.py`, `results/stale_health/SUMMARY_calibration_large.md`,
+`results/stale_health/V-*-elfar-s60*_cal_long.csv`, `results/benchmark/V-*-elfar-s60*/`.
+
 ## 2026-12-29 (41): self-calibration pays from the first hundred jobs, most in mid-life (Experiment 164)
 
 Per-job success, hv-calibrated-chip minus ours, by 100-job block (10 chips):

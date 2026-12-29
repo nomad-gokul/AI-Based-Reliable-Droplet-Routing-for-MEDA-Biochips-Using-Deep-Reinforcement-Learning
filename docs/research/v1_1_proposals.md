@@ -69,3 +69,9 @@ stay as they are.
     PCR 21.6 runs against 10.2). Keep max(h, w) for v1.0 comparability, offer `diag_sum` as a documented option,
     and consider the 30 x 60 bioassays with it as the most realistic board. A one-step reshape is not a sensible
     option in this move model (Exp 191).
+21. **Clustered faults as an option (Exps 210-214).** v1.0 scatters dead electrodes; Elfar et al. also use 2 x 2
+    clusters (TCAD 2022 Sec. VII). `cluster=c` puts them in aligned c x c blocks of the same density, keeping each
+    task's start, goal and wear. The ranking is unchanged on every board, but the size of the gap depends on it:
+    on soft chips our lead over health-aware A* falls from +9.6 (scattered) to +2.7 (4 x 4), and on walled chips
+    it grows. Add the -c2 boards beside the scattered ones so that a router's gain is not tied to one fault layout;
+    joint planning's lead with several droplets is unchanged (+24.0 on M-hard-r-c2).

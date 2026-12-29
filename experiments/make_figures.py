@@ -8,6 +8,8 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
 3. fig_chip_life:       per-job success over a chip's life, L-simple and L-elfar (results/benchmark/*/*.npz).
 4. fig_self_calibration: chip-life success under faulty health sensors, with and without self-calibration
                         (results/benchmark/L-elfar*/*.npz; Exps 148-156).
+5. fig_droplets:        joint planning's lead over sequential reshaping by droplet count and by crowding
+                        (Exp 142's table; settings where the better of the two is on time at least 20 % of the time).
 """
 import os
 import re
@@ -132,12 +134,47 @@ def fig_self_calibration():
     save(fig, "fig_self_calibration")
 
 
+def fig_droplets():
+    rows = [r for r in table(os.path.join(RES, "m_hard", "SUMMARY_crowding.md")) if r[1].isdigit()]
+    k = np.array([int(r[1]) for r in rows])
+    crowd = np.array([float(r[3].rstrip(" %")) for r in rows])
+    lead = np.array([float(r[4]) for r in rows])
+    better = np.array([float(r[5].rstrip(" %")) for r in rows])
+    keep = better >= 20
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    rng = np.random.default_rng(0)
+    ax = axes[0]
+    for kk in (2, 3, 4):
+        m = keep & (k == kk)
+        ax.scatter(kk + rng.uniform(-0.12, 0.12, m.sum()), lead[m], s=22, color=C["ours"], alpha=0.7,
+                   edgecolor="white", linewidth=0.8, zorder=3)
+        ax.hlines(lead[m].mean(), kk - 0.25, kk + 0.25, color=INK, lw=2, zorder=4)
+        ax.annotate(f"{lead[m].mean():+.1f} ({m.sum()} settings)", (kk + 0.27, lead[m].mean()), va="center",
+                    fontsize=7, color=INK)
+    ax.set_xticks([2, 3, 4])
+    ax.set_xlim(1.6, 4.9)
+    ax.set_xlabel("droplets per job")
+    ax.set_ylabel("joint minus sequential (points)")
+    ax.set_title("by droplet count (bar: mean)", fontsize=9, color=INK)
+    ax = axes[1]
+    for kk, col, mk in ((2, C["ours"], "o"), (3, C["health-astar"], "s"), (4, C["shiro2022"], "^")):
+        m = keep & (k == kk)
+        ax.scatter(crowd[m], lead[m], s=24, color=col, marker=mk, edgecolor="white", linewidth=0.8, zorder=3,
+                   label=f"{kk} droplets")
+    ax.set_xlabel("crowding: droplet area / free electrodes (%)")
+    ax.set_title("by crowding", fontsize=9, color=INK)
+    ax.legend(loc="upper right", fontsize=7)
+    axes[0].set_ylim(-2, 52)
+    save(fig, "fig_droplets")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
     fig_route_length()
     fig_chip_life()
     fig_self_calibration()
+    fig_droplets()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

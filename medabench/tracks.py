@@ -70,6 +70,7 @@ class Track:
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
+    cluster: int = 1              # single droplet: dead electrodes in aligned c x c blocks of the same density (Exp 210)
     hidden: float = 0.0           # single droplet, frontier model: share of electrodes with a defect the sensor misses (Exp 159)
     assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
@@ -344,6 +345,10 @@ TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", s
 TRACKS["M-hard-r-elfar-30x60"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-elfar-30x60", model="elfar", bits=3,
                                          description=TRACKS["M-hard-r-30x60"].description + " Elfar et al.'s "
                                          "frontier move model and a 3-bit health sensor (Experiment 189).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 210: 2 x 2 fault clusters
+    TRACKS[f"{_b}-c2"] = _replace(TRACKS[_b], name=f"{_b}-c2", cluster=2,
+                                  description=TRACKS[_b].description + " Dead electrodes come in aligned 2 x 2 "
+                                  "blocks of the same density (Elfar et al., TCAD 2022 Sec. VII; Experiment 210).")
 TRACKS["M-hard-r-ds"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-ds", diag_sum=True,
                                  description=TRACKS["M-hard-r"].description + " A diagonal move takes h + w steps "
                                  "(Shiro et al.'s rule; Experiment 209).")
@@ -422,6 +427,10 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
     H, W = size, (track.width or size)           # rectangular chips (Experiment 182); square unless width is set
     rng = np.random.default_rng(seed)
     blocked = rng.random((H, W)) < b
+    if track.cluster > 1:                        # clustered faults (Elfar et al., TCAD 2022 Sec. VII; Experiment 210);
+        c = track.cluster                        # own random numbers, so starts, goals and wear match the base track
+        coarse = np.random.default_rng(seed + 73).random((-(-H // c), -(-W // c))) < b
+        blocked = np.kron(coarse, np.ones((c, c), bool))[:H, :W]
     if track.mode == "hard":
         degr = rng.random((H, W)) < 0.5
         decay = np.where(degr, rng.uniform(0.6, 1.0, (H, W)), 1.0)

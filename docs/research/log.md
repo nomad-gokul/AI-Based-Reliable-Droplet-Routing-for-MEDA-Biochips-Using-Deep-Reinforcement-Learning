@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (95): dead electrodes in 2 x 2 clusters (Experiment 210)
+
+Track option `cluster` (default 1, so every frozen track is unchanged): dead electrodes come in aligned c x c blocks of
+the same density, drawn from their own random numbers so that starts, goals and wear are those of the base track.
+Elfar et al. use uniform and 2 x 2-clustered faults (TCAD 2022 Sec. VII; `docs/research/realism.md`). Tracks (frozen)
+V-soft-c2, V-hard-c2, V-soft-elfar-c2, V-hard-elfar-c2; five planners; v1.0 scoring with each set's own tiers:
+  | board | ours | next best | lead, scattered (frozen) | lead, 2 x 2 clusters | router order |
+  |---|---|---|---|---|---|
+  | V-soft | 47.1 -> 49.3 % | health-aware A* 37.6 -> 43.0 % | +9.6 [+7.2, +11.9] | +6.3 [+4.2, +8.4] | same (tau 1.00) |
+  | V-hard | 52.1 -> 63.3 % | Shiro 2022 48.1 -> 56.2 % | +4.0 [+2.8, +5.2] | +7.1 [+5.9, +8.2] | same |
+  | V-soft-elfar | 46.4 -> 47.9 % | health-aware A* 37.2 -> 42.0 % | +9.2 [+6.8, +11.7] | +5.9 [+3.6, +8.2] | same |
+  | V-hard-elfar | 30.9 -> 34.8 % | health-aware A* 21.9 -> 28.3 % | +8.9 [+7.1, +10.7] | +6.5 [+5.1, +8.1] | same |
+Per setting (Exp 205's check): 136 comparisons, 106 ahead, 30 level, 0 behind. Holm (Exp 177) with the 16 claims of
+this experiment: 148 of 148, and 259 of 259 in all.
+
+What this says
+- With clustered faults the router order is unchanged on all four boards and ours stays first with a clear lead.
+- At the same density, clusters make every board easier for nearly every router, and most for health-aware A*: on
+  the soft boards its gap to ours shrinks by about 3 points. On the walled mean-health board the lead grows instead
+  (+4.0 to +7.1), with Shiro 2022 still second. Why the two board types move in opposite directions was not checked.
+
+Files: `medabench/tracks.py` (cluster, V-*-c2), `medabench/tasks/V-*-c2.json`, `experiments/exp210_clusters.py`,
+`results/clusters/`, `results/benchmark/V-*-c2/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (94): several droplets under Shiro et al.'s diagonal rule (Experiment 209)
 
 The multi-droplet executor (`medabench/multi.py`) and task builder now honour the chip's diagonal and reshape rules

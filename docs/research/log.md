@@ -17,8 +17,8 @@ per-job success over 10 chips x 1,000 jobs:
 
 What this says
 - Under every wear setting the self-calibrating router reaches (or slightly passes) the correct-sensor level, ahead
-  on every chip. The fault costs most on chips that wear slowly or shallowly, where electrodes spend long in the
-  partly-worn band that a low reading pushes towards "dead"; there calibration is worth +16 to +18 points.
+  on every chip. The fault costs most on chips that wear slowly or shallowly, probably because electrodes spend long in
+  the partly-worn band that a low reading pushes towards "dead"; there calibration is worth +16 to +18 points.
 
 Files: `medabench/tracks.py` (L-elfar-*-bm25 wear variants), `medabench/tasks/L-elfar-*-bm25.json`,
 `experiments/exp172_calibration_wear.py`, `results/stale_health/SUMMARY_calibration_wear.md`, `results/benchmark/L-elfar-*-bm25/`.

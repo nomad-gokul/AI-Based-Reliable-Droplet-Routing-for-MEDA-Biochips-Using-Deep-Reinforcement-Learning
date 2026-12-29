@@ -21,8 +21,8 @@ board's headline settings:
 What this says
 - Reading health too high hardly matters (within 0.8 points): the 3-bit sensor already rounds down, and a
   too-hopeful map still ranks electrodes in the right order. Reading it too low costs ours 5 points without walls
-  and 8 with walls, because electrodes that still work read as dead and the planner detours or refuses the short
-  path; health-aware A* loses less (it never reshapes through them). Ours stays significantly ahead of every
+  and 8 with walls, probably because electrodes that still work read as dead and the planner detours (not
+  checked move by move); health-aware A* changes by -2.4 to +0.6 points. Ours stays significantly ahead of every
   router under both biases.
 - Practical note for the paper: a calibrated or optimistic health reading is safer than a pessimistic one, in line
   with the bin-midpoint result (Exps 49, 113).

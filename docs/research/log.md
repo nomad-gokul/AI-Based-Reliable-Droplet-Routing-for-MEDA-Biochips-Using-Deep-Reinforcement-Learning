@@ -54,6 +54,37 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (82): defects the sensor misses, on the 30 x 60 chip (Experiment 202)
+
+Tracks (frozen) V-soft-elfar-30x60-h03, V-hard-elfar-30x60-h03 and L-elfar-30x60-h03: 3 % of the working electrodes
+dead but reading as before (start and goal footprints spared), as in Exps 159 and 161. Boards scored on the headline
+settings of the board without missed defects:
+  | track | ours | failure-aware | health-aware A* | Shiro 2022 | A* | ours minus health-aware A* | failure-aware minus ours |
+  |---|---|---|---|---|---|---|---|
+  | V-soft-elfar-30x60 | 48.0 % |  | 26.7 % | 14.0 % | 2.3 % | +21.3 [+15.7, +27.0] |  |
+  | V-soft-elfar-30x60-h03 | 34.3 % | 35.3 % | 20.0 % | 11.7 % | 2.3 % | +14.3 [+9.3, +19.7] | +1.0 [-0.3, +2.3] |
+  | V-hard-elfar-30x60 | 26.1 % |  | 14.8 % | 12.9 % | 4.3 % | +11.3 [+9.5, +13.2] |  |
+  | V-hard-elfar-30x60-h03 | 18.3 % | 18.1 % | 11.6 % | 9.3 % | 3.6 % | +6.7 [+5.2, +8.3] | -0.3 [-0.5, -0.1] |
+  
+  Over a chip's life (10 chips x 1,000 jobs, per-job success):
+  
+  | track | ours | health-aware A* | ours minus health-aware A* (95 % CI, chips ahead) |
+  |---|---|---|---|
+  | L-elfar-30x60 | 31.5 % | 22.9 % | +8.6 [+7.4, +9.9], 10/10 |
+  | L-elfar-30x60-h03 | 27.6 % | 19.5 % | +8.1 [+7.2, +9.1], 10/10 |
+
+What this says
+- On the real chip's shape the missed defects cost every router, ours most in points (48.0 to 34.3 % on the soft
+  board), but ours keeps a clear lead over health-aware A* on both boards (+14.3 and +6.7) and over the chip's life
+  (+8.1, 10 of 10 chips). The life lead barely moves (+8.6 without missed defects).
+- Marking electrodes dead after unlikely failure runs (failure-aware) again adds nothing that holds (+1.0 with a CI
+  through zero; -0.3 on the walled board), as on 30 x 30 (Exp 159). Missed defects stay an open limitation of every
+  router here, not a reason to prefer another one.
+
+Files: `medabench/tracks.py` (V-*-elfar-30x60-h03, L-elfar-30x60-h03), `medabench/tasks/*-30x60-h03.json`,
+`experiments/exp202_hidden_30x60.py`, `results/stale_health/SUMMARY_hidden_30x60.md`,
+`results/stale_health/*-30x60*_hid_long.csv`, `results/benchmark/*-30x60-h03/`.
+
 ## 2026-12-29 (81): planning time on the 30 x 60 chip and under Shiro et al.'s diagonal rule (Experiment 201)
 
 Time of one `plan` call (ms, one core, other jobs running), 10 tasks per blockage level, tasks that have a route

@@ -313,6 +313,9 @@ TRACKS["L-elfar-30x60-bm25"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-3
 TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", size=30, width=60, n=50,
                                    description=TRACKS["M-hard-r"].description + " Chip 30 x 60, the size of the "
                                    "fabricated MEDA biochip (Liang et al., TCAD 2020); 50 tasks per setting (Exp 184).")
+TRACKS["M-hard-r-elfar-30x60"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-elfar-30x60", model="elfar", bits=3,
+                                         description=TRACKS["M-hard-r-30x60"].description + " Elfar et al.'s "
+                                         "frontier move model and a 3-bit health sensor (Experiment 189).")
 for _b in ("V-soft", "V-hard", "L-simple", "M-hard-r"):  # Experiments 178, 180: mean-health model
     for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):
         TRACKS[f"{_b}-{_sfx}"] = _replace(TRACKS[_b], name=f"{_b}-{_sfx}", move_exp=_m,

@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (85): fresh task sets on the 30 x 60 chip (Experiment 203)
+
+Tracks (frozen) V-soft-30x60-alt1, V-hard-30x60-alt1, V-soft-elfar-30x60-alt1 and V-hard-elfar-30x60-alt1: one fresh
+task set per board (same generator, seed offset 1 million), five planners, v1.0 scoring with each set's own tiers
+(as Exp 41). Headline on time, frozen set against fresh set:
+  | board | ours | health-aware A* | Shiro 2022 | Keszocze 2017 | A* | lead of ours, frozen | lead of ours, fresh |
+  |---|---|---|---|---|---|---|---|
+  | V-soft-30x60 | 43.3 / 46.6 % | 30.7 / 32.2 % | 27.3 / 29.2 % | 13.3 / 15.0 % | 13.3 / 15.0 % | +12.7 [+10.3, +15.1] | +14.3 [+11.9, +16.9] |
+  | V-hard-30x60 | 57.5 / 55.3 % | 38.1 / 35.1 % | 49.1 / 47.3 % | 33.9 / 31.1 % | 27.8 / 24.6 % | +8.4 [+6.8, +10.1] | +8.1 [+6.5, +9.6] |
+  | V-soft-elfar-30x60 | 48.0 / 47.1 % | 26.7 / 31.9 % | 14.0 / 22.1 % | 2.3 / 4.7 % | 2.3 / 4.7 % | +21.3 [+15.7, +27.0] | +15.2 [+12.3, +18.0] |
+  | V-hard-elfar-30x60 | 26.1 / 29.8 % | 14.8 / 15.0 % | 12.9 / 14.8 % | 5.5 / 5.6 % | 4.3 / 4.4 % | +11.3 [+9.5, +13.2] | +14.8 [+12.6, +17.2] |
+(The lead is over the next best router on each set: Shiro 2022 on V-hard-30x60, health-aware A* elsewhere.)
+
+What this says
+- The 30 x 60 leaderboard is the same on a fresh task set: identical router order on all four boards (Kendall tau
+  1.00; A* and Keszocze 2017 tie on the soft boards on both sets), and our lead holds with intervals well clear of
+  zero (+8.1 to +15.2). The largest change is on V-soft-elfar-30x60, where the frozen set's lead (+21.3, one headline
+  setting, wide interval) comes down to +15.2 on the fresh set.
+
+Files: `medabench/tracks.py` (V-*-30x60-alt1), `medabench/tasks/V-*-30x60-alt1.json`, `experiments/exp203_fresh_30x60.py`,
+`results/fresh_task_sets/SUMMARY_30x60.md`, `results/fresh_task_sets/V-*-30x60*_long.csv`, `results/benchmark/V-*-30x60-alt1/`.
+
 ## 2026-12-29 (84): the robustness figure now shows Shiro et al.'s diagonal rule
 
 `figures/fig_robustness.*` gains a group "diagonal takes h + w (Shiro)" with the lead of ours over the next best

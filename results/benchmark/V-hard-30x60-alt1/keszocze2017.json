@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "keszocze2017",
+  "citation": "Keszocze et al., Exact routing for MEDA biochips, ASP-DAC 2017",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "V-hard-30x60-alt1",
+  "quick": false,
+  "seconds": 6.0,
+  "commit": "bbd80b8",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 95,
+   "on_time_ci95": [
+    0.2666274830211129,
+    0.37134177464472345
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 137.19333333333333,
+   "reshapes_per_task": 0.05333333333333334
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 123,
+   "on_time_ci95": [
+    0.3558229870903305,
+    0.4664528303092618
+   ],
+   "delivered": 297,
+   "delivered_ci95": [
+    0.9710159953649371,
+    0.9965934432372818
+   ],
+   "mean_time_delivered": 137.96632996632997,
+   "reshapes_per_task": 0.35333333333333333
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 137,
+   "on_time_ci95": [
+    0.40120190611211703,
+    0.5132271911543533
+   ],
+   "delivered": 271,
+   "delivered_ci95": [
+    0.8646174890590971,
+    0.9318501440760628
+   ],
+   "mean_time_delivered": 151.60885608856088,
+   "reshapes_per_task": 0.66
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 71,
+   "on_time_ci95": [
+    0.19208795133542217,
+    0.28790425513005197
+   ],
+   "delivered": 162,
+   "delivered_ci95": [
+    0.4834506745713475,
+    0.5955378510288337
+   ],
+   "mean_time_delivered": 144.52469135802468,
+   "reshapes_per_task": 0.5
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 40,
+   "on_time_ci95": [
+    0.09946587636064691,
+    0.17647263897102589
+   ],
+   "delivered": 74,
+   "delivered_ci95": [
+    0.20129303378573715,
+    0.29844630407978223
+   ],
+   "mean_time_delivered": 117.32432432432432,
+   "reshapes_per_task": 0.22666666666666666
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 21,
+   "on_time_ci95": [
+    0.04623659396060609,
+    0.10463675583744661
+   ],
+   "delivered": 37,
+   "delivered_ci95": [
+    0.09081679971281557,
+    0.1653745842188119
+   ],
+   "mean_time_delivered": 84.94594594594595,
+   "reshapes_per_task": 0.1
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 11,
+   "on_time_ci95": [
+    0.02059509146818067,
+    0.06445448699638771
+   ],
+   "delivered": 21,
+   "delivered_ci95": [
+    0.04623659396060609,
+    0.10463675583744661
+   ],
+   "mean_time_delivered": 75.95238095238095,
+   "reshapes_per_task": 0.09333333333333334
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.0018301100329710784,
+    0.023978074231461442
+   ],
+   "delivered": 4,
+   "delivered_ci95": [
+    0.005196877684679467,
+    0.03377606084644991
+   ],
+   "mean_time_delivered": 46.75,
+   "reshapes_per_task": 0.0
+  }
+ ]
+}

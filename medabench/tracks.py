@@ -336,6 +336,8 @@ for _b in ("V-soft-elfar", "V-hard-elfar", "L-elfar"):   # Experiment 202: senso
     TRACKS[f"{_b}-30x60-h03"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-30x60-h03", hidden=0.03,
                                          description=TRACKS[f"{_b}-30x60"].description + " 3 % of the working "
                                          "electrodes are dead but still read as before (Experiment 202).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 203: fresh task sets on 30 x 60
+    TRACKS[f"{_b}-30x60-alt1"] = _fresh(TRACKS[f"{_b}-30x60"], f"{_b}-30x60-alt1", 1_000_000)
 TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", size=30, width=60, n=50,
                                    description=TRACKS["M-hard-r"].description + " Chip 30 x 60, the size of the "
                                    "fabricated MEDA biochip (Liang et al., TCAD 2020); 50 tasks per setting (Exp 184).")

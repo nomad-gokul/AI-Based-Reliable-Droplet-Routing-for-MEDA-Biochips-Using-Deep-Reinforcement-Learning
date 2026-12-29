@@ -54,6 +54,17 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (93): a figure of on time against blockage level (figure 10)
+
+`figures/fig_blockage.*`: on time (deadline ceil(1.5 T)) against the share of dead electrodes on the four frozen
+30 x 30 boards, for ours, health-aware A*, Shiro 2022 and A*, with each board's headline (medium + hard) levels
+shaded; read from results/published_v1, nothing rescored. Keszocze 2017 and the rebuilt Elfar 2023 stay in the
+board tables to keep the figure to four colours. The figure shows what Exps 206 and 208 test: ours is never
+below another curve by more than 0.3 points (one task in 300, V-hard-elfar at 20 %), the gap is widest at the medium
+levels, and the curves meet at the easiest and the stress levels.
+
+Files: `experiments/make_figures.py` (fig_blockage), `figures/fig_blockage.png`, `figures/fig_blockage.pdf`.
+
 ## 2026-12-29 (92): the per-setting check at other deadlines (Experiment 208)
 
 Exp 205's check on the frozen 30 x 30 boards and the four 30 x 60 boards (68 settings, 340 comparisons with the five

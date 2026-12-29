@@ -20,6 +20,9 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
 9. fig_bioassays:       bioassay chip life (runs before the first late run, mean over 20 chips with 95 % bootstrap
                         CI) on 24 x 24 and on the fabricated chip's 30 x 60, ours, health-aware A*, Shiro 2022, A*
                         (Exps 66, 187).
+10. fig_blockage:       on time against blockage level on the four frozen 30 x 30 boards, ours, health-aware A*,
+                        Shiro 2022 and A* (results/published_v1); the shaded levels are each board's headline
+                        (medium + hard) settings.
 """
 import os
 import re
@@ -316,6 +319,42 @@ def fig_bioassays():
     plt.close(fig)
 
 
+def fig_blockage():
+    import sys
+    sys.path.insert(0, ROOT)
+    from medaroute import scoring
+    names = (("Health- and velocity-aware reshaping (ours)", "ours", C["ours"], "o"),
+             ("Health-aware A*", "health-aware A*", C["health-astar"], "s"),
+             ("Shiro 2022", "Shiro 2022", C["shiro2022"], "^"), ("A*", "A*", C["astar"], "D"))
+    fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.6), sharey=True)
+    for ax, (b, title) in zip(axes.flat, (("V-soft", "V-soft, mean-health model"), ("V-hard", "V-hard, mean-health model"),
+                                          ("V-soft-elfar", "V-soft, Elfar move model"),
+                                          ("V-hard-elfar", "V-hard, Elfar move model"))):
+        data = scoring.load(os.path.join(RES, "published_v1", f"{b}_long.csv"))
+        tiers = scoring.tiers_from_results(data, 1.5)
+        S = sorted(data, key=lambda k: float(k[1:]))
+        x = np.array([100 * float(k[1:]) for k in S])
+        for xs, k in zip(x, S):
+            if tiers[k] in scoring.HEADLINE_TIERS:
+                w = (x[1] - x[0]) / 2 if len(x) > 1 else 1
+                ax.axvspan(xs - w * 0.9, xs + w * 0.9, color=GRID, alpha=0.6, lw=0, zorder=0)
+        for n, lab, col, mk in names:
+            y = np.array([100 * scoring.on_time(data[k][n], 1.5).mean() for k in S])
+            ax.plot(x, y, color=col, marker=mk, ms=4.5, lw=2, label=lab, zorder=3)
+        ax.set_title(title, fontsize=9, color=INK)
+        ax.set_xlabel("dead electrodes, crossable (%)" if "soft" in b else "dead electrodes, walls (%)", fontsize=8)
+        ax.set_ylim(-3, 103)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("on time (%)")
+    axes[0, 0].legend(loc="upper right", fontsize=7.5)
+    fig.text(0.01, 0.005, "Deadline ceil(1.5 T); shaded: each board's headline (medium + hard) levels; 300 tasks per "
+             "level; Keszocze 2017 and the rebuilt Elfar 2023 are in the board tables.", fontsize=6.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(OUT, f"fig_blockage.{ext}"), dpi=200)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -327,6 +366,7 @@ def main():
     fig_sudden_fault()
     fig_robustness()
     fig_bioassays()
+    fig_blockage()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

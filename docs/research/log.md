@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (105): the loose-deadline limit on walled chips has no headroom
+
+Noted in `limits.md` from Exp 59's stored exact computation: on V-hard at a 2 x deadline the deadline-aware optimum
+is 34.6 % on the headline levels, ours is 34.6 %, and Shiro 2022 is 0.3 points below. The level result there (limit
+1) is a ceiling every shape-changing router reaches, not ground ours leaves to others.
+
 ## 2026-12-29 (104): is the small-chip limit only about route length? (Experiment 216)
 
 V-soft and V-hard at sides 20 to 90 (Exp 143's tracks), headline settings of each size, ours minus the reference

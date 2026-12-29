@@ -73,6 +73,7 @@ class ShapeChip:
         return float(self.p[st[2]][st[0], st[1]])
 
     move_exp = 1.0       # true step success is p ** move_exp while planning assumes p (Exps 175, 178)
+    diag_sum = False     # a diagonal move takes h + w steps (Shiro et al.'s rule) instead of max(h, w) (Exp 190)
 
     def step_prob(self, u, v, true=True):
         """Success probability of the step u -> v: mean health under the droplet
@@ -96,7 +97,8 @@ class ShapeChip:
                     continue
                 nxt = (y + dy, x + dx, s)
                 if self.valid(nxt):
-                    dur = 1 if self.unit_speed else ww if dy == 0 else hh if dx == 0 else max(hh, ww)
+                    dur = 1 if self.unit_speed else ww if dy == 0 else hh if dx == 0 else \
+                        (hh + ww if self.diag_sum else max(hh, ww))
                     yield nxt, dur, self.step_prob(st, nxt, true=False)
         if not reshape:
             return

@@ -64,6 +64,7 @@ class Track:
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
     width: int = 0                # single droplet, lifetime, walled multi, bioassay: chip width (0 = square, width = size; Experiment 182)
+    diag_sum: bool = False        # single droplet, lifetime: a diagonal move takes h + w steps (Shiro et al.; Exp 190)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
@@ -307,6 +308,10 @@ for _a in ("pcr", "invitro", "protein"):                # Experiment 188
     TRACKS[f"A-{_a}-30x60-bm25"] = _replace(TRACKS[f"A-{_a}-30x60"], name=f"A-{_a}-30x60-bm25", bias=-0.25,
                                             description=TRACKS[f"A-{_a}-30x60"].description + " The health sensor "
                                             "reads 0.25 low (Experiment 188).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-elfar"):   # Experiment 190
+    TRACKS[f"{_b}-ds"] = _replace(TRACKS[_b], name=f"{_b}-ds", diag_sum=True,
+                                  description=TRACKS[_b].description + " A diagonal move takes h + w steps, the "
+                                  "rule Shiro et al. state, instead of max(h, w) (Experiment 190).")
 TRACKS["L-elfar-30x60-bm25"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-30x60-bm25", bias=-0.25,
                                         description=TRACKS["L-elfar-30x60"].description + " The health sensor reads "
                                         "0.25 low (Experiment 185).")
@@ -420,6 +425,8 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
         chip = ShapeChip(health, shapes, walls=walls)
         chip.move_exp = track.move_exp
     chip.unit_speed = track.unit_speed
+    if track.diag_sum:
+        chip.diag_sum = True
     start, goal = (*s, base), (*g, base)
     ref = plan(chip, start, goal, "time", True)  # least possible time, health ignored
     if track.routable_only and not ref:          # redraw an unroutable task (Experiment 119)
@@ -523,6 +530,8 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     W = WearingChip(20_000 + chip_id, track.size, shapes, track.model, track.bits, track.noise, track.wear_scale,
                     track.tau, track.bias, track.bias_sd, track.bias_drift, track.scale,
                     track.bias_step, track.move_exp, track.width)      # size 30 for every frozen lifetime track
+    if track.diag_sum:
+        W.chip.diag_sum = True
     ports = make_ports(rng, track.size, *shapes[base], width=track.width)
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

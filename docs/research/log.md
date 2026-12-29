@@ -54,6 +54,17 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (74): regression check of the analysis scripts added since Exp 162 (Experiment 195)
+
+All 26 analysis scripts of Exps 163-193 that read stored results (163-166, 169, 172-185, 187-193, and 177 last) were
+rerun on the current code: every one exits without error and rewrites its summaries and long CSVs byte for byte
+(`git status` clean afterwards). Not rerun here: Exp 167's multi-droplet replays (about 50 min each) and the exact
+optimum runs of Exps 186 and 194 (about 15 min each), which recompute rather than read.
+
+What this says
+- The new options (rectangular chips, move-model exponent, diagonal and reshape rules, sudden sensor faults) did not
+  change any earlier result, and every table added today is rebuilt by the scripts in `experiments/reproduce_dec27.sh`.
+
 ## 2026-12-29 (73): ours is at 97-98 % of the exact optimum under Shiro et al.'s diagonal rule (Experiment 194)
 
 Exp 137's exact values (no dice) on V-soft-ds and V-hard-ds (a diagonal move takes h + w steps), headline settings from

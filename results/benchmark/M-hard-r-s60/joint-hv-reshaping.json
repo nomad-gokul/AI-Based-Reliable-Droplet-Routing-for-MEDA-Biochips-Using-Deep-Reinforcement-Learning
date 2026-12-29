@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-hv-reshaping",
+  "citation": "joint CBS + action dependency graph with health- and velocity-aware reshaping (this repository, Experiment 13)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r-s60",
+  "quick": false,
+  "seconds": 993.1,
+  "commit": "d4c486b",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.06,
+   "n": 50,
+   "on_time": 32,
+   "on_time_ci95": [
+    0.5014076201030195,
+    0.7586143703281711
+   ],
+   "delivered": 50,
+   "delivered_ci95": [
+    0.9286499658256813,
+    1.0
+   ],
+   "mean_time_delivered": 232.5,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.08,
+   "n": 50,
+   "on_time": 39,
+   "on_time_ci95": [
+    0.6475818431054045,
+    0.8724621377569771
+   ],
+   "delivered": 50,
+   "delivered_ci95": [
+    0.9286499658256813,
+    1.0
+   ],
+   "mean_time_delivered": 281.84,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.06,
+   "n": 50,
+   "on_time": 38,
+   "on_time_ci95": [
+    0.6258705062480763,
+    0.8570274759812779
+   ],
+   "delivered": 50,
+   "delivered_ci95": [
+    0.9286499658256813,
+    1.0
+   ],
+   "mean_time_delivered": 255.16,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.08,
+   "n": 50,
+   "on_time": 25,
+   "on_time_ci95": [
+    0.36644286412332855,
+    0.6335571358766714
+   ],
+   "delivered": 48,
+   "delivered_ci95": [
+    0.8653966212204534,
+    0.9889613473391734
+   ],
+   "mean_time_delivered": 338.4583333333333,
+   "merges": 0
+  }
+ ]
+}

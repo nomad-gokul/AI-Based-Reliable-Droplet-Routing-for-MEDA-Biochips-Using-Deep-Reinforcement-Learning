@@ -227,6 +227,9 @@ TRACKS["M-hard-r"] = _replace(TRACKS["M-hard"], name="M-hard-r", routable_only=T
                                           "droplet's goal cannot be reached is redrawn (v1.1 proposal 9, Experiment 115).")
 TRACKS["M-hard-r2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r2", levels=(0.10, 0.12),
                                description=TRACKS["M-hard-r"].description + " Walls 10 and 12 % (at 15 % almost no task is routable; Experiment 116).")
+TRACKS["M-hard-r-s60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-s60", size=60, n=50, levels=(0.06, 0.08),
+                                   description=TRACKS["M-hard-r"].description + " Walls 6 and 8 %; chip 60 x 60, 50 tasks per "
+                                   "setting (Experiment 141).")
 TRACKS["M-hard-r2-alt1"] = _replace(TRACKS["M-hard-r2"], name="M-hard-r2-alt1", seed_offset=1_000_000_000,
                                     description=TRACKS["M-hard-r2"].description + " A fresh task set (Experiment 118).")
 TRACKS["V-hard-r"] = _replace(TRACKS["V-hard"], name="V-hard-r", routable_only=True,

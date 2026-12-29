@@ -3,6 +3,32 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (18): with the same droplets on a 60 x 60 chip, joint planning's lead shrinks but stays large (Experiment 141)
+
+Track M-hard-r-s60 (frozen): M-hard-r (routable tasks only) with walls 6 and 8 % on a 60 x 60 chip, 2 or 3
+droplets, 50 tasks per setting (at 10-12 % walls almost no 60 x 60 task is routable, so M-hard-r2's levels could
+not be used). v1.0 multi-droplet scoring; every setting falls in the easy tier, so per setting (on time at 2 x):
+  | setting | health-aware A* (seq.) | Shiro 2022 (seq.) | sequential reshaping | joint planning | joint-on-time-fast |
+  |---|---|---|---|---|---|
+  | 2 droplets, 6 % | 48.0 % | 88.0 % | 86.0 % | 100.0 % | 100.0 % |
+  | 2 droplets, 8 % | 16.0 % | 82.0 % | 86.0 % | 98.0 % | 98.0 % |
+  | 3 droplets, 6 % | 26.0 % | 86.0 % | 84.0 % | 100.0 % | 100.0 % |
+  | 3 droplets, 8 % | 6.0 % | 68.0 % | 64.0 % | 96.0 % | 96.0 % |
+Mean over the four settings against joint planning: sequential reshaping -18.5 [-24.0, -13.5], Shiro 2022
+-17.5 [-22.5, -12.5], health-aware A* -74.5. Same settings on 30 x 30 (Exp 115): sequential reshaping 79 / 75 /
+46 / 38 % against joint 92 / 92 / 94 / 81 %.
+
+What this says
+- Joint planning delivers 96-100 % on time on the larger chip and is ahead of every sequential router in every
+  setting. Its lead over sequential reshaping falls from about +30 points on 30 x 30 to +18.5 on 60 x 60 with the
+  same number of droplets, because the droplets meet less often on a larger chip; the gain from joint planning is
+  a gain from coordination and scales with crowding (as Exps 63 and 97 found with more droplets), not with size.
+- Health-aware A* with a fixed shape falls further (24 %): on a large walled chip a fixed-shape droplet is
+  blocked more often.
+
+Files: `medabench/tracks.py` (M-hard-r-s60), `medabench/tasks/M-hard-r-s60.json`, `experiments/exp141_m_hard_s60.py`,
+`results/m_hard/SUMMARY_M-hard-r-s60.md`, `results/m_hard/M-hard-r-s60_long.csv`, `results/benchmark/M-hard-r-s60/`.
+
 ## 2026-12-29 (17): under Elfar's move model the lead also grows on a 60 x 60 chip (Experiment 140)
 
 Tracks V-soft-elfar-s60 and V-hard-elfar-s60 (frozen): the Elfar-model boards (frontier move model, 3-bit sensor) on

@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "seq-health-astar",
+  "citation": "health-aware A* (fixed shape), prioritised planning as in Experiment 12",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "M-hard-r-s60",
+  "quick": false,
+  "seconds": 584.9,
+  "commit": "d4c486b",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "droplets": 2,
+   "blockage": 0.06,
+   "n": 50,
+   "on_time": 11,
+   "on_time_ci95": [
+    0.12753786224302288,
+    0.35241815689459555
+   ],
+   "delivered": 35,
+   "delivered_ci95": [
+    0.562493877226366,
+    0.8089661091039063
+   ],
+   "mean_time_delivered": 315.9714285714286,
+   "merges": 0
+  },
+  {
+   "droplets": 2,
+   "blockage": 0.08,
+   "n": 50,
+   "on_time": 5,
+   "on_time_ci95": [
+    0.04347512399157111,
+    0.2136049033478839
+   ],
+   "delivered": 9,
+   "delivered_ci95": [
+    0.0977008273245379,
+    0.3079631945470261
+   ],
+   "mean_time_delivered": 220.88888888888889,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.06,
+   "n": 50,
+   "on_time": 4,
+   "on_time_ci95": [
+    0.031549003255790686,
+    0.18838502545063704
+   ],
+   "delivered": 25,
+   "delivered_ci95": [
+    0.36644286412332855,
+    0.6335571358766714
+   ],
+   "mean_time_delivered": 414.96,
+   "merges": 0
+  },
+  {
+   "droplets": 3,
+   "blockage": 0.08,
+   "n": 50,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.07135003417431873
+   ],
+   "delivered": 5,
+   "delivered_ci95": [
+    0.04347512399157111,
+    0.2136049033478839
+   ],
+   "mean_time_delivered": 386.0,
+   "merges": 0
+  }
+ ]
+}

@@ -3,28 +3,56 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (13): a spare position per site gives 8-11 % more jobs with any router (Experiment 136)
+
+Replay of the L-elfar and L-simple chips (the tracks' 10 chips, jobs, executor numbers and wear; the fixed-site runs
+reproduce the stored results exactly). Each of the six sites gets a second footprint next to it (one footprint to
+the right, left, below or above, on the chip and overlapping no other site). Before each job the controller picks,
+for start and goal, the footprint with the higher sensed (3-bit) mean health; deadline 1.5 x the least time of the
+chosen pair.
+  | track | router | fixed sites | two per site | ratio of successful jobs [95 % CI], chips higher |
+  |---|---|---|---|---|
+  | L-elfar | ours | 27.1 % (last success 694) | 29.3 % (last 808) | x 1.08 [1.06, 1.10], 10/10 |
+  | L-elfar | health-aware A* | 23.4 % (611) | 25.5 % (686) | x 1.09 [1.07, 1.11], 10/10 |
+  | L-simple | ours | 48.7 % | 52.5 % | x 1.09 [1.03, 1.16], 8/10 |
+  | L-simple | health-aware A* | 38.9 % | 42.6 % | x 1.11 [1.04, 1.18], 9/10 |
+With spare sites ours still leads health-aware A* by 38 (L-elfar) and 99 (L-simple) successful jobs per chip,
+ahead on 10/10 chips.
+
+What this says
+- As Exp 135 predicted, site wear limits life: a single spare footprint per site, chosen by health, adds 8-11 %
+  successful jobs and about 110 jobs of useful life on L-elfar, for either router. The routing gain and the
+  placement gain add up: ours with spare sites gets 1.25 x the jobs of health-aware A* with fixed sites
+  (293 against 234 on L-elfar).
+- This is a chip-design lever outside the benchmark's routing task (the task sets keep fixed sites); it belongs in
+  the paper's discussion as the next step for chip life, not as a router result.
+
+Files: `experiments/exp136_spare_sites.py`, `results/chip_death/SUMMARY_spare_L-elfar.md`, `SUMMARY_spare_L-simple.md`.
+Correction to entry (12): its replay first used chip ids 0-3 rather than the track's chips; re-run on the
+track's first four chips (the numbers above in that entry are the re-run's; the picture is unchanged).
+
 ## 2026-12-29 (12): L-elfar chips stop working because the sites wear out and no route can meet the deadline (Experiment 135)
 
-Ours and health-aware A* replay chips 0-3 of L-elfar-3k for 1,000 jobs (same jobs, executor numbers and wear as
+Ours and health-aware A* replay the first four chips of L-elfar-3k for 1,000 jobs (same jobs, executor numbers and wear as
 the scorer). Every 100 jobs: success in the block, mean true health under the six site footprints and over the
 other electrodes the router has used, and the median ratio of the best expected route time on the worn chip (true
 health, mean-health move model) to the health-blind least time T that sets the deadline (1.5 T):
   | jobs | ours: success / site health / other health / best time / T | health-aware A*: same |
   |---|---|---|
-  | 100 | 100.0 % / 0.85 / 0.92 / 1.07 | 98.8 % / 0.85 / 0.92 / 1.07 |
-  | 200 | 84.2 % / 0.71 / 0.85 / 1.22 | 79.8 % / 0.72 / 0.85 / 1.22 |
-  | 300 | 48.0 % / 0.60 / 0.80 / 1.38 | 39.5 % / 0.61 / 0.80 / 1.40 |
-  | 400 | 16.0 % / 0.52 / 0.75 / 1.56 | 11.2 % / 0.54 / 0.75 / 1.58 |
-  | 600 | 1.5 % / 0.41 / 0.67 / 1.91 | 0.5 % / 0.42 / 0.66 / 1.92 |
-  | 1000 | 0.2 % / 0.24 / 0.52 / 2.80 | 0.0 % / 0.24 / 0.51 / 2.84 |
+  | 100 | 99.5 % / 0.85 / 0.92 / 1.06 | 97.5 % / 0.85 / 0.92 / 1.06 |
+  | 200 | 84.7 % / 0.71 / 0.85 / 1.21 | 77.5 % / 0.72 / 0.85 / 1.21 |
+  | 300 | 49.2 % / 0.60 / 0.80 / 1.37 | 39.0 % / 0.62 / 0.79 / 1.38 |
+  | 400 | 22.0 % / 0.51 / 0.75 / 1.54 | 15.5 % / 0.54 / 0.74 / 1.55 |
+  | 600 | 1.8 % / 0.40 / 0.65 / 1.90 | 0.5 % / 0.43 / 0.64 / 1.91 |
+  | 1000 | 0.5 % / 0.24 / 0.50 / 2.82 | 0.0 % / 0.25 / 0.49 / 2.86 |
 
 What this says
 - The six sites, where every job starts and ends, wear about twice as fast as the rest (health 0.85 to 0.24 against
-  0.92 to 0.52 over 1,000 jobs), and both routers wear them the same. By about job 400 even the best route on the
+  0.92 to 0.50 over 1,000 jobs), and both routers wear them the same. By about job 400 even the best route on the
   worn chip is expected to take more than 1.5 x the least time, so the deadline cannot be met whatever the router:
   the end of the chip's useful life is set by site wear and the deadline, not by routing.
-- Ours' life gain (Exp 134) is earned in the window where a good route still fits (jobs 100-500: e.g. 48.0 against
-  39.5 % in jobs 201-300). Extending life further is a placement question (moving or duplicating the sites), which
+- Ours' life gain (Exp 134) is earned in the window where a good route still fits (jobs 100-500: e.g. 49.2 against
+  39.0 % in jobs 201-300). Extending life further is a placement question (moving or duplicating the sites), which
   agrees with the negative results of Exps 11 and 67 on wear-aware routing.
 
 Files: `experiments/exp135_why_chips_die.py`, `results/chip_death/SUMMARY.md`.

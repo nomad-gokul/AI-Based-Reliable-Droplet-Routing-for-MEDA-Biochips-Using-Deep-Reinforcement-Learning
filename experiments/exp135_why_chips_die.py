@@ -1,6 +1,6 @@
 """
 Experiment 135: why every L-elfar chip stops working after about 700 jobs whatever the router. Ours and health-aware
-A* replay chips 0-3 of L-elfar-3k (the same jobs, executor random numbers and wear as the scorer) for 1,000 jobs.
+A* replay the first four chips of L-elfar-3k (the same jobs, executor random numbers and wear as the scorer) for 1,000 jobs.
 Every 100 jobs: success in the block, mean true health under the six site footprints (where every job starts and
 ends) and over the rest of the electrodes the router has used, and the least possible time T of the block's jobs
 on the worn chip relative to the fresh chip.
@@ -22,7 +22,7 @@ from medabench.tracks import SLACK, get_track, make_lifetime      # noqa: E402
 from medaroute.shapes import ShapeChip, plan                     # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "chip_death")
-CHIPS, JOBS = (0, 1, 2, 3), 1000
+CHIPS, JOBS = get_track("L-elfar-3k").chips[:4], 1000   # the track's first four chips
 
 
 def chip_run(rname, c):
@@ -53,7 +53,7 @@ def chip_run(rname, c):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    md = ["# Experiment 135: why L-elfar chips stop working (chips 0-3, mean over chips)", "",
+    md = ["# Experiment 135: why L-elfar chips stop working (the first four chips, mean over chips)", "",
           "| router | jobs | success | site health | other used electrodes' health | median best expected time / T |",
           "|---|---|---|---|---|---|"]
     for rname in ("hv-reshaping", "health-astar"):

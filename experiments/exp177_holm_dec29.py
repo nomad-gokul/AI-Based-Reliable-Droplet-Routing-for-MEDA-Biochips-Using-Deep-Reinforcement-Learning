@@ -6,7 +6,8 @@ four single-droplet boards with a wrong move model (Exp 176), and the same under
 four boards and chip life on L-simple) and with several droplets (Exp 180: joint planning against the three
 sequential routers on M-hard-r-m07/-m15, all settings, 2 x deadline), and on the fabricated chip's 30 x 60 shape (Exp 182: ours against the four other planners on
 four boards; Exp 183: ours against the three others over chip life on L-simple-30x60 and L-elfar-30x60;
-Exp 184: joint planning against the three sequential routers on M-hard-r-30x60). Exp 100's one-sided shifted bootstrap.
+Exp 184: joint planning against the three sequential routers on M-hard-r-30x60; Exp 187: ours against health-aware A* in bioassay chip
+life, runs before the first late run, on A-*-30x60). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -55,6 +56,12 @@ def main():
     for t in ("L-simple-30x60", "L-elfar-30x60"):
         for r, lab in (("health-astar", "health-aware A*"), ("shiro2022", "Shiro 2022"), ("astar", "A*")):
             claims.append((t, lab, *e100.pvalue([(life(t, "hv-reshaping"), life(t, r))], rng)))
+    for a in ("pcr", "invitro", "protein"):
+        t = f"A-{a}-30x60"
+        runs = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in
+                             np.load(os.path.join(RES, t, f"{r}.npz"))["success"].astype(bool)], float)
+                for r in ("hv-reshaping", "health-astar")}
+        claims.append((t, "health-aware A* (runs)", *e100.pvalue([(runs["hv-reshaping"], runs["health-astar"])], rng)))
     for tr in ("M-hard-r-m07", "M-hard-r-m15", "M-hard-r-30x60"):
         data = scoring.load(os.path.join(ROOT, "results", "m_hard", f"{tr}_{'rc' if '30x60' in tr else 'mm'}_long.csv"))
         for o in ("Sequential reshaping (ours)", "Shiro 2022 (sequential)", "Health-aware A* (sequential)"):
@@ -66,10 +73,11 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-185)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-187)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
-        md.append(f"| {tr} | {o} | {100 * pt:+.1f} pts | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")
+        lead = f"{pt:+.1f} runs" if "(runs)" in o else f"{100 * pt:+.1f} pts"
+        md.append(f"| {tr} | {o} | {lead} | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")
     md += ["", f"{int((adj < 0.05).sum())} of {m} hold after Holm at 0.05."]
     open(os.path.join(OUT, "SUMMARY_dec29b.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))

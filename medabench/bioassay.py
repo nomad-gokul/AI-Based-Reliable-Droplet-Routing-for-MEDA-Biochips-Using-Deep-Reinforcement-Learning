@@ -73,24 +73,26 @@ def load_dag(name):
     return nodes, preds, order
 
 
-def layout(fluids, size, shapes, base):
-    """Reservoirs spread along the chip edge, modules on an inner grid."""
+def layout(fluids, size, shapes, base, width=None):
+    """Reservoirs spread along the chip edge, modules on an inner grid (width: a rectangular chip, Exp 187)."""
     h, w = shapes[base]
-    edge = [int(round(t * (size - w))) for t in np.linspace(0, 1, len(fluids) + 2)[1:-1]]
-    res = {f: ((0 if i % 2 == 0 else size - h), edge[i], base) for i, f in enumerate(fluids)}
-    inner = [(int(size * a), int(size * b)) for a in (0.28, 0.6) for b in (0.12, 0.38, 0.62)]
-    sites = [(min(y, size - h), min(x, size - w), base) for y, x in inner]
-    return res, sites[:4], sites[4:6], (size // 2 - h // 2, size - w, base)
+    H, W = size, (width or size)
+    edge = [int(round(t * (W - w))) for t in np.linspace(0, 1, len(fluids) + 2)[1:-1]]
+    res = {f: ((0 if i % 2 == 0 else H - h), edge[i], base) for i, f in enumerate(fluids)}
+    inner = [(int(H * a), int(W * b)) for a in (0.28, 0.6) for b in (0.12, 0.38, 0.62)]
+    sites = [(min(y, H - h), min(x, W - w), base) for y, x in inner]
+    return res, sites[:4], sites[4:6], (H // 2 - h // 2, W - w, base)
 
 
 class ElfarChip:
     """A chip on Elfar et al.'s degradation model that wears with use."""
 
-    def __init__(self, seed, size, shapes, bias=0.0):
+    def __init__(self, seed, size, shapes, bias=0.0, width=0):
         rng = np.random.default_rng(seed)
-        self.tau, self.c = elfar_degradation(rng, size, size)
-        self.n = np.zeros((size, size))
-        self.health = np.ones((size, size))
+        H, W = size, (width or size)                 # rectangular chips (Experiment 187)
+        self.tau, self.c = elfar_degradation(rng, H, W)
+        self.n = np.zeros((H, W))
+        self.health = np.ones((H, W))
         self.chip = FrontierChip(self.health, shapes, bits=3, bias=bias)   # bias: Experiment 151
 
     def wear(self, cur, v, dur):
@@ -105,7 +107,7 @@ def run_assay(transport_fn, chip, wear, dag, shapes, base):
     per-transport least times)."""
     nodes, preds, order = dag
     fluids = sorted({v[1] for v in nodes.values() if v[0] == "DISPENSE"})
-    res, mixers, detectors, output = layout(fluids, chip.H, shapes, base)
+    res, mixers, detectors, output = layout(fluids, chip.H, shapes, base, chip.W)
     where, parts = {}, []
     total, mix_i, det_i = 0, 0, 0
 
@@ -157,10 +159,10 @@ def run_assay(transport_fn, chip, wear, dag, shapes, base):
     return True, total, parts
 
 
-def ideal_time(dag, shapes, base, size=ASSAY_SIZE):
+def ideal_time(dag, shapes, base, size=ASSAY_SIZE, width=0):
     """Least possible time of one run on a fresh chip: transports at their least
     time plus operation times."""
-    fresh = ElfarChip(0, size, shapes)
+    fresh = ElfarChip(0, size, shapes, width=width)
 
     def tr(src, dst, T):
         path = plan(fresh.chip, src, dst, "time", True)

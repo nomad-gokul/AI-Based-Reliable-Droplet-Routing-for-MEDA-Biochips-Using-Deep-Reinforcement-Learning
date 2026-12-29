@@ -63,7 +63,7 @@ class Track:
     bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
-    width: int = 0                # single droplet, lifetime, walled multi: chip width (0 = square, width = size; Experiment 182)
+    width: int = 0                # single droplet, lifetime, walled multi, bioassay: chip width (0 = square, width = size; Experiment 182)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
@@ -299,6 +299,10 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-el
     TRACKS[f"{_b}-30x60"] = _replace(TRACKS[_b], name=f"{_b}-30x60", size=30, width=60,
                                      description=TRACKS[_b].description + " Chip 30 x 60, the size of the fabricated "
                                      "MEDA biochip (Liang et al., TCAD 2020; Experiment 182).")
+for _a in ("pcr", "invitro", "protein"):                # Experiment 187: bioassays on the fabricated chip's shape
+    TRACKS[f"A-{_a}-30x60"] = _replace(TRACKS[f"A-{_a}-c20"], name=f"A-{_a}-30x60", assay_size=30, width=60,
+                                       description=TRACKS[f"A-{_a}-c20"].description + " Chip 30 x 60, the size of "
+                                       "the fabricated MEDA biochip (Liang et al., TCAD 2020; Experiment 187).")
 TRACKS["L-elfar-30x60-bm25"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-30x60-bm25", bias=-0.25,
                                         description=TRACKS["L-elfar-30x60"].description + " The health sensor reads "
                                         "0.25 low (Experiment 185).")
@@ -596,9 +600,9 @@ def make_bioassay(track: Track, chip_id: int):
     shapes, base = shapes_and_base(track.aspect)
     dag = load_dag(track.assay)
     size = track.assay_size or ASSAY_SIZE
-    ideal = ideal_time(dag, shapes, base, size)
+    ideal = ideal_time(dag, shapes, base, size, track.width)
     limit = math.ceil(track.slack * ideal)
-    E = ElfarChip(50_000 + chip_id, size, shapes, track.bias)
+    E = ElfarChip(50_000 + chip_id, size, shapes, track.bias, track.width)
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:
         graph = f.read()

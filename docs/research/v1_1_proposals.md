@@ -56,8 +56,8 @@ stay as they are.
     27.7 % with per-chip self-calibration against 19.6 % without on L-elfar-bm25). An optional robustness board;
     the frozen boards keep an unbiased sensor.
 18. **The fabricated chip's shape (Exps 182-184).** Every v1.0 track is square; the fabricated MEDA biochip is
-    60 x 30 microelectrodes (Liang et al., TCAD 2020). V-soft/V-hard(-elfar)-30x60, L-simple/L-elfar-30x60 and
-    M-hard-r-30x60 are frozen: the ranking is unchanged on all four boards and the leads are larger than on 30 x 30 (V-hard +8.4
+    60 x 30 microelectrodes (Liang et al., TCAD 2020). V-soft/V-hard(-elfar)-30x60, L-simple/L-elfar-30x60,
+    M-hard-r-30x60 and A-pcr/-invitro/-protein-30x60 are frozen: the ranking is unchanged on all four boards and the leads are larger than on 30 x 30 (V-hard +8.4
     against +4.0; chip life under Elfar wear +8.6 against +3.7). Propose them as the realistic-size boards, beside
     or instead of 60 x 60.
 19. **A move-model robustness board (Exps 175-180).** Tracks whose true step success is p ** 0.7 or p ** 1.5 while

@@ -54,6 +54,31 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (66): the published bioassays on the 30 x 60 chip (Experiment 187); Holm 76 of 76
+
+Tracks A-pcr-30x60, A-invitro-30x60, A-protein-30x60 (frozen; `width` in `ElfarChip`, the bioassay layout and its
+ideal time; the square bioassay fingerprints are unchanged): the A tracks' assays, deadline and runs on a 30 x 60
+chip with 20 chips, the set-up of Liang et al.'s simulations. Chip life in runs before the first late run:
+  | assay | chip | ours | health-aware A* | Shiro 2022 | A* | ours minus the next best (runs, 95 % CI over chips) | successful runs, ours / next best |
+  |---|---|---|---|---|---|---|---|
+  | A-pcr | 24 x 24, 20 chips | 13.2 | 11.5 | 9.8 | 7.7 | +1.7 [+1.1, +2.3] vs health-aware A*, ahead on 14/20 | 13.4 / 11.8 |
+  | A-pcr | 30 x 60, 20 chips | 19.2 | 13.4 | 13.1 | 6.8 | +5.8 [+4.9, +6.5] vs health-aware A*, ahead on 20/20 | 19.6 / 13.8 |
+  | A-invitro | 24 x 24, 20 chips | 3.0 | 3.0 | 2.5 | 1.9 | +0.1 [+0.0, +0.1] vs health-aware A*, ahead on 1/20 | 3.0 / 3.0 |
+  | A-invitro | 30 x 60, 20 chips | 5.0 | 3.8 | 3.0 | 2.0 | +1.2 [+1.1, +1.4] vs health-aware A*, ahead on 20/20 | 5.0 / 3.8 |
+  | A-protein | 24 x 24, 20 chips | 2.0 | 2.0 | 1.0 | 1.0 | +0.0 [+0.0, +0.0] vs health-aware A*, ahead on 0/20 | 2.0 / 2.0 |
+  | A-protein | 30 x 60, 20 chips | 2.9 | 2.0 | 2.0 | 1.0 | +0.8 [+0.7, +1.0] vs health-aware A*, ahead on 17/20 | 2.9 / 2.0 |
+
+What this says
+- On the real chip's shape the bioassay lead grows on all three assays. PCR: 19.2 runs per chip against 13.4 for
+  health-aware A* (+5.8 [+4.9, +6.5], 20/20 chips; 44 % more runs, against +1.7 on 24 x 24). In-vitro and protein
+  were ties on 24 x 24 and now lead too (+1.2, 20/20; +0.8, 17/20).
+- Exp 177 rerun with these 3 claims (runs, paired over chips): 76 of 76 hold; with Exps 100, 102, 139, 154 and 169,
+  187 of 187 claims hold.
+
+Files: `medabench/bioassay.py` (layout, ElfarChip and ideal_time take a width), `medabench/tracks.py` (A-*-30x60),
+`medabench/tasks/A-*-30x60.json`, `experiments/exp187_assay_30x60.py`, `results/assay_life/SUMMARY_30x60.md`,
+`results/benchmark/A-*-30x60/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (65): ours is at 98-99 % of the exact optimum on the 30 x 60 chip (Experiment 186)
 
 Exp 137's exact values (no dice: the deadline-aware DP's on-time probability, each planner's fixed route evaluated

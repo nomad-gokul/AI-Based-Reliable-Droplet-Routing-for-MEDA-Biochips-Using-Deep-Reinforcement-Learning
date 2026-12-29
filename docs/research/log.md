@@ -3,6 +3,24 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (3): single-droplet planning time as the chip grows (Experiment 126)
+
+V-hard's construction at 6 % walls on chips of 30 to 120 electrodes a side, 20 tasks per size; time of the plan
+itself (ms, one core; the DP as in Exp 69: tables and backward pass to the deadline):
+  | chip | ours, median | ours, max | health-aware A*, median | deadline-dp, median | deadline-dp, max |
+  |---|---|---|---|---|---|
+  | 30 x 30 | 2 | 8 | 1 | 20 | 35 |
+  | 60 x 60 | 6 | 13 | 2 | 120 | 186 |
+  | 90 x 90 | 16 | 88 | 4 | 484 | 796 |
+  | 120 x 120 | 59 | 132 | 19 | 1359 | 1877 |
+
+What this says
+- Ours stays well under a fifth of a second per plan even on a 120 x 120 chip (14,400 electrodes, 16 x the
+  benchmark chip), about 3 x the time of health-aware A*. The deadline-aware DP grows with states x deadline and
+  needs about 1.4 s there; it remains the bound to report, and ours the router to run on a large chip.
+
+Files: `experiments/exp126_plan_time_size.py`, `results/planning_time_new/SUMMARY_size.md`.
+
 ## 2026-12-29 (2): regression check of the analysis scripts (Experiment 125)
 
 All 35 analysis-only scripts of `experiments/reproduce_dec27.sh` (those not marked "runs" and not needing extra

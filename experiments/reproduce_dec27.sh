@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-124 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-126 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -92,3 +92,4 @@ run experiments/exp120_v_hard_elfar_r.py           # needs the V-hard-elfar-r ro
 run experiments/exp121_dice_design.py
 run experiments/exp123_routable_dice.py            # needs --die 1 and 2 runs on V-hard-r and V-hard-elfar-r
 run experiments/exp124_elfar_boards_dice.py        # needs --die 1 and 2 runs on V-soft-elfar and V-hard-elfar
+run experiments/exp126_plan_time_size.py           # runs, ~3 min (timings depend on the machine)

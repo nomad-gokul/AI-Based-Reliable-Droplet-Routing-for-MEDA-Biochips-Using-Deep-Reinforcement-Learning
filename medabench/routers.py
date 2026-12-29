@@ -301,19 +301,26 @@ class DeadlineDPMidpoint(DeadlineDP):
         return super().route(chip, start, goal, act)
 
 
-# ---------------------------------------------------------------- self-calibrating sensing (Experiment 147)
+# ---------------------------------------------------------------- self-calibrating sensing (Experiments 147-148)
 @register
 class HVCalibrated(Router):
     """Our router with an online correction of a constant sensor offset. It plans on the reading r shifted by d
     (clipped to [0, 1]; d = 0 at the start of every task) and, every `every` move attempts, re-estimates d as the
     value on a grid in [-0.5, 0.5] that makes the attempts seen so far in this task most likely (Bernoulli
-    likelihood of each outcome under the step probability the shifted map predicts), then re-plans from where the
-    droplet is if d changed. Not a published router."""
+    likelihood of each outcome under the step probability the shifted map predicted when the move was tried), then
+    re-plans from where the droplet is if d changed. Not a published router."""
     name = "hv-calibrated"
     citation = "ours with an online sensor-offset estimate from move outcomes (Experiment 147)"
     uses_health, reshapes = True, True
     grid = np.round(np.arange(-0.5, 0.501, 0.05), 2)
     every = 8
+    per_chip = False             # True: keep the attempts (and d) across the tasks of a chip (Experiment 148)
+    window = 2000                # per chip: only the most recent attempts count (health drifts as the chip wears)
+
+    def reset(self, track, chip_id):
+        self._ll = None
+        self._d = 0.0
+        self._n = 0
 
     def _proxy(self, chip, d):
         est = np.clip(chip.health + d, 0.0, 1.0)
@@ -323,31 +330,40 @@ class HVCalibrated(Router):
 
     def route(self, chip, start, goal, act):
         proxies = {d: self._proxy(chip, d) for d in self.grid}
-        d, seen, n = 0.0, [], 0
+        if not self.per_chip or getattr(self, "_ll", None) is None:
+            self._ll, self._d, self._n = [], 0.0, 0
+        d = self._d
         while act.state != goal:
             path = plan(proxies[d], act.state, goal, "health_time", True)
             if path is None:
-                return
+                break
             changed = False
             for v, _, _ in path:
                 while True:
                     u = act.state
+                    p = np.clip([proxies[g].step_prob(u, v) for g in self.grid], 1e-3, 1 - 1e-3)
                     r = act.attempt(v)
                     if r is None:
+                        self._d = d
                         return
-                    seen.append((u, v, bool(r)))
-                    n += 1
-                    if n % self.every == 0:
-                        ll = []
-                        for g in self.grid:
-                            px = proxies[g]
-                            p = np.clip([px.step_prob(a, b) for a, b, _ in seen], 1e-3, 1 - 1e-3)
-                            o = np.array([k for _, _, k in seen])
-                            ll.append(float(np.sum(np.where(o, np.log(p), np.log(1 - p)))))
-                        nd = float(self.grid[int(np.argmax(ll))])
+                    self._ll.append(np.log(p) if r else np.log(1 - p))
+                    if self.per_chip and len(self._ll) > self.window:
+                        self._ll = self._ll[-self.window:]
+                    self._n += 1
+                    if self._n % self.every == 0:
+                        nd = float(self.grid[int(np.argmax(np.sum(self._ll, axis=0)))])
                         if nd != d:
                             d, changed = nd, True
                     if r:
                         break
                 if changed:
                     break
+        self._d = d
+
+
+@register
+class HVCalibratedChip(HVCalibrated):
+    """hv-calibrated with the offset estimate carried across the tasks of a chip (Experiment 148)."""
+    name = "hv-calibrated-chip"
+    citation = "ours with a per-chip online sensor-offset estimate (Experiment 148)"
+    per_chip = True

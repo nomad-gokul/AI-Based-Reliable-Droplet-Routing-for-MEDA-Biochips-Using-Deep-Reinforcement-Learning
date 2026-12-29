@@ -253,6 +253,10 @@ for _b, _runs in (("A-pcr", 40), ("A-invitro", 15), ("A-protein", 15)):
     TRACKS[f"{_b}-s48-c20"] = _replace(TRACKS[f"{_b}-s48"], name=f"{_b}-s48-c20", chips=tuple(range(20)), runs=_runs,
                                        description=TRACKS[f"{_b}-s48"].description + f" 20 chips, {_runs} runs each.")
 
+TRACKS["L-elfar-bm25"] = _replace(TRACKS["L-elfar"], name="L-elfar-bm25", bias=-0.25,
+                                  description=TRACKS["L-elfar"].description + " The health sensor reads 0.25 low "
+                                  "(before rounding; Experiment 148).")
+
 for _b in ("L-simple", "L-elfar"):
     TRACKS[f"{_b}-3k"] = _replace(TRACKS[_b], name=f"{_b}-3k", tasks=3000,
                                   description=TRACKS[_b].description + " 3,000 jobs per chip; the first 1,000 are "
@@ -341,7 +345,7 @@ THRESH = 50                                       # actuations per decay event (
 class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
-    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0, tau=(0.5, 0.7)):
+    def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0, tau=(0.5, 0.7), bias=0.0):
         rng = np.random.default_rng(seed)
         self.model = model
         self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
@@ -353,7 +357,7 @@ class WearingChip:
             if wear_scale != 1.0:
                 self.c = self.c * wear_scale
             self.n = np.zeros((size, size))
-            self.chip = FrontierChip(self.health, shapes, bits=bits, noise=noise, noise_seed=seed + 17)
+            self.chip = FrontierChip(self.health, shapes, bits=bits, noise=noise, noise_seed=seed + 17, bias=bias)
         else:
             self.chip = ShapeChip(self.health, shapes)
 
@@ -399,7 +403,7 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
     W = WearingChip(20_000 + chip_id, track.size, shapes, track.model, track.bits, track.noise, track.wear_scale,
-                    track.tau)                   # size 30 for every frozen lifetime track
+                    track.tau, track.bias)                   # size 30 for every frozen lifetime track
     ports = make_ports(rng, track.size, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

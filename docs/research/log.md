@@ -3,6 +3,32 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (25): carried across a chip's life, the offset estimate removes a biased sensor's whole cost (Experiment 148)
+
+`hv-calibrated` now stores, for each attempt, the outcome's log-likelihood under every grid offset as predicted at
+that moment (identical results on V tracks, checked); new `hv-calibrated-chip` keeps those attempts (last 2,000)
+and its estimate across the tasks of a chip. Track L-elfar-bm25 (frozen): L-elfar's chips, sites and jobs with the
+health sensor reading 0.25 low (`WearingChip` and `make_lifetime` take the bias; every frozen track unchanged):
+  | router | per-job success | successful jobs per chip | minus ours (95 % CI over chips) |
+  |---|---|---|---|
+  | ours | 19.6 % | 196 | |
+  | hv-calibrated (per task) | 22.8 % | 228 | +3.2 [+2.7, +3.6], 10/10 chips |
+  | hv-calibrated-chip | 27.7 % | 277 | +8.1 [+7.5, +8.8], 10/10 chips |
+  | health-aware A* | 19.2 % | 192 | -0.4 [-1.3, +0.7] |
+With an unbiased sensor (L-elfar): ours 27.1 %, hv-calibrated-chip 27.5 % (+0.4 [-0.3, +1.0], 7/10 chips).
+
+What this says
+- A low-reading sensor takes ours from 27.1 % to 19.6 % over a chip's life, down to health-aware A*'s level.
+  Estimating the offset from the droplet's own moves, and keeping the estimate for the whole chip, gives back all of
+  it (27.7 %), and costs nothing when the sensor is right. Per task (Exp 147) there are too few moves to estimate it
+  well; per chip there are thousands.
+- A candidate method contribution beyond the routing cost: health-aware routing that calibrates its own sensor
+  from move outcomes. Only one bias size and one wear model tested so far.
+
+Files: `medabench/routers.py` (HVCalibrated, HVCalibratedChip), `medabench/tracks.py` (WearingChip bias,
+L-elfar-bm25), `medabench/tasks/L-elfar-bm25.json`, `experiments/exp148_calibrated_life.py`,
+`results/stale_health/SUMMARY_calibrated_life.md`, `results/benchmark/L-elfar-bm25/`, `results/benchmark/L-elfar/hv-calibrated-chip.*`.
+
 ## 2026-12-29 (24): a router that corrects a biased sensor itself recovers half the under-reading loss (Experiment 147, mixed)
 
 New router `hv-calibrated` (`medabench/routers.py`): ours planning on the reading shifted by d (d = 0 at the start of

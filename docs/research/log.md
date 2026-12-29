@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (4): the single-droplet boards on 60 x 60 and 90 x 90 chips (Experiment 127)
+
+Tracks V-soft/V-hard-s60 and -s90 (frozen; Exp 45's generator on larger chips), the five planners, v1.0 protocol
+with tiers from each set's own results (so headline levels, and absolute rates, differ between sizes):
+  | router | V-soft 30 / 60 / 90 | V-hard 30 / 60 / 90 |
+  |---|---|---|
+  | ours | 47.1 / 27.2 / 45.7 % | 52.1 / 59.3 / 70.2 % |
+  | health-aware A* | 37.6 / 17.8 / 29.0 % | 38.2 / 35.6 / 35.2 % |
+  | Shiro 2022 | 32.9 / 12.0 / 15.0 % | 48.1 / 51.1 / 56.3 % |
+  | A*, Keszocze 2017 | 21.2 / 5.7 / 6.7 % | 31.1-37.9 / 23.3-31.8 / 20.0-29.2 % |
+Ranking identical at every size (Kendall tau 1.00). Lead of ours over the next best router: V-soft +9.6, +9.3
+[+6.5, +12.2], +16.7 [+12.0, +21.7] (over health-aware A*); V-hard +4.0, +8.2 [+6.5, +9.9], +13.8 [+11.8, +15.9]
+(over Shiro 2022).
+
+What this says
+- With Exps 45 and 126, the single-droplet result holds from 20 x 20 to 90 x 90 and the lead grows with the chip:
+  longer routes give more room for health, shape and speed to pay off. On large chips the planners that ignore
+  health fall furthest (A* 7 % on 90 x 90 soft chips).
+
+Files: `medabench/tracks.py` (V-soft/V-hard-s60, -s90), `medabench/tasks/V-*-s60.json`, `V-*-s90.json`,
+`experiments/exp127_large_single.py`, `results/chip_size/SUMMARY_large.md`, `results/benchmark/V-*-s60/`, `-s90/`.
+
 ## 2026-12-29 (3): single-droplet planning time as the chip grows (Experiment 126)
 
 V-hard's construction at 6 % walls on chips of 30 to 120 electrodes a side, 20 tasks per size; time of the plan

@@ -138,3 +138,4 @@ K=3 run experiments/exp167_multi_life.py           # ~60 min with 4 processes (E
 run experiments/exp169_holm_late.py                # ~1 min
 TRACK=L-elfar-bm25 run experiments/exp167_multi_life.py   # ~45 min with 4 processes (Exp 170)
 CAL=1 TRACK=L-elfar-bm25 run experiments/exp167_multi_life.py   # ~50 min with 4 processes (Exp 171)
+CAL=1 run experiments/exp167_multi_life.py         # ~25 min with 4 processes (Exp 171, correct sensor)

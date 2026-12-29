@@ -49,4 +49,5 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   Exp 150) or isolated sensor-missed defects (Exps 159-161, negative: per-electrode beliefs cost 0.7-2.1 points).
 - Tested under Elfar's frontier move model and its wear model only.
 - Several droplets: the same estimate under joint-on-time-fast (`joint-on-time-fast-calibrated`) restores the
-  two-droplet chip life with a sensor 0.25 low (39.4 % against 39.5 % with a correct sensor; plain 33.6 %, Exp 171).
+  two-droplet chip life with a sensor 0.25 low (39.4 % against 39.5 % with a correct sensor; plain 33.6 %, Exp 171), and costs nothing with a correct sensor
+  (39.5 % both).

@@ -19,10 +19,10 @@ What this says
 - Learning the offset from all droplets' moves gives the joint planner back the whole chip-life loss of a
   low-reading sensor (39.4 % against 39.5 % with a correct sensor). The calibration step works the same way for one
   droplet and for several, so it can sit under any health-aware planner (with Exp 157).
-- Not yet run with a correct sensor for this router (the single-droplet version costs nothing there, Exp 148).
+- With a correct sensor (`CAL=1`, L-elfar) it costs nothing: 39.5 % against 39.5 % (+0.0 [-0.5, +0.4], 5/10 chips).
 
 Files: `medabench/multi.py` (JointOnTimeFastCalibrated), `experiments/exp167_multi_life.py` (CAL),
-`results/multi_life/L-elfar-bm25/calibrated/`.
+`results/multi_life/L-elfar-bm25/calibrated/`, `results/multi_life/calibrated/`.
 
 ## 2026-12-29 (47): a low-reading sensor costs joint planning as much as single-droplet routing (Experiment 170)
 

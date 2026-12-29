@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (43): ours reshapes about once or twice per task (Experiment 166)
+
+On the tasks every one of the five planners delivers, mean reshapes and mean time per task:
+  | track | tasks | ours | Shiro 2022 | Keszocze 2017 | health-aware A* | A* |
+  |---|---|---|---|---|---|---|
+  | V-soft | 2106 | 0.85 / 89 | 0.71 / 105 | 0.00 / 117 | 0.00 / 95 | 0.00 / 117 |
+  | V-hard | 1085 | 0.87 / 74 | 0.94 / 77 | 0.19 / 82 | 0.00 / 80 | 0.00 / 85 |
+  | V-soft-elfar | 821 | 0.98 / 63 | 0.70 / 79 | 0.00 / 101 | 0.00 / 67 | 0.00 / 101 |
+  | V-hard-elfar | 1066 | 1.51 / 88 | 0.94 / 111 | 0.18 / 137 | 0.00 / 95 | 0.00 / 141 |
+  | V-hard 90 x 90 | 925 | 1.79 / 225 | 1.75 / 236 | 0.59 / 257 | 0.00 / 257 | 0.00 / 276 |
+(reshapes / time steps)
+
+What this says
+- Ours is the fastest on every board on the same tasks, with about one reshape per task on 30 x 30 chips (1.5 under
+  Elfar's model with walls, 1.8 on 90 x 90), close to Shiro 2022's count. The gain does not come from reshaping
+  much more often; it comes from choosing where to reshape with the health map. (Each reshape is one move in the
+  executor; its wear is counted in the chip-life tracks, where ours still leads.)
+
+Files: `experiments/exp166_reshape_count.py`, `results/chip_size/SUMMARY_reshapes.md`.
+
 ## 2026-12-29 (42): per-task self-calibration on 60 x 60 chips is still mixed (Experiment 165, mixed)
 
 Tracks V-soft-elfar-s60-bm25 and V-hard-elfar-s60-bm25 (frozen; Exp 140's 60 x 60 Elfar boards with the sensor

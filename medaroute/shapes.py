@@ -123,8 +123,9 @@ class FrontierChip(ShapeChip):
       with D rounded down to multiples of 1 / 2**b; execution uses the true D."""
 
     def __init__(self, health, shapes, walls=None, bits=3, noise=0.0, noise_seed=0, bias=0.0, scale=1.0,
-                 hidden=None, hidden_reads=None):
+                 hidden=None, hidden_reads=None, move_exp=1.0):
         self.bits = bits
+        self.move_exp = move_exp           # true step success is p ** move_exp, planning still assumes p (Exp 175)
         self.noise = noise                 # sensor noise: N(0, noise) per electrode and reading (Experiment 55)
         self.bias = bias                   # sensor bias: added to every reading before clipping (Experiment 146)
         self.scale = scale                 # sensor gain: every reading multiplied by this first (Experiment 156)
@@ -158,6 +159,10 @@ class FrontierChip(ShapeChip):
         return c[y1, x1] - c[y0, x1] - c[y1, x0] + c[y0, x0]
 
     def step_prob(self, u, v, true=True):
+        p = self._step_prob(u, v, true)
+        return p ** self.move_exp if true and getattr(self, "move_exp", 1.0) != 1.0 else p
+
+    def _step_prob(self, u, v, true=True):
         name = "true" if true else "obs"
         (y, x, s), (y2, x2, s2) = u, v
         h, w = self.shapes[s]

@@ -57,4 +57,5 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
 - One additive offset: it removes a mean error and a gain error, not per-electrode spread (residual about 1 point,
   Exp 150) or isolated sensor-missed defects (Exps 159-161, negative: per-electrode beliefs cost 0.7-2.1 points).
 - Tested under Elfar's frontier move model only, the one model here with a sensor (the mean-health model reads
-  true health).
+  true health). If that model is itself off, calibration absorbs part of an optimistic error (true success p^0.7:
+  +1.7 points) and is neutral under a pessimistic one (p^1.5: -0.1) (Exp 175).

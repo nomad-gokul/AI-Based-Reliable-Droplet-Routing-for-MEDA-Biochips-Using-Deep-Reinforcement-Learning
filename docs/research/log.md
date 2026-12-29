@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (53): the lead and self-calibration under a wrong move model (Experiment 175)
+
+Tracks L-elfar-m07 / -m15 (frozen; `Track.move_exp`, `FrontierChip(move_exp=...)`): L-elfar with a correct sensor, but
+a step truly succeeds with probability p ** 0.7 or p ** 1.5, p being Elfar's frontier-set probability that every router
+plans with. Per-job success over 10 chips x 1,000 jobs (brackets: 95 % CI over chips, chips ahead):
+  | true step success | ours | + calibration (2,000) | + calibration (500) | health-aware A* | ours minus health-aware A* | calibration (500) minus ours |
+  |---|---|---|---|---|---|---|
+  | p ** 0.7 (easier than modelled) | 37.2 % | 39.0 % | 38.9 % | 32.6 % | +4.6 [+3.2, +5.6], 9/10 | +1.7 [+1.1, +2.4], 10/10 |
+  | p (the model is right) | 27.1 % | 27.5 % | 27.8 % | 23.4 % | +3.7 [+2.9, +4.5], 10/10 | +0.7 [+0.1, +1.2], 8/10 |
+  | p ** 1.5 (harder than modelled) | 18.5 % | 18.3 % | 18.4 % | 16.0 % | +2.4 [+1.6, +3.2], 9/10 | -0.1 [-0.4, +0.2], 3/10 |
+
+What this says
+- Ours leads health-aware A* whichever way the move model is wrong (+4.6 when steps are easier than modelled, +2.4
+  when harder; +3.7 when right), so the main claim does not rest on Elfar's model being exact.
+- Self-calibration absorbs part of an optimistic error in the model (+1.7, 10/10 chips) and is neutral under a
+  pessimistic one (-0.1). Its single additive offset probably cannot mimic p ** 1.5, which lowers good electrodes
+  little and poor ones a lot. It never costs anything here.
+
+Files: `medaroute/shapes.py` (move_exp), `medabench/tracks.py` (Track.move_exp, L-elfar-m07/-m15),
+`medabench/tasks/L-elfar-m07.json`, `-m15.json`, `experiments/exp175_model_mismatch.py`,
+`results/stale_health/SUMMARY_model_mismatch.md`, `results/benchmark/L-elfar-m07/`, `-m15/`.
+
 ## 2026-12-29 (52): a 500-attempt calibration window is safe on every sensor tested (Experiment 174)
 
 hv-calibrated-chip-w500-e8 against the default hv-calibrated-chip (window 2,000) on 12 L-elfar sensor tracks, per-job

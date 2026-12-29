@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (62): chip life on the 30 x 60 chip (Experiment 183); Holm 69 of 69
+
+Tracks L-simple-30x60 and L-elfar-30x60 (frozen; `Track.width` now also in `WearingChip` and the site placement, and
+the square lifetime tracks' fingerprints are unchanged): six sites on a 30 x 60 chip, 10 chips x 1,000 jobs:
+  | track | ours | health-aware A* | Shiro 2022 | A* |
+  |---|---|---|---|---|
+  | L-simple | 48.7 % | 38.9 % (ours +9.8 [+8.9, +10.8], 10/10) | 36.4 % (ours +12.3 [+11.0, +13.5], 10/10) | 20.6 % (ours +28.2 [+25.6, +30.6], 10/10) |
+  | L-simple-30x60 | 50.8 % | 35.9 % (ours +14.9 [+12.7, +16.7], 10/10) | 31.9 % (ours +18.9 [+16.9, +20.9], 10/10) | 15.5 % (ours +35.3 [+32.4, +37.7], 10/10) |
+  | L-elfar | 27.1 % | 23.4 % (ours +3.7 [+2.9, +4.5], 10/10) | 21.7 % (ours +5.5 [+4.7, +6.2], 10/10) | 10.8 % (ours +16.3 [+14.9, +17.9], 10/10) |
+  | L-elfar-30x60 | 31.5 % | 22.9 % (ours +8.6 [+7.4, +9.9], 10/10) | 21.3 % (ours +10.2 [+9.1, +11.3], 10/10) | 10.1 % (ours +21.4 [+20.2, +22.4], 10/10) |
+
+What this says
+- On the real chip's shape the chip-life lead is larger than on 30 x 30 under both wear models: over health-aware
+  A* +14.9 against +9.8 (mean-health wear) and +8.6 against +3.7 (Elfar's), ahead on 10/10 chips each. Ours gets
+  more jobs out of the wider chip (50.8 / 31.5 %) while the others get fewer.
+- Exp 177 rerun with these 6 claims: 69 of 69 hold; with Exps 100, 102, 139, 154 and 169, 180 of 180 claims hold.
+
+Files: `medabench/tracks.py` (width in WearingChip and make_ports; L-*-30x60), `medabench/tasks/L-*-30x60.json`,
+`experiments/exp183_life_30x60.py`, `results/chip_size/SUMMARY_life_30x60.md`, `results/benchmark/L-*-30x60/`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (61): the fabricated chip's shape, 30 x 60 (Experiment 182); Holm 63 of 63
 
 Every track so far is square. The fabricated MEDA biochip in Liang et al. (TCAD 2020, Fig. 1) has 60 x 30

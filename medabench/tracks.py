@@ -63,7 +63,7 @@ class Track:
     bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
     bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
-    width: int = 0                # single droplet: chip width (0 = square, width = size; Experiment 182)
+    width: int = 0                # single droplet and lifetime: chip width (0 = square, width = size; Experiment 182)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
@@ -295,7 +295,7 @@ for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):          # Experiment 175: the mov
     TRACKS[f"L-elfar-{_sfx}"] = _replace(TRACKS["L-elfar"], name=f"L-elfar-{_sfx}", move_exp=_m,
                                          description=TRACKS["L-elfar"].description + f" A step succeeds with "
                                          f"probability p ** {_m:g}, p the frontier model's (Experiment 175).")
-for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):    # Experiment 182: the fabricated chip's shape
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-elfar"):   # Exps 182-183: real chip shape
     TRACKS[f"{_b}-30x60"] = _replace(TRACKS[_b], name=f"{_b}-30x60", size=30, width=60,
                                      description=TRACKS[_b].description + " Chip 30 x 60, the size of the fabricated "
                                      "MEDA biochip (Liang et al., TCAD 2020; Experiment 182).")
@@ -424,21 +424,22 @@ class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
     def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0, tau=(0.5, 0.7), bias=0.0,
-                 bias_sd=0.0, bias_drift=0.0, scale=1.0, bias_step=(), move_exp=1.0):
+                 bias_sd=0.0, bias_drift=0.0, scale=1.0, bias_step=(), move_exp=1.0, width=0):
         self.bias_drift, self._jobs, self.bias_step = bias_drift, 0, tuple(bias_step)
         rng = np.random.default_rng(seed)
         self.model = model
-        self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
-        self.health = np.ones((size, size))
-        self.usage = np.zeros((size, size), np.int64)
-        self.events = np.zeros((size, size), np.int64)
+        H, W = size, (width or size)              # rectangular chips (Experiment 183)
+        self.decay = np.where(rng.random((H, W)) < 0.5, rng.uniform(0.6, 1.0, (H, W)), 1.0)
+        self.health = np.ones((H, W))
+        self.usage = np.zeros((H, W), np.int64)
+        self.events = np.zeros((H, W), np.int64)
         if model == "elfar":
-            self.tau, self.c = elfar_degradation(rng, size, size, tau=tau)
+            self.tau, self.c = elfar_degradation(rng, H, W, tau=tau)
             if wear_scale != 1.0:
                 self.c = self.c * wear_scale
-            self.n = np.zeros((size, size))
+            self.n = np.zeros((H, W))
             if bias_sd:
-                bias = bias + np.random.default_rng(seed + 29).normal(0.0, bias_sd, (size, size))
+                bias = bias + np.random.default_rng(seed + 29).normal(0.0, bias_sd, (H, W))
             self.chip = FrontierChip(self.health, shapes, bits=bits, noise=noise, noise_seed=seed + 17, bias=bias,
                                      scale=scale, move_exp=move_exp)
         else:
@@ -488,10 +489,10 @@ class WearingChip:
         return _digest(*parts)
 
 
-def make_ports(rng, size, hh, ww, n=6, sep=8):
+def make_ports(rng, size, hh, ww, n=6, sep=8, width=0):
     ports = []
     while len(ports) < n:
-        q = (int(rng.integers(0, size - hh + 1)), int(rng.integers(0, size - ww + 1)))
+        q = (int(rng.integers(0, size - hh + 1)), int(rng.integers(0, (width or size) - ww + 1)))
         if all(max(abs(q[0] - r[0]), abs(q[1] - r[1])) >= sep for r in ports):
             ports.append(q)
     return ports
@@ -504,14 +505,14 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     rng = np.random.default_rng(10_000 + chip_id)
     W = WearingChip(20_000 + chip_id, track.size, shapes, track.model, track.bits, track.noise, track.wear_scale,
                     track.tau, track.bias, track.bias_sd, track.bias_drift, track.scale,
-                    track.bias_step, track.move_exp)                   # size 30 for every frozen lifetime track
-    ports = make_ports(rng, track.size, *shapes[base])
+                    track.bias_step, track.move_exp, track.width)      # size 30 for every frozen lifetime track
+    ports = make_ports(rng, track.size, *shapes[base], width=track.width)
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)
     extra = ()
     if track.hidden:                             # sensor-missed defects, sites spared (Experiment 161)
         hh, ww = shapes[base]
-        mask = np.random.default_rng(40_000 + chip_id).random((track.size, track.size)) < track.hidden
+        mask = np.random.default_rng(40_000 + chip_id).random((track.size, track.width or track.size)) < track.hidden
         for y, x in ports:
             mask[y:y + hh, x:x + ww] = False
         W.set_hidden(mask)

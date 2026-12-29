@@ -179,5 +179,6 @@ run experiments/exp208_per_setting_slack.py       # ~10 min; stored results only
 run experiments/exp210_clusters.py                # ~8 min; needs 5 routers on V-*-c2 and V-*-30x60-c2 (~30 min)
 run experiments/exp212_cluster_size.py            # ~5 min; needs 5 routers on V-*-c4 (~5 min)
 run experiments/exp213_ablation_c4.py             # ~2 min; needs the 3 ablation routers on V-*-c4 (~5 min)
+run experiments/check_frozen_tasks.py             # ~10 min; every frozen track builds the same tasks
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

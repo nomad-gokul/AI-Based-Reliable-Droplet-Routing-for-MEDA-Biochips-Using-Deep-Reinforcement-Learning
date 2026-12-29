@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (101): every frozen track still builds the same tasks
+
+`experiments/check_frozen_tasks.py` rebuilds the first and last task of every level (or chip) of every frozen track
+and compares its fingerprint with `medabench/tasks/*.json`. After today's simulator options (width, diagonal and
+reshape rules in single and multi-droplet tasks, sensor faults, fault clusters): 1,910 fingerprints over all 188
+frozen tracks, 0 mismatches. The options are all off by default, and this confirms that no earlier track changed.
+
 ## 2026-12-29 (100): several droplets with walls in 2 x 2 clusters (Experiment 214)
 
 The walled multi-droplet task builder now takes the `cluster` option (default 1; frozen tracks unchanged, tests pass).

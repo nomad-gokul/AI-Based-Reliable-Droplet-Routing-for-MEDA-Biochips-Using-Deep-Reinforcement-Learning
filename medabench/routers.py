@@ -299,3 +299,55 @@ class DeadlineDPMidpoint(DeadlineDP):
             proxy.unit_speed = chip.unit_speed
             chip = _CV(proxy)
         return super().route(chip, start, goal, act)
+
+
+# ---------------------------------------------------------------- self-calibrating sensing (Experiment 147)
+@register
+class HVCalibrated(Router):
+    """Our router with an online correction of a constant sensor offset. It plans on the reading r shifted by d
+    (clipped to [0, 1]; d = 0 at the start of every task) and, every `every` move attempts, re-estimates d as the
+    value on a grid in [-0.5, 0.5] that makes the attempts seen so far in this task most likely (Bernoulli
+    likelihood of each outcome under the step probability the shifted map predicts), then re-plans from where the
+    droplet is if d changed. Not a published router."""
+    name = "hv-calibrated"
+    citation = "ours with an online sensor-offset estimate from move outcomes (Experiment 147)"
+    uses_health, reshapes = True, True
+    grid = np.round(np.arange(-0.5, 0.501, 0.05), 2)
+    every = 8
+
+    def _proxy(self, chip, d):
+        est = np.clip(chip.health + d, 0.0, 1.0)
+        px = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
+        px.unit_speed = chip.unit_speed
+        return px
+
+    def route(self, chip, start, goal, act):
+        proxies = {d: self._proxy(chip, d) for d in self.grid}
+        d, seen, n = 0.0, [], 0
+        while act.state != goal:
+            path = plan(proxies[d], act.state, goal, "health_time", True)
+            if path is None:
+                return
+            changed = False
+            for v, _, _ in path:
+                while True:
+                    u = act.state
+                    r = act.attempt(v)
+                    if r is None:
+                        return
+                    seen.append((u, v, bool(r)))
+                    n += 1
+                    if n % self.every == 0:
+                        ll = []
+                        for g in self.grid:
+                            px = proxies[g]
+                            p = np.clip([px.step_prob(a, b) for a, b, _ in seen], 1e-3, 1 - 1e-3)
+                            o = np.array([k for _, _, k in seen])
+                            ll.append(float(np.sum(np.where(o, np.log(p), np.log(1 - p)))))
+                        nd = float(self.grid[int(np.argmax(ll))])
+                        if nd != d:
+                            d, changed = nd, True
+                    if r:
+                        break
+                if changed:
+                    break

@@ -3,6 +3,33 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (24): a router that corrects a biased sensor itself recovers half the under-reading loss (Experiment 147, mixed)
+
+New router `hv-calibrated` (`medabench/routers.py`): ours planning on the reading shifted by d (d = 0 at the start of
+each task); every 8 move attempts it re-estimates d on a grid in [-0.5, 0.5] by the likelihood of the attempts seen
+so far (Bernoulli outcome under the predicted step probability) and re-plans from where the droplet is if d moved.
+On Exp 146's tracks, same headline settings:
+  | track | sensor | ours | self-calibrating | self-calibrating minus ours | minus health-aware A* |
+  |---|---|---|---|---|---|
+  | V-soft-elfar | unbiased | 46.4 % | 45.6 % | -0.9 [-1.9, +0.1] | +8.3 |
+  | V-soft-elfar | +0.25 | 45.6 % | 44.4 % | -1.1 [-2.1, -0.2] | +7.9 |
+  | V-soft-elfar | -0.25 | 41.2 % | 42.6 % | +1.3 [-0.3, +2.9] | +4.8 |
+  | V-hard-elfar | unbiased | 30.9 % | 29.3 % | -1.5 [-2.5, -0.6] | +7.4 |
+  | V-hard-elfar | +0.25 | 30.5 % | 29.7 % | -0.7 [-1.5, +0.1] | +7.5 |
+  | V-hard-elfar | -0.25 | 22.7 % | 26.5 % | +3.8 [+2.5, +5.2] | +7.0 |
+
+What this says
+- Under a pessimistic sensor on walled chips, estimating the offset from the droplet's own moves gives back 3.8 of
+  the 8.2 points lost (Exp 146), and the self-calibrating router keeps a +7 lead over health-aware A* under every
+  sensor. The price is 0.7-1.5 points when the sensor is unbiased or optimistic (a few tasks pay for wrong early
+  estimates from too few moves).
+- Not a default: use it only where the sensor is suspected to read low. A per-chip estimate carried across tasks
+  (more moves, less noise) is the obvious next step and fits the chip-life tracks.
+
+Files: `medabench/routers.py` (HVCalibrated), `experiments/exp147_self_calibrating.py`,
+`results/stale_health/SUMMARY_calibrated.md`, `results/stale_health/*_cal_long.csv`,
+`results/benchmark/V-*-elfar*/hv-calibrated.*`.
+
 ## 2026-12-29 (23): a biased health sensor; under-reading costs most, ours stays ahead (Experiment 146)
 
 New `bias` on the frontier model (`FrontierChip`, Track field): every health reading is shifted before clipping and

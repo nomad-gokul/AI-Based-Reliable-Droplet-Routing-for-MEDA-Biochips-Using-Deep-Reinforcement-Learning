@@ -54,6 +54,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   it (32.1 % against 32.0 % correct) (Exp 198).
 - Sudden fault on the 30 x 60 chip: +5.2 (window 2,000) and +5.4 (window 500), both back to the correct-sensor
   level over the life (Exp 199).
+- Realistic chip-life track (30 x 60, Elfar model, Shiro et al.'s diagonal rule), sensor 0.25 low: 35.4 to 37.5 %
+  with calibration, the correct-sensor level, on 10 of 10 chips (Exp 224).
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

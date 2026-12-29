@@ -377,6 +377,9 @@ for _sfx, _kw in (("ds", dict(diag_sum=True)), ("c2", dict(cluster=2))):   # Exp
                                                       description=TRACKS["M-hard-r-elfar-30x60"].description +
                                                       f" Only the {'diagonal rule' if _sfx == 'ds' else '2 x 2 walls'} "
                                                       "of M-hard-r-real (Experiment 223).", **_kw)
+TRACKS["L-elfar-real-bm25"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-bm25", bias=-0.25,
+                                       description=TRACKS["L-elfar-real"].description + " The health sensor reads 0.25 "
+                                       "low (Experiment 224).")
 TRACKS["M-hard-r-c2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-c2", cluster=2,
                                  description=TRACKS["M-hard-r"].description + " Walls come in aligned 2 x 2 blocks of "
                                  "the same density (Experiment 214).")

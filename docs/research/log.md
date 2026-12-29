@@ -54,6 +54,24 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (115): self-calibration on the realistic chip-life track (Experiment 224)
+
+Track (frozen) L-elfar-real-bm25: L-elfar-real (30 x 60, Elfar wear and move model, Shiro et al.'s diagonal rule) with
+the sensor 0.25 low. Per-job success over 10 chips x 1,000 jobs:
+  | sensor | ours | ours + self-calibration (window 500) | calibrated minus ours (95 % CI, chips ahead) |
+  |---|---|---|---|
+  | correct | 37.5 % | 37.6 % | +0.1 [-0.6, +0.7], 6/10 |
+  | 0.25 low | 35.4 % | 37.5 % | +2.2 [+1.4, +2.9], 10/10 |
+
+What this says
+- Self-calibration restores the correct-sensor level on the realistic track (37.5 % against 37.5 %), is ahead on all
+  10 chips, and costs nothing with a correct sensor (+0.1). As under the diagonal rule alone (Exp 198), the low
+  sensor costs less there (2.1 points) than on the frozen L-elfar (7.5).
+- Holm with this claim: 197 of 197, 308 of 308 in all.
+
+Files: `medabench/tracks.py` (L-elfar-real-bm25), `medabench/tasks/L-elfar-real-bm25.json`,
+`experiments/exp224_calibration_real.py`, `results/stale_health/SUMMARY_calibration_real.md`, `results/benchmark/L-elfar-real*/`.
+
 ## 2026-12-29 (114): the Kundu et al. full text is still out of reach
 
 Tried again to download Kundu et al., ACM TIST 2025 from its open-access copy; this session's network does not allow

@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (76): the ablation under Shiro et al.'s diagonal rule (Experiment 197)
+
+Exp 35's eight corners on V-soft-ds, V-hard-ds, V-soft-elfar-ds and V-hard-elfar-ds (a diagonal move takes h + w steps),
+tiers from each board's five-planner results (Exp 190). Main effects (points, 95 % paired bootstrap CI over tasks):
+  | board | health | speed | shape |
+  |---|---|---|---|
+  | V-soft-ds | +10.4 [+9.0, +11.8] | +24.1 [+22.2, +26.0] | +6.8 [+5.7, +7.8] |
+  | V-hard-ds | +4.6 [+3.8, +5.4] | +21.4 [+20.1, +22.7] | +10.5 [+9.5, +11.5] |
+  | V-soft-elfar-ds | +20.3 [+18.1, +22.5] | +21.6 [+19.5, +23.8] | +7.1 [+5.8, +8.5] |
+  | V-hard-elfar-ds | +14.6 [+13.4, +15.7] | +16.8 [+15.7, +17.9] | +9.1 [+8.1, +10.0] |
+Corner tables and interactions: `results/ablation/SUMMARY_ds.md`.
+
+What this says
+- With Shiro et al.'s rule every part still helps on every board (all twelve effects clear of zero), but speed
+  becomes the largest part everywhere (+16.8 to +24.1, against +5.5 to +10.2 on the same
+  boards with the benchmark's rule, Exp 35). Planning
+  for time matters more when diagonal moves are slow, which is why health-aware A*, a time-blind router, collapses
+  under this rule (Exp 190). The claim that all three parts are needed holds under both rules.
+
+Files: `experiments/exp197_ablation_ds.py`, `results/ablation/SUMMARY_ds.md`, `results/ablation/*-ds_abl_long.csv`,
+`results/benchmark/V-*-ds/abl-*.*`.
+
 ## 2026-12-29 (75): the health x speed x shape ablation on the 30 x 60 chip (Experiment 196)
 
 Exp 35's eight corners (three ablation routers added on each board) on V-soft-30x60, V-hard-30x60, V-soft-elfar-30x60

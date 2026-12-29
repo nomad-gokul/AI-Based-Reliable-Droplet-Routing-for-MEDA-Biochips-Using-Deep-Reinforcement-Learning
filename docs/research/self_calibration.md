@@ -1,0 +1,50 @@
+# Self-calibrating health sensing: summary of Experiments 146-165
+
+All numbers from `docs/research/log.md`, entries 2026-12-29 (23) to (42); per-job success over 10 chips x 1,000 jobs
+unless stated. "Ours" is health- and velocity-aware reshaping (`hv-reshaping`).
+
+## Problem
+
+Every MEDA router reads electrode health from the on-chip sensor and takes the reading as correct (novelty check,
+addendum of 29 December). A sensor that reads low makes worn-but-working electrodes look dead. On L-elfar a reading
+0.25 low takes ours from 27.1 % to 19.6 %, level with health-aware A* (19.2 %); 0.4 low takes it to 17.5 % (Exps
+146-149). Reading high costs almost nothing.
+
+## Method (`hv-calibrated-chip`, `medabench/routers.py`)
+
+Plan on the reading shifted by one offset d for the whole chip. For every move attempt, store the log-likelihood of
+its outcome (success or failure) under the step probability each candidate d (grid -0.5 to +0.5, step 0.05)
+predicted at that moment; every 8 attempts set d to the most likely value over the last 2,000 attempts, and re-plan
+from where the droplet is if d changed. No knowledge of the fault, the sensor resolution or the wear model.
+
+## Results (chip life, L-elfar; correct sensor: ours 27.1 %)
+
+| sensor fault | ours | ours + self-calibration | Exp |
+|---|---|---|---|
+| none | 27.1 % | 27.5 % (+0.4, n.s.) | 148 |
+| 0.1 / 0.25 / 0.4 low | 25.6 / 19.6 / 17.5 % | 27.6 / 27.7 / 27.9 % | 148-149 |
+| 0.25 high | 27.4 % | 26.8 % (-0.7) | 149 |
+| per-electrode N(-0.25, 0.15) | 20.8 % | 26.8 % | 150 |
+| per-electrode N(0, 0.2) | 25.7 % | 26.6 % | 150 |
+| drifting to 0.4 low over the life | 25.4 % | 27.6 % | 152 |
+| 1-bit sensor | 17.8 % (midpoint rule 25.3 %) | 25.6 % | 153 |
+| random noise 0.05-0.2 | 26.0-27.1 % | 26.5-27.5 % (level with the midpoint rule) | 155 |
+| gain 0.7 / 0.5 | 19.7 / 19.0 % | 27.6 / 26.8 % | 156 |
+
+- Bioassays (20 chips, chip life in runs, sensor 0.25 low): PCR 10.2 -> 13.2 (unbiased 13.2), in-vitro 2.3 -> 3.0,
+  protein 1.8 -> 2.0; no change with a correct sensor (Exp 151).
+- Works as an add-on: health-aware A* 19.2 -> 24.0 % (0.25 low), 11.1 -> 23.1 % (gain 0.5); ours + calibration stays
+  3.6-4.2 points ahead of calibrated health-aware A* under every sensor (Exps 157, 169).
+- Settings: window 500-8,000 attempts and update every 2-32 attempts all within 0.5 points (Exp 158); cost within
+  the timing spread (Exp 158).
+- Pays from the first 100 jobs (+11 to +16 points), most in jobs 101-300 (+24 to +31) (Exp 164).
+- Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
+  calibrated health-aware A*" claims survive Holm (Exps 154, 169).
+
+## Limits
+
+- The estimate must be kept per chip: within one task there are too few moves (V tracks, 30 x 30 and 60 x 60: from
+  -3.0 to +4.7 points, Exps 147, 165).
+- One additive offset: it removes a mean error and a gain error, not per-electrode spread (residual about 1 point,
+  Exp 150) or isolated sensor-missed defects (Exps 159-161, negative: per-electrode beliefs cost 0.7-2.1 points).
+- Tested under Elfar's frontier move model and its wear model only; no multi-droplet version.

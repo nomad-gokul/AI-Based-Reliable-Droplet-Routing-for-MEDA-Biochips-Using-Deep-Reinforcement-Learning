@@ -54,6 +54,15 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (87): Holm with the claims of Experiments 203 and 204
+
+Exp 177 now also tests ours against the four other planners on the four fresh 30 x 60 task sets (16 claims, leads
++8.1 to +42.4) and joint planning against the three sequential routers on the fresh M-hard-r-30x60 set (3 claims,
++18.5 to +39.2). All hold: 129 of 129 claims from Exps 172-204 after Holm at 0.05, and 240 of 240 with Exps 100,
+102, 139, 154 and 169.
+
+Files: `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (86): several droplets on the 30 x 60 chip, fresh task set (Experiment 204)
 
 Track M-hard-r-30x60-alt1 (frozen): M-hard-r-30x60 with a fresh task set (seed offset 1e9), 50 tasks per setting.

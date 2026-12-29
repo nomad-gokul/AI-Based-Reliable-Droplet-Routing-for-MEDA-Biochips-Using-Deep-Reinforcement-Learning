@@ -10,6 +10,8 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
                         (results/benchmark/L-elfar*/*.npz; Exps 148-156).
 5. fig_droplets:        joint planning's lead over sequential reshaping by droplet count and by crowding
                         (Exp 142's table; settings where the better of the two is on time at least 20 % of the time).
+6. fig_ablation:        main effects of the three parts of our router (health, speed, shape) in Exp 35's 2 x 2 x 2
+                        ablation, V-soft and V-hard under both move models, with 95 % CIs.
 """
 import os
 import re
@@ -168,6 +170,31 @@ def fig_droplets():
     save(fig, "fig_droplets")
 
 
+def fig_ablation():
+    text = open(os.path.join(RES, "ablation", "SUMMARY.md")).read()
+    eff = {}
+    for part in text.split("## ")[1:]:
+        name = part.split()[0]
+        for line in part.splitlines():
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(c) == 3 and c[0] in ("health", "speed", "shape"):
+                lo, hi = map(float, re.findall(r"[+-]?\d+\.\d+", c[2]))
+                eff[name, c[0]] = (float(c[1]), lo, hi)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    parts = ("health", "speed", "shape")
+    for ax, (sfx, title) in zip(axes, (("", "mean-health move model"), ("-elfar", "Elfar frontier move model"))):
+        for j, (trk, col) in enumerate((("V-soft", C["ours"]), ("V-hard", C["shiro2022"]))):
+            m, lo, hi = map(np.array, zip(*[eff[trk + sfx, p] for p in parts]))
+            x = np.arange(3) + (j - 0.5) * 0.36
+            ax.bar(x, m, 0.34, color=col, label=trk + sfx, zorder=2)
+            ax.errorbar(x, m, yerr=[m - lo, hi - m], fmt="none", ecolor=INK, lw=1, capsize=2, zorder=3)
+        ax.set_xticks(np.arange(3), parts)
+        ax.set_title(title, fontsize=9, color=INK)
+        ax.legend(loc="upper right", fontsize=7)
+    axes[0].set_ylabel("main effect (points on time)")
+    save(fig, "fig_ablation")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -175,6 +202,7 @@ def main():
     fig_chip_life()
     fig_self_calibration()
     fig_droplets()
+    fig_ablation()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

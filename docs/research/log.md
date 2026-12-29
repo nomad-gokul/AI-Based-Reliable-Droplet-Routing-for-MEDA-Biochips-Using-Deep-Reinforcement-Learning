@@ -5,7 +5,7 @@ work, files, next step.
 
 ## 2026-12-29 (50): first figures for the main findings (backlog T3)
 
-`experiments/make_figures.py` rebuilds five figures (PNG at 200 dpi and PDF, in `figures/`) from stored results only:
+`experiments/make_figures.py` rebuilds six figures (PNG at 200 dpi and PDF, in `figures/`) from stored results only:
 - `fig_chip_size`: lead of ours against chip side, V-soft (vs health-aware A*) and V-hard (vs Shiro 2022), with
   95 % CIs (Exp 143's table): +4.5 / +3.0 at 20 x 20 up to +16.7 / +13.8 at 90 x 90.
 - `fig_route_length`: lead against the task's least time T, pooled over 30, 60 and 90 (Exp 129's table).
@@ -15,6 +15,8 @@ work, files, next step.
   drifting, gain 0.5), ours, ours + self-calibration and health-aware A* (Exps 148-156).
 - `fig_droplets`: joint planning's lead over sequential reshaping by droplet count (means +11.8, +26.9, +32.7 for
   2, 3, 4 droplets over 18, 17, 3 settings) and against crowding (Exp 142's table).
+- `fig_ablation`: main effects of health, speed and shape (Exp 35's 2 x 2 x 2 ablation) on V-soft and V-hard
+  under both move models, with 95 % CIs; every part helps everywhere, health most on V-soft, shape most on V-hard.
 Colours follow one fixed order (ours blue, health-aware A* orange, Shiro 2022 green, A* yellow).
 
 ## 2026-12-29 (49): self-calibration holds under every wear rate and depth tested (Experiment 172)

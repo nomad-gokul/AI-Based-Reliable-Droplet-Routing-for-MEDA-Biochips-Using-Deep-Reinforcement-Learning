@@ -15,7 +15,7 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
 7. fig_sudden_fault:    success per 25-job bin when the sensor fails at job 150 (L-elfar-step, Exp 173), ours, with
                         self-calibration (windows 2,000 and 500), and ours with a correct sensor.
 8. fig_robustness:      our lead over the next best router, with 95 % CIs, across chip sizes (Exp 143), deadlines
-                        under both move models (Exps 132, 144) and a wrong move model under both (Exps 176, 178).
+                        under both move models (Exp 181) and a wrong move model under both (Exps 176, 178).
 """
 import os
 import re
@@ -232,10 +232,8 @@ def _lead_lines(path):
 
 def fig_robustness():
     scal = table(os.path.join(RES, "chip_size", "SUMMARY_scaling.md"))
-    dl = {r[0]: [tuple(map(float, CI.search(c).groups())) for c in r[1:]]
-          for r in table(os.path.join(RES, "chip_size", "SUMMARY_deadline.md"))[1:]}
-    dle = {r[0]: [tuple(map(float, CI.search(c).groups())) for c in r[1:]]
-           for r in table(os.path.join(RES, "chip_size", "SUMMARY_deadline_elfar.md"))[1:]}
+    dh = {r[0]: [tuple(map(float, CI.search(c).groups())) if CI.search(c) else None for c in r[1:]]
+          for r in table(os.path.join(RES, "chip_size", "SUMMARY_deadline_headline.md"))[1:]}
     mm = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_mean.md"))
     me = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_boards.md"))
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 5.0), sharey=True)
@@ -243,8 +241,8 @@ def fig_robustness():
         rows = []
         rows += [("chip size", f"{r[1]} x {r[1]}", CI.search(r[2]).groups()) for r in scal
                  if r[0].startswith(base + ",")]
-        rows += [("deadline, mean-health *", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dl[f"{base} 30 x 30"])]
-        rows += [("deadline, Elfar model *", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dle[f"{base}-elfar"])]
+        rows += [("deadline, mean-health", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base])]
+        rows += [("deadline, Elfar model", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base + "-elfar"])]
         rows += [("move model off, mean-health", lab, v) for lab, v in zip(("true p^0.7", "true p", "true p^1.5"), mm[base])]
         rows += [("move model off, Elfar", lab, v) for lab, v in zip(("true p^0.7", "true p", "true p^1.5"), me[base + "-elfar"])]
         y, labels, prev, k = [], [], None, 0
@@ -267,8 +265,8 @@ def fig_robustness():
                     color=INK2, style="italic")
     axes[0].set_yticks([a for a, _ in y], [b for _, b in y], fontsize=7.5)
     axes[0].set_ylim(-k + 0.3, 1.2)
-    fig.text(0.01, 0.005, "* over every task some router delivers on time at that deadline (Exps 132, 144); other "
-             "rows: v1.0 headline tiers (medium + hard)", fontsize=6.5, color=INK2)
+    fig.text(0.01, 0.005, "All rows: v1.0 headline (medium + hard tiers, each set's own tiers); 30 x 30 unless a "
+             "chip size is given.", fontsize=6.5, color=INK2)
     fig.tight_layout(rect=(0, 0.025, 1, 1))
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(OUT, f"fig_robustness.{ext}"), dpi=200)

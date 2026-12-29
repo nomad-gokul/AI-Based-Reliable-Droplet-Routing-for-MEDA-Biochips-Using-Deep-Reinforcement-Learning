@@ -54,6 +54,34 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (60): the lead by deadline on v1.0's own measure (Experiment 181)
+
+Exps 132 and 144 measured the lead by deadline over every task some router meets at that deadline, which is not
+v1.0's headline (V-hard-elfar at 1.5 T: +25.0 there against +8.9 on the headline). Here the same deadlines on the
+headline (tiers from each deadline's results, medium + hard), five planners, lead over the next best router:
+  | track | s = 1.25 | s = 1.5 | s = 2 | s = 3 |
+  |---|---|---|---|---|
+  | V-soft | +10.0 [+7.6, +12.4] vs Shiro 2022 (3 settings) | +9.6 [+7.2, +11.9] vs Health-aware A* (3 settings) | +7.3 [+4.7, +10.0] vs Health-aware A* (2 settings) | +6.2 [+3.5, +9.0] vs Health-aware A* (2 settings) |
+  | V-soft-s60 | +22.2 [+18.5, +26.0] vs Shiro 2022 (2 settings) | +9.3 [+6.5, +12.2] vs Health-aware A* (2 settings) | +9.0 [+6.2, +12.0] vs Health-aware A* (2 settings) | +10.7 [+6.3, +15.0] vs Health-aware A* (1 settings) |
+  | V-soft-s90 | +25.0 [+21.3, +28.8] vs Shiro 2022 (2 settings) | +16.7 [+12.0, +21.7] vs Health-aware A* (1 settings) | +12.0 [+9.0, +15.2] vs Health-aware A* (2 settings) | +16.7 [+12.0, +21.7] vs Health-aware A* (1 settings) |
+  | V-hard | +4.3 [+3.0, +5.6] vs Shiro 2022 (5 settings) | +4.0 [+2.8, +5.2] vs Shiro 2022 (6 settings) | +0.3 [+0.1, +0.7] vs Shiro 2022 (4 settings) | +0.0 [+0.0, +0.0] vs Keszocze 2017 (4 settings) |
+  | V-hard-s60 | +7.0 [+5.1, +8.9] vs Shiro 2022 (3 settings) | +8.2 [+6.5, +9.9] vs Shiro 2022 (5 settings) | +0.2 [+0.0, +0.5] vs Shiro 2022 (2 settings) | +0.0 [+0.0, +0.0] vs Keszocze 2017 (2 settings) |
+  | V-hard-s90 | +5.2 [+3.0, +7.5] vs Shiro 2022 (2 settings) | +13.8 [+11.8, +15.9] vs Shiro 2022 (4 settings) | +0.0 [+0.0, +0.0] vs Shiro 2022 (2 settings) | +0.0 [+0.0, +0.0] vs Keszocze 2017 (2 settings) |
+  | V-soft-elfar | +9.2 [+6.5, +12.0] vs Health-aware A* (2 settings) | +9.2 [+6.8, +11.7] vs Health-aware A* (3 settings) | +9.8 [+6.8, +13.0] vs Health-aware A* (2 settings) | +7.7 [+5.2, +10.3] vs Health-aware A* (2 settings) |
+  | V-soft-elfar-s60 | +11.8 [+8.8, +15.0] vs Health-aware A* (2 settings) | +19.3 [+14.0, +24.7] vs Health-aware A* (1 settings) | +11.0 [+7.7, +14.3] vs Health-aware A* (2 settings) | +13.3 [+9.0, +17.7] vs Health-aware A* (1 settings) |
+  | V-hard-elfar | +3.3 [-0.3, +7.3] vs Health-aware A* (1 settings) | +8.9 [+7.1, +10.7] vs Health-aware A* (5 settings) | +9.7 [+8.2, +11.3] vs Shiro 2022 (5 settings) | +3.2 [+2.2, +4.2] vs Shiro 2022 (4 settings) |
+  | V-hard-elfar-s60 | no medium or hard setting | +11.8 [+9.7, +13.9] vs Health-aware A* (4 settings) | +23.1 [+20.3, +26.1] vs Shiro 2022 (3 settings) | +4.8 [+3.2, +6.7] vs Shiro 2022 (2 settings) |
+
+What this says
+- The conclusions of Exps 132 and 144 stand on the headline measure. On soft chips ours leads at every deadline and
+  chip size (+6.2 to +25.0). On walled mean-health chips the lead vanishes at 2 x and looser (+0.0 to +0.3, level
+  with Shiro 2022), and under Elfar's move model it holds there (+9.7 at 2 x, +3.2 at 3 x on 30 x 30).
+- At 1.25 x few settings are medium or hard (one on V-hard-elfar, whose CI touches zero; none on V-hard-elfar-s60).
+- `fig_robustness` now takes its deadline rows from this table, so every row is on the headline measure.
+
+Files: `experiments/exp181_deadline_headline.py`, `results/chip_size/SUMMARY_deadline_headline.md`,
+`experiments/make_figures.py`, `figures/fig_robustness.*`.
+
 ## 2026-12-29 (59): several droplets with a wrong move model (Experiment 180); Holm 47 of 47
 
 Tracks M-hard-r-m07 / -m15 (frozen): M-hard-r (routable tasks, walls 2-8 %, 2 and 3 droplets, 100 tasks per setting)

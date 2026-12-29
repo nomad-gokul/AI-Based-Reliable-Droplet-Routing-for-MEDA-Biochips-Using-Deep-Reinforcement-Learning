@@ -3,6 +3,30 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (9): the large-chip lead depends on the deadline; on walled chips it is gone at 2 x (Experiment 132)
+
+V-soft and V-hard at 30 x 30, 60 x 60 and 90 x 90 (Exps 45, 127), every task some router delivers on time at that
+deadline (no tiers, so the 1.5 x column differs from Exp 127's headline). On time means t <= ceil(s T). Lead of ours
+over the best other router at that size and deadline, paired bootstrap 95 % CI:
+  | track | s = 1.25 | s = 1.5 | s = 2 | s = 3 |
+  |---|---|---|---|---|
+  | V-soft 30 | +16.2 (Shiro) | +9.4 | +4.5 | +2.5 [+1.5, +3.5] |
+  | V-soft 60 | +23.8 (Shiro) | +11.1 | +4.6 | +2.2 [+1.3, +3.1] |
+  | V-soft 90 | +26.7 (Shiro) | +12.2 | +5.8 | +3.3 [+2.4, +4.3] |
+  | V-hard 30 | +14.4 | +7.1 | +1.4 [+0.8, +2.1] | +0.0 |
+  | V-hard 60 | +29.7 | +13.0 | +0.2 [-0.3, +0.7] | +0.1 |
+  | V-hard 90 | +29.2 [+19.0, +39.4] | +18.5 | +0.4 [+0.1, +0.9] | +0.0 |
+(next best is health-aware A* on V-soft at s >= 1.5, Shiro 2022 otherwise.)
+
+What this says
+- The tighter the deadline, the larger the lead, and the growth with chip size is strongest at tight deadlines
+  (V-hard +14 to +29 at 1.25 x). This matches Exp 131: the others arrive at about 1.6 x the least time.
+- Limit to state in the paper: on walled chips with a deadline of 2 x or looser, Shiro 2022 delivers as many
+  droplets on time as ours (lead 0.0 to +1.4). Without walls ours keeps a small significant lead even at 3 x
+  (+2.2 to +3.3), from health (fewer failed moves). The claim is about timely delivery, not delivery.
+
+Files: `experiments/exp132_deadline_size.py`, `results/chip_size/SUMMARY_deadline.md`.
+
 ## 2026-12-29 (8): the other routers fail by arriving late, not by losing the droplet (Experiment 131)
 
 V-soft and V-hard at 30 x 30, 60 x 60 and 90 x 90 pooled (Exps 45, 127), tasks some router delivers on time, by

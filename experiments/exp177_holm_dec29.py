@@ -9,7 +9,7 @@ four boards; Exp 183: ours against the three others over chip life on L-simple-3
 Exp 184: joint planning against the three sequential routers on M-hard-r-30x60; Exp 187: ours against health-aware A* in bioassay chip
 life, runs before the first late run, on A-*-30x60;
 Exp 188: self-calibration against ours on A-*-30x60-bm25, runs; Exp 189: joint planning against the three sequential routers on M-hard-r-elfar-30x60; Exp 190: ours against the other planners under Shiro et al.'s diagonal rule, four
-boards and chip life). Exp 100's one-sided shifted bootstrap.
+boards and chip life; Exp 193: ours against Shiro 2022 on the bioassays at 30 x 60 with that rule, runs). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -66,6 +66,11 @@ def main():
                              np.load(os.path.join(RES, t, f"{r}.npz"))["success"].astype(bool)], float)
                 for r in ("hv-reshaping", "health-astar")}
         claims.append((t, "health-aware A* (runs)", *e100.pvalue([(runs["hv-reshaping"], runs["health-astar"])], rng)))
+        td = f"A-{a}-30x60-ds"
+        rd = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in
+                           np.load(os.path.join(RES, td, f"{r}.npz"))["success"].astype(bool)], float)
+              for r in ("hv-reshaping", "shiro2022")}
+        claims.append((td, "Shiro 2022 (runs)", *e100.pvalue([(rd["hv-reshaping"], rd["shiro2022"])], rng)))
         tb = f"A-{a}-30x60-bm25"
         rb = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in
                            np.load(os.path.join(RES, tb, f"{r}.npz"))["success"].astype(bool)], float)
@@ -83,7 +88,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-190)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-193)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

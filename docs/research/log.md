@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (72): the published bioassays on 30 x 60 under Shiro et al.'s diagonal rule (Experiment 193); Holm 105 of 105
+
+Tracks A-pcr/-invitro/-protein-30x60-ds (frozen; `diag_sum` now also in the bioassay chip and its ideal time): the most
+realistic set-up here, the published assays on the fabricated chip's shape with Shiro et al.'s own diagonal rule. Chip
+life in runs before the first late run, 20 chips:
+  | assay | chip | ours | health-aware A* | Shiro 2022 | A* | ours minus the next best (runs, 95 % CI over chips) | successful runs, ours / next best |
+  |---|---|---|---|---|---|---|---|
+  | A-pcr | 30 x 60, diagonal max(h, w) | 19.2 | 13.4 | 13.1 | 6.8 | +5.8 [+4.9, +6.5] vs health-aware A*, ahead on 20/20 | 19.6 / 13.8 |
+  | A-pcr | 30 x 60, diagonal h + w | 21.6 | 7.7 | 10.2 | 0.0 | +11.4 [+10.8, +12.0] vs Shiro 2022, ahead on 20/20 | 22.1 / 10.2 |
+  | A-invitro | 30 x 60, diagonal max(h, w) | 5.0 | 3.8 | 3.0 | 2.0 | +1.2 [+1.1, +1.4] vs health-aware A*, ahead on 20/20 | 5.0 / 3.8 |
+  | A-invitro | 30 x 60, diagonal h + w | 6.0 | 2.0 | 3.0 | 0.0 | +3.0 [+3.0, +3.0] vs Shiro 2022, ahead on 20/20 | 6.0 / 3.0 |
+  | A-protein | 30 x 60, diagonal max(h, w) | 2.9 | 2.0 | 2.0 | 1.0 | +0.8 [+0.7, +1.0] vs health-aware A*, ahead on 17/20 | 2.9 / 2.0 |
+  | A-protein | 30 x 60, diagonal h + w | 3.0 | 1.0 | 2.0 | 0.0 | +1.0 [+1.0, +1.0] vs Shiro 2022, ahead on 20/20 | 3.0 / 2.0 |
+
+What this says
+- Here ours more than doubles the PCR chip life of the next best router (21.6 runs against 10.2 for Shiro 2022,
+  +11.4 [+10.8, +12.0], 20/20 chips) and doubles in-vitro (6.0 against 3.0); protein 3.0 against 2.0, 20/20.
+  Health-aware A* falls to 7.7 PCR runs under this rule, and A* to 0.
+- Exp 177 rerun with these 3 claims: 105 of 105 hold; with Exps 100, 102, 139, 154 and 169, 216 of 216 claims hold.
+
+Files: `medabench/bioassay.py` (ideal_time diag_sum), `medabench/tracks.py` (A-*-30x60-ds), `medabench/tasks/A-*-30x60-ds.json`,
+`experiments/exp193_assay_30x60_ds.py`, `results/assay_life/SUMMARY_30x60_ds.md`, `results/benchmark/A-*-30x60-ds/`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (71): v1.0 reshapes already keep the droplet in place (Experiment 192, check)
 
 New `Track.reshape_anchor` (a reshape must keep the droplet's centre within half a cell; enforced by the planner's

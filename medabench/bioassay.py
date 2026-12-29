@@ -159,10 +159,12 @@ def run_assay(transport_fn, chip, wear, dag, shapes, base):
     return True, total, parts
 
 
-def ideal_time(dag, shapes, base, size=ASSAY_SIZE, width=0):
+def ideal_time(dag, shapes, base, size=ASSAY_SIZE, width=0, diag_sum=False):
     """Least possible time of one run on a fresh chip: transports at their least
     time plus operation times."""
     fresh = ElfarChip(0, size, shapes, width=width)
+    if diag_sum:                                     # Shiro et al.'s diagonal rule (Experiment 193)
+        fresh.chip.diag_sum = True
 
     def tr(src, dst, T):
         path = plan(fresh.chip, src, dst, "time", True)

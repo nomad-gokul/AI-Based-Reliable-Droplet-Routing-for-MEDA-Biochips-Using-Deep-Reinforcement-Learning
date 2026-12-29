@@ -66,7 +66,7 @@ class Track:
     width: int = 0                # single droplet, lifetime, walled multi, bioassay: chip width (0 = square, width = size; Experiment 182)
     reshape_anchor: bool = False  # single droplet, lifetime: a reshape keeps the centre within half a cell (Exp 192)
     reshape_one: bool = False     # single droplet, lifetime: a reshape takes one step (Shiro et al.'s text; Exp 191)
-    diag_sum: bool = False        # single droplet, lifetime: a diagonal move takes h + w steps (Shiro et al.; Exp 190)
+    diag_sum: bool = False        # single droplet, lifetime, bioassay: a diagonal move takes h + w steps (Shiro et al.; Exp 190)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
@@ -306,6 +306,10 @@ for _a in ("pcr", "invitro", "protein"):                # Experiment 187: bioass
     TRACKS[f"A-{_a}-30x60"] = _replace(TRACKS[f"A-{_a}-c20"], name=f"A-{_a}-30x60", assay_size=30, width=60,
                                        description=TRACKS[f"A-{_a}-c20"].description + " Chip 30 x 60, the size of "
                                        "the fabricated MEDA biochip (Liang et al., TCAD 2020; Experiment 187).")
+for _a in ("pcr", "invitro", "protein"):                # Experiment 193
+    TRACKS[f"A-{_a}-30x60-ds"] = _replace(TRACKS[f"A-{_a}-30x60"], name=f"A-{_a}-30x60-ds", diag_sum=True,
+                                          description=TRACKS[f"A-{_a}-30x60"].description + " A diagonal move takes "
+                                          "h + w steps, Shiro et al.'s rule (Experiment 193).")
 for _a in ("pcr", "invitro", "protein"):                # Experiment 188
     TRACKS[f"A-{_a}-30x60-bm25"] = _replace(TRACKS[f"A-{_a}-30x60"], name=f"A-{_a}-30x60-bm25", bias=-0.25,
                                             description=TRACKS[f"A-{_a}-30x60"].description + " The health sensor "
@@ -634,9 +638,11 @@ def make_bioassay(track: Track, chip_id: int):
     shapes, base = shapes_and_base(track.aspect)
     dag = load_dag(track.assay)
     size = track.assay_size or ASSAY_SIZE
-    ideal = ideal_time(dag, shapes, base, size, track.width)
+    ideal = ideal_time(dag, shapes, base, size, track.width, track.diag_sum)
     limit = math.ceil(track.slack * ideal)
     E = ElfarChip(50_000 + chip_id, size, shapes, track.bias, track.width)
+    if track.diag_sum:
+        E.chip.diag_sum = True
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:
         graph = f.read()

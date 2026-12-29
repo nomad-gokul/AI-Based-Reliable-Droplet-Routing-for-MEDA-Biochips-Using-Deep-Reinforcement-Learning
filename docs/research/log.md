@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (81): planning time on the 30 x 60 chip and under Shiro et al.'s diagonal rule (Experiment 201)
+
+Time of one `plan` call (ms, one core, other jobs running), 10 tasks per blockage level, tasks that have a route
+(the top wall levels of the walled boards have none, so fewer tasks there):
+  | board | ours median / p95 / max | Shiro 2022 median / p95 / max | health-aware A* median / p95 / max |
+  |---|---|---|---|
+  | V-soft (90 tasks) | 6.5 / 18.1 / 22.6 | 2.1 / 7.7 / 8.7 | 1.6 / 5.7 / 7.2 |
+  | V-soft-30x60 (90 tasks) | 10.7 / 44.5 / 65.0 | 4.4 / 25.0 / 30.5 | 3.3 / 13.4 / 23.4 |
+  | V-soft-ds (90 tasks) | 7.5 / 21.2 / 25.1 | 4.0 / 15.7 / 21.3 | 1.7 / 5.8 / 7.3 |
+  | V-hard (45 tasks) | 2.8 / 10.1 / 13.3 | 1.5 / 5.4 / 7.1 | 0.6 / 2.6 / 4.3 |
+  | V-hard-30x60 (43 tasks) | 5.5 / 22.8 / 24.2 | 2.6 / 13.3 / 25.7 | 1.4 / 6.6 / 6.9 |
+  | V-hard-ds (45 tasks) | 3.4 / 12.7 / 14.8 | 2.3 / 9.2 / 10.1 | 0.6 / 2.6 / 4.3 |
+  | V-soft-elfar-30x60 (90 tasks) | 27.4 / 100.0 / 190.0 | 9.3 / 55.7 / 81.0 | 7.1 / 30.7 / 57.3 |
+  | V-hard-elfar-30x60 (43 tasks) | 10.4 / 42.5 / 50.4 | 6.1 / 25.2 / 41.7 | 2.7 / 11.3 / 13.5 |
+
+What this says
+- Ours plans a task on the fabricated chip's shape in a median of 5.5 to 27.4 ms and at most 190 ms (Elfar's model
+  on a soft chip, where the frontier search is widest), 2 to 4 times Shiro 2022. Shiro et al.'s rule changes the
+  time little (7.5 against 6.5 ms median on V-soft). Planning time is not an obstacle on the real chip, as on the
+  larger square chips of Exp 126.
+
+Files: `experiments/exp201_plan_time_30x60.py`, `results/planning_time_new/SUMMARY_30x60.md`.
+
 ## 2026-12-29 (80): deadline sensitivity on the 30 x 60 chip and under Shiro et al.'s diagonal rule (Experiment 200)
 
 Exp 36's rescoring of stored per-task results at slacks 1.25, 1.5, 2 and 3, tiers recomputed at each slack, on the

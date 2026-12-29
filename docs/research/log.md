@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (77): self-calibration under Shiro et al.'s diagonal rule (Experiment 198)
+
+Track L-elfar-ds-bm25 (frozen): L-elfar-ds with the sensor 0.25 low. The calibrated routers' planning copies of the chip
+now carry the chip's move rules (`medabench/routers.py: _copy_rules`; they used the default rule before, which mattered
+on no earlier track since every earlier track uses the defaults). Per-job success over 10 chips x 1,000 jobs:
+  | sensor | ours | ours + self-calibration (window 500) | calibrated minus ours (95 % CI, chips ahead) |
+  |---|---|---|---|
+  | correct | 32.0 % | 32.2 % | +0.2 [-0.2, +0.5], 5/10 |
+  | 0.25 low | 30.9 % | 32.1 % | +1.2 [+0.7, +1.7], 9/10 |
+
+What this says
+- Self-calibration restores the correct-sensor level under Shiro et al.'s rule too (32.1 % against 32.0 %) and
+  costs nothing with a correct sensor (+0.2).
+- Under this rule the low-reading sensor costs ours much less than under the benchmark's rule (32.0 to 30.9 %,
+  against 27.1 to 19.6 % on L-elfar). Not checked why; probably because the routes that win under h + w diagonals
+  are straighter and depend less on how close a worn electrode is to the cut-off.
+
+Files: `medabench/routers.py` (_copy_rules), `medabench/tracks.py` (L-elfar-ds-bm25), `medabench/tasks/L-elfar-ds-bm25.json`,
+`experiments/exp198_calibration_ds.py`, `results/stale_health/SUMMARY_calibration_ds.md`, `results/benchmark/L-elfar-ds*/`.
+
 ## 2026-12-29 (76): the ablation under Shiro et al.'s diagonal rule (Experiment 197)
 
 Exp 35's eight corners on V-soft-ds, V-hard-ds, V-soft-elfar-ds and V-hard-elfar-ds (a diagonal move takes h + w steps),

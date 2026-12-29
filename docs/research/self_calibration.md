@@ -50,6 +50,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
 - On the fabricated chip's 30 x 60 shape, sensor 0.25 low: 23.5 -> 31.5 % (correct sensor 31.5 %), 10/10 chips;
   no cost with a correct sensor (Exp 185); on the bioassays there, PCR 15.1 -> 19.1 runs (correct 19.2), in-vitro
   4.0 -> 5.0, protein 2.0 -> 3.0 (Exp 188).
+- Under Shiro et al.'s diagonal rule (h + w): the low sensor costs ours only 1.1 points there; calibration restores
+  it (32.1 % against 32.0 % correct) (Exp 198).
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

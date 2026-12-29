@@ -52,6 +52,13 @@ class HealthVelocityReshaping(_ShapePlanner):
     cost, uses_health, reshapes = "health_time", True, True
 
 
+def _copy_rules(proxy, chip):
+    """A planning proxy follows the chip's move rules (diagonal and reshape times; Exps 190-192)."""
+    for a in ("diag_sum", "reshape_one", "reshape_anchor"):
+        if getattr(chip, a, False):
+            setattr(proxy, a, True)
+
+
 # ---------------------------------------------------------------- ablations (Experiment 35)
 # The three missing corners of the grid {step cost: unit, health, time, health_time} x
 # {reshaping: no, yes}; the other five are the routers above. Not reference routers.
@@ -97,6 +104,7 @@ class HVReshapingMidpoint(_ShapePlanner):
         est = np.where(r < 1.0, r + 0.5 / 2 ** b, 1.0)
         proxy = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
         proxy.unit_speed = chip.unit_speed
+        _copy_rules(proxy, chip)
         return plan(proxy, start, goal, self.cost, self.reshapes)
 
 
@@ -297,6 +305,7 @@ class DeadlineDPMidpoint(DeadlineDP):
             est = np.where(r < 1.0, r + 0.5 / 2 ** b, 1.0)
             proxy = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
             proxy.unit_speed = chip.unit_speed
+            _copy_rules(proxy, chip)
             chip = _CV(proxy)
         return super().route(chip, start, goal, act)
 
@@ -327,6 +336,7 @@ class HVCalibrated(Router):
         est = np.clip(chip.health + d, 0.0, 1.0)
         px = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
         px.unit_speed = chip.unit_speed
+        _copy_rules(px, chip)
         return px
 
     def route(self, chip, start, goal, act):
@@ -407,6 +417,7 @@ class HVCalibrated2(HVCalibratedChip):
         px = _PowProxy(est, chip.shapes, walls=chip.walls, bits=0)
         px.k = k
         px.unit_speed = chip.unit_speed
+        _copy_rules(px, chip)
         return px
 
     def route(self, chip, start, goal, act):
@@ -474,6 +485,7 @@ class HVFailAware(Router):
         while act.state != goal:
             px = FrontierChip(est, chip.shapes, walls=chip.walls, bits=0)
             px.unit_speed = chip.unit_speed
+            _copy_rules(px, chip)
             path = plan(px, act.state, goal, "health_time", True)
             if path is None:
                 return
@@ -528,6 +540,7 @@ class HVDefectPosterior(Router):
             alive = 1.0 / (1.0 + np.exp(lo))
             px = FrontierChip(r * alive, chip.shapes, walls=chip.walls, bits=0)
             px.unit_speed = chip.unit_speed
+            _copy_rules(px, chip)
             path = plan(px, act.state, goal, "health_time", True)
             if path is None:
                 return

@@ -326,6 +326,9 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar", "L-simple", "L-el
     TRACKS[f"{_b}-ds"] = _replace(TRACKS[_b], name=f"{_b}-ds", diag_sum=True,
                                   description=TRACKS[_b].description + " A diagonal move takes h + w steps, the "
                                   "rule Shiro et al. state, instead of max(h, w) (Experiment 190).")
+TRACKS["L-elfar-ds-bm25"] = _replace(TRACKS["L-elfar-ds"], name="L-elfar-ds-bm25", bias=-0.25,
+                                     description=TRACKS["L-elfar-ds"].description + " The health sensor reads 0.25 low "
+                                     "(Experiment 198).")
 TRACKS["L-elfar-30x60-bm25"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-30x60-bm25", bias=-0.25,
                                         description=TRACKS["L-elfar-30x60"].description + " The health sensor reads "
                                         "0.25 low (Experiment 185).")

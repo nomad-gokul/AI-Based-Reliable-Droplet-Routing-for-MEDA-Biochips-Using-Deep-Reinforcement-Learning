@@ -44,3 +44,10 @@ stay as they are.
 14. **Score with 3 dice per task (Exp 121).** Dice are 59-90 % of the variance of a paired difference; 3 dice per
     frozen task shrink the headline intervals by 25-40 % at no freezing cost. Walled tracks gain more from more
     tasks than from more dice. The runner takes `--die d` (Exp 122).
+15. **Large-chip tracks (Exps 127, 128, 137).** V-soft/V-hard at 60 x 60 and 90 x 90 and L-*-s60 are frozen. They keep
+    the ranking (Kendall tau 1.00), separate the routers more than 30 x 30 (V-hard lead +4.0 at 30, +13.8 at 90) and
+    the exact optimum is still computable (about 6 min per track with 4 processes), so they can carry optimum rows.
+16. **Report useful chip life, not only mean success (Exps 134-136).** Under Elfar wear every chip is used up within
+    about 700 jobs, so L-elfar already covers the whole life; report successful jobs per chip (ours 271, health-aware
+    A* 234) and the index of the last success. Chip life is limited by site wear, so a placement variant (a spare
+    footprint per site, +8-11 % jobs for any router) could be an optional design track, kept apart from routing.

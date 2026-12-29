@@ -241,12 +241,15 @@ def fig_robustness():
     mm = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_mean.md"))
     me = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_boards.md"))
     rc = _lead_lines(os.path.join(RES, "chip_size", "SUMMARY_30x60.md"))
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 5.0), sharey=True)
+    ds = _lead_lines(os.path.join(RES, "chip_size", "SUMMARY_diagonal_rule.md"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 5.5), sharey=True)
     for ax, base, col in zip(axes, ("V-soft", "V-hard"), (C["ours"], C["shiro2022"])):
         rows = []
         rows += [("chip size", f"{r[1]} x {r[1]}", CI.search(r[2]).groups()) for r in scal
                  if r[0].startswith(base + ",")]
         rows += [("30 x 60 chip", lab, rc[b][1]) for lab, b in
+                 (("mean-health", base), ("Elfar model", base + "-elfar"))]
+        rows += [("diagonal takes h + w (Shiro)", lab, ds[b][1]) for lab, b in
                  (("mean-health", base), ("Elfar model", base + "-elfar"))]
         rows += [("deadline, mean-health", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base])]
         rows += [("deadline, Elfar model", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dh[base + "-elfar"])]

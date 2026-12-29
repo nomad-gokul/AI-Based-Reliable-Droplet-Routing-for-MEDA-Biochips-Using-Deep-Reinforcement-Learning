@@ -54,6 +54,14 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (84): the robustness figure now shows Shiro et al.'s diagonal rule
+
+`figures/fig_robustness.*` gains a group "diagonal takes h + w (Shiro)" with the lead of ours over the next best
+router under that rule on the mean-health and Elfar-model boards (Exp 190: V-soft +18.4 and +26.3, V-hard +5.7 and
++14.0). Every row of the figure is read from a stored summary; nothing was rescored.
+
+Files: `experiments/make_figures.py`, `figures/fig_robustness.png`, `figures/fig_robustness.pdf`.
+
 ## 2026-12-29 (83): Holm with the claims of Experiment 202
 
 Exp 177 now also tests ours against health-aware A* with sensor-missed defects on V-soft-elfar-30x60-h03 (+14.3),

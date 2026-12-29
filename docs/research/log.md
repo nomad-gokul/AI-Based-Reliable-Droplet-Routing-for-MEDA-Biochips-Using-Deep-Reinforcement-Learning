@@ -46,7 +46,7 @@ Exp 100's one-sided shifted bootstrap, Holm over 20 claims (the 20th, the self-c
 the plain one with a low-reading sensor, Exp 171, added after that experiment): ours against the four published planners on the
 60 x 60 Elfar boards (8), joint planning against the three sequential routers on M-hard-r-s60 (3), joint against
 both sequential routers over a chip's life with two and three droplets (4), and ours + self-calibration against
-health-aware A* + self-calibration on four sensors (4). All 20 hold (Holm p 0.00095 each); the smallest effect is
+health-aware A* + self-calibration on four sensors (4). All 20 hold (Holm p 0.0010 each); the smallest effect is
 +1.5 points (two droplets over a chip's life).
 - With Exps 100, 102, 139 and 154: 111 of 111 claims hold.
 

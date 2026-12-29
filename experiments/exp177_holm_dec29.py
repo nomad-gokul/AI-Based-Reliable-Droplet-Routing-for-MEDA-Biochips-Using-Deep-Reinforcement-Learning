@@ -1,0 +1,63 @@
+"""
+Experiment 177: Holm correction for the "ours beats X" claims added after Exp 169: self-calibration against ours under
+four other wear settings with the sensor 0.25 low (Exp 172) and after a sudden fault (Exp 173, window 500); ours
+against health-aware A* over chip life with a wrong move model (Exp 175); ours against the four other planners on the
+four single-droplet boards with a wrong move model (Exp 176). Exp 100's one-sided shifted bootstrap.
+
+    python experiments/exp177_holm_dec29.py
+"""
+import os
+import sys
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "experiments"))
+from medaroute import scoring                                      # noqa: E402
+import exp100_holm as e100                                         # noqa: E402
+
+RES = os.path.join(ROOT, "results", "benchmark")
+OUT = os.path.join(ROOT, "results", "holm")
+OURS = "Health- and velocity-aware reshaping (ours)"
+
+
+def life(t, r):
+    return np.load(os.path.join(RES, t, f"{r}.npz"))["success"].mean(1)
+
+
+def main():
+    rng = np.random.default_rng(0)
+    claims = []
+    for t in ("L-elfar-w05-bm25", "L-elfar-w2-bm25", "L-elfar-t35-bm25", "L-elfar-t79-bm25"):
+        claims.append((t, "ours (calibrated beats it)", *e100.pvalue([(life(t, "hv-calibrated-chip"), life(t, "hv-reshaping"))], rng)))
+    claims.append(("L-elfar-step", "ours (calibrated, window 500)",
+                   *e100.pvalue([(life("L-elfar-step", "hv-calibrated-chip-w500-e8"), life("L-elfar-step", "hv-reshaping"))], rng)))
+    for t in ("L-elfar-m07", "L-elfar-m15"):
+        claims.append((t, "health-aware A*", *e100.pvalue([(life(t, "hv-reshaping"), life(t, "health-astar"))], rng)))
+    for b in ("V-soft-elfar", "V-hard-elfar"):
+        for sfx in ("m07", "m15"):
+            tr = f"{b}-{sfx}"
+            data = scoring.load(os.path.join(ROOT, "results", "stale_health", f"{tr}_mm_long.csv"))
+            tiers = scoring.tiers_from_results(data, 1.5)
+            S = [s for s in sorted(data) if tiers[s] in scoring.HEADLINE_TIERS]
+            for o in sorted({r for s in S for r in data[s]} - {OURS}):
+                claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s][OURS], 1.5),
+                                                     scoring.on_time(data[s][o], 1.5)) for s in S], rng)))
+    m = len(claims)
+    order = np.argsort([c[3] for c in claims])
+    adj, run = np.zeros(m), 0.0
+    for k, i in enumerate(order):
+        run = max(run, min(1.0, (m - k) * claims[i][3]))
+        adj[i] = run
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169", "",
+          "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
+    for (tr, o, pt, p), q in zip(claims, adj):
+        md.append(f"| {tr} | {o} | {100 * pt:+.1f} pts | {p:.5f} | {q:.5f} | {'yes' if q < 0.05 else 'no'} |")
+    md += ["", f"{int((adj < 0.05).sum())} of {m} hold after Holm at 0.05."]
+    open(os.path.join(OUT, "SUMMARY_dec29b.md"), "w").write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

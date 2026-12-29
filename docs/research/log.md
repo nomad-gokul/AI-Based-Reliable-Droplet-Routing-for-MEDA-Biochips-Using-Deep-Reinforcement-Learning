@@ -3,6 +3,17 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (55): Holm over the claims of Exps 172-176: 23 of 23 hold (Experiment 177)
+
+Exp 100's one-sided shifted bootstrap, Holm over 23 claims: self-calibration beats ours under the four other wear
+settings with the sensor 0.25 low (4) and after a sudden fault, window 500 (1); ours beats health-aware A* over chip
+life with true step success p ** 0.7 and p ** 1.5 (2); ours beats each of the four other planners on the four
+single-droplet Elfar boards with a wrong move model (16). All 23 hold (Holm p 0.0012 each; the smallest lead is
++2.4 points, L-elfar-m15).
+- With Exps 100, 102, 139, 154 and 169: 134 of 134 claims hold.
+
+Files: `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (54): the single-droplet lead under a wrong move model (Experiment 176)
 
 Boards V-soft-elfar-m07/-m15 and V-hard-elfar-m07/-m15 (frozen): the Elfar boards with the true step success p ** 0.7

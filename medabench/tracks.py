@@ -344,6 +344,9 @@ TRACKS["M-hard-r-30x60"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-30x60", s
 TRACKS["M-hard-r-elfar-30x60"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-elfar-30x60", model="elfar", bits=3,
                                          description=TRACKS["M-hard-r-30x60"].description + " Elfar et al.'s "
                                          "frontier move model and a 3-bit health sensor (Experiment 189).")
+TRACKS["M-hard-r-30x60-alt1"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-30x60-alt1", seed_offset=1_000_000_000,
+                                         description=TRACKS["M-hard-r-30x60"].description + " A fresh task set "
+                                         "(Experiment 204).")
 for _b in ("V-soft", "V-hard", "L-simple", "M-hard-r"):  # Experiments 178, 180: mean-health model
     for _m, _sfx in ((0.7, "m07"), (1.5, "m15")):
         TRACKS[f"{_b}-{_sfx}"] = _replace(TRACKS[_b], name=f"{_b}-{_sfx}", move_exp=_m,

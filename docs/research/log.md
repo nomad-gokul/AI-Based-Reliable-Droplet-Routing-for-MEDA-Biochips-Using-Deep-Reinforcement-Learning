@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (86): several droplets on the 30 x 60 chip, fresh task set (Experiment 204)
+
+Track M-hard-r-30x60-alt1 (frozen): M-hard-r-30x60 with a fresh task set (seed offset 1e9), 50 tasks per setting.
+Mean on time over all settings at the 2 x deadline:
+  | router | frozen | fresh |
+  |---|---|---|
+  | Joint planning (ours) | 97.0 % | 98.0 % |
+  | Sequential reshaping (ours) | 76.5 % (-20.5 [-24.2, -17.0]) | 79.5 % (-18.5 [-22.0, -15.2]) |
+  | Shiro 2022 (sequential) | 76.0 % (-21.0 [-25.0, -17.2]) | 79.0 % (-19.0 [-22.5, -15.5]) |
+  | Health-aware A* (sequential) | 55.5 % (-41.5 [-45.8, -37.2]) | 58.8 % (-39.2 [-43.0, -35.5]) |
+  
+  Brackets: minus joint planning (ours), 95 % paired bootstrap CI over tasks.
+
+What this says
+- Joint planning's lead over the best sequential router on the real chip's shape is the same on a fresh task set
+  (+18.5 [+15.2, +22.0] against +20.5 on the frozen set), and the order of the four routers is unchanged.
+
+Files: `medabench/tracks.py` (M-hard-r-30x60-alt1), `medabench/tasks/M-hard-r-30x60-alt1.json`,
+`experiments/exp204_multi_30x60_fresh.py`, `results/m_hard/SUMMARY_multi_30x60_fresh.md`, `results/m_hard/M-hard-r-30x60*_fresh_long.csv`,
+`results/benchmark/M-hard-r-30x60-alt1/`.
+
 ## 2026-12-29 (85): fresh task sets on the 30 x 60 chip (Experiment 203)
 
 Tracks (frozen) V-soft-30x60-alt1, V-hard-30x60-alt1, V-soft-elfar-30x60-alt1 and V-hard-elfar-30x60-alt1: one fresh

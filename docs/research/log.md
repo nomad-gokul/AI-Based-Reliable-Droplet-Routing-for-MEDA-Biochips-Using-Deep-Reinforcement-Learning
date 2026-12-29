@@ -3,6 +3,16 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (31): every self-calibration claim survives a Holm correction (Experiment 154)
+
+"hv-calibrated-chip beats ours" on the ten tracks with a faulty or coarse sensor (L-elfar -bm40, -bm25, -bm10,
+-bm25-sd15, -sd20, -drift, -b1; A-pcr/A-invitro/A-protein-c20-bm25), Exp 100's one-sided shifted bootstrap over
+chips, Holm over the ten: all hold. Largest Holm p: A-protein-c20-bm25 +0.20 runs (p 0.032), L-elfar-sd20 +0.9
+points (0.0019); all others 0.0005. (On L-elfar-b1 the comparison is with ours planning on the bin's lower edge;
+against the midpoint rule it is level, Exp 153.)
+
+Files: `experiments/exp154_holm_calibration.py`, `results/holm/SUMMARY_calibration.md`.
+
 ## 2026-12-29 (30): with a 1-bit sensor, self-calibration finds the midpoint correction by itself (Experiment 153)
 
 L-elfar-b1 (L-elfar with a 1-bit sensor), 10 chips x 1,000 jobs, per-job success:

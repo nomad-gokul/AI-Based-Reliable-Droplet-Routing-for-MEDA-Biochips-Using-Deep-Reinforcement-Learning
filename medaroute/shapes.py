@@ -78,7 +78,7 @@ class ShapeChip:
         """Success probability of the step u -> v: mean health under the droplet
         (a reshape: under the new footprint)."""
         p = self.prob(u) if u[2] == v[2] else self.prob(v)
-        return p ** self.move_exp if true and self.move_exp != 1.0 else p
+        return max(p, 0.0) ** self.move_exp if true and self.move_exp != 1.0 else p
 
     def footprint(self, st):
         y, x, s = st
@@ -163,7 +163,7 @@ class FrontierChip(ShapeChip):
 
     def step_prob(self, u, v, true=True):
         p = self._step_prob(u, v, true)
-        return p ** self.move_exp if true and getattr(self, "move_exp", 1.0) != 1.0 else p
+        return max(p, 0.0) ** self.move_exp if true and getattr(self, "move_exp", 1.0) != 1.0 else p
 
     def _step_prob(self, u, v, true=True):
         name = "true" if true else "obs"

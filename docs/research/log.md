@@ -54,6 +54,37 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (58): calibrating the move model too; telling the planner the true model (Experiment 179)
+
+New routers (not published): `hv-calibrated2` estimates a sensor offset d (as before) and a move-model exponent k
+(grid 0.5, 0.7, 1, 1.4, 2) together, per chip, window 500, and plans with p(d) ** k; `hv-known-k07` / `-k15` plan with
+the true model of L-elfar-m07 / -m15 (p ** 0.7 / p ** 1.5). Per-job success over 10 chips x 1,000 jobs:
+  | setting | ours | one offset (window 500) | offset + exponent | two minus one | two minus ours |
+  |---|---|---|---|---|---|
+  | correct sensor and model | 27.1 % | 27.8 % | 28.0 % | +0.2 [-0.3, +0.7], 6/10 | +0.9 [+0.2, +1.6], 9/10 |
+  | true success p ** 0.7 | 37.2 % | 38.9 % | 39.8 % | +0.9 [+0.3, +1.4], 9/10 | +2.6 [+2.1, +3.2], 10/10 |
+  | true success p ** 1.5 | 18.5 % | 18.4 % | 18.5 % | +0.1 [-0.3, +0.4], 6/10 | +0.0 [-0.5, +0.5], 4/10 |
+  | sensor 0.25 low | 19.6 % | 27.8 % | 27.9 % | +0.1 [-0.5, +0.6], 6/10 | +8.3 [+7.8, +8.9], 10/10 |
+  | sensor gain 0.5 | 19.0 % | 27.0 % | 27.1 % | +0.1 [-0.2, +0.5], 6/10 | +8.1 [+7.2, +9.1], 10/10 |
+  
+  | setting | ours told the true model | minus ours |
+  |---|---|---|
+  | true success p ** 0.7 | 38.9 % | +1.7 [+1.1, +2.3], 9/10 |
+  | true success p ** 1.5 | 17.8 % | -0.6 [-1.0, -0.3], 1/10 |
+
+What this says
+- The second parameter is safe (+0.1 to +0.2 where the model is right) and adds +0.9 [+0.3, +1.4] over the one
+  offset when steps are easier than modelled, about the gain of being told the true model (+1.7 over ours for
+  the oracle, +2.6 for the two-parameter estimate).
+- When steps are harder than modelled there is nothing for a calibrator to recover: planning with the true
+  model is itself 0.6 points worse than planning with Elfar's p (-0.6 [-1.0, -0.3], 1/10 chips). Expected time,
+  the planner's cost, is not the on-time optimum, so a truer model does not always give better choices. The
+  remaining loss on L-elfar-m15 is the chips being harder, not ours deciding worse.
+
+Files: `medabench/routers.py` (_PowProxy, hv-calibrated2, hv-known-k07/-k15), `medaroute/shapes.py` (p clipped at 0
+before the exponent), `experiments/exp179_calibration_two.py`, `results/stale_health/SUMMARY_calibration_two.md`,
+`results/benchmark/L-elfar*/hv-calibrated2.*`, `hv-known-k*.*`.
+
 ## 2026-12-29 (57): Holm extended to Exp 178: 41 of 41 hold (Experiment 177, rerun)
 
 Exp 177 rerun with Exp 178's 18 claims added (ours against the four other planners on V-soft/V-hard-m07/-m15, and

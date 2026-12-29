@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-178 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-179 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -145,5 +145,6 @@ run experiments/exp174_window_500.py              # seconds; needs hv-calibrated
 run experiments/exp175_model_mismatch.py          # seconds; needs 4 routers on L-elfar-m07/-m15 (~15 min)
 run experiments/exp176_model_mismatch_boards.py   # ~5 min; needs the five planners on V-*-elfar-m07/-m15 (~15 min)
 run experiments/exp178_model_mismatch_mean.py     # ~5 min; needs the planners on V-soft/V-hard/L-simple-m07/-m15 (~20 min)
+run experiments/exp179_calibration_two.py          # seconds; needs hv-calibrated2 on 5 L-elfar tracks, hv-known-k* (~12 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

@@ -58,4 +58,6 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   Exp 150) or isolated sensor-missed defects (Exps 159-161, negative: per-electrode beliefs cost 0.7-2.1 points).
 - Tested under Elfar's frontier move model only, the one model here with a sensor (the mean-health model reads
   true health). If that model is itself off, calibration absorbs part of an optimistic error (true success p^0.7:
-  +1.7 points) and is neutral under a pessimistic one (p^1.5: -0.1) (Exp 175).
+  +1.7 points) and is neutral under a pessimistic one (p^1.5: -0.1) (Exp 175). Adding a move-model exponent to the estimate gains
+  +0.9 more under the optimistic error and is safe elsewhere; under the pessimistic one even the true model plans
+  0.6 points worse, so there is nothing to recover (Exp 179).

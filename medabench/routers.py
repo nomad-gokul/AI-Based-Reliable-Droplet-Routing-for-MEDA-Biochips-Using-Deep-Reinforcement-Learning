@@ -379,6 +379,78 @@ class HealthAStarCalibratedChip(HVCalibratedChip):
     plan_cost = "health"
 
 
+class _PowProxy(FrontierChip):
+    """A planning proxy whose step probability is the frontier model's raised to k (Experiment 179)."""
+    k = 1.0
+
+    def step_prob(self, u, v, true=True):
+        p = max(self._step_prob(u, v, True), 0.0)
+        return p ** self.k if self.k != 1.0 else p
+
+
+@register
+class HVCalibrated2(HVCalibratedChip):
+    """hv-calibrated-chip with a second parameter: the move model's exponent k. Planning and the likelihood use
+    p(d) ** k, p(d) the frontier probability on the reading shifted by d; (d, k) is the grid point that makes the
+    recent attempts most likely (per chip, window 500, every 8 attempts). Not a published router (Experiment 179)."""
+    name = "hv-calibrated2"
+    citation = "ours with a per-chip online estimate of a sensor offset and a move-model exponent (Experiment 179)"
+    window = 500
+    kgrid = np.array([0.5, 0.7, 1.0, 1.4, 2.0])
+
+    def reset(self, track, chip_id):
+        super().reset(track, chip_id)
+        self._k = 1.0
+
+    def _pow(self, chip, d, k):
+        est = np.clip(chip.health + d, 0.0, 1.0)
+        px = _PowProxy(est, chip.shapes, walls=chip.walls, bits=0)
+        px.k = k
+        px.unit_speed = chip.unit_speed
+        return px
+
+    def route(self, chip, start, goal, act):
+        proxies = {d: self._proxy(chip, d) for d in self.grid}
+        if getattr(self, "_ll", None) is None:
+            self._ll, self._d, self._n, self._k = [], 0.0, 0, 1.0
+        d, k = self._d, getattr(self, "_k", 1.0)
+        nk = len(self.kgrid)
+        while act.state != goal:
+            path = plan(self._pow(chip, d, k), act.state, goal, self.plan_cost, self.reshapes)
+            if path is None:
+                break
+            changed = False
+            for v, _, _ in path:
+                while True:
+                    u = act.state
+                    p = np.clip([proxies[g].step_prob(u, v) for g in self.grid], 0.0, 1.0)
+                    P = np.clip(p[:, None] ** self.kgrid[None, :], 1e-3, 1 - 1e-3).ravel()
+                    r = act.attempt(v)
+                    if r is None:
+                        self._d, self._k = d, k
+                        return
+                    self._ll.append(np.log(P) if r else np.log(1 - P))
+                    if len(self._ll) > self.window:
+                        self._ll = self._ll[-self.window:]
+                    self._n += 1
+                    if self._n % self.every == 0:
+                        j = int(np.argmax(np.sum(self._ll, axis=0)))
+                        nd, nkv = float(self.grid[j // nk]), float(self.kgrid[j % nk])
+                        if (nd, nkv) != (d, k):
+                            d, k, changed = nd, nkv, True
+                    if r:
+                        break
+                if changed:
+                    break
+        self._d, self._k = d, k
+
+
+for _k, _sfx in ((0.7, "07"), (1.5, "15")):                     # Experiment 179: told the true exponent
+    register(type(f"HVKnownK{_sfx}", (HVCalibrated2,),
+                  {"name": f"hv-known-k{_sfx}", "grid": np.array([0.0]), "kgrid": np.array([_k]),
+                   "citation": f"ours planning with p ** {_k:g}, the true move model of L-elfar-m{_sfx} (Exp 179)"}))
+
+
 for _w, _e in ((500, 8), (8000, 8), (2000, 32), (2000, 2)):     # Experiment 158: sensitivity to the settings
     register(type(f"HVCalibratedChipW{_w}E{_e}", (HVCalibratedChip,),
                   {"name": f"hv-calibrated-chip-w{_w}-e{_e}", "window": _w, "every": _e,

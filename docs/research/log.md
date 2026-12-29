@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (22): under Elfar's model the health-blind routers also lose droplets (Experiment 145)
+
+Exp 131's breakdown on V-soft-elfar and V-hard-elfar, 30 x 30 and 60 x 60 pooled, tasks some router delivers on
+time (on time / late / not delivered within the 10 x delivery budget):
+  | router | soft, T < 80 | soft, T >= 160 | walls, T < 80 | walls, T >= 160 |
+  |---|---|---|---|---|
+  | ours | 93.2 / 6.8 / 0.0 % | 100.0 / 0.0 / 0.0 % | 85.8 / 14.2 / 0.0 % | 93.5 / 6.5 / 0.0 % |
+  | health-aware A* | 82.4 / 17.6 / 0.0 % | 82.6 / 17.4 / 0.0 % | 63.4 / 28.8 / 7.8 % | 32.3 / 41.9 / 25.8 % |
+  | Shiro 2022 | 64.6 / 27.6 / 7.8 % | 52.2 / 21.7 / 26.1 % | 58.3 / 41.3 / 0.4 % | 6.5 / 93.5 / 0.0 % |
+  | A* | 30.7 / 53.6 / 15.8 % | 37.0 / 30.4 / 32.6 % | 22.7 / 68.7 / 8.6 % | 0.0 / 71.0 / 29.0 % |
+(long-route bins hold 46 soft and 31 walled tasks; all bins in the summary file.)
+
+What this says
+- Under the mean-health model nearly every failure was a late arrival (Exp 131). Under Elfar's model the planners
+  that ignore health also lose droplets outright on soft chips (Shiro 2022 8-26 %, A* 16-33 %), and on walled chips
+  Shiro 2022 is late on 94 % of the long routes. Ours never loses a droplet on either model. This is why the
+  walled-chip lead survives loose deadlines here (Exp 144).
+
+Files: `experiments/exp145_late_or_lost_elfar.py`, `results/chip_size/SUMMARY_late_or_lost_elfar.md`.
+
 ## 2026-12-29 (21): under Elfar's move model the deadline limit of Exp 132 disappears (Experiment 144)
 
 Exp 132's analysis (every task some router delivers on time at s x T, ours minus the best other router at that s,

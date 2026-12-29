@@ -14,6 +14,8 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
                         ablation, V-soft and V-hard under both move models, with 95 % CIs.
 7. fig_sudden_fault:    success per 25-job bin when the sensor fails at job 150 (L-elfar-step, Exp 173), ours, with
                         self-calibration (windows 2,000 and 500), and ours with a correct sensor.
+8. fig_robustness:      our lead over the next best router, with 95 % CIs, across chip sizes (Exp 143), deadlines
+                        under both move models (Exps 132, 144) and a wrong move model under both (Exps 176, 178).
 """
 import os
 import re
@@ -218,6 +220,61 @@ def fig_sudden_fault():
     save(fig, "fig_sudden_fault")
 
 
+def _lead_lines(path):
+    out = {}
+    for part in open(path).read().split("## ")[1:]:
+        name = part.split()[0]
+        line = next((l for l in part.splitlines() if l.startswith("Lead of our router")), None)
+        if line:
+            out[name] = [tuple(map(float, m)) for m in CI.findall(line)]
+    return out
+
+
+def fig_robustness():
+    scal = table(os.path.join(RES, "chip_size", "SUMMARY_scaling.md"))
+    dl = {r[0]: [tuple(map(float, CI.search(c).groups())) for c in r[1:]]
+          for r in table(os.path.join(RES, "chip_size", "SUMMARY_deadline.md"))[1:]}
+    dle = {r[0]: [tuple(map(float, CI.search(c).groups())) for c in r[1:]]
+           for r in table(os.path.join(RES, "chip_size", "SUMMARY_deadline_elfar.md"))[1:]}
+    mm = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_mean.md"))
+    me = _lead_lines(os.path.join(RES, "stale_health", "SUMMARY_model_mismatch_boards.md"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 5.0), sharey=True)
+    for ax, base, col in zip(axes, ("V-soft", "V-hard"), (C["ours"], C["shiro2022"])):
+        rows = []
+        rows += [("chip size", f"{r[1]} x {r[1]}", CI.search(r[2]).groups()) for r in scal
+                 if r[0].startswith(base + ",")]
+        rows += [("deadline, mean-health *", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dl[f"{base} 30 x 30"])]
+        rows += [("deadline, Elfar model *", f"{sl} T", v) for sl, v in zip(("1.25", "1.5", "2", "3"), dle[f"{base}-elfar"])]
+        rows += [("move model off, mean-health", lab, v) for lab, v in zip(("true p^0.7", "true p", "true p^1.5"), mm[base])]
+        rows += [("move model off, Elfar", lab, v) for lab, v in zip(("true p^0.7", "true p", "true p^1.5"), me[base + "-elfar"])]
+        y, labels, prev, k = [], [], None, 0
+        for g, lab, v in rows:
+            if g != prev:
+                if prev is not None:
+                    k += 0.8
+                prev = g
+                labels.append((k - 0.65, g))
+            m, lo, hi = map(float, v)
+            ax.errorbar(m, -k, xerr=[[m - lo], [hi - m]], fmt="o", color=col, ms=4.5, lw=1.6, capsize=2, zorder=3)
+            y.append((-k, lab))
+            k += 1
+        ax.axvline(0, color=INK2, lw=0.8)
+        ax.set_title(base + " (lead over the next best router)", fontsize=9, color=INK)
+        ax.set_xlabel("points on time (95 % CI)")
+        ax.grid(axis="y", visible=False)
+        for yy, g in labels:
+            ax.text(0.99, -yy, g, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=7,
+                    color=INK2, style="italic")
+    axes[0].set_yticks([a for a, _ in y], [b for _, b in y], fontsize=7.5)
+    axes[0].set_ylim(-k + 0.3, 1.2)
+    fig.text(0.01, 0.005, "* over every task some router delivers on time at that deadline (Exps 132, 144); other "
+             "rows: v1.0 headline tiers (medium + hard)", fontsize=6.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.025, 1, 1))
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(OUT, f"fig_robustness.{ext}"), dpi=200)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -227,6 +284,7 @@ def main():
     fig_droplets()
     fig_ablation()
     fig_sudden_fault()
+    fig_robustness()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

@@ -3,7 +3,8 @@ Experiment 169: Holm correction for the "ours beats X" claims added after Exp 13
 (Exp 140; ours against the four published planners), several droplets on the 60 x 60 walled chip (Exp 141; joint
 planning against the three sequential routers, all settings), the multi-droplet chip-life replays (Exps 167-168;
 joint against both sequential routers), the self-calibrating health-aware A* (Exp 157; ours + calibration against
-calibrated health-aware A* on four sensors). Exp 100's one-sided shifted bootstrap, 20,000 resamples.
+calibrated health-aware A* on four sensors), and the self-calibrating joint planner against the plain one with a
+low-reading sensor (Exp 171). Exp 100's one-sided shifted bootstrap, 20,000 resamples.
 
     python experiments/exp169_holm_late.py
 """
@@ -41,6 +42,9 @@ def main():
         J = d["joint_on_time_fast"].mean(1)
         for o in ("seq_hv_reshaping", "seq_health_astar"):
             claims.append((f"chip life, {k} droplets", o.replace("_", "-"), "pts", *e100.pvalue([(J, d[o].mean(1))], rng)))
+    d = np.load(os.path.join(ROOT, "results", "multi_life", "L-elfar-bm25", "calibrated", "success.npz"))
+    claims.append(("chip life, 2 droplets, sensor 0.25 low", "joint without calibration (Exp 171)", "pts",
+                   *e100.pvalue([(d["joint_on_time_fast_calibrated"].mean(1), d["joint_on_time_fast"].mean(1))], rng)))
     for t in ("L-elfar", "L-elfar-bm25", "L-elfar-x05", "L-elfar-b1"):
         a, b = (np.load(os.path.join(RES, t, r + ".npz"))["success"].mean(1) for r in ("hv-calibrated-chip", "health-astar-calibrated-chip"))
         claims.append((t, "health-aware A* + calibration", "pts", *e100.pvalue([(a, b)], rng)))

@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 220)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 221)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -58,6 +58,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 2,518 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board; Exps 205-220), and all 302 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board; Exps 205-220), and all 304 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
-the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220).
+the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220), and +10.2 over a chip's life (Exp 221).

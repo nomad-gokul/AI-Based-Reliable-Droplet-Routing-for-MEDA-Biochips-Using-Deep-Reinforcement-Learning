@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (111): the realistic settings over a chip's life (Experiment 221)
+
+Track (frozen) L-elfar-real: L-elfar-30x60 (Elfar wear and move model on the 30 x 60 chip) with Shiro et al.'s
+diagonal rule; clusters do not apply (life tracks start with no faults). Per-job success over 10 chips x 1,000 jobs:
+  | track | ours | health-aware A* | Shiro 2022 | ours minus the better of the two (95 % CI, chips ahead) |
+  |---|---|---|---|---|
+  | L-elfar | 27.1 % | 23.4 % | 21.7 % | +3.7 [+2.9, +4.5], 10/10 |
+  | L-elfar-30x60 | 31.5 % | 22.9 % | 21.3 % | +8.6 [+7.4, +9.9], 10/10 |
+  | L-elfar-ds | 32.0 % | 16.1 % | 25.2 % | +6.8 [+6.0, +7.7], 10/10 |
+  | L-elfar-real | 37.5 % | 14.6 % | 27.4 % | +10.2 [+8.9, +11.3], 10/10 |
+Holm with the 2 claims: 193 of 193, 304 of 304 in all.
+
+What this says
+- Over a chip's whole life the realistic settings also give the largest lead: +10.2 over Shiro 2022 (now second)
+  and +22.9 over health-aware A*, against +3.7 on the frozen 30 x 30 chip; ours is ahead on all 10 chips. The same
+  compounding as on the boards (Exp 220): the h + w rule sinks the time-blind router and the 30 x 60 shape
+  lengthens routes.
+
+Files: `medabench/tracks.py` (L-elfar-real), `medabench/tasks/L-elfar-real.json`, `experiments/exp220_realistic_board.py`,
+`results/realistic/SUMMARY.md`, `results/benchmark/L-elfar-real/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (110): the most realistic board (Experiment 220)
 
 Tracks (frozen) V-soft-elfar-real and V-hard-elfar-real combine every realism option: the fabricated chip's 30 x 60

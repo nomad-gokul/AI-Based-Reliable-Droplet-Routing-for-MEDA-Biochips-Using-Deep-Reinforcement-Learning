@@ -14,7 +14,7 @@ ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on 
 sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life; Exp 203: ours against the four other
 planners on the fresh 30 x 60 task sets; Exp 204: joint planning against the three sequential routers on the fresh
 M-hard-r-30x60 set; Exp 209: the same on M-hard-r-ds, Shiro et al.'s diagonal rule; Exp 210: ours against the four other planners with
-2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards). Exp 100's one-sided shifted bootstrap.
+2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -47,6 +47,8 @@ def main():
                    *e100.pvalue([(life("L-elfar-30x60-bm25", "hv-calibrated-chip-w500-e8"), life("L-elfar-30x60-bm25", "hv-reshaping"))], rng)))
     claims.append(("L-elfar-step", "ours (calibrated, window 500)",
                    *e100.pvalue([(life("L-elfar-step", "hv-calibrated-chip-w500-e8"), life("L-elfar-step", "hv-reshaping"))], rng)))
+    for r, lab in (("health-astar", "health-aware A*"), ("shiro2022", "Shiro 2022")):              # Exp 221
+        claims.append(("L-elfar-real", lab, *e100.pvalue([(life("L-elfar-real", "hv-reshaping"), life("L-elfar-real", r))], rng)))
     for t in ("L-elfar-ds-bm25", "L-elfar-30x60-step"):                                      # Exps 198, 199
         claims.append((t, "ours (calibrated, window 500)",
                        *e100.pvalue([(life(t, "hv-calibrated-chip-w500-e8"), life(t, "hv-reshaping"))], rng)))
@@ -115,7 +117,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-220)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-221)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

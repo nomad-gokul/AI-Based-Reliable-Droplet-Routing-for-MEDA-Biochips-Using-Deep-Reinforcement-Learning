@@ -5,6 +5,7 @@ electrodes in aligned 2 x 2 clusters (Elfar et al.'s fault model). Five planners
 tiers; next to the 30 x 30 frozen board and the 30 x 60 board with one option at a time.
 
     python -m medabench.score --router R --track V-<soft|hard>-elfar-real   (R = hv-reshaping, health-astar, shiro2022, astar, keszocze2017)
+    python -m medabench.score --router R --track L-elfar-real   (R = hv-reshaping, health-astar, shiro2022; Exp 221)
     python experiments/exp220_realistic_board.py
 """
 import os
@@ -42,6 +43,21 @@ def main():
                       f" | {100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}] vs {best} |")
     open(os.path.join(OUT, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
+    import numpy as np
+    from medaroute import seq_scoring as ss
+    lm = ["", "Over a chip's life (10 chips x 1,000 jobs, per-job success; Exp 221):", "",
+          "| track | ours | health-aware A* | Shiro 2022 | ours minus the better of the two (95 % CI, chips ahead) |",
+          "|---|---|---|---|---|"]
+    for tr in ("L-elfar", "L-elfar-30x60", "L-elfar-ds", "L-elfar-real"):
+        L = {r: np.load(os.path.join(ROOT, "results", "benchmark", tr, f"{r}.npz"))["success"].mean(1)
+             for r in ("hv-reshaping", "health-astar", "shiro2022")}
+        o = max(("health-astar", "shiro2022"), key=lambda r: L[r].mean())
+        d = ss.bootstrap_chips([(L["hv-reshaping"], L[o])])
+        lm.append(f"| {tr} | " + " | ".join(f"{100 * L[r].mean():.1f} %" for r in ("hv-reshaping", "health-astar", "shiro2022"))
+                  + f" | {100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}], {(L['hv-reshaping'] > L[o]).sum()}/10 |")
+    md += lm
+    open(os.path.join(OUT, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
+    print("\n".join(lm))
     import exp205_per_setting_30x60 as e205
     e205.OUT = OUT
     e205.main([(f"{b}-real", os.path.join(OUT, f"{b}-real_long.csv")) for b in ("V-soft-elfar", "V-hard-elfar")],

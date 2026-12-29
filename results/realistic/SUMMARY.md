@@ -14,3 +14,12 @@
 | V-hard-elfar-c2 | 8 | 34.8 % | 20.3 % | 7.7 % | 28.3 % | 7.5 % | +6.5 [+5.1, +8.1] vs Health-aware A* |
 | V-hard-elfar-30x60-c2 | 7 | 34.2 % | 16.3 % | 4.0 % | 19.2 % | 4.0 % | +15.0 [+13.1, +16.8] vs Health-aware A* |
 | V-hard-elfar-real | 8 | 50.2 % | 30.1 % | 1.2 % | 11.4 % | 1.2 % | +20.0 [+18.2, +22.0] vs Shiro 2022 |
+
+Over a chip's life (10 chips x 1,000 jobs, per-job success; Exp 221):
+
+| track | ours | health-aware A* | Shiro 2022 | ours minus the better of the two (95 % CI, chips ahead) |
+|---|---|---|---|---|
+| L-elfar | 27.1 % | 23.4 % | 21.7 % | +3.7 [+2.9, +4.5], 10/10 |
+| L-elfar-30x60 | 31.5 % | 22.9 % | 21.3 % | +8.6 [+7.4, +9.9], 10/10 |
+| L-elfar-ds | 32.0 % | 16.1 % | 25.2 % | +6.8 [+6.0, +7.7], 10/10 |
+| L-elfar-real | 37.5 % | 14.6 % | 27.4 % | +10.2 [+8.9, +11.3], 10/10 |

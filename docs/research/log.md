@@ -11,8 +11,8 @@ L-elfar-b1 (L-elfar with a 1-bit sensor), 10 chips x 1,000 jobs, per-job success
   | ours (plans on the bin's lower edge) | 17.8 % | +7.8 [+6.9, +8.8], 10/10 chips |
   | ours with the bin midpoint (Exp 49) | 25.3 % | +0.3 [-0.6, +1.2], 4/10 |
   | self-calibrating (per chip) | 25.6 % | |
-  | health-aware A* | 19.6 % | +6.0 |
-  | health-aware A* with the midpoint | 21.4 % | +4.2 |
+  | health-aware A* | 19.6 % | +6.0 [+4.6, +7.2] |
+  | health-aware A* with the midpoint | 21.4 % | +4.1 [+2.7, +5.3] |
 
 What this says
 - A 1-bit reading is a sensor that reads low by up to half a bin. Without being told the sensor's resolution, the

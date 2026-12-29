@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (118): two droplets at a time over a chip's life on the realistic track (Experiment 226)
+
+Exp 167's replay (two droplets per job between disjoint site pairs, deadline 2 x the larger least time, the chip
+wearing after every attempt of either droplet, 500 jobs, 10 chips) on L-elfar-real's chips (30 x 60, Elfar wear and
+move model, Shiro et al.'s diagonal rule; `EXP=226 TRACK=L-elfar-real`):
+  | router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |
+  |---|---|---|---|---|---|---|
+  | joint-on-time-fast | 54.5 % | 100.0 % | 99.0 % | 65.7 % |  | |
+  | seq-hv-reshaping | 54.0 % | 100.0 % | 97.6 % | 63.9 % | +0.5 [+0.0, +1.0] | 7/10 |
+  | seq-health-astar | 29.4 % | 94.0 % | 46.8 % | 6.3 % | +25.1 [+23.6, +26.6] | 10/10 |
+On L-elfar (Exp 167): joint 39.5 %, sequential reshaping 38.0 % (+1.5 [+1.1, +1.9]), sequential health-aware A* 32.0 %.
+
+What this says
+- On the realistic chip, joint planning is barely ahead of running our single-droplet router droplet by droplet
+  (+0.5 [+0.0, +1.0], 7 of 10 chips): with two droplets on a 30 x 60 chip they rarely get in each other's way, so
+  coordination has little to add. Our router's own gain over health-aware A* run the same way is large (+24.6 by
+  subtraction, 54.0 against 29.4 %), larger than on L-elfar (+6.0).
+- So on the realistic chip the value is in the single-droplet planning, not the joint search; joint planning's lead
+  shows on crowded or walled tasks (M-hard-r-real, Exp 222).
+
+Files: `experiments/exp167_multi_life.py` (EXP override), `results/multi_life/L-elfar-real/`.
+
 ## 2026-12-29 (117): regression check of Experiments 220-225
 
 Reran exps 220 and 222-225, the multi-droplet per-setting check, the Holm script, the frozen-task check and

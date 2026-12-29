@@ -9,6 +9,7 @@ against sequential reshaping and sequential health-aware A*: per-job on-time suc
     K=3 python experiments/exp167_multi_life.py   # Experiment 168: three droplets per job, 300 jobs
     TRACK=L-elfar-bm25 python experiments/exp167_multi_life.py   # Experiment 170: sensor 0.25 low
     CAL=1 TRACK=L-elfar-bm25 python experiments/exp167_multi_life.py   # Experiment 171: self-calibrating joint planner
+    EXP=226 TRACK=L-elfar-real python experiments/exp167_multi_life.py   # Experiment 226: the realistic chip-life track
 """
 import math
 import os
@@ -68,7 +69,7 @@ def main():
         res = pool.starmap(chip_run, jobs)
     R = {r: np.array([x for (r2, _), x in zip(jobs, res) if r2 == r]) for r in ROUTERS}
     np.savez(os.path.join(out, "success.npz"), **{r.replace("-", "_"): R[r] for r in ROUTERS})
-    exp = 171 if os.environ.get("CAL") else (170 if TRACK != "L-elfar" else (167 if K == 2 else 168))
+    exp = os.environ.get("EXP") or (171 if os.environ.get("CAL") else (170 if TRACK != "L-elfar" else (167 if K == 2 else 168)))
     md = [f"# Experiment {exp}: {K} droplets per job over a chip's life ({TRACK} chips, {JOBS} jobs, 10 chips)", "",
           "| router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |",
           "|---|---|---|---|---|---|---|"]

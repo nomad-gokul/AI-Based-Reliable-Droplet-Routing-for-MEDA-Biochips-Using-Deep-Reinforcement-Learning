@@ -47,6 +47,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   -3.0 to +4.7 points, Exps 147, 165).
 - One additive offset: it removes a mean error and a gain error, not per-electrode spread (residual about 1 point,
   Exp 150) or isolated sensor-missed defects (Exps 159-161, negative: per-electrode beliefs cost 0.7-2.1 points).
+- Wear: under wear twice as fast, half as fast, deeper and shallower (tau 0.3-0.5, 0.7-0.9), with the sensor 0.25
+  low, it reaches the correct-sensor level each time (+4.1 to +18.1 points, 10/10 chips, Exp 172).
 - Tested under Elfar's frontier move model and its wear model only.
 - Several droplets: the same estimate under joint-on-time-fast (`joint-on-time-fast-calibrated`) restores the
   two-droplet chip life with a sensor 0.25 low (39.4 % against 39.5 % with a correct sensor; plain 33.6 %, Exp 171), and costs nothing with a correct sensor

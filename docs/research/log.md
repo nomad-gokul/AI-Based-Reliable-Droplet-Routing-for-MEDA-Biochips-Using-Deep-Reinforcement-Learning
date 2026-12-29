@@ -3,6 +3,26 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (49): self-calibration holds under every wear rate and depth tested (Experiment 172)
+
+Tracks L-elfar-w05/-w2/-t35/-t79-bm25 (frozen): Exps 103-104's wear variants with the sensor reading 0.25 low;
+per-job success over 10 chips x 1,000 jobs:
+  | wear | ours, correct sensor | ours, 0.25 low | self-calibrating, 0.25 low | calibrated minus ours (95 % CI) |
+  |---|---|---|---|---|
+  | twice as fast | 13.8 % | 10.1 % | 14.2 % | +4.1 [+3.8, +4.5], 10/10 chips |
+  | Elfar's rates | 27.1 % | 19.6 % | 27.7 % | +8.1 [+7.5, +8.8], 10/10 |
+  | half as fast | 53.0 % | 37.8 % | 53.7 % | +15.9 [+15.0, +16.9], 10/10 |
+  | tau 0.3-0.5 (deeper) | 15.6 % | 11.1 % | 15.7 % | +4.6 [+4.1, +5.0], 10/10 |
+  | tau 0.7-0.9 (shallower) | 60.3 % | 44.0 % | 62.1 % | +18.1 [+17.1, +19.2], 10/10 |
+
+What this says
+- Under every wear setting the self-calibrating router reaches (or slightly passes) the correct-sensor level, ahead
+  on every chip. The fault costs most on chips that wear slowly or shallowly, where electrodes spend long in the
+  partly-worn band that a low reading pushes towards "dead"; there calibration is worth +16 to +18 points.
+
+Files: `medabench/tracks.py` (L-elfar-*-bm25 wear variants), `medabench/tasks/L-elfar-*-bm25.json`,
+`experiments/exp172_calibration_wear.py`, `results/stale_health/SUMMARY_calibration_wear.md`, `results/benchmark/L-elfar-*-bm25/`.
+
 ## 2026-12-29 (48): self-calibration extends to joint planning of several droplets (Experiment 171)
 
 New multi-droplet router `joint-on-time-fast-calibrated` (`medabench/multi.py`): joint-on-time-fast planning on the

@@ -310,6 +310,11 @@ for _t, _sfx in (((0.3, 0.5), "t35"), ((0.7, 0.9), "t79")):
                                          description=TRACKS["L-elfar"].description + f" Elfar's tau drawn from "
                                          f"{_t[0]:g}-{_t[1]:g} instead of 0.5-0.7 (Experiment 104).")
 
+for _b in ("L-elfar-w05", "L-elfar-w2", "L-elfar-t35", "L-elfar-t79"):     # Experiment 172
+    TRACKS[f"{_b}-bm25"] = _replace(TRACKS[_b], name=f"{_b}-bm25", bias=-0.25,
+                                    description=TRACKS[_b].description + " The health sensor reads 0.25 low "
+                                    "(Experiment 172).")
+
 
 def get_track(name):
     try:

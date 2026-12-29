@@ -349,6 +349,10 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 2
     TRACKS[f"{_b}-c2"] = _replace(TRACKS[_b], name=f"{_b}-c2", cluster=2,
                                   description=TRACKS[_b].description + " Dead electrodes come in aligned 2 x 2 "
                                   "blocks of the same density (Elfar et al., TCAD 2022 Sec. VII; Experiment 210).")
+for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 212: 4 x 4 fault clusters
+    TRACKS[f"{_b}-c4"] = _replace(TRACKS[_b], name=f"{_b}-c4", cluster=4,
+                                  description=TRACKS[_b].description + " Dead electrodes come in aligned 4 x 4 "
+                                  "blocks of the same density (Experiment 212).")
 for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 211: clusters on 30 x 60
     TRACKS[f"{_b}-30x60-c2"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-30x60-c2", cluster=2,
                                         description=TRACKS[f"{_b}-30x60"].description + " Dead electrodes come in "

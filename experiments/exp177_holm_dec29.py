@@ -14,7 +14,7 @@ ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on 
 sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life; Exp 203: ours against the four other
 planners on the fresh 30 x 60 task sets; Exp 204: joint planning against the three sequential routers on the fresh
 M-hard-r-30x60 set; Exp 209: the same on M-hard-r-ds, Shiro et al.'s diagonal rule; Exp 210: ours against the four other planners with
-2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60). Exp 100's one-sided shifted bootstrap.
+2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -62,11 +62,12 @@ def main():
     for t in ("L-elfar-m07", "L-elfar-m15", "L-simple-m07", "L-simple-m15"):
         claims.append((t, "health-aware A*", *e100.pvalue([(life(t, "hv-reshaping"), life(t, "health-astar"))], rng)))
     for b in ("V-soft-elfar", "V-hard-elfar", "V-soft", "V-hard"):
-        for sfx in ("m07", "m15", "30x60", "ds", "30x60-alt1", "c2", "30x60-c2"):
+        for sfx in ("m07", "m15", "30x60", "ds", "30x60-alt1", "c2", "30x60-c2", "c4"):
             tr = f"{b}-{sfx}"
             f = {"30x60": os.path.join(ROOT, "results", "chip_size", f"{tr}_rc_long.csv"),
                  "c2": os.path.join(ROOT, "results", "clusters", f"{tr}_long.csv"),
                  "30x60-c2": os.path.join(ROOT, "results", "clusters", f"{tr}_long.csv"),
+                 "c4": os.path.join(ROOT, "results", "clusters", f"{tr}_long.csv"),
                  "30x60-alt1": os.path.join(ROOT, "results", "fresh_task_sets", f"{tr}_long.csv"),
                  "ds": os.path.join(ROOT, "results", "chip_size", f"{tr}_ds_long.csv")}.get(
                 sfx, os.path.join(ROOT, "results", "stale_health", f"{tr}_mm_long.csv"))
@@ -110,7 +111,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-211)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-212)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

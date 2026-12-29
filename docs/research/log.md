@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (97): the lead against fault cluster size (Experiment 212)
+
+Tracks (frozen) V-soft-c4, V-hard-c4, V-soft-elfar-c4 and V-hard-elfar-c4: dead electrodes in aligned 4 x 4 blocks of
+the same density. Five planners; v1.0 scoring with each set's own tiers; lead of ours over the best other planner:
+  | board | scattered (frozen) | 2 x 2 clusters | 4 x 4 clusters |
+  |---|---|---|---|
+  | V-soft | +9.6 [+7.2, +11.9] | +6.3 [+4.2, +8.4] | +2.7 [+1.6, +3.8] |
+  | V-hard (vs Shiro 2022) | +4.0 [+2.8, +5.2] | +7.1 [+5.9, +8.2] | +9.3 [+8.0, +10.6] |
+  | V-soft-elfar | +9.2 [+6.8, +11.7] | +5.9 [+3.6, +8.2] | +3.6 [+2.2, +5.1] |
+  | V-hard-elfar | +8.9 [+7.1, +10.7] | +6.5 [+5.1, +8.1] | +9.4 [+7.8, +11.0] |
+(best other: health-aware A* except where named.) Ours and the best other at 4 x 4: V-soft 40.9 against 38.2 %,
+V-hard 75.8 against 66.5 %, V-soft-elfar 43.6 against 40.0 %, V-hard-elfar 44.1 against 34.7 %. Per setting at 4 x 4:
+136 comparisons, 118 ahead, 18 level, 0 behind. Holm with the 16 claims: 180 of 180, 291 of 291 in all.
+
+What this says
+- Ours is first at every cluster size, but on the soft chips (dead electrodes crossable) the lead over health-aware
+  A* falls steadily as faults clump (+9.6, +6.3, +2.7). On the walled chips it grows (+4.0, +7.1, +9.3 against
+  Shiro 2022 on the mean-health board). A soft chip whose faults come in large blocks is the setting where ours
+  gains least; worth stating as a limit in the paper. The cause was not checked.
+
+Files: `medabench/tracks.py` (V-*-c4), `medabench/tasks/V-*-c4.json`, `experiments/exp212_cluster_size.py`,
+`results/clusters/SUMMARY_size.md`, `results/clusters/SUMMARY_per_setting_c4.md`, `results/benchmark/V-*-c4/`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (96): 2 x 2 fault clusters on the 30 x 60 chip (Experiment 211)
 
 Tracks (frozen) V-soft-30x60-c2, V-hard-30x60-c2, V-soft-elfar-30x60-c2 and V-hard-elfar-30x60-c2, scored and

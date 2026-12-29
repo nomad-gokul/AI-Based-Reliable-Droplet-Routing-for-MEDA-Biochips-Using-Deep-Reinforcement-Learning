@@ -19,6 +19,9 @@ update every 2 / 8 / 32 attempts, on L-elfar-bm25 and L-elfar-drift; per-job suc
 What this says
 - Every setting is within 0.5 points of the default. A very long window is slightly worse, most with the drifting
   sensor (it keeps old evidence); nothing needs tuning per chip. The default stays.
+- Cost: scoring 10 chips x 1,000 jobs with 4 processes took 96.6 s for hv-calibrated-chip against 85.6 s for ours
+  on L-elfar (95.8 against 105.8 s on L-elfar-bm25; wall-clock, other jobs running), so the overhead is within the
+  run-to-run spread of these timings.
 
 Files: `medabench/routers.py` (hv-calibrated-chip-w*-e* variants), `experiments/exp158_calibration_settings.py`,
 `results/stale_health/SUMMARY_calibration_settings.md`, `results/benchmark/L-elfar-{bm25,drift}/hv-calibrated-chip-w*`.

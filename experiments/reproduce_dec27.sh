@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-212 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-213 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -177,5 +177,6 @@ run experiments/exp207_per_setting_multi.py       # ~2 min; stored results only
 run experiments/exp208_per_setting_slack.py       # ~10 min; stored results only
 run experiments/exp210_clusters.py                # ~8 min; needs 5 routers on V-*-c2 and V-*-30x60-c2 (~30 min)
 run experiments/exp212_cluster_size.py            # ~5 min; needs 5 routers on V-*-c4 (~5 min)
+run experiments/exp213_ablation_c4.py             # ~2 min; needs the 3 ablation routers on V-*-c4 (~5 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

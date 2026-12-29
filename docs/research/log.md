@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (98): why the soft-chip lead narrows with clustered faults (Experiment 213)
+
+Exp 35's eight corners (the three ablation routers added) on the four 4 x 4-cluster boards, tiers from Exp 212's
+five-planner results. Main effects (points, 95 % paired bootstrap CI), with the scattered boards (Exp 35) in brackets:
+  | board | health | speed | shape |
+  |---|---|---|---|
+  | V-soft-c4 | +23.6 [+21.5, +25.7] (+15.8) | +3.1 [+2.2, +4.0] (+8.3) | +1.0 [+0.5, +1.5] (+2.3) |
+  | V-hard-c4 | +14.7 [+13.4, +15.9] (+6.0) | +11.9 [+10.9, +13.0] (+5.8) | +3.8 [+3.2, +4.3] (+9.6) |
+  | V-soft-elfar-c4 | +27.5 [+25.4, +29.6] (+26.3) | +4.3 [+3.5, +5.1] (+10.2) | +1.6 [+1.1, +2.1] (+3.8) |
+  | V-hard-elfar-c4 | +21.9 [+20.4, +23.4] (+13.4) | +9.5 [+8.6, +10.4] (+5.5) | +4.2 [+3.5, +4.8] (+5.1) |
+Corner tables and interactions: `results/ablation/SUMMARY_c4.md`.
+
+What this says
+- With large clusters on a soft chip, nearly all of the gain is from reading health (+23.6), and speed and shape add
+  little (+3.1, +1.0). Health-aware A* already reads health, and the part of our lead over it that comes from speed
+  and shape is what shrinks. That explains Exp 212's narrowing (+9.6 to +2.7): the faults are few, large and easy to
+  route around once seen, so how fast or in which shape the droplet goes round them matters less.
+- On the walled boards clustering moves the gain from shape to speed (V-hard: shape +9.6 to +3.8, speed +5.8 to
+  +11.9). Every part still helps on every board (all twelve effects clear of zero).
+
+Files: `experiments/exp213_ablation_c4.py`, `results/ablation/SUMMARY_c4.md`, `results/ablation/V-*-c4_abl_long.csv`,
+`results/benchmark/V-*-c4/abl-*.*`.
+
 ## 2026-12-29 (97): the lead against fault cluster size (Experiment 212)
 
 Tracks (frozen) V-soft-c4, V-hard-c4, V-soft-elfar-c4 and V-hard-elfar-c4: dead electrodes in aligned 4 x 4 blocks of

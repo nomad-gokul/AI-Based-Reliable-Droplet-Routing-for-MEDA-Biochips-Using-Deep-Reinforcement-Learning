@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "abl-health-time",
+  "citation": "ablation: expected time (duration / p) as the step cost, fixed 3x4 shape",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "V-hard-elfar-c4",
+  "quick": false,
+  "seconds": 8.7,
+  "commit": "e2c212d",
+  "date": "2026-12-29"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 131,
+   "on_time_ci95": [
+    0.38169301003457207,
+    0.4932418244318077
+   ],
+   "delivered": 299,
+   "delivered_ci95": [
+    0.9813628354450568,
+    0.9994113574238592
+   ],
+   "mean_time_delivered": 83.16053511705685,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 112,
+   "on_time_ci95": [
+    0.32052375567605285,
+    0.4293459132567069
+   ],
+   "delivered": 298,
+   "delivered_ci95": [
+    0.9760219257685385,
+    0.9981698899670288
+   ],
+   "mean_time_delivered": 81.86912751677852,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 120,
+   "on_time_ci95": [
+    0.3461642362605155,
+    0.4563644497390317
+   ],
+   "delivered": 298,
+   "delivered_ci95": [
+    0.9760219257685385,
+    0.9981698899670288
+   ],
+   "mean_time_delivered": 83.68456375838926,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 111,
+   "on_time_ci95": [
+    0.3173308011545093,
+    0.42595649064490193
+   ],
+   "delivered": 298,
+   "delivered_ci95": [
+    0.9760219257685385,
+    0.9981698899670288
+   ],
+   "mean_time_delivered": 86.30201342281879,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 115,
+   "on_time_ci95": [
+    0.33011889302772734,
+    0.43949790730507765
+   ],
+   "delivered": 296,
+   "delivered_ci95": [
+    0.9662239391535502,
+    0.9948031223153205
+   ],
+   "mean_time_delivered": 87.32094594594595,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 100,
+   "on_time_ci95": [
+    0.2823925597902556,
+    0.3884885835423229
+   ],
+   "delivered": 290,
+   "delivered_ci95": [
+    0.9397375485424309,
+    0.9817952501263492
+   ],
+   "mean_time_delivered": 90.7551724137931,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 98,
+   "on_time_ci95": [
+    0.27607755922349825,
+    0.38163882984238345
+   ],
+   "delivered": 288,
+   "delivered_ci95": [
+    0.9313951365400219,
+    0.9769729078620613
+   ],
+   "mean_time_delivered": 93.83333333333333,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 77,
+   "on_time_ci95": [
+    0.21053255254583536,
+    0.30895391671972927
+   ],
+   "delivered": 262,
+   "delivered_ci95": [
+    0.8309179640519985,
+    0.9063082748830255
+   ],
+   "mean_time_delivered": 104.35496183206106,
+   "reshapes_per_task": 0.0
+  }
+ ]
+}

@@ -54,6 +54,15 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (102): every known limit in one place
+
+New `docs/research/limits.md` collects every limit found so far, each with its numbers and experiment: where the
+lead is small or zero (loose deadlines on walled mean-health chips, clustered faults on soft chips, a tight deadline
+on the walled Elfar board, steps easier than modelled, small chips), what no router here handles (sensor-missed
+defects; a low-reading sensor without self-calibration), and the limits of the evidence (simulation only, wear
+constants from PCB DMFBs, baseline fidelity, move-model choices, coordination headroom). Every number is copied
+from the findings and the summaries they cite; nothing was rescored.
+
 ## 2026-12-29 (101): every frozen track still builds the same tasks
 
 `experiments/check_frozen_tasks.py` rebuilds the first and last task of every level (or chip) of every frozen track

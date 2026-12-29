@@ -1,0 +1,53 @@
+# Known limits of health- and velocity-aware reshaping (as of Experiment 214)
+
+Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
+`findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
+v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
+
+## Where the lead is small or zero
+
+1. **Walled chips, mean-health move model, loose deadline.** At 2 x and 3 x the least time, Shiro 2022 is level
+   with ours on V-hard (+0.3 [+0.1, +0.7] at 2 x, +0.0 at 3 x; Exps 132, 181), on 30 x 60 too (+0.4 and +0.0,
+   Exp 200). The hard settings there come down to whether a route exists, and every shape-changing router finds
+   the same ones. Under Elfar's move model the lead stays (+9.7 at 2 x, +3.2 at 3 x; Exps 144, 181).
+2. **Soft chips with faults in large blocks.** At the same density, the lead over health-aware A* falls from +9.6
+   (scattered) to +6.3 (2 x 2) and +2.7 [+1.6, +3.8] (4 x 4) on V-soft, and from +9.2 to +3.6 on V-soft-elfar
+   (Exp 212). There nearly all the gain is from reading health (+23.6), which health-aware A* also does; speed and
+   shape add +3.1 and +1.0 (Exp 213).
+3. **A tight deadline on the walled Elfar board.** At 1.25 x the least time, V-hard-elfar has only one headline
+   setting and the lead's interval reaches below zero: +3.3 [-0.3, +7.3] (Exp 181). On 30 x 60 it is +3.7 [+1.3,
+   +6.0] (Exp 200).
+4. **Steps easier than modelled, walled mean-health chip.** If true step success is p^0.7 while every router plans
+   with p, the lead over Shiro 2022 on V-hard is +1.1 (Exp 178), the narrowest of the wrong-model checks.
+5. **Small chips.** On 20 x 20 the lead is +4.5 [+2.9, +6.1] (V-soft) and +3.0 [+2.0, +3.9] (V-hard), against
+   +9.6 and +4.0 on 30 x 30 (Exp 143). Routes are short there, and the lead grows with route length (Exps 129-131).
+
+## What no router here handles
+
+6. **Defects the sensor misses.** With 3 % of electrodes dead but reading healthy, every router loses 6-8 points on 30 x 30
+   (on 30 x 60 ours drops 48.0 to 34.3 % on the soft Elfar board). Ours keeps its lead (+6.3 to +14.3), but
+   marking electrodes dead after unlikely failure runs and a per-electrode defect belief add nothing that holds
+   (Exps 159, 160, 202).
+7. **A sensor that reads low, without self-calibration.** Reading 0.25 low costs ours most of its chip-life lead
+   (27.1 to 19.6 % on L-elfar; Exps 146-151). Self-calibration restores it everywhere tested, so this is a limit of
+   the router without the add-on, not with it.
+
+## Limits of the evidence
+
+8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
+   2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`).
+9. **Baseline fidelity.** The published routers are our implementations on the benchmark's move model; Elfar 2023
+   is retrained here, not the authors' policy. Shiro et al.'s morphing time and anchoring and Keszocze et al.'s
+   shape rules are still to be checked against the papers (`baseline_fidelity.md`, `papers_needed.md`).
+10. **Move-model choices.** v1.0 charges a diagonal move max(h, w) steps; Shiro et al. state h + w. With their rule
+    the lead is larger everywhere (Exps 190, 193, 209), so v1.0 understates it, but the benchmark's own rule is a
+    choice, not a measurement. A one-step reshape makes droplets travel by reshaping (Exp 191), so the reshape time
+    needs the paper's definition.
+11. **Several droplets.** The remaining headroom is coordination, not routing (Exp 60), and under the frontier model
+    choosing the joint plan by its on-time probability adds little (+1.6, not significant; Exp 112).
+
+## What did not turn out to be a limit
+
+Ours is behind no published router on any single setting in 2,450 comparisons (every tier, 30 x 30 and 30 x 60, both
+diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, and joint planning with several droplets;
+Exps 205-214), and all 294 "ours beats X" claims hold after Holm (Exp 177 and earlier families).

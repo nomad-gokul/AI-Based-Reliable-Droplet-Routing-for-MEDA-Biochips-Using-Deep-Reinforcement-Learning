@@ -54,6 +54,31 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (110): the most realistic board (Experiment 220)
+
+Tracks (frozen) V-soft-elfar-real and V-hard-elfar-real combine every realism option: the fabricated chip's 30 x 60
+shape, Elfar et al.'s frontier move model and 3-bit sensor, Shiro et al.'s diagonal rule (h + w steps) and dead
+electrodes in aligned 2 x 2 clusters (Elfar et al.'s fault model). Five planners, v1.0 scoring with each board's own
+tiers; headline on time, with the boards that have one option at a time:
+  | board | ours | Shiro 2022 | health-aware A* | A* | lead of ours |
+  |---|---|---|---|---|---|
+  | V-soft-elfar (30 x 30, frozen) | 46.4 % | 25.4 % | 37.2 % | 6.7 % | +9.2 [+6.8, +11.7] vs health-aware A* |
+  | V-soft-elfar-real | 48.7 % | 12.7 % | 13.5 % | 1.0 % | +35.2 [+31.3, +39.0] vs health-aware A* |
+  | V-hard-elfar (30 x 30, frozen) | 30.9 % | 19.5 % | 21.9 % | 7.1 % | +8.9 [+7.1, +10.7] vs health-aware A* |
+  | V-hard-elfar-real | 50.2 % | 30.1 % | 11.4 % | 1.2 % | +20.0 [+18.2, +22.0] vs Shiro 2022 |
+One-option-at-a-time rows (30 x 60, diagonal rule, clusters): `results/realistic/SUMMARY.md`. Per setting: 68
+comparisons, 55 ahead, 13 level, 0 behind. Holm with the 8 claims: 191 of 191, 302 of 302 in all.
+
+What this says
+- On the most realistic board this benchmark can build, ours leads by more than on any single option: +35.2 on the
+  soft chip and +20.0 on the walled chip, 2 to 4 times the frozen 30 x 30 lead. The options compound: the 30 x 60
+  shape lengthens routes, the h + w rule punishes time-blind planning (health-aware A* falls to 11-14 %), and the
+  frontier model punishes health-blind planning (Shiro 2022 13-30 %). Only a router that plans for health, speed
+  and shape together keeps its level.
+
+Files: `medabench/tracks.py` (V-*-elfar-real), `medabench/tasks/V-*-elfar-real.json`, `experiments/exp220_realistic_board.py`,
+`results/realistic/`, `results/benchmark/V-*-elfar-real/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-29 (109): regression check of Experiments 207-219
 
 Reran exps 207-210 and 212-219, the Holm script, the frozen-task check and `make_figures.py` from a clean tree: all

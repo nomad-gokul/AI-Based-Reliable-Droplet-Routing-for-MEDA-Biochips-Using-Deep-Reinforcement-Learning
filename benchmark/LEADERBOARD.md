@@ -331,6 +331,21 @@ The fabricated chip's shape, 30 x 60 (Exps 182-183; proposal 18), headline on ti
 | V-hard-elfar-30x60 | 26.1 % | health-aware A* 14.8 % | +11.3 |
 | L-simple-30x60 | 50.8 % | health-aware A* 35.9 % | +14.9 |
 | L-elfar-30x60 | 31.5 % | health-aware A* 22.9 % | +8.6 |
+| V-soft-30x60-alt1 (fresh task set, Exp 203) | 46.6 % | health-aware A* 32.2 % | +14.3 |
+| V-hard-30x60-alt1 | 55.3 % | Shiro 2022 47.3 % | +8.1 |
+| V-soft-elfar-30x60-alt1 | 47.1 % | health-aware A* 31.9 % | +15.2 |
+| V-hard-elfar-30x60-alt1 | 29.8 % | health-aware A* 15.0 % | +14.8 |
+| M-hard-r-30x60 (joint planning, 2 x deadline, Exp 184) | 97.0 % | sequential reshaping 76.5 % | +20.5 |
+| M-hard-r-30x60-alt1 (fresh task set, Exp 204) | 98.0 % | sequential reshaping 79.5 % | +18.5 |
+
+Shiro et al.'s diagonal rule, a diagonal move takes h + w steps (Exp 190; proposal 19), headline on time:
+
+| track | ours | next best | lead |
+|---|---|---|---|
+| V-soft-ds | 47.9 % | Shiro 2022 29.4 % | +18.4 |
+| V-hard-ds | 47.3 % | Shiro 2022 41.6 % | +5.7 |
+| V-soft-elfar-ds | 49.0 % | Shiro 2022 22.7 % | +26.3 |
+| V-hard-elfar-ds | 41.7 % | Shiro 2022 27.7 % | +14.0 |
 
 ## Not on the board yet
 

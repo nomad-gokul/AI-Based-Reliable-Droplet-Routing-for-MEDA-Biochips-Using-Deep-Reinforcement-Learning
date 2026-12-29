@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "shiro2022",
+  "citation": "Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "A-pcr-s48",
+  "quick": false,
+  "seconds": 25.8,
+  "commit": "92fcb12",
+  "date": "2026-12-29"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 150,
+   "ideal_time": 1035,
+   "limit": 1553,
+   "successful_runs": 13,
+   "runs_before_first_failure": 13,
+   "mean_time_finished": 1431.388888888889,
+   "success_curve": "111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 150,
+   "ideal_time": 1035,
+   "limit": 1553,
+   "successful_runs": 13,
+   "runs_before_first_failure": 13,
+   "mean_time_finished": 1417.9444444444443,
+   "success_curve": "111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 150,
+   "ideal_time": 1035,
+   "limit": 1553,
+   "successful_runs": 13,
+   "runs_before_first_failure": 13,
+   "mean_time_finished": 1497.6315789473683,
+   "success_curve": "111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 150,
+   "ideal_time": 1035,
+   "limit": 1553,
+   "successful_runs": 13,
+   "runs_before_first_failure": 13,
+   "mean_time_finished": 1324.0,
+   "success_curve": "111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 150,
+   "ideal_time": 1035,
+   "limit": 1553,
+   "successful_runs": 13,
+   "runs_before_first_failure": 12,
+   "mean_time_finished": 1360.7058823529412,
+   "success_curve": "111111111111010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 13.0,
+   "min": 13.0,
+   "max": 13.0
+  },
+  "runs_before_first_failure": {
+   "mean": 12.8
+  },
+  "ideal_time": 1035,
+  "limit": 1553
+ }
+}

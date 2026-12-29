@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "health-astar",
+  "citation": "health-aware A*: step cost 1/p, as in Elfar et al. (TCAD 2023) baselines",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "A-protein-s48",
+  "quick": false,
+  "seconds": 28.2,
+  "commit": "92fcb12",
+  "date": "2026-12-29"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 6899,
+   "limit": 10349,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 11383.6,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 6899,
+   "limit": 10349,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 11330.6,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 6899,
+   "limit": 10349,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 11248.2,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 6899,
+   "limit": 10349,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 11648.2,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 6899,
+   "limit": 10349,
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 10052.25,
+   "success_curve": "110000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 2.0,
+   "min": 2.0,
+   "max": 2.0
+  },
+  "runs_before_first_failure": {
+   "mean": 2.0
+  },
+  "ideal_time": 6899,
+  "limit": 10349
+ }
+}

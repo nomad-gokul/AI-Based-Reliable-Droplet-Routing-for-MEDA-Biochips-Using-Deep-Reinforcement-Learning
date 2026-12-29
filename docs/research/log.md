@@ -3,6 +3,32 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (15): the published bioassays on a 48 x 48 chip (Experiment 138)
+
+`make_bioassay` takes the chip side from the new Track field `assay_size` (0 = 24 for every frozen A track; their
+fingerprints are unchanged). Tracks A-pcr/A-invitro/A-protein-s48 (5 chips, the A tracks' runs) and -s48-c20
+(20 chips, 40 / 15 / 15 runs, past every chip's life), frozen; the assay layout scales with the chip. Metric of
+Exp 66: runs before the first late run (chip life); ours against the next best (health-aware A* everywhere),
+paired bootstrap over chips:
+  | assay, 20 chips | ours | health-aware A* | Shiro 2022 | A* | ours minus health-aware A* |
+  |---|---|---|---|---|---|
+  | PCR, 24 x 24 | 13.2 | 11.5 | 9.8 | 7.7 | +1.7 [+1.1, +2.3], ahead on 14/20 |
+  | PCR, 48 x 48 | 19.6 | 16.6 | 12.9 | 8.4 | +2.9 [+2.4, +3.5], ahead on 20/20 |
+  | in-vitro, 24 x 24 | 3.0 | 3.0 | 2.5 | 1.9 | +0.1 [+0.0, +0.1], 1/20 |
+  | in-vitro, 48 x 48 | 5.3 | 4.8 | 3.0 | 2.0 | +0.5 [+0.2, +0.7], 10/20 |
+  | protein, 24 x 24 | 2.0 | 2.0 | 1.0 | 1.0 | +0.0, 0/20 |
+  | protein, 48 x 48 | 3.0 | 2.0 | 2.0 | 1.0 | +1.0 [+1.0, +1.0], 20/20 |
+(5-chip tracks agree: PCR +2.0 to +3.4, protein +0.0 to +1.0.)
+
+What this says
+- On the real assays the larger chip lengthens every router's chip life and widens ours' lead: PCR +1.7 to +2.9
+  runs (1.15 to 1.18 x health-aware A*), and on the two short assays, where 24 x 24 left no room to differ, ours is
+  now ahead (protein 3 runs against 2 on every chip). This matches the synthetic tracks (Exps 127-128): the
+  advantage shows where routes are long enough to choose between.
+
+Files: `medabench/tracks.py` (assay_size; A-*-s48, A-*-s48-c20), `medabench/tasks/A-*-s48*.json`,
+`experiments/exp138_assay_large.py`, `results/assay_life/SUMMARY_s48.md`, `results/benchmark/A-*-s48*/`.
+
 ## 2026-12-29 (14): on 60 x 60 and 90 x 90 chips ours is still within 1 point of the optimum (Experiment 137)
 
 Exp 56's exact values (no dice: the deadline-aware DP's on-time probability at the start, and each planner's fixed

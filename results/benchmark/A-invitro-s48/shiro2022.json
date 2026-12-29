@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "shiro2022",
+  "citation": "Shiro et al., shape-dependent velocity routing for MEDA, IEEE Access 2022",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "A-invitro-s48",
+  "quick": false,
+  "seconds": 21.6,
+  "commit": "92fcb12",
+  "date": "2026-12-29"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 6018.5,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 6180.5,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 5916.25,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 7313.0,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 5942.75,
+   "success_curve": "111000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 3.0,
+   "min": 3.0,
+   "max": 3.0
+  },
+  "runs_before_first_failure": {
+   "mean": 3.0
+  },
+  "ideal_time": 4606,
+  "limit": 6909
+ }
+}

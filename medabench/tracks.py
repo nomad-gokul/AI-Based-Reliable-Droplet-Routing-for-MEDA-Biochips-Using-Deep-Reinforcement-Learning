@@ -60,6 +60,7 @@ class Track:
     noise: float = 0.0            # frontier model: sensor noise, N(0, noise) per electrode and reading (Experiment 55)
     wear_scale: float = 1.0       # lifetime, frontier model: Elfar's c multiplied by this (smaller = faster wear, Exp 103)
     tau: tuple = (0.5, 0.7)       # lifetime, frontier model: range of Elfar's tau (smaller = deeper wear, Exp 104)
+    assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
     quick: dict = field(default_factory=dict)
 
@@ -232,6 +233,14 @@ TRACKS["V-hard-r"] = _replace(TRACKS["V-hard"], name="V-hard-r", routable_only=T
 TRACKS["V-hard-elfar-r"] = _replace(TRACKS["V-hard-elfar"], name="V-hard-elfar-r", routable_only=True,
                                     description=TRACKS["V-hard-elfar"].description + " Only routable tasks "
                                                 "(Experiment 120).")
+for _b in ("A-invitro", "A-protein", "A-pcr"):
+    TRACKS[f"{_b}-s48"] = _replace(TRACKS[_b], name=f"{_b}-s48", assay_size=48,
+                                   description=TRACKS[_b].description.replace("24x24", "48x48") +
+                                   " Chip 48 x 48 (Experiment 138).")
+for _b, _runs in (("A-pcr", 40), ("A-invitro", 15), ("A-protein", 15)):
+    TRACKS[f"{_b}-s48-c20"] = _replace(TRACKS[f"{_b}-s48"], name=f"{_b}-s48-c20", chips=tuple(range(20)), runs=_runs,
+                                       description=TRACKS[f"{_b}-s48"].description + f" 20 chips, {_runs} runs each.")
+
 for _b in ("L-simple", "L-elfar"):
     TRACKS[f"{_b}-3k"] = _replace(TRACKS[_b], name=f"{_b}-3k", tasks=3000,
                                   description=TRACKS[_b].description + " 3,000 jobs per chip; the first 1,000 are "
@@ -450,9 +459,10 @@ def make_bioassay(track: Track, chip_id: int):
     from .bioassay import ASSAY_SIZE, ElfarChip, assay_file, ideal_time, load_dag
     shapes, base = shapes_and_base(track.aspect)
     dag = load_dag(track.assay)
-    ideal = ideal_time(dag, shapes, base)
+    size = track.assay_size or ASSAY_SIZE
+    ideal = ideal_time(dag, shapes, base, size)
     limit = math.ceil(track.slack * ideal)
-    E = ElfarChip(50_000 + chip_id, ASSAY_SIZE, shapes)
+    E = ElfarChip(50_000 + chip_id, size, shapes)
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:
         graph = f.read()

@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "router": "health-astar",
+  "citation": "health-aware A*: step cost 1/p, as in Elfar et al. (TCAD 2023) baselines",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "A-invitro-s48",
+  "quick": false,
+  "seconds": 45.9,
+  "commit": "92fcb12",
+  "date": "2026-12-29"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 5,
+   "runs_before_first_failure": 5,
+   "mean_time_finished": 8686.75,
+   "success_curve": "111110000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 5,
+   "runs_before_first_failure": 5,
+   "mean_time_finished": 8063.272727272727,
+   "success_curve": "111110000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 5,
+   "runs_before_first_failure": 5,
+   "mean_time_finished": 8127.272727272727,
+   "success_curve": "111110000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 4,
+   "runs_before_first_failure": 4,
+   "mean_time_finished": 7695.7,
+   "success_curve": "111100000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 60,
+   "ideal_time": 4606,
+   "limit": 6909,
+   "successful_runs": 5,
+   "runs_before_first_failure": 5,
+   "mean_time_finished": 8607.75,
+   "success_curve": "111110000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 4.8,
+   "min": 4.0,
+   "max": 5.0
+  },
+  "runs_before_first_failure": {
+   "mean": 4.8
+  },
+  "ideal_time": 4606,
+  "limit": 6909
+ }
+}

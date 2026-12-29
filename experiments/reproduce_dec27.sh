@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-217 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-218 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -183,5 +183,6 @@ run experiments/check_frozen_tasks.py             # ~10 min; every frozen track 
 run experiments/exp215_tight_deadline_dice.py     # ~1 min; needs dice 3-4 of 3 routers on V-hard-elfar (~10 min)
 run experiments/exp216_size_vs_length.py          # ~2 min; stored results only
 run experiments/exp217_optimum_clusters.py        # ~1 min; needs deadline-dp on V-soft-c2, V-soft-c4, V-soft-elfar-c4 (~6 min)
+run experiments/exp218_hidden_oracle.py           # ~1 min; needs 3 routers on V-*-elfar-h03k (~5 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

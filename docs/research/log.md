@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (107): sensor-missed defects against an oracle that sees them (Experiment 218)
+
+Track option `hidden_known` (default off): the same chips, tasks and hidden defects as V-*-elfar-h03, but the sensor
+reads the defects as dead. Oracle tracks (frozen) V-soft-elfar-h03k and V-hard-elfar-h03k. Headline settings of the
+board without defects (Exp 159's rule):
+  | board | router | no defects | defects missed | defects seen (oracle) | cost of missing them (seen minus missed) |
+  |---|---|---|---|---|---|
+  | V-soft-elfar | Health- and velocity-aware reshaping (ours) | 46.4 % | 38.9 % | 42.8 % | +3.9 [+2.2, +5.6] |
+  | V-soft-elfar | Health-aware A* | 37.2 % | 29.0 % | 32.3 % | +3.3 [+1.8, +5.0] |
+  | V-soft-elfar | Shiro 2022 | 25.4 % | 20.7 % | 20.7 % | +0.0 [+0.0, +0.0] |
+  | V-hard-elfar | Health- and velocity-aware reshaping (ours) | 30.9 % | 25.0 % | 25.5 % | +0.5 [-0.5, +1.5] |
+  | V-hard-elfar | Health-aware A* | 21.9 % | 18.7 % | 18.7 % | +0.0 [-0.7, +0.7] |
+  | V-hard-elfar | Shiro 2022 | 19.5 % | 16.2 % | 16.2 % | +0.0 [+0.0, +0.0] |
+
+What this says
+- Most of what missed defects cost is the defects themselves, not the router's ignorance of them. Seeing them would
+  give ours back 3.9 of the 7.5 points lost on the soft board and 0.5 (not significant) of 5.9 on the walled one;
+  the rest is lost however well a router knows the chip.
+- So the headroom for any defect-detection method (failure-aware marking, a per-electrode defect belief) is at most
+  about 4 points on soft chips and about none on walled ones, which is why those methods added nothing that holds
+  (Exps 159, 160). Shiro 2022 ignores health, so knowing the defects changes nothing for it.
+
+Files: `medabench/tracks.py` (hidden_known, V-*-elfar-h03k), `medabench/tasks/V-*-elfar-h03k.json`,
+`experiments/exp218_hidden_oracle.py`, `results/stale_health/SUMMARY_hidden_oracle.md`, `results/stale_health/*_orc_long.csv`,
+`results/benchmark/V-*-elfar-h03k/`.
+
 ## 2026-12-29 (106): the on-time optimum with clustered faults (Experiment 217)
 
 The deadline-aware DP (the on-time optimum for a known chip, Exp 56) scored with the benchmark's dice on V-soft-c2,

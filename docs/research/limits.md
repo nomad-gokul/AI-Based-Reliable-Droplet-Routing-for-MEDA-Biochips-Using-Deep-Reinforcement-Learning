@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 217)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 218)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -33,7 +33,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 6. **Defects the sensor misses.** With 3 % of electrodes dead but reading healthy, every router loses 6-8 points on 30 x 30
    (on 30 x 60 ours drops 48.0 to 34.3 % on the soft Elfar board). Ours keeps its lead (+6.3 to +14.3), but
    marking electrodes dead after unlikely failure runs and a per-electrode defect belief add nothing that holds
-   (Exps 159, 160, 202).
+   (Exps 159, 160, 202). The room for any such method is small: a router that saw the defects would win back 3.9
+   of the 7.5 points lost on the soft board and 0.5 of 5.9 on the walled one (Exp 218).
 7. **A sensor that reads low, without self-calibration.** Reading 0.25 low costs ours most of its chip-life lead
    (27.1 to 19.6 % on L-elfar; Exps 146-151). Self-calibration restores it everywhere tested, so this is a limit of
    the router without the add-on, not with it.

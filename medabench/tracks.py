@@ -71,6 +71,7 @@ class Track:
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
     scale: float = 1.0            # lifetime, frontier model: sensor gain, every reading multiplied by this (Exp 156)
     cluster: int = 1              # single droplet and walled multi: dead electrodes in aligned c x c blocks, same density (Exps 210, 214)
+    hidden_known: bool = False    # the same hidden defects, but the sensor reads them (an oracle board; Exp 218)
     hidden: float = 0.0           # single droplet, frontier model: share of electrodes with a defect the sensor misses (Exp 159)
     assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
@@ -357,6 +358,10 @@ for _b in ("V-soft", "V-hard", "V-soft-elfar", "V-hard-elfar"):   # Experiment 2
     TRACKS[f"{_b}-30x60-c2"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-30x60-c2", cluster=2,
                                         description=TRACKS[f"{_b}-30x60"].description + " Dead electrodes come in "
                                         "aligned 2 x 2 blocks of the same density (Experiment 211).")
+for _b in ("V-soft-elfar", "V-hard-elfar"):             # Experiment 218: the same missed defects, made visible
+    TRACKS[f"{_b}-h03k"] = _replace(TRACKS[f"{_b}-h03"], name=f"{_b}-h03k", hidden_known=True,
+                                    description=TRACKS[f"{_b}-h03"].description + " Oracle: the sensor reads the "
+                                    "defects (Experiment 218).")
 TRACKS["M-hard-r-c2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-c2", cluster=2,
                                  description=TRACKS["M-hard-r"].description + " Walls come in aligned 2 x 2 blocks of "
                                  "the same density (Experiment 214).")
@@ -471,8 +476,10 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
         hidden &= health > 0
     if track.model == "elfar":
         true = np.where(hidden, 0.0, health) if hidden is not None else health
+        known = track.hidden_known               # oracle: the sensor sees the defects (Experiment 218)
         chip = FrontierChip(true, shapes, walls=walls, bits=track.bits, noise=track.noise, noise_seed=seed + 17,
-                            bias=track.bias, hidden=hidden, hidden_reads=health, move_exp=track.move_exp)
+                            bias=track.bias, hidden=None if known else hidden, hidden_reads=None if known else health,
+                            move_exp=track.move_exp)
     else:
         chip = ShapeChip(health, shapes, walls=walls)
         chip.move_exp = track.move_exp

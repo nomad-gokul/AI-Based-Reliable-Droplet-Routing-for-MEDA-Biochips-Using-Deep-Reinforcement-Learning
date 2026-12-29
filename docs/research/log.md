@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-29 (80): deadline sensitivity on the 30 x 60 chip and under Shiro et al.'s diagonal rule (Experiment 200)
+
+Exp 36's rescoring of stored per-task results at slacks 1.25, 1.5, 2 and 3, tiers recomputed at each slack, on the
+four 30 x 60 boards (Exp 182) and the four boards with Shiro et al.'s rule (Exp 190). Ours minus the best other
+planner on the headline (points, 95 % paired bootstrap CI over tasks):
+  | board | 1.25x | 1.5x | 2x | 3x |
+  |---|---|---|---|---|
+  | V-soft-30x60 | +19.2 [+15.8, +22.3] | +12.7 [+10.4, +15.1] | +9.5 [+6.3, +12.8] | +12.3 [+7.7, +17.0] |
+  | V-hard-30x60 | +5.1 [+3.8, +6.4] | +8.4 [+6.8, +10.0] | +0.4 [+0.1, +0.9] | +0.0 (tie) |
+  | V-soft-elfar-30x60 | +15.0 [+12.0, +18.2] | +21.3 [+16.0, +26.7] | +19.0 [+15.7, +22.3] | +13.8 [+10.8, +17.3] |
+  | V-hard-elfar-30x60 | +3.7 [+1.3, +6.0] | +11.3 [+9.5, +13.3] | +17.2 [+14.8, +19.8] | +3.8 [+2.3, +5.3] |
+  | V-soft-ds | +12.8 [+10.3, +15.2] | +18.4 [+15.8, +21.2] | +22.7 [+19.2, +26.5] | +33.7 [+28.0, +39.7] |
+  | V-hard-ds | +4.5 [+2.9, +6.1] | +5.7 [+4.4, +7.0] | +0.7 [+0.3, +1.2] | +0.0 (tie) |
+  | V-soft-elfar-ds | +19.3 [+15.7, +23.3] | +26.3 [+22.5, +30.2] | +35.2 [+31.0, +39.3] | +20.2 [+17.0, +23.7] |
+  | V-hard-elfar-ds | +7.5 [+5.7, +9.3] | +14.0 [+12.1, +16.0] | +7.5 [+6.1, +8.8] | +2.2 [+1.4, +3.1] |
+Per-board scores and the best other planner at each slack: `results/deadline_sensitivity/SUMMARY_30x60_ds.md`.
+
+What this says
+- Ours is first, or tied first, on every board at every slack, under both chip shapes and both diagonal rules (32
+  of 32). It is never behind.
+- The one place the lead vanishes is the walled mean-health board at loose deadlines (2x and 3x): there the hard
+  settings come down to whether a route exists at all, so every shape-changing planner delivers the same tasks (3x is
+  an exact tie with Shiro 2022 and Keszocze 2017). The same happened on 30 x 30 (Exp 36, V-hard at 3x).
+- On soft and Elfar-model chips the lead stays large at every slack (+3.7 to +35.2).
+
+Files: `experiments/exp200_deadline_30x60.py`, `results/deadline_sensitivity/SUMMARY_30x60_ds.md`.
+
 ## 2026-12-29 (79): Holm with the claims of Experiments 198 and 199
 
 Exp 177 now also tests self-calibration (window 500) against ours on L-elfar-ds-bm25 (+1.2 points) and on

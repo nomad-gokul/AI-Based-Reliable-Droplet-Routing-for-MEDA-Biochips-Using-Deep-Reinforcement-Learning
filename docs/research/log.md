@@ -3,6 +3,14 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (39): regression check after today's code changes (Experiment 162)
+
+Every analysis script of today that reads stored results (Exps 127-134, 138-161; not the replays 135-137, which
+re-simulate for 5-25 minutes) was re-run on the current code (with the sensor bias, gain, drift and hidden-defect
+options and the calibrating routers added). All 32 ran without error and every summary file they write is byte for
+byte unchanged (git shows no difference). The new options default to off, and the frozen fingerprints of every
+earlier track are unchanged (no task file changed).
+
 ## 2026-12-29 (38): over a chip's life, a defect belief still does not help (Experiment 161, negative)
 
 `WearingChip.set_hidden` and Track `hidden` for chip life: a fixed 3 % of the electrodes (sites spared) are dead but

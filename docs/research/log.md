@@ -3,6 +3,29 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (29): self-calibration follows a drifting sensor (Experiment 152)
+
+New Track field `bias_drift` (`WearingChip.refresh`, called once after every job, adds it to the sensor offset).
+Track L-elfar-drift (frozen): L-elfar with the reading 0.0004 lower after every job (0 at the start, 0.1 low by
+job 250, 0.4 low by job 1,000). Per-job success by block:
+  | track | router | jobs 1-250 | 251-500 | 501-750 | whole life |
+  |---|---|---|---|---|---|
+  | L-elfar | ours | 86.9 % | 20.3 % | 1.1 % | 27.1 % |
+  | L-elfar | self-calibrating (per chip) | 87.7 % | 21.1 % | 1.3 % | 27.5 % |
+  | L-elfar-drift | ours | 85.2 % | 15.7 % | 0.4 % | 25.4 % |
+  | L-elfar-drift | self-calibrating (per chip) | 86.9 % | 21.9 % | 1.6 % | 27.6 % |
+  | L-elfar-drift | health-aware A* | 78.8 % | 10.5 % | 0.3 % | 22.4 % |
+Calibrated minus ours over the life: +2.3 [+1.5, +3.0], 10/10 chips (unbiased L-elfar: +0.4).
+
+What this says
+- Because the estimate uses only the most recent 2,000 move attempts, it follows a sensor that drifts by 0.4 over
+  the chip's life: the self-calibrating router keeps the unbiased chip's success in every block (21.9 % against
+  21.1 % in jobs 251-500), while ours loses 4.6 points there. Drift costs less than a constant offset here because
+  most of the chip's useful life is over before the offset grows large (Exp 135).
+
+Files: `medabench/tracks.py` (bias_drift; L-elfar-drift), `medabench/tasks/L-elfar-drift.json`,
+`experiments/exp152_drifting_sensor.py`, `results/stale_health/SUMMARY_drift.md`, `results/benchmark/L-elfar-drift/`.
+
 ## 2026-12-29 (28): self-calibration on the published bioassays (Experiment 151)
 
 `ElfarChip` (bioassays) takes the sensor bias; tracks A-pcr/A-invitro/A-protein-c20-bm25 (frozen; Exp 66's 20-chip

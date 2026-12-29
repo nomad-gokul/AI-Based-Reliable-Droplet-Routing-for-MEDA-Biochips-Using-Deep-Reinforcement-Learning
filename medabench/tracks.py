@@ -62,6 +62,7 @@ class Track:
     tau: tuple = (0.5, 0.7)       # lifetime, frontier model: range of Elfar's tau (smaller = deeper wear, Exp 104)
     bias: float = 0.0             # frontier model: sensor bias added to every reading (Experiment 146)
     bias_sd: float = 0.0          # lifetime, frontier model: plus a fixed per-electrode offset N(0, bias_sd) (Exp 150)
+    bias_drift: float = 0.0       # lifetime, frontier model: the offset changes by this much after every job (Exp 152)
     assay_size: int = 0           # bioassay: chip side (0 = ASSAY_SIZE, 24, for every frozen bioassay track; Exp 138)
     routable_only: bool = False   # multi, walls: redraw a task until every droplet's goal is reachable (Exp 115)
     quick: dict = field(default_factory=dict)
@@ -266,6 +267,9 @@ for _b in ("A-pcr-c20", "A-invitro-c20", "A-protein-c20"):     # Experiment 151
     TRACKS[f"{_b}-bm25"] = _replace(TRACKS[_b], name=f"{_b}-bm25", bias=-0.25,
                                     description=TRACKS[_b].description + " The health sensor reads 0.25 low "
                                     "(before rounding; Experiment 151).")
+TRACKS["L-elfar-drift"] = _replace(TRACKS["L-elfar"], name="L-elfar-drift", bias_drift=-0.0004,
+                                   description=TRACKS["L-elfar"].description + " The health sensor drifts: it reads "
+                                   "0.0004 lower after every job (0.4 low by job 1,000; Experiment 152).")
 TRACKS["L-elfar-bm25"] = _replace(TRACKS["L-elfar"], name="L-elfar-bm25", bias=-0.25,
                                   description=TRACKS["L-elfar"].description + " The health sensor reads 0.25 low "
                                   "(before rounding; Experiment 148).")
@@ -359,7 +363,8 @@ class WearingChip:
     """A chip that wears with use (Experiment 11)."""
 
     def __init__(self, seed, size, shapes, model, bits=3, noise=0.0, wear_scale=1.0, tau=(0.5, 0.7), bias=0.0,
-                 bias_sd=0.0):
+                 bias_sd=0.0, bias_drift=0.0):
+        self.bias_drift, self._jobs = bias_drift, 0
         rng = np.random.default_rng(seed)
         self.model = model
         self.decay = np.where(rng.random((size, size)) < 0.5, rng.uniform(0.6, 1.0, (size, size)), 1.0)
@@ -397,6 +402,9 @@ class WearingChip:
 
     def refresh(self):
         self.chip.h = self.health
+        if self.bias_drift:                      # called once after every job (score.py)
+            self._jobs += 1
+            self.chip.bias = self.chip.bias + self.bias_drift
         self.chip.refresh()
 
     def fingerprint(self):
@@ -419,7 +427,7 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
     tasks = tasks or track.tasks
     rng = np.random.default_rng(10_000 + chip_id)
     W = WearingChip(20_000 + chip_id, track.size, shapes, track.model, track.bits, track.noise, track.wear_scale,
-                    track.tau, track.bias, track.bias_sd)                   # size 30 for every frozen lifetime track
+                    track.tau, track.bias, track.bias_sd, track.bias_drift)                   # size 30 for every frozen lifetime track
     ports = make_ports(rng, track.size, *shapes[base])
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

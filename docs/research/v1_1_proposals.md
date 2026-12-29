@@ -64,3 +64,8 @@ stay as they are.
     routers plan with p (L-elfar-m07/-m15, V-*-m07/-m15, M-hard-r-m07/-m15) test whether a router depends on the
     simulator's move model being exact. Ours stays first on all of them; the narrowest case is V-hard-m07 (+1.1
     over Shiro 2022). Optional, like proposal 17.
+20. **Shiro et al.'s diagonal rule as an option (Exps 190, 193).** The v1.0 simulator charges a diagonal move
+    max(h, w) steps; Shiro et al. state h + w. With their rule ours leads by more everywhere (bioassays on 30 x 60:
+    PCR 21.6 runs against 10.2). Keep max(h, w) for v1.0 comparability, offer `diag_sum` as a documented option,
+    and consider the 30 x 60 bioassays with it as the most realistic board. A one-step reshape is not a sensible
+    option in this move model (Exp 191).

@@ -51,3 +51,7 @@ stay as they are.
     about 700 jobs, so L-elfar already covers the whole life; report successful jobs per chip (ours 271, health-aware
     A* 234) and the index of the last success. Chip life is limited by site wear, so a placement variant (a spare
     footprint per site, +8-11 % jobs for any router) could be an optional design track, kept apart from routing.
+17. **Sensor-calibration tracks (Exps 146-151).** L-elfar-bm25 (sensor 0.25 low), its per-electrode variant
+    L-elfar-bm25-sd15 and A-pcr-c20-bm25 separate routers that check their sensor from those that trust it (ours
+    27.7 % with per-chip self-calibration against 19.6 % without on L-elfar-bm25). An optional robustness board;
+    the frozen boards keep an unbiased sensor.

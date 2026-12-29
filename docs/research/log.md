@@ -3,6 +3,21 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (16): every claim added today survives a Holm correction (Experiment 139)
+
+Exp 100's one-sided shifted bootstrap (20,000 resamples) for "ours beats router X" on the tracks added today, Holm
+over all 37 claims together: V-soft/V-hard at 60 x 60 and 90 x 90 against the four published planners (tasks
+resampled within headline settings, own tiers; 16 claims), L-simple/L-elfar-s60 and -3k against health-aware A*,
+Shiro 2022 and A* (per-chip mean success, chips resampled; 12), A-*-s48-c20 against the same three (chip life in
+runs, chips resampled; 9).
+- 37 of 37 hold (every raw p at the floor 1/20,001; Holm p 0.0019). Smallest effects: L-elfar-3k +1.2 points over
+  health-aware A* (averaged over all 3,000 jobs, two thirds of them after every chip has stopped working),
+  A-invitro-s48 +0.5 runs. On A-protein-s48 the difference is +1 run on every chip, so the bootstrap is degenerate;
+  a sign test gives p = 2^-20 for that claim.
+- With Exp 100 (34 board claims) and Exp 102 (10 chip-life claims), 81 of 81 "ours beats X" claims hold.
+
+Files: `experiments/exp139_holm_new.py`, `results/holm/SUMMARY_dec29.md`.
+
 ## 2026-12-29 (15): the published bioassays on a 48 x 48 chip (Experiment 138)
 
 `make_bioassay` takes the chip side from the new Track field `assay_size` (0 = 24 for every frozen A track; their

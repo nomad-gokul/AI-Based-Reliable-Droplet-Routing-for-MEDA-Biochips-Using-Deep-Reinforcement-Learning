@@ -307,7 +307,8 @@ Large chips, headline on time (lead of ours over the next best router; share of 
 Chip life (per-job success over 10 chips x 1,000 jobs, ours against health-aware A*): L-simple-s60 59.3 against
 42.8 %, L-elfar-s60 37.9 against 31.8 %; bioassays on 48 x 48 with 20 chips (runs before the first late run):
 PCR 19.6 against 16.6, in-vitro 5.3 against 4.8, protein 3.0 against 2.0. Several droplets on a 60 x 60 walled chip
-(M-hard-r-s60): joint planning 98.5 % against sequential reshaping 80.0 %.
+(M-hard-r-s60): joint planning 98.5 % against Shiro 2022 81.0 % and sequential reshaping 80.0 % (mean over
+the four settings).
 
 Faulty sensors (chip life, L-elfar chips; per-job success):
 

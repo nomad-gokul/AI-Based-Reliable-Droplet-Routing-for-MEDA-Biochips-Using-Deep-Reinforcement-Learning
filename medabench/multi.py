@@ -33,8 +33,8 @@ def _rects_close(shapes, a, b, gap=1):
 class MultiActuator:
     """Runs the droplets' steps on the real chip, the same for every router."""
 
-    def __init__(self, true_chip, starts, budget, rng):
-        self._chip, self._rng = true_chip, rng
+    def __init__(self, true_chip, starts, budget, rng, wear=None):
+        self._chip, self._rng, self._wear = true_chip, rng, wear      # wear(u, v, duration): Experiment 167
         self.k, self.budget, self.time = len(starts), budget, 0
         self.pos = list(starts)
         self._active = [None] * self.k          # (target, finish time, true probability)
@@ -72,8 +72,8 @@ class MultiActuator:
         if not self.safe(i, v):
             self.merged = True
             return False
-        self._active[i] = (v, self.time + step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False)),
-                          chip.step_prob(u, v))
+        dur = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False))
+        self._active[i] = (v, self.time + dur, chip.step_prob(u, v), u, dur)
         self.attempts += 1
         return True
 
@@ -82,6 +82,8 @@ class MultiActuator:
             a = self._active[i]
             if a is not None and a[1] <= self.time:
                 self._active[i] = None
+                if self._wear is not None:
+                    self._wear(a[3], a[0], a[4])
                 if self._rng.random() < a[2]:
                     self.reshapes += a[0][2] != self.pos[i][2]
                     self.pos[i] = a[0]
@@ -112,10 +114,10 @@ class MultiRouter:
         raise NotImplementedError
 
 
-def run_multi(router, true_chip, starts, goals, budget, rng):
+def run_multi(router, true_chip, starts, goals, budget, rng, wear=None):
     """Score one multi-droplet task. Returns (every droplet delivered, time,
-    reshapes, merged)."""
-    act = MultiActuator(true_chip, starts, budget, rng)
+    reshapes, merged). wear(u, v, duration), if given, is called after every attempt (Experiment 167)."""
+    act = MultiActuator(true_chip, starts, budget, rng, wear)
     view = ChipView(true_chip)
     router.begin(view, list(starts), list(goals), budget)
     goals = list(goals)

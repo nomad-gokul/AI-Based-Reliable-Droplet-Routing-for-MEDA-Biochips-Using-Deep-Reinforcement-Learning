@@ -3,6 +3,27 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (44): two droplets per job over a chip's life (Experiment 167)
+
+`MultiActuator` and `run_multi` take an optional wear hook (called after every attempt; earlier multi-droplet
+results reproduce exactly, checked on M-hard-r). Replay on L-elfar's 10 chips, six sites and Elfar wear: every job
+moves two droplets at once between two disjoint site pairs (from the chip's own random stream), deadline 2 x the
+larger least time; 500 jobs per chip. Per-job on-time success:
+  | router | all 500 jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) |
+  |---|---|---|---|---|---|
+  | joint-on-time-fast | 39.5 % | 99.7 % | 78.5 % | 18.3 % | |
+  | sequential reshaping | 38.0 % | 96.8 % | 73.3 % | 18.9 % | +1.5 [+1.1, +1.9], 10/10 chips |
+  | sequential health-aware A* | 32.0 % | 95.4 % | 57.2 % | 7.0 % | +7.5 [+6.3, +8.6], 10/10 chips |
+
+What this says
+- With two droplets on six well-separated sites the droplets seldom meet, so joint planning adds only 1.5 points
+  over sequential reshaping (ahead on every chip); the bigger gap is health- and shape-aware routing against
+  health-aware A* (+6.0 between the two sequential routers). Two droplets per job also wear the chip faster:
+  joint planning is on time in 18.3 % of jobs 201-300, against 50.5 % for ours with one droplet per job (Exp 164).
+- In line with Exp 142: the joint-planning gain needs droplets that compete for space.
+
+Files: `medabench/multi.py` (wear hook), `experiments/exp167_multi_life.py`, `results/multi_life/`.
+
 ## 2026-12-29 (43): ours reshapes about once or twice per task (Experiment 166)
 
 On the tasks every one of the five planners delivers, mean reshapes and mean time per task:

@@ -1,0 +1,73 @@
+"""
+Experiment 167: several droplets over a chip's life. L-elfar's chips, six sites and Elfar wear (10 chips); every job
+moves two droplets at once between two disjoint site pairs drawn from the chip's own random stream, with the
+deadline 2 x the larger of the two droplets' least times (health ignored), as on the M tracks. The chip wears after
+every attempt of either droplet (MultiActuator's wear hook). 500 jobs per chip. Joint planning (joint-on-time-fast)
+against sequential reshaping and sequential health-aware A*: per-job on-time success, paired over chips.
+
+    python experiments/exp167_multi_life.py
+"""
+import math
+import os
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from medabench.multi import run_multi                             # noqa: E402
+from medabench.registry import get_router                         # noqa: E402
+from medabench.tracks import get_track, make_lifetime             # noqa: E402
+from medaroute import seq_scoring as ss                           # noqa: E402
+from medaroute.shapes import plan                                 # noqa: E402
+
+OUT = os.path.join(ROOT, "results", "multi_life")
+ROUTERS = ["joint-on-time-fast", "seq-hv-reshaping", "seq-health-astar"]
+JOBS = 500
+
+
+def chip_run(rname, c):
+    track = get_track("L-elfar")
+    W, ports, _, base, rng, _ = make_lifetime(track, c, 1)
+    pick = np.random.default_rng(70_000 + c)
+    router = get_router(rname)
+    ok = []
+    for n in range(JOBS):
+        a, b, d, e = (int(x) for x in pick.choice(len(ports), 4, replace=False))
+        S, G = [(*ports[a], base), (*ports[b], base)], [(*ports[d], base), (*ports[e], base)]
+        T = 0
+        for s, g in zip(S, G):
+            ref = plan(W.chip, s, g, "time", True)
+            T = max(T, sum(x for _, x, _ in ref) if ref else 1)
+        router.reset("L-elfar-multi", n)
+        done, t, _, merged = run_multi(router, W.chip, S, G, math.ceil(2.0 * T), rng, wear=W.wear)
+        W.refresh()
+        ok.append(bool(done and not merged))
+    return np.array(ok, float)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    chips = get_track("L-elfar").chips
+    jobs = [(r, c) for r in ROUTERS for c in chips]
+    with Pool(4) as pool:
+        res = pool.starmap(chip_run, jobs)
+    R = {r: np.array([x for (r2, _), x in zip(jobs, res) if r2 == r]) for r in ROUTERS}
+    np.savez(os.path.join(OUT, "success.npz"), **{r.replace("-", "_"): R[r] for r in ROUTERS})
+    md = [f"# Experiment 167: two droplets per job over a chip's life (L-elfar chips, {JOBS} jobs, 10 chips)", "",
+          "| router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |",
+          "|---|---|---|---|---|---|---|"]
+    J = R["joint-on-time-fast"].mean(1)
+    for r in ROUTERS:
+        m = R[r].mean(1)
+        cell = "" if r == ROUTERS[0] else "{:+.1f} [{:+.1f}, {:+.1f}] | {}/10".format(
+            *[100 * x for x in ss.bootstrap_chips([(J, m)])], int((J > m).sum()))
+        md.append(f"| {r} | {100 * m.mean():.1f} % | " + " | ".join(f"{100 * R[r][:, i:i + 100].mean():.1f} %" for i in (0, 100, 200))
+                  + f" | {cell or ' |'} |")
+    open(os.path.join(OUT, "SUMMARY.md"), "w").write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

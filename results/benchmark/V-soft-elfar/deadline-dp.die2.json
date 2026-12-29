@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "router": "deadline-dp",
+  "citation": "optimal on-time policy (dynamic programming; this repository, Experiment 56)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "V-soft-elfar",
+  "quick": false,
+  "seconds": 158.8,
+  "commit": "836cc7b",
+  "date": "2026-12-28"
+ },
+ "levels": [
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 292,
+   "on_time_ci95": [
+    0.9482704597024538,
+    0.9864270932330232
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 69.71333333333334,
+   "reshapes_per_task": 1.2333333333333334
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 252,
+   "on_time_ci95": [
+    0.7942554091313135,
+    0.8771470584702262
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 68.36333333333333,
+   "reshapes_per_task": 1.2066666666666668
+  },
+  {
+   "blockage": 0.3,
+   "n": 300,
+   "on_time": 139,
+   "on_time_ci95": [
+    0.40772488257071904,
+    0.5198689689624482
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 79.50333333333333,
+   "reshapes_per_task": 1.1066666666666667
+  },
+  {
+   "blockage": 0.4,
+   "n": 300,
+   "on_time": 58,
+   "on_time_ci95": [
+    0.15263659272359453,
+    0.24178471100834997
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 97.05,
+   "reshapes_per_task": 1.24
+  },
+  {
+   "blockage": 0.5,
+   "n": 300,
+   "on_time": 17,
+   "on_time_ci95": [
+    0.03567717591318777,
+    0.08886666535147117
+   ],
+   "delivered": 299,
+   "delivered_ci95": [
+    0.9813628354450568,
+    0.9994113574238592
+   ],
+   "mean_time_delivered": 129.14046822742475,
+   "reshapes_per_task": 1.5466666666666666
+  },
+  {
+   "blockage": 0.6,
+   "n": 300,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.0034065567627181124,
+    0.028984004635062833
+   ],
+   "delivered": 290,
+   "delivered_ci95": [
+    0.9397375485424309,
+    0.9817952501263492
+   ],
+   "mean_time_delivered": 175.71724137931034,
+   "reshapes_per_task": 1.7966666666666666
+  },
+  {
+   "blockage": 0.7,
+   "n": 300,
+   "on_time": 1,
+   "on_time_ci95": [
+    0.0005886425761407379,
+    0.018637164554943353
+   ],
+   "delivered": 201,
+   "delivered_ci95": [
+    0.6149348137768542,
+    0.7207664200239157
+   ],
+   "mean_time_delivered": 245.08955223880596,
+   "reshapes_per_task": 2.4166666666666665
+  },
+  {
+   "blockage": 0.8,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 24,
+   "delivered_ci95": [
+    0.05434646978454494,
+    0.11627401141355304
+   ],
+   "mean_time_delivered": 298.75,
+   "reshapes_per_task": 1.1866666666666668
+  },
+  {
+   "blockage": 0.9,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 0,
+   "delivered_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "mean_time_delivered": null,
+   "reshapes_per_task": 0.36333333333333334
+  }
+ ]
+}

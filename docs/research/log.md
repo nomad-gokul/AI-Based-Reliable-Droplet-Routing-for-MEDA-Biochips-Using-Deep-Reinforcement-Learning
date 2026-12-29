@@ -3,6 +3,28 @@
 Newest entry at the top. Each entry: date, backlog item, what was done, numbers, what did not
 work, files, next step.
 
+## 2026-12-29 (1): the frozen Elfar-model boards with 3 dice (Experiment 124)
+
+V-soft-elfar and V-hard-elfar scored with `--die 1` and `--die 2` (7 routers); v1.0 headline levels of the stored
+one-die board; paired task bootstrap against health-aware A*:
+  | router | V-soft-elfar | vs health A* | V-hard-elfar | vs health A* |
+  |---|---|---|---|---|
+  | deadline-dp | 47.7 % | +11.0 [+9.5, +12.5] | 31.9 % | +10.6 [+9.4, +11.9] |
+  | ours | 46.1 % | +9.3 [+7.9, +10.9] | 30.1 % | +8.8 [+7.6, +10.0] |
+  | health-aware A* | 36.7 % | +0.0 | 21.3 % | +0.0 |
+  | Shiro 2022 | 25.6 % | -11.2 [-13.1, -9.2] | 18.9 % | -2.3 [-3.7, -1.0] |
+  | Keszocze 2017 | 7.1 % | -29.6 | 8.6 % | -12.7 |
+  | A* | 7.1 % | -29.6 | 7.2 % | -14.1 |
+  | Elfar 2023 | 7.1 % | -29.6 | 4.5 % | -16.8 |
+(One die, Exp 100: ours +9.2 and +8.9.)
+
+What this says
+- With this, every frozen v1.0 single-droplet board has a multi-dice version (V-soft and V-hard with 5 dice in
+  Exp 64), and the one-die gains move by at most 0.1 point.
+
+Files: `experiments/exp124_elfar_boards_dice.py`, `results/five_dice_board/SUMMARY_elfar_3dice.md`,
+`results/benchmark/V-soft-elfar/*.die1/2.*`, `results/benchmark/V-hard-elfar/*.die1/2.*`.
+
 ## 2026-12-28 (88): the candidate single-droplet walled tracks with 3 dice (Experiment 123)
 
 V-hard-r and V-hard-elfar-r scored with `--die 1` and `--die 2` for all 7 routers (die 0 is the stored run); all 8

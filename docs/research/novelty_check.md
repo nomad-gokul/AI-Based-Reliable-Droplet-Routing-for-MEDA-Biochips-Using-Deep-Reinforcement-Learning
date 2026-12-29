@@ -100,3 +100,27 @@ Claims we **can** make, because they are distinct from Elfar:
 - Non-English literature was not checked.
 
 Before submission, read the experiments section of Mana et al. 2025, and run one Google Scholar search from a university network for: "MEDA" morphing degradation.
+
+## Addendum, 29 December 2026: self-calibrating health sensing (Exps 146-152)
+
+Question: has anyone corrected a miscalibrated MEDA health sensor from the outcomes of droplet moves?
+
+Checked (web search, standard; three query sets on MEDA health sensing, sensor error and online degradation
+estimation in DMF routing; papers read where the abstract was not enough):
+- Elfar, Liang, Chakrabarty, Pajic, "Formal Synthesis of Adaptive Droplet Routing for MEDA Biochips" (TCAD; the
+  2-bit capacitive health sensor). Health is read by the sensor and treated as exact ("the health matrix H is
+  visible to the droplet controller ... a full-information game"); no sensor error, bias or calibration.
+  https://cpsl.pratt.duke.edu/sites/cpsl.pratt.duke.edu/files/docs/elfar_tcad21.pdf
+- Elfar et al., "Deep Reinforcement Learning-Based Approach for Efficient and Reliable Droplet Routing on MEDA
+  Biochips" (TCAD 2023). Health from the measurement unit, degradation constants estimated offline; no online
+  estimate from move outcomes, no sensor error. https://par.nsf.gov/servlets/purl/10462362
+- Kawakami, Shiro et al., "A Deep Reinforcement Learning Approach to Droplet Routing for Erroneous Digital
+  Microfluidic Biochips" (Sensors 2023, conventional DMFB). Unknown errors are added to the state when a droplet
+  moves irregularly (fault location feedback), not a calibration of health readings.
+  https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10649759/
+
+Reading: no paper found that estimates a health-sensor offset from move outcomes, or that tests routers against a
+biased sensor. Safe wording: "to our knowledge, prior MEDA routers take the sensed health as correct; we show that
+a sensor reading low removes most of the health-aware advantage over a chip's life, and that a per-chip offset
+estimated from the droplet's own move outcomes restores it." Not covered: full-text search of IEEE Xplore and ACM DL,
+and Liang et al.'s DRL papers, which adapt to degradation implicitly and should be cited as the closest idea.

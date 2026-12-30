@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (50): realistic chip life under the mean-health model (Experiment 259)
+
+Track (frozen) L-simple-real: L-simple-30x60 (Exp 183) with Shiro et al.'s diagonal rule, the mean-health counterpart
+of L-elfar-real. 10 chips x 1,000 jobs:
+  | track | ours | health-aware A* | Shiro 2022 | A* | ours - Shiro 2022 | ours - health-aware A* | chips ahead of both |
+  |---|---|---|---|---|---|---|---|
+  | L-simple-real | 46.5 % | 7.3 % | 27.2 % | 2.9 % | +19.3 [+17.6, +21.1] | +39.2 [+37.8, +40.3] | 10/10 |
+  | L-elfar-real (Exp 221) | 37.5 % | 14.6 % | 27.4 % | 2.3 % | +10.2 [+8.9, +11.3] | +22.9 [+21.5, +24.5] | 10/10 |
+
+What this says
+- Under the mean-health model the realistic chip-life lead is about twice as large. Health-aware A* does badly
+  there (7.3 %); a likely reason, not checked: with a fixed shape and h + w diagonals its health-avoiding detours
+  are slow. Holm with 3 new
+  claims: 340 of 340, 451 of 451 in all. Frozen tasks: 2,232 fingerprints over 216 tracks. The chip-life sweep
+  (Exp 250) now has 30 tracks, ours first and clear of zero on all 30.
+
+Files: `medabench/tracks.py` (L-simple-real), `medabench/tasks/L-simple-real.json`, `experiments/exp259_meanhealth_life_real.py`,
+`results/realistic/SUMMARY_life_meanhealth.md`, `results/benchmark/L-simple-real/`, `results/benchmark_scoring/SUMMARY_first_life.md`.
+
 ## 2026-12-30 (49): the single-droplet sweep again, with the tracks added since
 
 Exp 249 re-run after Exps 253, 257 and 258 added six single-droplet tracks: ours is first on 89 of 89, clear of zero on

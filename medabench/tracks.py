@@ -373,6 +373,9 @@ for _b in ("V-soft", "V-hard"):    # Experiment 258: the same realism options un
     TRACKS[f"{_b}-real"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-real", diag_sum=True, cluster=2,
                                     description=TRACKS[f"{_b}-30x60"].description + " Shiro et al.'s diagonal rule "
                                     "and dead electrodes in 2 x 2 clusters as well (Experiment 258).")
+TRACKS["L-simple-real"] = _replace(TRACKS["L-simple-30x60"], name="L-simple-real", diag_sum=True,
+                                   description=TRACKS["L-simple-30x60"].description + " Shiro et al.'s diagonal rule "
+                                   "as well (Experiment 259).")
 TRACKS["L-elfar-real"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-real", diag_sum=True,
                                   description=TRACKS["L-elfar-30x60"].description + " Shiro et al.'s diagonal rule "
                                   "as well (Experiment 221).")

@@ -28,8 +28,9 @@
 | L-simple-m15 | 23.7 % | health-astar 18.6 % | +5.1 [+4.4, +5.8] | 10/10 |
 | L-simple-r1 | 70.6 % | shiro2022 40.4 % | +30.3 [+27.4, +32.8] | 10/10 |
 | L-simple-ra | 48.7 % | health-astar 38.9 % | +9.8 [+8.9, +10.8] | 10/10 |
+| L-simple-real | 46.5 % | shiro2022 27.2 % | +19.3 [+17.6, +21.1] | 10/10 |
 | L-simple-s60 | 59.3 % | health-astar 42.8 % | +16.4 [+15.4, +17.5] | 10/10 |
 | lifetime | 48.9 % | shiro2022 38.0 % | +10.9 [+9.5, +12.1] | 10/10 |
 | lifetime-elfar | 29.7 % | shiro2022 22.4 % | +7.3 [+6.4, +8.2] | 10/10 |
 
-Tracks: 29; ours first on 29; lead clear of zero on 29.
+Tracks: 30; ours first on 30; lead clear of zero on 30.

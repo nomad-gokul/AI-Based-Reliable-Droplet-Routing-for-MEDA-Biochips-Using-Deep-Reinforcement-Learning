@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (74): the multi-droplet lead at other deadlines (Experiment 284)
+
+From the stored realistic-board results with 2 to 6 droplets (joint planning with the 5-node CBS limit, Exps 271, 273,
+274), mean on time over the settings of each droplet count; full table with CIs in `results/m_hard/SUMMARY_multi_deadlines.md`:
+  | droplets | deadline | joint | joint - sequential reshaping | joint - Shiro 2022 |
+  |---|---|---|---|---|
+  | 2 | 1.25 / 1.5 / 2 / 3 T | 9.0 / 59.0 / 98.5 / 100.0 % | +0.5 / +11.0 / +5.0 / +2.0 | +6.0 / +31.5 / +21.0 / +5.0 |
+  | 3 | 1.25 / 1.5 / 2 / 3 T | 5.5 / 54.0 / 98.0 / 100.0 % | -0.0 / +13.0 / +12.0 / +3.5 | +5.0 / +38.5 / +27.0 / +8.0 |
+  | 4 | 1.25 / 1.5 / 2 / 3 T | 4.2 / 49.2 / 95.0 / 100.0 % | +2.5 / +31.7 / +24.2 / +7.5 | +4.2 / +40.8 / +46.7 / +10.0 |
+  | 5 | 1.25 / 1.5 / 2 / 3 T | 2.5 / 51.2 / 96.2 / 98.8 % | +1.2 / +35.0 / +35.0 / +13.8 | +1.2 / +45.0 / +55.0 / +20.0 |
+  | 6 | 1.25 / 1.5 / 2 / 3 T | 3.8 / 41.2 / 93.7 / 97.5 % | +2.5 / +30.0 / +51.2 / +26.2 | +3.8 / +36.3 / +65.0 / +23.7 |
+
+What this says
+- The 2 x deadline is not a lucky choice: the lead is as large or larger at 1.5 T and still clear at 3 T, where most
+  routers finish. At 1.25 T almost nothing is on time for anyone (1-9 %), so there is little to compare. Holm with the
+  20 claims at 1.5 and 3 T: 453 of 453, 564 of 564 in all; the smallest, +2.0 at 3 T with two droplets, holds at
+  Holm p 0.048, so it is marginal.
+
+Files: `experiments/exp284_multi_deadlines.py`, `results/m_hard/SUMMARY_multi_deadlines.md`.
+
 ## 2026-12-30 (73): a figure for what the multi-droplet result rests on (Exps 280, 282, 283)
 
 `figures/fig_multi_parts.*`: on time at the 2 x deadline on the realistic board, 2 to 6 droplets, for sequential

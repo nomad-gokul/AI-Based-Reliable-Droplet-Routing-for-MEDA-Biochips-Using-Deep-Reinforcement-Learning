@@ -1,4 +1,4 @@
-# Core evidence: the experiments a paper would rest on (as of Experiment 248)
+# Core evidence: the experiments a paper would rest on (as of Experiment 249)
 
 A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
 `findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.
@@ -7,7 +7,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 
 | evidence | numbers | experiments | figure |
 |---|---|---|---|
-| Leaderboard against every published router, four boards | ours first on every single-droplet track | 34 | fig_blockage |
+| Leaderboard against every published router | ours first on all 83 single-droplet tracks with all five planners, clear of zero on 82 | 34, 249 | fig_blockage |
 | Against the closest prior model (health + morphing, Elfar et al.) | their objective (min expected cycles) run as a stand-in: behind ours on all 20 boards and 4 chip-life tracks, +32 to +38 on the realistic boards; bioassays last 1.2-1.5 x (v1.0 rule) and 2.5-3 x (diagonal rule) as many runs | 245-247 | fig_prior_objective |
 | Exact for its objective | the plan is the minimum expected time over all adaptive policies (retry-in-place failures), checked by value iteration to 1e-16 | 248 | |
 | Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule, realistic boards) | 56, 137, 186, 194, 234 | |

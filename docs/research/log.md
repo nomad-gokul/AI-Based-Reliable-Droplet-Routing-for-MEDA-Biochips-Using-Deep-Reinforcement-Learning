@@ -54,6 +54,19 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (35): ours is first on every single-droplet track that has all five planners (Experiment 249)
+
+A sweep over every frozen single-droplet track with die-0 results for all five planners (83 tracks: the v1.0 boards and
+every variant built since, sizes, deadlines' boards, move models, sensors, clusters, fresh sets, realistic boards).
+Headline on time with each track's own tiers, ours minus the best other planner, 95 % paired CI:
+- Ours is first on 83 of 83, and the lead is clear of zero on 82.
+- The one exception is V-soft-unit, where every step takes one time unit whatever the droplet's shape (Exp 46's
+  check that the gain needs a shape-dependent speed): +0.4 [-0.1, +1.0] over health-aware A*. That is the expected
+  result, not a failure: with no speed difference between shapes, ours and health-aware A* plan nearly the same routes.
+Full table: `results/benchmark_scoring/SUMMARY_first_everywhere.md`.
+
+Files: `experiments/exp249_first_everywhere.py`, `results/benchmark_scoring/SUMMARY_first_everywhere.md`.
+
 ## 2026-12-30 (34): our router's plan is the exact minimum expected time (Experiment 248)
 
 Why it should be: on the benchmark's executor a failed step costs its duration and leaves the droplet in place, so a

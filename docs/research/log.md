@@ -54,6 +54,35 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (11): where the realistic boards' interactions come from (analysis of Exps 35, 196, 197, 213, 231)
+
+No new runs. The two-way interactions on the Elfar-model boards, read from the committed ablation summaries
+(points, 95 % paired bootstrap CI; tiers come from each board's own results, so the boards are compared only roughly):
+  | board | health x speed | speed x shape |
+  |---|---|---|
+  | V-soft-elfar (30 x 30) | -3.9 [-5.3, -2.6] | +4.2 [+3.4, +5.0] |
+  | V-soft-elfar-30x60 | +0.9 [-1.3, +3.0] | +5.6 [+3.8, +7.3] |
+  | V-soft-elfar-c4 (4 x 4 clusters) | -2.3 [-3.1, -1.4] | +1.3 [+0.9, +1.8] |
+  | V-soft-elfar-ds (diagonal rule) | +7.0 [+5.2, +8.9] | +6.7 [+5.4, +8.0] |
+  | V-soft-elfar-real (all three, 2 x 2 clusters) | +9.2 [+7.6, +11.0] | +6.5 [+5.4, +7.6] |
+  | V-hard-elfar (30 x 30) | -2.5 [-3.4, -1.7] | +2.3 [+1.8, +2.9] |
+  | V-hard-elfar-30x60 | -0.6 [-1.3, +0.1] | +3.1 [+2.6, +3.7] |
+  | V-hard-elfar-c4 | -3.7 [-4.5, -2.9] | +4.6 [+4.0, +5.1] |
+  | V-hard-elfar-ds | +1.0 [-0.1, +1.9] | +6.3 [+5.6, +7.0] |
+  | V-hard-elfar-real | +4.2 [+3.4, +5.0] | +11.7 [+11.0, +12.4] |
+
+What this says
+- The positive health x speed interaction appears only with Shiro et al.'s diagonal rule: it is negative on the
+  30 x 30 and clustered boards, near zero at 30 x 60, and +7.0 on the soft chip once the diagonal rule is on. The
+  same holds on the mean-health boards (V-soft-ds +5.5, V-hard-ds +0.9, against -0.5 and -1.7 without it).
+- Speed x shape is positive everywhere and largest when all three realistic rules are on together (+11.7 on the
+  walled chip, against +6.3 or less for any one rule alone), so on that board the rules add more than their parts.
+- Why the diagonal rule makes health and speed work together is not checked. A likely reason, not tested: under the
+  h + w rule a diagonal step's time depends on the droplet's shape and the health of the cells it crosses at once, so
+  a router needs both to judge it.
+- For the paper: the case for planning the three together is strongest under the diagonal rule, and the claim
+  should say so rather than state the interaction for every board.
+
 ## 2026-12-30 (10): the realistic-board ablation on fresh task sets (Experiment 232)
 
 Exp 231 repeated on V-soft-elfar-real-alt1 and V-hard-elfar-real-alt1 (Exp 230's fresh sets, offset 1e6), tiers

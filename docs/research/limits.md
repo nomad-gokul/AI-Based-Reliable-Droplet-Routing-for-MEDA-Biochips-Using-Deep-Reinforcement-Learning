@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 227)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 232)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -50,7 +50,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 10. **Move-model choices.** v1.0 charges a diagonal move max(h, w) steps; Shiro et al. state h + w. With their rule
     the lead is larger everywhere (Exps 190, 193, 209), so v1.0 understates it, but the benchmark's own rule is a
     choice, not a measurement. A one-step reshape makes droplets travel by reshaping (Exp 191), so the reshape time
-    needs the paper's definition.
+    needs the paper's definition. The positive health x speed interaction, part of the case for planning the three
+    together, also depends on the h + w rule (negative without it; Exps 35, 197, 231-232).
 11. **Several droplets.** The remaining headroom is coordination, not routing (Exp 60), and under the frontier model
     choosing the joint plan by its on-time probability adds little (+1.6, not significant; Exp 112).
     With every realism option the multi-droplet board is near the ceiling (joint planning 98.3 % on time) and joint

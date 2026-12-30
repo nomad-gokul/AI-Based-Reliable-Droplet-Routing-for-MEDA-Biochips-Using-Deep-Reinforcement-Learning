@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (49): the single-droplet sweep again, with the tracks added since
+
+Exp 249 re-run after Exps 253, 257 and 258 added six single-droplet tracks: ours is first on 89 of 89, clear of zero on
+88 (the exception is still the unit-speed check, V-soft-unit). Counts updated in findings, core_evidence and the
+leaderboard.
+
 ## 2026-12-30 (48): the realistic options under the mean-health move model (Experiment 258)
 
 Tracks (frozen) V-soft-real and V-hard-real: the mean-health 30 x 60 boards (Exp 182) with Shiro et al.'s diagonal rule

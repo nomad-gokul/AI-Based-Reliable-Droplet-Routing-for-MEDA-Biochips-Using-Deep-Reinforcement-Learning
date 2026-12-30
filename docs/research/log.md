@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (46): the realistic boards with a noisy health sensor (Experiment 257)
+
+Tracks (frozen) V-soft-elfar-real-n20 and V-hard-elfar-real-n20: the realistic boards with Gaussian noise of sigma 0.2
+on each sensor reading (Exp 55's strongest setting). Five planners, each board's own tiers:
+  | board | sensor noise | ours | next best | lead |
+  |---|---|---|---|---|
+  | V-soft-elfar-real | none | 48.7 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | V-soft-elfar-real | sigma 0.2 | 47.0 % | health-aware A* 17.8 % | +29.2 [+25.5, +32.8] |
+  | V-hard-elfar-real | none | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+  | V-hard-elfar-real | sigma 0.2 | 47.2 % | Shiro 2022 30.1 % | +17.0 [+15.2, +18.9] |
+
+What this says
+- Noise costs ours 1.7 and 3.0 points and the lead stays large. On the soft chip health-aware A* gains 4.3 points with
+  noise; why is not checked (a likely reason, not tested: with binary health, noise lifts some dead readings above 0,
+  so its plans stop treating every slightly worn frontier as equally bad). Shiro 2022 ignores health, so its score is
+  unchanged. Holm with the 8 new claims: 329 of 329, 440 of 440 in all. Frozen tasks: 2,196 fingerprints over 213
+  tracks, 0 mismatches.
+
+Files: `medabench/tracks.py` (V-*-elfar-real-n20), `medabench/tasks/V-*-elfar-real-n20.json`,
+`experiments/exp257_noise_real.py`, `results/realistic/SUMMARY_n20.md`, `results/realistic/V-*-elfar-real-n20_long.csv`,
+`results/benchmark/V-*-elfar-real-n20/`.
+
 ## 2026-12-30 (45): the earlier deadline-aware routers were not affected by the budget issue
 
 Entry (43) found that the single-droplet scorer passes routers the long budget, not the deadline. Checked every router

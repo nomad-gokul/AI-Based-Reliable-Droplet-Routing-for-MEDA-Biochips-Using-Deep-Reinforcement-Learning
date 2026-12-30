@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (83): several droplets with a weak shape-speed link (Experiment 292)
+
+Track (frozen) M-hard-r-real-o6: M-hard-r-real with 6 extra time steps on every move and reshape (Exp 291's weak
+link), two, four and six droplets, 20 tasks per level. The multi-droplet code needed one fix for this: the reverse
+search that gives each droplet's cost-to-go (`medaroute.multi.cost_to_go`) now charges a reshape the same duration as
+the chip does (reshape_mult x the longer side + move_overhead); with the defaults it is unchanged, and tests pass.
+On time at the 2 x deadline, mean over settings, minus planning in time (joint-prioritised-st-rot):
+  | router | 2 droplets | 4 droplets | 6 droplets |
+  |---|---|---|---|
+  | planning in time (ours) | 100.0 % | 98.8 % | 97.5 % |
+  | sequential reshaping (ours) | 98.8 % (-1.3 [-3.8, +0.0]) | 97.5 % (-1.2 [-3.8, +0.0]) | 92.5 % (-5.0 [-10.0, -1.2]) |
+  | Shiro 2022 (sequential) | 91.2 % (-8.8 [-15.0, -3.8]) | 91.2 % (-7.5 [-15.0, -1.3]) | 80.0 % (-17.5 [-25.0, -10.0]) |
+  | health-aware A* (sequential) | 97.5 % (-2.5 [-6.2, +0.0]) | 93.8 % (-5.0 [-11.2, +0.0]) | 78.8 % (-18.8 [-26.3, -11.2]) |
+
+What this says
+- With a weak shape-speed link the deadlines, computed from slower moves, leave room, and almost every router is on
+  time; only six droplets separate them. Holm with the 9 new claims: 510 of 521 in the Exp 177 family. Seven of the
+  new claims fail, and the larger family also pushes four earlier marginal claims below the line: joint planning over
+  sequential reshaping with two (+2.0) and three (+3.5) droplets at 3 T (Exp 284), with two droplets and a 1-bit
+  sensor (+5.0, Exp 287), and +0.9 over health-aware A* on the walled board with overhead 6 (Exp 291). So 621 of 632
+  claims hold in all; the eleven that do not are all small leads near the ceiling, and the docs list them.
+  limits.md 7b extended. Frozen tasks: 2,544 fingerprints over 236 tracks, 0 mismatches; tests pass.
+
+Files: `medaroute/multi.py` (cost_to_go), `medabench/tracks.py` (multi move_overhead, M-hard-r-real-o6),
+`medabench/tasks/M-hard-r-real-o6.json`, `experiments/exp292_multi_speed_link.py`, `results/m_hard/SUMMARY_multi_real_o6.md`,
+`results/m_hard/M-hard-r-real-o6_long.csv`, `results/benchmark/M-hard-r-real-o6/`.
+
 ## 2026-12-30 (82): a weaker shape-speed link, a real limit (Experiment 291)
 
 Shiro et al.'s speed rule (a move takes the width or height in time steps) is not measured on a chip. New

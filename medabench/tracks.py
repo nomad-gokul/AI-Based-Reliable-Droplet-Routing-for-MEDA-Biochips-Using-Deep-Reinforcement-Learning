@@ -425,6 +425,9 @@ TRACKS["M-hard-r-real-k456-alt1"] = _replace(TRACKS["M-hard-r-real"], name="M-ha
 TRACKS["M-hard-r-real-b1"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-b1", bits=1, droplets=(2, 4, 6), n=20,
                                       description=TRACKS["M-hard-r-real"].description + " A 1-bit health sensor; two, "
                                       "four and six droplets, 20 tasks per level (Experiment 287).")
+TRACKS["M-hard-r-real-o6"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-o6", move_overhead=6, droplets=(2, 4, 6),
+                                      n=20, description=TRACKS["M-hard-r-real"].description + " Every move and reshape "
+                                      "takes 6 extra time steps; two, four and six droplets, 20 tasks per level (Experiment 292).")
 TRACKS["M-hard-r-real-alt1"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-alt1", seed_offset=1_000_000_000,
                                         description=TRACKS["M-hard-r-real"].description + " A fresh task set "
                                         "(Experiment 242).")
@@ -763,6 +766,8 @@ def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
         chip.move_exp = track.move_exp
     if track.diag_sum:                           # Shiro et al.'s diagonal rule (Experiment 209)
         chip.diag_sum = True
+    if track.move_overhead:                      # a weaker shape-speed link (Experiment 292)
+        chip.move_overhead = track.move_overhead
     Ts = [plan(chip, S[j], G[j], "time", True) for j in range(k)]
     if track.routable_only and not all(Ts):
         return None

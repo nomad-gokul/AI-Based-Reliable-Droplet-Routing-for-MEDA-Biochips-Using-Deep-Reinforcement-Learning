@@ -147,7 +147,8 @@ def cost_to_go(chip, goal, cost, reshape):
         done.add(v)
         for u, dur_uv, _ in chip.transitions(v, reshape):      # transitions are symmetric
             # cost of the step u -> v (move: p of u, same duration; reshape: p of v, duration of v's shape)
-            dur = dur_uv if u[2] == v[2] else max(chip.shapes[v[2]])
+            dur = dur_uv if u[2] == v[2] else (getattr(chip, "reshape_mult", 1) * max(chip.shapes[v[2]])
+                                               + getattr(chip, "move_overhead", 0))   # Exp 292
             p = chip.step_prob(u, v, true=False)
             nd = d + f(dur, p)
             if nd < dist.get(u, INF):

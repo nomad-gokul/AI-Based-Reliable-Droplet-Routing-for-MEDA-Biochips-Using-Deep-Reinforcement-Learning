@@ -54,6 +54,22 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (61): min expected cycles plus lambda x time over chip life (Experiment 269)
+
+abl-health-lin-{1,3,10} (Exp 266's best region) over 1,000 jobs on each of 10 chips; share on time, ours minus each:
+  | track | ours | lambda 1 | lambda 3 | lambda 10 |
+  |---|---|---|---|---|
+  | L-elfar-real | 37.5 % | 33.4 (+4.1 [+3.3, +4.9]) | 34.9 (+2.6 [+1.8, +3.4]) | 33.3 (+4.2 [+3.2, +5.2]) |
+  | L-simple-real | 46.5 % | 33.6 (+13.0 [+11.5, +14.4]) | 41.0 (+5.5 [+4.1, +7.1]) | 36.7 (+9.8 [+7.2, +12.7]) |
+
+What this says
+- Over a chip's life too, the best additive blend (lambda 3) stays behind ours, by less than on single jobs (2.6 and
+  5.5 points against 6 to 13), and the same lambda is best on both tracks. Holm with 6 new claims: 400 of 400, 511 of
+  511 in all.
+
+Files: `experiments/exp269_cycles_plus_time_life.py`, `results/ablation/SUMMARY_cycles_plus_time_life.md`,
+`results/benchmark/L-{elfar,simple}-real/abl-health-lin-*`.
+
 ## 2026-12-30 (60): the exponent over chip life (Experiment 268)
 
 Does a more cautious exponent (duration / p ^ k, k > 1) save the chip? abl-time-k* over 1,000 jobs on each of 10 chips;

@@ -54,6 +54,42 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (27): ours against the closest prior objective, Elfar et al.'s synthesis with morphing (Experiment 245)
+
+The novelty check's highest-overlap papers (Elfar et al., DATE 2021 and TCAD 2022) model health and morphing together
+but never evaluate morphing. Their synthesis query, from the DATE 2021 full text: "Rmin=? [ (not h) U g ]", "minimize
+the number of cycles required to eventually reach a goal state ... while never encountering a hazard state"; no
+deadline, no synthesis times reported, a simulated 30 x 60 chip. On the benchmark's executor (`medabench/api.py`,
+Actuator: a failed attempt costs its duration and leaves the droplet in place) that minimum is a shortest path with
+step cost 1 / p over position-and-shape states, which is the ablation corner abl-health-reshape. Run as a stand-in
+(Dijkstra, not PRISM-games, no hazard bounds, not the authors' code), headline on time and ours minus it, 95 % CI:
+  | board | stand-in | ours | lead |
+  |---|---|---|---|
+  | V-soft / V-hard (30 x 30) | 37.6 / 46.2 % | 47.1 / 52.1 % | +9.6 / +5.8 |
+  | V-soft-elfar / V-hard-elfar | 36.6 / 25.9 % | 46.4 / 30.9 % | +9.9 [+7.4, +12.3] / +5.0 [+3.3, +6.7] |
+  | the four 30 x 60 boards | 18.5-45.5 % | 26.1-57.5 % | +7.6 to +19.0 |
+  | the four diagonal-rule boards | 10.6-19.4 % | 41.7-49.0 % | +22.3 to +37.3 |
+  | the four 4 x 4 cluster boards | 33.9-64.2 % | 40.9-75.8 % | +2.2 [+1.2, +3.3] to +11.6 |
+  | realistic boards, frozen and fresh | 13.1-16.7 % | 48.7-51.0 % | +32.0 to +37.7 |
+  | chip life: L-elfar, -ds, -30x60, -real | 24.2, 16.7, 24.9, 16.6 % | 27.1, 32.0, 31.5, 37.5 % | +2.9, +15.3, +6.6, +20.9 (10/10 chips each) |
+Full table: `results/ablation/SUMMARY_formal_synthesis.md`. Holm with these 24 claims: 300 of 300, 411 of 411 in all.
+
+What this says
+- The closest prior model, run with its own objective and with morphing switched on, is behind ours everywhere, by
+  the most where droplet speed depends most on shape (diagonal rule, realistic boards). What ours adds is the step
+  duration in the cost (duration / p instead of 1 / p), so the paper can state the gap precisely: optimising cycles
+  ignores shape-dependent velocity, and that is where morphing pays.
+- The stand-in is only as faithful as the reduction: it holds because a failed step leaves the droplet in place, which
+  both their model and ours assume. Their text (DATE 2021): "If a is successfully executed on delta(k), the resulting
+  droplet location is delta(k+1) = a(delta(k)). Otherwise, the droplet location remains unchanged." Every action is one
+  time step, so their cost is cycles, not shape-dependent time. One difference: their Fig. 5 lists outcomes for a
+  diagonal move in which only one component succeeds (inferred from the figure, not stated); the benchmark's diagonal
+  step succeeds or fails as a whole. Their hazard bounds would only restrict the stand-in further.
+- novelty_check.md has an addendum with the safe wording.
+
+Files: `experiments/exp245_formal_synthesis_objective.py`, `results/ablation/SUMMARY_formal_synthesis.md`,
+`docs/research/novelty_check.md`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-30 (26): the realistic chip-life lead under faster wear (Experiment 244)
 
 Tracks (frozen) L-elfar-real-w05 and L-elfar-real-w03: L-elfar-real with Elfar's c x 0.5 and x 0.3 (wear 2 and about

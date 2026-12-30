@@ -124,3 +124,20 @@ biased sensor. Safe wording: "to our knowledge, prior MEDA routers take the sens
 a sensor reading low removes most of the health-aware advantage over a chip's life, and that a per-chip offset
 estimated from the droplet's own move outcomes restores it." Not covered: full-text search of IEEE Xplore and ACM DL,
 and Liang et al.'s DRL papers, which adapt to degradation implicitly and should be cited as the closest idea.
+
+## Addendum, 30 December 2026: running the closest prior objective (Exp 245)
+
+Elfar et al.'s synthesis query (DATE 2021, full text read on the authors' lab page) is "Rmin=? [ (not h) U g ]":
+"minimize the number of cycles required to eventually reach a goal state ... while never encountering a hazard
+state", with health-dependent success and the two morphing actions; no deadline in the query and no synthesis times
+reported, on a simulated 30 x 60 chip. On the benchmark's executor a failed step leaves the droplet in place, so that
+minimum is a shortest path with step cost 1 / p over position-and-shape states: the ablation corner
+`abl-health-reshape`. Run as a stand-in (Dijkstra, not PRISM-games; no hazard bounds; not the authors' code), it is
+behind ours on every board and chip-life track tested: +2.2 to +12.8 points on the v1.0 boards, +22 to +37 under
+Shiro et al.'s diagonal rule, +32 to +38 on the realistic boards, +2.9 to +20.9 over chip life (10/10 chips each);
+24 of 24 hold after Holm. What ours adds over that objective is the shape-dependent step time (cost duration / p).
+
+So the safe wording: the closest prior model already has health and morphing, but optimises cycle count, which
+ignores that a droplet's speed depends on its shape; planning expected time with both is what produces the gain, and
+it is what the morphing-in-the-model papers never evaluated.
+

@@ -75,8 +75,11 @@ What this says
   give the least negative value (-1.2), the same direction as for single routes (Exps 197, 231).
 - Every main effect is positive on all 10 chips on all four tracks, and speed x shape is positive on all 40 chips.
   So over chip life the three parts each help and speed and shape reinforce; health and speed partly cover for each
-  other. A likely reason, not tested: as a chip wears, the cells that are likely to fail are also the ones a
-  time-aware router avoids, because a failed step costs time, so speed already gives some of health's benefit.
+  other. A likely reason, not tested: over many jobs both parts keep the chip healthy in their own way. Faster
+  routes actuate fewer cells per job, so they wear the chip less, and health-aware routes spread the wear, so each
+  does part of the other's work for chip life. (A time-only router does not see health, so it cannot be avoiding
+  worn cells directly.) Measuring end-of-life wear per corner would test this; the result files keep only
+  per-job success.
 
 Files: `experiments/exp236_ablation_life_real.py` (TRACK=...), `results/ablation/SUMMARY_life_{L-elfar,L-elfar-ds,L-elfar-30x60}.md`,
 `results/benchmark/L-elfar{,-ds,-30x60}/` (the new corners).

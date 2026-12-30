@@ -70,8 +70,8 @@ from the five planners) and chip life, ours minus each, 95 % CI:
 
 What this says
 - Fairer ties help the cycle-count objective by 0.3 to 5.2 points and leave the gap nearly as large. The gap is the
-  objective, not the tie-break: counting cycles cannot see that one route of equal cycles is much slower than another
-  by more than a tie, because it never prices a slow diagonal or a slow shape at all. Holm with the 5 new claims:
+  objective, not the tie-break: a route with fewer expected cycles can still take much longer, through slow diagonals
+  or a slow shape, and a cycle count prefers it whenever the cycle counts differ at all. Holm with the 5 new claims:
   311 of 311, 422 of 422 in all. Frozen tasks unchanged (no new tracks).
 
 Files: `medaroute/shapes.py` (cost "health_tb"), `medabench/routers.py` (abl-health-reshape-tb),

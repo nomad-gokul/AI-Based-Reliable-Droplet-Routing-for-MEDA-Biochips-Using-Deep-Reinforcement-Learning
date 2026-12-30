@@ -75,3 +75,8 @@ stay as they are.
     on soft chips our lead over health-aware A* falls from +9.6 (scattered) to +2.7 (4 x 4), and on walled chips
     it grows. Add the -c2 boards beside the scattered ones so that a router's gain is not tied to one fault layout;
     joint planning's lead with several droplets is unchanged (+24.0 on M-hard-r-c2).
+22. **Partly successful diagonal moves (Exp 245, not yet built).** In Elfar et al.'s model (DATE 2021, Fig. 5) a
+    diagonal action's outcomes appear to include moving along only one axis, with the probabilities of the two axis
+    components multiplied (inferred from the figure; the text does not say so). v1.0's diagonal step succeeds or
+    fails as a whole. An option for this needs the executor to report where the droplet ended and every offline
+    router to replan from there; the effect on the ranking is not known.

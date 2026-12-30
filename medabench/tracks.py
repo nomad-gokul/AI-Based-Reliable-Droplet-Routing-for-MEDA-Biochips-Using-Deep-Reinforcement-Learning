@@ -375,6 +375,9 @@ TRACKS["L-elfar-real-alt1"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-rea
 TRACKS["M-hard-r-real"] = _replace(TRACKS["M-hard-r-elfar-30x60"], name="M-hard-r-real", diag_sum=True, cluster=2,
                                    description=TRACKS["M-hard-r-elfar-30x60"].description + " Shiro et al.'s diagonal "
                                    "rule and walls in 2 x 2 clusters as well (Experiment 222).")
+TRACKS["M-hard-r-real-alt1"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-alt1", seed_offset=1_000_000_000,
+                                        description=TRACKS["M-hard-r-real"].description + " A fresh task set "
+                                        "(Experiment 242).")
 for _sfx, _kw in (("ds", dict(diag_sum=True)), ("c2", dict(cluster=2))):   # Experiment 223: one option at a time
     TRACKS[f"M-hard-r-elfar-30x60-{_sfx}"] = _replace(TRACKS["M-hard-r-elfar-30x60"], name=f"M-hard-r-elfar-30x60-{_sfx}",
                                                       description=TRACKS["M-hard-r-elfar-30x60"].description +

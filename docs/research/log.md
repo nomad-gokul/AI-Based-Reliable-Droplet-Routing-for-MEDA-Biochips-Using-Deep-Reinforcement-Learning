@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (23): several droplets on a fresh realistic task set (Experiment 242)
+
+Track (frozen) M-hard-r-real-alt1: M-hard-r-real (Exp 222) with seed offset 1e9. Mean on time over all settings at
+the 2 x deadline; brackets: minus joint planning, 95 % paired CI over tasks:
+  | router | frozen set (Exp 222) | fresh set |
+  |---|---|---|
+  | joint planning (ours) | 98.3 % | 98.5 % |
+  | sequential reshaping (ours) | 89.8 % (-8.5 [-11.5, -5.8]) | 87.5 % (-11.0 [-14.0, -8.0]) |
+  | Shiro 2022, sequential | 74.2 % (-24.0) | 75.0 % (-23.5 [-27.7, -19.2]) |
+  | health-aware A*, sequential | 45.0 % (-53.2) | 47.0 % (-51.5 [-56.2, -46.7]) |
+
+The order and the leads repeat (joint over sequential reshaping within 2.5 points). Holm with the 3 new claims:
+262 of 262, 373 of 373 in all. Frozen tasks: 2,090 fingerprints over 205 tracks, 0 mismatches.
+Joint planning took 696 s with four workers; the sequential routers about 50 s each.
+
+Files: `medabench/tracks.py` (M-hard-r-real-alt1), `medabench/tasks/M-hard-r-real-alt1.json`,
+`experiments/exp242_multi_real_fresh.py`, `results/m_hard/SUMMARY_multi_real_fresh.md`, `results/m_hard/M-hard-r-real*_real_long.csv`,
+`results/benchmark/M-hard-r-real-alt1/`.
+
 ## 2026-12-30 (22): the realistic chip-life lead on ten fresh chips (Experiment 241)
 
 Track (frozen) L-elfar-real-alt1: L-elfar-real with chips 12-21, which no track used before (lifetime chips draw

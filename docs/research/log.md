@@ -54,6 +54,40 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (70): conflict-based search is not needed (Experiments 280, 281)
+
+Router joint-prioritised-st: the joint planner with no CBS nodes, so it goes straight to prioritised planning in space
+and time over droplet orders and executes with the action dependency graph. On time at the 2 x deadline, mean over
+settings, minus the CBS planner (95 % paired CI):
+  | track (droplets) | CBS planner | prioritised in space and time | difference | sequential reshaping |
+  |---|---|---|---|---|
+  | M-hard-r-real (2), CBS 5 | 98.5 % | 99.0 % | +0.5 [+0.0, +1.5] | 93.5 % |
+  | M-hard-r-real (3), CBS 5 | 98.0 % | 98.0 % | +0.0 [+0.0, +0.0] | 86.0 % |
+  | M-hard-r-real-k4 (4), CBS 5 | 95.0 % | 95.0 % | +0.0 [+0.0, +0.0] | 70.8 % |
+  | M-hard-r-real-k56 (5), CBS 5 | 96.2 % | 95.0 % | -1.2 [-3.8, +0.0] | 61.3 % |
+  | M-hard-r-real-k56 (6), CBS 5 | 93.7 % | 93.7 % | +0.0 [+0.0, +0.0] | 42.5 % |
+  | multi-droplet, CBS 120 | 53.9 % | 54.0 % | +0.2 [-0.5, +0.8] | 45.2 % |
+  | M-hard, CBS 120 | 77.2 % | 77.1 % | -0.1 [-1.2, +1.0] | 58.1 % |
+  | M-hard-r, CBS 120 | 93.8 % | 93.4 % | -0.4 [-1.6, +0.9] | 68.6 % |
+  | M-k4, CBS 120 | 66.7 % | 65.3 % | -1.3 [-4.0, +1.3] | 34.0 % |
+  | M-hard-r-30x60, CBS 120 | 97.0 % | 96.3 % | -0.8 [-2.0, +0.3] | 76.5 % |
+  | M-hard-r-real-mh, CBS 120 | 99.5 % | 98.8 % | -0.8 [-1.8, +0.0] | 90.2 % |
+  | M-hard-r-real, CBS 120 | 98.3 % | 98.5 % | +0.3 [-0.5, +1.0] | 89.8 % |
+Planning time (one core, ms, median / p90 / max, first 10 tasks per level): 2 droplets 257 / 724 / 5,159 against CBS-5
+252 / 437 / 3,748; 3 droplets 428 / 1,441 / 3,985 against 437 / 891 / 2,793; 4 droplets 1,053 / 7,088 / 77,561
+against 1,072 / 6,159 / 78,901.
+
+What this says
+- The multi-droplet result does not need conflict-based search. What carries it is planning each droplet in time
+  around the others' timed occupancy, trying droplet orders, and executing with the dependency graph (so the order
+  survives failed moves), all with our health- and speed-aware cost. CBS makes the plan a little faster to find when
+  it succeeds (lower 90th percentile with 2-3 droplets) and nothing more. Equivalence results, so not in the Holm
+  family; limits.md 11 says how the method should be described. Tests pass.
+
+Files: `medabench/multi.py` (joint-prioritised-st), `experiments/exp280_prioritised_st.py`,
+`experiments/exp281_prioritised_st_all.py`, `experiments/exp281_prioritised_st_time.py`, `results/m_hard/SUMMARY_prioritised_st{,_all}.md`,
+`results/planning_time_new/SUMMARY_joint_real_pst.md`, `results/m_hard/*_pst*_long.csv`, `results/benchmark/*/joint-prioritised-st.*`.
+
 ## 2026-12-30 (69): what joint planning is with many droplets (Experiment 279, a check)
 
 `medaroute.multi.cbs` with max_nodes 5 and the fallback switched off (fallback_exp 1, so only CBS can succeed) on the

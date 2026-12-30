@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-278 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-281 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -244,5 +244,8 @@ run experiments/exp275_joint_plan_time_k456.py    # ~40 min (slow tails)
 run experiments/exp276_joint_plan_time_cached.py  # ~45 min
 run experiments/exp278_cheaper_fallback_time.py   # ~70 min
 run experiments/exp278_cheaper_fallback_scores.py # ~1 min; needs joint-hv-nodes-5-fb5k on the three realistic multi tracks (~40 min)
+run experiments/exp280_prioritised_st.py          # ~1 min; needs joint-prioritised-st on the three realistic multi tracks (~15 min)
+run experiments/exp281_prioritised_st_all.py      # ~1 min; needs joint-prioritised-st on six more multi tracks (~25 min)
+run experiments/exp281_prioritised_st_time.py     # ~15 min
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

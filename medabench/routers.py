@@ -83,6 +83,14 @@ class AblHealthReshape(_ShapePlanner):
     cost, uses_health, reshapes = "health", True, True
 
 
+@register
+class AblHealthReshapeTB(_ShapePlanner):
+    name = "abl-health-reshape-tb"
+    citation = ("stand-in for Elfar et al.'s min-expected-cycles objective with morphing, equal-cycle routes broken "
+                "by least time (Experiment 247)")
+    cost, uses_health, reshapes = "health_tb", True, True
+
+
 # ---------------------------------------------------------------- sensor-aware planning (Experiment 49)
 @register
 class HVReshapingMidpoint(_ShapePlanner):

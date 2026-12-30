@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (33): the closest prior objective with its ties broken by time (Experiment 247)
+
+Under step cost 1 / p many routes tie on expected cycles, and Dijkstra keeps whichever it reaches first, so Exp 245's
+stand-in could look worse than the objective deserves. New router abl-health-reshape-tb (cost 1 / p + 1e-4
+duration, `medaroute/shapes.py` "health_tb"): among equal-cycle routes it takes the fastest. Headline on time (tiers
+from the five planners) and chip life, ours minus each, 95 % CI:
+  | board | stand-in | ties by time | ours | ours - stand-in | ours - ties by time |
+  |---|---|---|---|---|---|
+  | V-soft-elfar | 36.6 % | 38.0 % | 46.4 % | +9.9 [+7.4, +12.3] | +8.4 [+6.1, +10.9] |
+  | V-hard-elfar | 25.9 % | 26.2 % | 30.9 % | +5.0 [+3.3, +6.7] | +4.7 [+3.0, +6.4] |
+  | V-soft-elfar-real | 13.3 % | 18.5 % | 48.7 % | +35.3 [+31.5, +39.2] | +30.2 [+26.3, +34.0] |
+  | V-hard-elfar-real | 13.1 % | 13.5 % | 50.2 % | +37.0 [+35.0, +39.0] | +36.7 [+34.7, +38.7] |
+  | L-elfar-real (chip life) | 16.6 % | 17.0 % | 37.5 % | +20.9 [+19.8, +22.3] | +20.6 [+19.4, +22.1] |
+
+What this says
+- Fairer ties help the cycle-count objective by 0.3 to 5.2 points and leave the gap nearly as large. The gap is the
+  objective, not the tie-break: counting cycles cannot see that one route of equal cycles is much slower than another
+  by more than a tie, because it never prices a slow diagonal or a slow shape at all. Holm with the 5 new claims:
+  311 of 311, 422 of 422 in all. Frozen tasks unchanged (no new tracks).
+
+Files: `medaroute/shapes.py` (cost "health_tb"), `medabench/routers.py` (abl-health-reshape-tb),
+`experiments/exp247_prior_objective_ties.py`, `results/ablation/SUMMARY_formal_synthesis_ties.md`,
+`results/ablation/V-*-elfar*_ties_long.csv`, `results/benchmark/*/abl-health-reshape-tb.*`.
+
 ## 2026-12-30 (32): the bioassay comparison under v1.0's diagonal rule too (Experiment 246, extended)
 
 So that entry (31) is not tied to Shiro et al.'s rule, the stand-in also on A-*-30x60 (v1.0's max(h, w)), 20 chips:

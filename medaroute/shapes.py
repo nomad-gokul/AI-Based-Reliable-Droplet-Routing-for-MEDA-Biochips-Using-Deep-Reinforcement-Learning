@@ -208,6 +208,7 @@ COSTS = {
     "time": lambda dur, p: float(dur),          # least time (Shiro et al. 2022)
     "health": lambda dur, p: 1.0 / max(p, 1e-3),            # health-aware A* (fixed speed)
     "health_time": lambda dur, p: dur / max(p, 1e-3),       # expected time (new)
+    "health_tb": lambda dur, p: 1.0 / max(p, 1e-3) + 1e-4 * dur,   # expected attempts, ties broken by time (Exp 247)
 }
 
 

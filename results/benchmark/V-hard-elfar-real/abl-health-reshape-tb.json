@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "router": "abl-health-reshape-tb",
+  "citation": "stand-in for Elfar et al.'s min-expected-cycles objective with morphing, equal-cycle routes broken by least time (Experiment 247)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "V-hard-elfar-real",
+  "quick": false,
+  "seconds": 30.5,
+  "commit": "e42fb76",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "blockage": 0.02,
+   "n": 300,
+   "on_time": 55,
+   "on_time_ci95": [
+    0.14364461001138987,
+    0.23102956232050934
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 164.55333333333334,
+   "reshapes_per_task": 1.02
+  },
+  {
+   "blockage": 0.04,
+   "n": 300,
+   "on_time": 53,
+   "on_time_ci95": [
+    0.13767606902581717,
+    0.2238333490393852
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 172.17666666666668,
+   "reshapes_per_task": 1.0533333333333332
+  },
+  {
+   "blockage": 0.06,
+   "n": 300,
+   "on_time": 53,
+   "on_time_ci95": [
+    0.13767606902581717,
+    0.2238333490393852
+   ],
+   "delivered": 299,
+   "delivered_ci95": [
+    0.9813628354450568,
+    0.9994113574238592
+   ],
+   "mean_time_delivered": 187.5418060200669,
+   "reshapes_per_task": 1.5266666666666666
+  },
+  {
+   "blockage": 0.08,
+   "n": 300,
+   "on_time": 42,
+   "on_time_ci95": [
+    0.1052707698510638,
+    0.18383249974730587
+   ],
+   "delivered": 291,
+   "delivered_ci95": [
+    0.943976849008093,
+    0.9841383267940355
+   ],
+   "mean_time_delivered": 188.92439862542955,
+   "reshapes_per_task": 1.4566666666666668
+  },
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 47,
+   "on_time_ci95": [
+    0.11990622028482688,
+    0.20210893498028493
+   ],
+   "delivered": 274,
+   "delivered_ci95": [
+    0.8760432544899761,
+    0.940171510045229
+   ],
+   "mean_time_delivered": 193.75912408759123,
+   "reshapes_per_task": 1.6
+  },
+  {
+   "blockage": 0.12,
+   "n": 300,
+   "on_time": 36,
+   "on_time_ci95": [
+    0.08795033863213894,
+    0.16165866816614016
+   ],
+   "delivered": 221,
+   "delivered_ci95": [
+    0.6840594845533765,
+    0.7832892919143619
+   ],
+   "mean_time_delivered": 197.35746606334843,
+   "reshapes_per_task": 1.2933333333333332
+  },
+  {
+   "blockage": 0.15,
+   "n": 300,
+   "on_time": 24,
+   "on_time_ci95": [
+    0.05434646978454494,
+    0.11627401141355304
+   ],
+   "delivered": 175,
+   "delivered_ci95": [
+    0.5268345519290606,
+    0.6377248764046503
+   ],
+   "mean_time_delivered": 185.27428571428572,
+   "reshapes_per_task": 1.0266666666666666
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 13,
+   "on_time_ci95": [
+    0.025496203603204263,
+    0.07271812912806098
+   ],
+   "delivered": 72,
+   "delivered_ci95": [
+    0.1951523988530105,
+    0.29142218474581205
+   ],
+   "mean_time_delivered": 153.18055555555554,
+   "reshapes_per_task": 0.3933333333333333
+  }
+ ]
+}

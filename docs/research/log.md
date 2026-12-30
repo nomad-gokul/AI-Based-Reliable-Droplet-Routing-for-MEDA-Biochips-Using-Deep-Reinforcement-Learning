@@ -54,6 +54,20 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (38): joint planning is first on every multi-droplet track (Experiment 252)
+
+The same sweep for the 18 frozen multi-droplet tracks with results for joint planning and sequential reshaping:
+mean on time within 2 x the least time over all settings, joint minus the best sequential router run there, 95 %
+paired CI over tasks. Joint planning is first on 18 of 18 and clear of zero on all 18: from +8.1 [+7.0, +9.1]
+(M-2to1) and +8.5 (the realistic M-hard-r-real, near the ceiling at 98.3 %) to +32.7 [+26.7, +38.7] (four droplets,
+M-k4). The best sequential router is our own sequential reshaping on 16 tracks and Shiro 2022 on two.
+Full table: `results/benchmark_scoring/SUMMARY_first_multi.md`.
+
+So across the benchmark: ours first on 83/83 single-droplet tracks, 29/29 chip-life tracks, 18/18 multi-droplet tracks,
+and first or level on 30/32 bioassay tracks (Exps 249-252).
+
+Files: `experiments/exp252_first_multi.py`, `results/benchmark_scoring/SUMMARY_first_multi.md`.
+
 ## 2026-12-30 (37): the bioassay tracks, all of them (Experiment 251)
 
 The same sweep for the 32 frozen bioassay tracks with results for ours and health-aware A*: runs before the first late

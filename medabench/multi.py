@@ -229,7 +229,8 @@ class JointHVReshaping(MultiRouter):
     def _cbs(self, chip, S, G):
         return _m.cbs(chip, S, G, self.cost, self.reshapes, max_nodes=self.max_nodes,
                       fallback_exp=getattr(self, "fallback_exp", 100_000),
-                      max_orders=getattr(self, "max_orders", None))[0]
+                      max_orders=getattr(self, "max_orders", None),
+                      rotations=getattr(self, "rotations", False))[0]
 
     def begin(self, chip, starts, goals, budget):
         key = (tuple(starts), tuple(goals))
@@ -586,6 +587,10 @@ for _c, _lab in (("time", "least time (Shiro et al.'s cost)"), ("health", "min e
         name=f"joint-prioritised-st-{_c}", max_nodes=0, cost=_c,
         citation=f"prioritised planning in space and time over droplet orders with the {_lab} step cost, reshaping "
                  "allowed (Experiment 283)")))
+register(type("JointPrioritisedSTRot", (JointHVReshaping,), dict(       # Experiment 288
+    name="joint-prioritised-st-rot", max_nodes=0, rotations=True,
+    citation="prioritised planning in space and time over k + 1 droplet orders (rotations and the reverse), executed "
+             "with the action dependency graph (Experiment 288)")))
 register(type("JointPrioritisedST1", (JointHVReshaping,), dict(         # Experiment 282
     name="joint-prioritised-st-1order", max_nodes=0, max_orders=1,
     citation="prioritised planning in space and time, longest task first only (no order search), "

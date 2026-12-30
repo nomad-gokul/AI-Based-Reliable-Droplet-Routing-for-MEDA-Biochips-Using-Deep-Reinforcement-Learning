@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-prioritised-st-rot",
+  "citation": "prioritised planning in space and time over k + 1 droplet orders (rotations and the reverse), executed with the action dependency graph (Experiment 288)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r-real-k4",
+  "quick": false,
+  "seconds": 200.3,
+  "commit": "ecf69e4",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.02,
+   "n": 30,
+   "on_time": 17,
+   "on_time_ci95": [
+    0.3919700954540873,
+    0.7262276256938489
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 206.7,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.04,
+   "n": 30,
+   "on_time": 16,
+   "on_time_ci95": [
+    0.3614201328152505,
+    0.6976787277587178
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 241.26666666666668,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.06,
+   "n": 30,
+   "on_time": 12,
+   "on_time_ci95": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 233.23333333333332,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.08,
+   "n": 30,
+   "on_time": 14,
+   "on_time_ci95": [
+    0.30232127224128236,
+    0.6385798671847496
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 255.96666666666667,
+   "merges": 0
+  }
+ ]
+}

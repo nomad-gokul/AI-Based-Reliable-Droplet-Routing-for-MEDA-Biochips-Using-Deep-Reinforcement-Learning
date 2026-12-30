@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (78): k + 1 droplet orders are enough (Experiment 288)
+
+joint-prioritised-st tries every droplet order for up to five droplets and k + 1 orders (rotations of the longest-first
+order and its reverse) above five. Router joint-prioritised-st-rot (`medaroute.multi.cbs` rotations=True) uses the
+k + 1 orders at every count. On time at the 2 x deadline, rotations minus every order:
+  | droplets | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|
+  | every order | 99.0 % | 98.0 % | 95.0 % | 95.0 % | 93.7 % |
+  | k + 1 orders | 99.0 % | 98.0 % | 95.0 % | 93.7 % | 93.7 % |
+  | difference | +0.0 | +0.0 | +0.0 | -1.3 [-3.8, +0.0] | +0.0 |
+Planning time (one core, ms, median / p90 / max, first 10 tasks per level):
+  | droplets | k + 1 orders | every order |
+  |---|---|---|
+  | 4 | 1,052 / 7,115 / 43,911 | 1,103 / 7,140 / 82,265 |
+  | 5 | 1,569 / 11,986 / 123,406 | 1,550 / 12,542 / 249,937 |
+
+What this says
+- A handful of orders does as well as all of them and halves the worst plans. The typical plan still takes 1-1.6 s with
+  four or five droplets, so limits.md 11 stands. Equivalence result, not in the Holm family. Tests pass.
+
+Files: `medaroute/multi.py` (cbs rotations), `medabench/multi.py` (joint-prioritised-st-rot),
+`experiments/exp288_order_rotations.py`, `experiments/exp288_order_rotations_time.py`, `results/m_hard/SUMMARY_order_rotations.md`,
+`results/planning_time_new/SUMMARY_joint_real_rot.md`, `results/m_hard/*_rot_long.csv`, `results/benchmark/*/joint-prioritised-st-rot.*`.
+
 ## 2026-12-30 (77): several droplets with a 1-bit sensor, and the first claims that do not hold (Experiment 287)
 
 Track (frozen) M-hard-r-real-b1: M-hard-r-real with a 1-bit health sensor, two, four and six droplets, 20 tasks per

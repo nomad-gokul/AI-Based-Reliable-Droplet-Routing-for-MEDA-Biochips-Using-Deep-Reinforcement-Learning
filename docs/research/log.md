@@ -54,6 +54,36 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (56): ties by time help only while the chip is fault-free (Experiment 265)
+
+The question left open by (55). One run planned on a fresh A-*-real-mh chip (chip 0):
+  | track | plan | run time | transport over least time | limit |
+  |---|---|---|---|---|
+  | PCR | least time | 1,181 | 1.000 | 1,772 |
+  | PCR | min expected cycles | 1,863 | 1.644 | 1,772 |
+  | PCR | ties by time | 1,387 | 1.161 | 1,772 |
+  | in-vitro | least time | 5,382 | 1.000 | 8,073 |
+  | in-vitro | min expected cycles | 8,644 | 1.610 | 8,073 |
+  | in-vitro | ties by time | 6,388 | 1.164 | 8,073 |
+Mean run time over 20 chips as they wear (stored results):
+  | track | router | run 1 | run 2 | run 4 | run 8 | limit |
+  |---|---|---|---|---|---|---|
+  | PCR, mean health | ours | 1,186 | 1,200 | 1,258 | 1,376 | 1,772 |
+  | PCR, mean health | min expected cycles | 1,836 | 1,823 | 1,882 | 2,119 | 1,772 |
+  | PCR, mean health | ties by time | 1,402 | 1,549 | 1,792 | 2,089 | 1,772 |
+  | in-vitro, mean health | ours | 5,560 | 6,208 | 7,242 | 8,372 | 8,073 |
+  | in-vitro, mean health | ties by time | 7,427 | 9,197 | 10,888 | 12,218 | 8,073 |
+  (full table, both move models: `results/assay_life/SUMMARY_ties_wear_off.md`)
+
+What this says
+- The single-transport figure in (55) and the bioassays agree: on a fresh chip ties by time plan at 1.16 x the least
+  time, under the limit. As soon as health differs between cells, equal 1 / p sums stop occurring, the 1e-4 time term
+  no longer decides, and the plan falls back to fewest cycles: by run 4 its run time is within 5 % of the plain
+  stand-in's. A small time term cannot repair a cycle-count objective on a wearing chip; time has to be part of the
+  cost itself, as in ours (duration over p).
+
+Files: `experiments/exp265_ties_wear_off.py`, `results/assay_life/SUMMARY_ties_wear_off.md`.
+
 ## 2026-12-30 (55): fewest cycles is not least time (Experiment 264)
 
 The 300 start and goal pairs of V-soft-elfar-real (level 0) on a fault-free 30 x 60 chip with h + w diagonals; planned
@@ -69,8 +99,8 @@ What this says
   the fewest steps with the fixed base shape and never reshapes, so it misses the faster shape; half its plans
   would be late at the 1.5 T deadline before any fault. Breaking ties by time brings it to 1.18 x, but it still never
   reshapes, because a reshape is an extra cycle. This is the mechanism behind Exps 245-247, 261 and 263.
-- Not explained yet: in the bioassays (Exp 263) breaking ties helped far less (PCR 2,274 against 2,320 time units,
-  ours 1,534) than these single transports suggest.
+- In the bioassays (Exp 263) breaking ties helped far less (PCR 2,274 against 2,320 time units, ours 1,534) than
+  these single transports suggest; (56) explains why.
 
 Files: `experiments/exp264_cycles_vs_time.py`, `results/ablation/SUMMARY_cycles_vs_time.md`.
 

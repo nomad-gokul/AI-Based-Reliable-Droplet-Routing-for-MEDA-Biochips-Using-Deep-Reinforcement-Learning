@@ -84,6 +84,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     eight slowest plans come from the fallback (Exp 277). Capping the fallback's searches at 5,000 expansions cuts the
     worst plans (six droplets: 152 to 6 s) but costs on-time deliveries, -1.5 with two droplets to -30.0 with six
     (Exp 278): the slow searches are what make joint planning work with many droplets.
+    Conflict-based search itself adds nothing measurable: going straight to prioritised planning in space and time
+    over droplet orders matches CBS joint planning on all twelve multi-droplet settings tested (every difference
+    within -1.3 to +0.5, every CI spanning zero; Exps 280, 281). The method should be described that way.
     The near-ceiling result is for 2-3 droplets: with four on the realistic board joint planning's lead over sequential
     reshaping is +24.2 [+15.8, +33.3], with five +35.0 and with six +51.2 (Exps 273, 274), so the headroom there is not
     exhausted.

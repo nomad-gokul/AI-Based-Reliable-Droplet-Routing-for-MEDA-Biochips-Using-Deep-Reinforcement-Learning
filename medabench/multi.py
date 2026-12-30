@@ -576,6 +576,10 @@ class JointOnTimeSerial(JointOnTime):
         return super().step(chip, act, t)
 
 
+register(type("JointPrioritisedST", (JointHVReshaping,), dict(          # Experiment 280
+    name="joint-prioritised-st", max_nodes=0,
+    citation="prioritised planning in space and time over droplet orders, executed with the action dependency graph "
+             "(joint planning with no CBS nodes; Experiment 280)")))
 for _e in (5_000, 20_000):          # Experiment 278: a cheaper prioritised fallback
     register(type(f"JointNodes5Fb{_e // 1000}k", (JointHVReshaping,), dict(
         name=f"joint-hv-nodes-5-fb{_e // 1000}k", max_nodes=5, fallback_exp=_e,

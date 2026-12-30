@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "router": "joint-prioritised-st",
+  "citation": "prioritised planning in space and time over droplet orders, executed with the action dependency graph (joint planning with no CBS nodes; Experiment 280)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-k4",
+  "quick": false,
+  "seconds": 59.9,
+  "commit": "ab33554",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.3,
+   "n": 100,
+   "on_time": 51,
+   "on_time_ci95": [
+    0.4134784047743415,
+    0.6057816990761385
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 102.27,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.4,
+   "n": 100,
+   "on_time": 7,
+   "on_time_ci95": [
+    0.034318824364064096,
+    0.13749671006529757
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 126.11,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.5,
+   "n": 100,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.03699480747600191
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 153.46,
+   "merges": 0
+  }
+ ]
+}

@@ -133,6 +133,41 @@ class AblHealthLin30(_ShapePlanner):
     cost, uses_health, reshapes = "health_lin_30", True, True
 
 
+@register
+class AblTimeK05(_ShapePlanner):
+    name = "abl-time-k05"
+    citation = "duration / p ** 0.5, reshaping allowed (ours is exponent 1; Experiment 267)"
+    cost, uses_health, reshapes = "health_time_k05", True, True
+
+
+@register
+class AblTimeK075(_ShapePlanner):
+    name = "abl-time-k075"
+    citation = "duration / p ** 0.75, reshaping allowed (ours is exponent 1; Experiment 267)"
+    cost, uses_health, reshapes = "health_time_k075", True, True
+
+
+@register
+class AblTimeK125(_ShapePlanner):
+    name = "abl-time-k125"
+    citation = "duration / p ** 1.25, reshaping allowed (ours is exponent 1; Experiment 267)"
+    cost, uses_health, reshapes = "health_time_k125", True, True
+
+
+@register
+class AblTimeK15(_ShapePlanner):
+    name = "abl-time-k15"
+    citation = "duration / p ** 1.5, reshaping allowed (ours is exponent 1; Experiment 267)"
+    cost, uses_health, reshapes = "health_time_k15", True, True
+
+
+@register
+class AblTimeK2(_ShapePlanner):
+    name = "abl-time-k2"
+    citation = "duration / p ** 2, reshaping allowed (ours is exponent 1; Experiment 267)"
+    cost, uses_health, reshapes = "health_time_k2", True, True
+
+
 def _on_time_prob(chip, start, path, D):
     """P(a fixed route reaches its end within D time steps) on the router's own model, retrying each failed step."""
     dist = np.zeros(D + 1)

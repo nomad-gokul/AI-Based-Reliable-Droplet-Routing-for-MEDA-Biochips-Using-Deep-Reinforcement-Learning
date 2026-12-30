@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (59): the exponent in duration / p ^ k (Experiment 267)
+
+Ours is k = 1 (expected time; exact for minimum expected time, Exp 248). Is another exponent better for the on-time
+headline? Routers abl-time-k{05,075,125,15,2} on the four realistic boards, headline on time:
+  | board | ours (k = 1) | 0.5 | 0.75 | 1.25 | 1.5 | 2 | time only | ours - best other k |
+  |---|---|---|---|---|---|---|---|---|
+  | V-soft-real | 51.0 % | 48.9 | 50.7 | 51.1 | 48.4 | 42.8 | 21.8 | -0.1 [-1.4, +1.2] (1.25) |
+  | V-hard-real | 63.3 % | 61.9 | 62.6 | 62.9 | 61.6 | 59.3 | 51.3 | +0.4 [-0.3, +1.1] (1.25) |
+  | V-soft-elfar-real | 48.7 % | 46.2 | 47.7 | 47.8 | 46.2 | 40.2 | 12.7 | +0.8 [-0.8, +2.5] (1.25) |
+  | V-hard-elfar-real | 50.2 % | 49.2 | 50.2 | 49.0 | 46.7 | 40.4 | 30.1 | -0.1 [-1.0, +0.8] (0.75) |
+
+What this says
+- k = 1 sits on a flat top (0.75 to 1.25 within a point of it); no other exponent is clearly better on any board, and
+  the far ends lose (k = 2: 4 to 10 points, k = 0.5: 1 to 3). So the headline does not rest on a tuned exponent; the
+  natural one, expected time, is as good as any. These are sensitivity results, not "ours beats X" claims, so they
+  are not added to the Holm family.
+
+Files: `medaroute/shapes.py` (health_time_k05, _k075, _k125), `medabench/routers.py` (abl-time-k*),
+`experiments/exp267_cost_exponent.py`, `results/ablation/SUMMARY_cost_exponent.md`, `results/ablation/V-*_exp_long.csv`,
+`results/benchmark/V-*/abl-time-k*`.
+
 ## 2026-12-30 (58): a figure for the cost form (Experiment 266)
 
 `figures/fig_cost_form.*`: headline on time of min expected cycles plus lambda x time (lambda 0.1 to 30) on the four

@@ -75,7 +75,11 @@ What this says
   fastest with chip size (17 times ours at 90 x 90). So the 1-3 points that ours leaves below the optimum buy a large
   saving in planning time, which matters most on large chips.
 - How these times compare with one actuation step on a real MEDA chip is not checked; it needs a hardware figure
-  from the literature.
+  from the literature. Hamachiyo et al. (Biosensors 2025, open full text read) give none: they count steps in abstract
+  time units. They report their exact ILP router's average solving time as 7,192 s (6,308 s with their extra
+  constraint) against 11,538 s for the earlier exact method, on their own instances with a 50,000 s limit. Not the
+  same instances, so not a direct comparison, but it places exact shape-aware routing in hours and ours in
+  milliseconds.
 
 Files: `experiments/exp238_decision_time_scale.py`, `results/decision_time/SUMMARY_scale.md`.
 

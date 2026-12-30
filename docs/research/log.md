@@ -54,6 +54,23 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (60): the exponent over chip life (Experiment 268)
+
+Does a more cautious exponent (duration / p ^ k, k > 1) save the chip? abl-time-k* over 1,000 jobs on each of 10 chips;
+share on time, ours (k = 1) minus each, 95 % CI over chips:
+  | track | ours | k = 0.5 | 0.75 | 1.25 | 1.5 | 2 |
+  |---|---|---|---|---|---|---|
+  | L-elfar-real | 37.5 % | 37.0 (+0.6 [+0.1, +1.0]) | 37.7 (-0.2 [-0.7, +0.3]) | 36.8 (+0.7 [+0.1, +1.3]) | 36.4 (+1.1 [+0.4, +1.8]) | 35.7 (+1.8 [+1.2, +2.3]) |
+  | L-simple-real | 46.5 % | 44.4 (+2.1 [+1.0, +3.3]) | 46.0 (+0.5 [-0.5, +1.4]) | 45.2 (+1.3 [+0.4, +2.2]) | 44.0 (+2.5 [+1.6, +3.3]) | 41.4 (+5.1 [+4.1, +6.1]) |
+
+What this says
+- Avoiding worn cells harder (k > 1) costs more on-time jobs through detours than it saves in wear, on both move
+  models; k = 0.75 is level with ours and nothing is better. With Exp 267 this means the plain expected-time cost is
+  at the top for single jobs and over a chip's life. Sensitivity results, not added to the Holm family.
+
+Files: `experiments/exp268_cost_exponent_life.py`, `results/ablation/SUMMARY_cost_exponent_life.md`,
+`results/benchmark/L-{elfar,simple}-real/abl-time-k*`.
+
 ## 2026-12-30 (59): the exponent in duration / p ^ k (Experiment 267)
 
 Ours is k = 1 (expected time; exact for minimum expected time, Exp 248). Is another exponent better for the on-time

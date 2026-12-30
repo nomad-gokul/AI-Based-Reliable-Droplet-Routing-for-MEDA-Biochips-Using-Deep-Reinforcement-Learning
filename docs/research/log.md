@@ -54,6 +54,38 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (53): the realistic bioassays under the mean-health model (Experiment 262)
+
+The bioassay simulator knew only Elfar et al.'s wear: a first attempt with model="simple" gave results identical to the
+Elfar tracks, so it was thrown away. New `SimpleAssayChip` in `medabench/bioassay.py`: track L-simple's wear (half the
+electrodes lose U(0.6, 1.0) every 50 actuations) on an H x W chip with mean-health moves; `make_bioassay` uses it when
+a track's model is "simple", with its own ideal time and fingerprint. Tracks (frozen) A-{pcr,invitro,protein}-real-mh:
+A-*-30x60-ds (30 x 60, h + w diagonals) under that model. All earlier frozen tasks unchanged (2,254 fingerprints over
+220 tracks, 0 mismatches); the test suite passes (145 passed, 4 skipped).
+
+Runs before the first late run (of 30), 20 chips; next best published router is Shiro 2022 everywhere:
+  | assay | move model | ours | Shiro 2022 | ours - Shiro (95 % CI) | chips ahead | stand-in | ours - stand-in |
+  |---|---|---|---|---|---|---|---|
+  | PCR | mean health | 25.1 | 10.7 | +14.4 [+13.2, +15.8] | 20/20 | 0.0 | +25.1 [+23.6, +26.6] |
+  | PCR | Elfar (Exps 193, 246) | 21.6 | 10.2 | +11.4 [+10.8, +11.9] | 20/20 | 8.7 | +12.9 [+12.1, +13.8] |
+  | in-vitro | mean health | 6.0 | 2.4 | +3.6 [+3.2, +4.1] | 20/20 | 0.0 | +6.0 [+5.5, +6.6] |
+  | in-vitro | Elfar | 6.0 | 3.0 | +3.0 [+3.0, +3.0] | 20/20 | 2.0 | +4.0 [+4.0, +4.0] |
+  | protein | mean health | 3.5 | 1.2 | +2.4 [+2.0, +2.6] | 20/20 | 0.0 | +3.5 [+3.2, +3.9] |
+  | protein | Elfar | 3.0 | 2.0 | +1.0 [+1.0, +1.0] | 20/20 | 1.0 | +2.0 [+2.0, +2.0] |
+
+What this says
+- The realistic bioassay result holds under the mean-health model too, a little larger. The stand-in for Elfar et
+  al.'s objective finishes the assays but late from the first run: mean finishing time 2,320 / 11,145 / 17,192 against
+  ours 1,534 / 7,524 / 11,686 (about 1.5 x), over limits of 1,772 / 8,073 / 11,513. On a fresh chip every step has the
+  same success chance, so a cycle-count objective has nothing to prefer fast shapes with. Holm with 15 new claims:
+  364 of 364, 475 of 475 in all. The bioassay sweep (Exp 251): 35 tracks, ours first or level on 33, clear on 25.
+
+Files: `medabench/bioassay.py` (SimpleAssayChip, ideal_time model argument), `medabench/tracks.py` (A-*-real-mh,
+make_bioassay), `medabench/tasks/A-*-real-mh.json`, `experiments/exp262_assays_meanhealth_real.py`,
+`results/assay_life/SUMMARY_real_meanhealth.md`, `results/benchmark/A-*-real-mh/`, `results/benchmark_scoring/SUMMARY_first_assays.md`.
+
+Also: Experiments 253 to 261 re-run from their stored results; every table is byte-identical.
+
 ## 2026-12-30 (52): the closest prior objective on the mean-health realistic tracks (Experiment 261)
 
 The stand-in for Elfar et al.'s min-expected-cycles objective with morphing (abl-health-reshape, Exp 245) and its

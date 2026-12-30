@@ -24,7 +24,7 @@ import urllib.request
 
 import numpy as np
 
-from medaroute.shapes import FrontierChip, elfar_degradation, plan
+from medaroute.shapes import FrontierChip, ShapeChip, elfar_degradation, plan
 
 from .api import run_task
 
@@ -101,6 +101,31 @@ class ElfarChip:
         self.health[ys, xs] = self.tau[ys, xs] ** (self.n[ys, xs] / self.c[ys, xs])
 
 
+class SimpleAssayChip:
+    """A chip on the mean-health model that wears with use (Experiment 262): track L-simple's wear (half of the
+    electrodes lose a factor U(0.6, 1.0) every 50 actuations, medaroute.lifetime_wear) on an H x W chip, with
+    exact health and mean-health moves (ShapeChip)."""
+
+    THRESH = 50
+
+    def __init__(self, seed, size, shapes, width=0):
+        rng = np.random.default_rng(seed)
+        H, W = size, (width or size)
+        self.decay = np.where(rng.random((H, W)) < 0.5, rng.uniform(0.6, 1.0, (H, W)), 1.0)
+        self.health = np.ones((H, W))
+        self.usage = np.zeros((H, W), np.int64)
+        self.chip = ShapeChip(self.health, shapes)
+
+    def wear(self, cur, v, dur):
+        ys, xs = self.chip.footprint(v if v[2] != cur[2] else cur)
+        self.usage[ys, xs] += dur
+        hit = self.usage >= self.THRESH
+        if hit.any():
+            k = self.usage[hit] // self.THRESH
+            self.health[hit] *= self.decay[hit] ** k
+            self.usage[hit] -= k * self.THRESH
+
+
 def run_assay(transport_fn, chip, wear, dag, shapes, base):
     """Execute the bioassay once. transport_fn(src, dst, T) routes one droplet
     with budget 10 T and returns (success, time). Returns (finished, total time,
@@ -159,10 +184,10 @@ def run_assay(transport_fn, chip, wear, dag, shapes, base):
     return True, total, parts
 
 
-def ideal_time(dag, shapes, base, size=ASSAY_SIZE, width=0, diag_sum=False):
+def ideal_time(dag, shapes, base, size=ASSAY_SIZE, width=0, diag_sum=False, model="elfar"):
     """Least possible time of one run on a fresh chip: transports at their least
     time plus operation times."""
-    fresh = ElfarChip(0, size, shapes, width=width)
+    fresh = ElfarChip(0, size, shapes, width=width) if model == "elfar" else SimpleAssayChip(0, size, shapes, width)
     if diag_sum:                                     # Shiro et al.'s diagonal rule (Experiment 193)
         fresh.chip.diag_sum = True
 

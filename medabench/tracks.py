@@ -400,6 +400,10 @@ for _sfx, _kw in (("ds", dict(diag_sum=True)), ("c2", dict(cluster=2))):   # Exp
                                                       description=TRACKS["M-hard-r-elfar-30x60"].description +
                                                       f" Only the {'diagonal rule' if _sfx == 'ds' else '2 x 2 walls'} "
                                                       "of M-hard-r-real (Experiment 223).", **_kw)
+for _a in ("pcr", "invitro", "protein"):  # Experiment 262: the realistic bioassays under the mean-health model
+    TRACKS[f"A-{_a}-real-mh"] = _replace(TRACKS[f"A-{_a}-30x60-ds"], name=f"A-{_a}-real-mh", model="simple",
+                                         description=TRACKS[f"A-{_a}-30x60-ds"].description + " Mean-health move "
+                                         "model in place of Elfar et al.'s (Experiment 262).")
 TRACKS["L-elfar-real-bm25"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-bm25", bias=-0.25,
                                        description=TRACKS["L-elfar-real"].description + " The health sensor reads 0.25 "
                                        "low (Experiment 224).")
@@ -735,17 +739,19 @@ def _hard_multi_task(track, rng, seed, k, b, N, shapes, base):
 def make_bioassay(track: Track, chip_id: int):
     """A fresh wearing chip for a bioassay track, the executor's random numbers,
     the assay graph, the time limit of a run and the fingerprint."""
-    from .bioassay import ASSAY_SIZE, ElfarChip, assay_file, ideal_time, load_dag
+    from .bioassay import ASSAY_SIZE, ElfarChip, SimpleAssayChip, assay_file, ideal_time, load_dag
     shapes, base = shapes_and_base(track.aspect)
     dag = load_dag(track.assay)
     size = track.assay_size or ASSAY_SIZE
-    ideal = ideal_time(dag, shapes, base, size, track.width, track.diag_sum)
+    simple = track.model == "simple"             # mean-health bioassays (Experiment 262)
+    ideal = ideal_time(dag, shapes, base, size, track.width, track.diag_sum, "simple" if simple else "elfar")
     limit = math.ceil(track.slack * ideal)
-    E = ElfarChip(50_000 + chip_id, size, shapes, track.bias, track.width)
+    E = (SimpleAssayChip(50_000 + chip_id, size, shapes, track.width) if simple
+         else ElfarChip(50_000 + chip_id, size, shapes, track.bias, track.width))
     if track.diag_sum:
         E.chip.diag_sum = True
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:
         graph = f.read()
-    fp = _digest(E.tau, E.c, graph, ideal)
+    fp = _digest(E.decay, graph, ideal) if simple else _digest(E.tau, E.c, graph, ideal)
     return E, rng, dag, base, ideal, limit, fp

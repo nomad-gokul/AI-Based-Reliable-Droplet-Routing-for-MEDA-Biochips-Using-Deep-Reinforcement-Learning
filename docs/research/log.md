@@ -54,6 +54,15 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (67): where the slowest joint plans come from (Experiment 277, a check)
+
+The 5-node CBS (`medaroute.multi.cbs`, max_nodes 5) on the first 10 four-droplet tasks of each level of
+M-hard-r-real-k4, one core, with the step cache: CBS itself solves 9 of 40 tasks (median 0.51 s); the other 31 go to the
+prioritised fallback (median 1.91 s), which plans the droplets one by one in space and time for each droplet order
+until one works, each failed single-droplet search spending up to 100,000 expansions. The eight slowest plans
+(4.6 to 81.9 s) are all fallback plans; the slowest was level 4 (8 %), task 8. limits.md 11 now says so. A cheaper
+fallback (fewer expansions per failed search, or fewer orders) would change the plans, so it needs its own scoring.
+
 ## 2026-12-30 (66): joint planning time with more droplets, and a faster planner (Experiments 275, 276)
 
 Exp 275, the 5-node joint planner with 4-6 droplets (first 10 tasks per level, one core, ms, median / p90 / max):
@@ -78,8 +87,8 @@ Exp 276 with the cache on 2-3 droplets (Exps 270, 271 before):
 What this says
 - The cache cuts the slow tail by 1.3-3 x and leaves the median about where it was. Joint planning with four or more
   droplets still takes seconds typically and minutes in the worst case, which is too slow to plan between MEDA
-  cycles; limits.md 11 says so. A likely cause of the worst cases, not checked, is the prioritised fallback that
-  tries every droplet order when CBS fails.
+  cycles; limits.md 11 says so. The worst cases come from the prioritised fallback that tries droplet orders when
+  CBS fails (checked in (67)).
 
 Files: `medaroute/multi.py` (low_level tcache), `experiments/exp275_joint_plan_time_k456.py`,
 `experiments/exp276_joint_plan_time_cached.py`, `results/planning_time_new/SUMMARY_joint_real_n5_k456.md`,

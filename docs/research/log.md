@@ -54,6 +54,14 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (45): the earlier deadline-aware routers were not affected by the budget issue
+
+Entry (43) found that the single-droplet scorer passes routers the long budget, not the deadline. Checked every router
+that aims at a deadline: deadline-dp (single) and the joint-on-time family (multi, Exps 61-76) each compute the
+deadline themselves from the public rule (`medabench/routers.py` DeadlineDP.route; `medabench/multi.py`
+JointOnTime._cbs: D = ceil(slack x the longest time-only route)), and no other router reads its budget except to stop.
+So no earlier result changes; only the first version of hv-pick-on-time, never committed, was affected.
+
 ## 2026-12-30 (44): re-choosing the route after each failure closes part of the gap, but costs more than the optimum itself (Experiment 256)
 
 Following entry (43): hv-adaptive makes Exp 255's choice again after every failed step, from the droplet's position

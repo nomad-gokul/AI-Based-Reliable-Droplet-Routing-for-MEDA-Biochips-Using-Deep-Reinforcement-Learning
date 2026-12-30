@@ -54,6 +54,21 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (88): what the literature says about the shape-speed link (no experiment)
+
+Searched for a measurement that would fix how strongly speed follows shape (the link Exps 291-296 show the lead
+rests on). Found none for MEDA droplet aspect:
+- Hamachiyo, Shiro, Nishikawa, Tomiyama, Yamashita, Biosensors 2025 (doi 10.3390/bios15080500): moves take 1 or 2
+  time units by shape and direction, values "based on the literature"; they note the values may vary by device.
+  Simulations only.
+- Nahar, Nikapitiya, You, Moon, Micromachines 2016 (doi 10.3390/mi7040071), conventional EWOD, one 400 nL droplet:
+  about 20 mm/s on 2 x 2 mm electrodes, 33.0-36.6 mm/s on 2 x 0.4 mm slender electrodes, depending on the activation
+  scheme (about 1.8 x). Geometry can change speed by more than our 4:3, but this is electrode shape, not droplet aspect.
+- Dong et al., Microfluidics and Nanofluidics 2015: velocity 2.9-4.4 mm/s by actuation waveform; they say it was only
+  "slightly dependent on the size of the droplet" but give no size sweep.
+So the link stays an open modelling assumption; realism.md, 4 now lists these, and limits.md 7b gives the results
+across link strengths. A chip measurement of speed against droplet aspect would settle it.
+
 ## 2026-12-30 (87): the bioassays with a weak shape-speed link (Experiment 296)
 
 Frozen A-pcr-real-o6, A-invitro-real-o6, A-protein-real-o6: A-*-30x60-ds (Exp 193) with 6 extra time steps on every

@@ -54,6 +54,21 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (36): ours is first over chip life on every chip-life track (Experiment 250)
+
+The same sweep for chip life: every frozen chip-life track with results for ours, health-aware A* and Shiro 2022 (29
+tracks: L-simple and L-elfar with every variant: sizes, 3,000 jobs, sensor noise, wear rates, tau ranges, move
+models, the diagonal rule, the realistic track with fresh chips and faster wear, and the two pre-2:1 tracks
+`lifetime` and `lifetime-elfar`, which allow any shape). Share of jobs on time over the chip's life, ours minus the best
+other router run there, 95 % bootstrap over chips:
+- Ours is first on 29 of 29, clear of zero on all 29, and ahead on at least 9 of 10 chips on every track (10/10 on 27).
+- The smallest leads come with the shortest lives: +1.2 on L-elfar-3k (3,000 jobs, so most of the life is spent on a
+  worn-out chip), +1.9 with wear twice as fast, +2.1 with tau drawn from 0.3-0.5 (faster wear). The largest are where a
+  reshape takes one step (-r1 tracks, +24.5 and +30.3), where droplets can travel by reshaping (Exp 191).
+Full table: `results/benchmark_scoring/SUMMARY_first_life.md`.
+
+Files: `experiments/exp250_first_life.py`, `results/benchmark_scoring/SUMMARY_first_life.md`.
+
 ## 2026-12-30 (35): ours is first on every single-droplet track that has all five planners (Experiment 249)
 
 A sweep over every frozen single-droplet track with die-0 results for all five planners (83 tracks: the v1.0 boards and

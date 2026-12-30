@@ -8,7 +8,7 @@ using health-aware path planning and deep reinforcement learning.**
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](requirements.txt)
 [![Gymnasium](https://img.shields.io/badge/env-Gymnasium-0081a5)](medaroute/env.py)
 [![Stable-Baselines3](https://img.shields.io/badge/RL-Stable--Baselines3%20PPO-orange)](experiments/exp4_ppo.py)
-[![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-145%20passing-brightgreen)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 B.Tech Project · Department of Computer Science and Engineering ·
@@ -17,6 +17,12 @@ Netaji Subhas University of Technology (NSUT) · Supervisor: Dr. Ankur Gupta
 </div>
 
 ---
+
+> [!NOTE]
+> **Full documentation** of every experiment (1-265), every finding (including negative results), the simulator,
+> the routers, the benchmark and how to reproduce each result is in [`docs/`](docs/README.md). Start with the
+> [documentation index](docs/README.md), the [findings](docs/findings.md) and the
+> [experiment index](docs/experiments/README.md).
 
 ## Key results at a glance
 
@@ -1191,9 +1197,9 @@ Done after the supervisor's feedback:
 
 | Name | Roll number |
 |---|---|
-| Kashika Puri | 2023UCA1885 |
 | Gokul Kumar | 2023UCA1919 |
 | Mohammed Eshaan | 2023UCA1960 |
+| Kashika Puri | 2023UCA1885 |
 
 Supervised by **Dr. Ankur Gupta**, Department of Computer Science and Engineering, NSUT.
 The full mid-semester report is in [`report/BTP_report_Final.pdf`](report/BTP_report_Final.pdf).

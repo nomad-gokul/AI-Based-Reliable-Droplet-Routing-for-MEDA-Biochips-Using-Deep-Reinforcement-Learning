@@ -396,6 +396,10 @@ TRACKS["L-simple-real"] = _replace(TRACKS["L-simple-30x60"], name="L-simple-real
 TRACKS["L-elfar-real"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-real", diag_sum=True,
                                   description=TRACKS["L-elfar-30x60"].description + " Shiro et al.'s diagonal rule "
                                   "as well (Experiment 221).")
+for _b in ("L-elfar-real", "L-simple-real"):     # Experiment 293: chip life with a weaker shape-speed link
+    TRACKS[f"{_b}-o6"] = _replace(TRACKS[_b], name=f"{_b}-o6", move_overhead=6,
+                                  description=TRACKS[_b].description + " Every move and reshape takes 6 extra time "
+                                  "steps (a weaker shape-speed link; Experiment 293).")
 for _w, _sfx in ((0.5, "w05"), (0.3, "w03")):   # Experiment 244: wear nearer MEDA's cited ~200-actuation limit
     TRACKS[f"L-elfar-real-{_sfx}"] = _replace(TRACKS["L-elfar-real"], name=f"L-elfar-real-{_sfx}", wear_scale=_w,
                                               description=TRACKS["L-elfar-real"].description + f" Elfar's c x {_w:g} "
@@ -693,6 +697,8 @@ def make_lifetime(track: Track, chip_id: int, tasks: int | None = None):
         W.chip.reshape_one = True
     if track.reshape_anchor:
         W.chip.reshape_anchor = True
+    if track.move_overhead:                      # a weaker shape-speed link (Experiment 293)
+        W.chip.move_overhead = track.move_overhead
     ports = make_ports(rng, track.size, *shapes[base], width=track.width)
     order = [tuple(int(k) for k in rng.choice(len(ports), 2, replace=False)) for _ in range(track.tasks)]
     exec_rng = np.random.default_rng(30_000 + chip_id)

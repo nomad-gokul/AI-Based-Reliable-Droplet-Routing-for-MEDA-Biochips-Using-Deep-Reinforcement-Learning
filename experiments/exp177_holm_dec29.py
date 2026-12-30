@@ -49,7 +49,8 @@ def main():
                    *e100.pvalue([(life("L-elfar-step", "hv-calibrated-chip-w500-e8"), life("L-elfar-step", "hv-reshaping"))], rng)))
     for r, lab in (("health-astar", "health-aware A*"), ("shiro2022", "Shiro 2022")):              # Exp 221
         claims.append(("L-elfar-real", lab, *e100.pvalue([(life("L-elfar-real", "hv-reshaping"), life("L-elfar-real", r))], rng)))
-    for t in ("L-elfar-real-alt1", "L-elfar-real-w05", "L-elfar-real-w03", "L-simple-real"):    # Exps 241, 244, 259
+    for t in ("L-elfar-real-alt1", "L-elfar-real-w05", "L-elfar-real-w03", "L-simple-real",
+              "L-elfar-real-o6", "L-simple-real-o6"):                                    # Exps 241, 244, 259, 293
         for r, lab in (("health-astar", "health-aware A*"), ("shiro2022", "Shiro 2022"), ("astar", "A*")):
             claims.append((t, lab, *e100.pvalue([(life(t, "hv-reshaping"), life(t, r))], rng)))
     for t in ("L-elfar-ds-bm25", "L-elfar-30x60-step", "L-elfar-real-bm25", "L-elfar-real-step"):  # Exps 198, 199, 224, 229
@@ -268,7 +269,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-292)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-293)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

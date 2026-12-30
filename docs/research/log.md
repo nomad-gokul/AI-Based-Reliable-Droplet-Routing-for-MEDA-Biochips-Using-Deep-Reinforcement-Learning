@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (84): chip life with a weak shape-speed link (Experiment 293)
+
+Frozen L-elfar-real-o6 and L-simple-real-o6: L-elfar-real (Exp 221) and L-simple-real (Exp 259) with 6 extra time steps
+on every move and reshape (Exp 291; `make_lifetime` now sets move_overhead). Wear grows with actuation time, so the
+extra steps also wear the chip faster; each job's deadline is 1.5 x its least time on the same chip. Share of jobs on
+time over 1,000 jobs per chip, mean over 10 chips; ours minus each, 95 % bootstrap over chips:
+  | track | ours | health-aware A* | Shiro 2022 | A* | ours minus Shiro | ours minus health-aware A* | chips ahead of both |
+  |---|---|---|---|---|---|---|---|
+  | L-elfar-real (Exp 221) | 37.5 % | 14.6 % | 27.4 % | 2.3 % | +10.2 [+8.9, +11.3] | +22.9 [+21.5, +24.5] | 10/10 |
+  | L-elfar-real-o6 | 72.9 % | 58.7 % | 28.0 % | 12.8 % | +44.9 [+43.2, +47.0] | +14.2 [+13.5, +14.9] | 10/10 |
+  | L-simple-real (Exp 259) | 46.5 % | 7.3 % | 27.2 % | 2.9 % | +19.3 [+17.6, +21.1] | +39.2 [+37.8, +40.3] | 10/10 |
+  | L-simple-real-o6 | 99.8 % | 99.0 % | 98.3 % | 84.3 % | +1.5 [+0.9, +2.3] | +0.8 [+0.5, +1.2] | 10/10 |
+
+What this says
+- With Elfar wear the health part keeps paying over a chip's life even where the single-droplet lead on a fresh
+  board nearly vanishes (+0.9 on V-hard-elfar-real-o6, Exp 291): +14.2 over health-aware A* on every chip. With
+  mean-health wear the looser deadlines leave every health-reading router near 100 %. All 6 new claims hold after Holm
+  (516 of 527 in the Exp 177 family; 627 of 638 in all, the same eleven fail as in (83)). limits.md 7b extended.
+
+Files: `medabench/tracks.py` (L-*-real-o6, make_lifetime), `medabench/tasks/L-*-real-o6.json`,
+`experiments/exp293_life_speed_link.py`, `results/realistic/SUMMARY_life_speed_link.md`, `results/benchmark/L-*-real-o6/`.
+
 ## 2026-12-30 (83): several droplets with a weak shape-speed link (Experiment 292)
 
 Track (frozen) M-hard-r-real-o6: M-hard-r-real with 6 extra time steps on every move and reshape (Exp 291's weak

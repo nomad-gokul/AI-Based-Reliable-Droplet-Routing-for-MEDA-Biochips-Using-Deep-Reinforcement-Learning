@@ -429,6 +429,29 @@ def fig_interactions():
     save(fig, "fig_interactions")
 
 
+def fig_prior_objective():
+    """Ours against a stand-in for Elfar et al.'s synthesis objective with morphing (Exp 245)."""
+    rows = {}
+    for line in open(os.path.join(RES, "ablation", "SUMMARY_formal_synthesis.md")):
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) == 4 and c[0].startswith("V-") and c[1].endswith("%"):
+            rows[c[0]] = (float(c[1].rstrip(" %")), float(c[2].rstrip(" %")))
+    boards = (("", "30 x 30"), ("-30x60", "30 x 60"), ("-c4", "4 x 4\nclusters"), ("-ds", "diagonal\nrule"),
+              ("-real", "all\n(realistic)"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), sharey=True)
+    for ax, (chip, title) in zip(axes, (("V-soft-elfar", "soft chip"), ("V-hard-elfar", "walled chip"))):
+        for j, (k, lab, col) in enumerate(((0, "Elfar et al.'s objective (stand-in)", C["health-astar"]),
+                                           (1, "ours", C["ours"]))):
+            m = np.array([rows[chip + sfx][k] for sfx, _ in boards])
+            ax.bar(np.arange(len(boards)) + (j - 0.5) * 0.36, m, 0.34, color=col, label=lab, zorder=2)
+        ax.set_xticks(np.arange(len(boards)), [b for _, b in boards], fontsize=7)
+        ax.set_title(title, fontsize=9, color=INK)
+    axes[0].set_ylabel("headline on time (%)")
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=2, fontsize=7, bbox_to_anchor=(0.5, 1.04))
+    save(fig, "fig_prior_objective")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -443,6 +466,7 @@ def main():
     fig_blockage()
     fig_realistic()
     fig_interactions()
+    fig_prior_objective()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

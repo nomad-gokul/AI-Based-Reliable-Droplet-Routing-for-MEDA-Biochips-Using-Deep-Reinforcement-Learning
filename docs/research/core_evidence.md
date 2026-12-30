@@ -8,7 +8,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 | evidence | numbers | experiments | figure |
 |---|---|---|---|
 | Leaderboard against every published router, four boards | ours first on every single-droplet track | 34 | fig_blockage |
-| Against the closest prior model (health + morphing, Elfar et al.) | their objective (min expected cycles) run as a stand-in: behind ours on all 20 boards and 4 chip-life tracks, +32 to +38 on the realistic boards | 245 | |
+| Against the closest prior model (health + morphing, Elfar et al.) | their objective (min expected cycles) run as a stand-in: behind ours on all 20 boards and 4 chip-life tracks, +32 to +38 on the realistic boards | 245 | fig_prior_objective |
 | Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule, realistic boards) | 56, 137, 186, 194, 234 | |
 | All three parts are needed | health x speed x shape ablation: every main effect > 0 on every board; on the realistic boards they reinforce each other (health x speed and speed x shape > 0, repeated on fresh task sets); health x speed needs the diagonal rule and holds for single routes only; over chip life all main effects and speed x shape hold | 35, 196, 197, 213, 231, 232, 235, 236, 239 | fig_ablation, fig_interactions |
 | Never behind on any setting | 0 of 3,018 per-setting comparisons behind | 205-210, 214, 220, 222, 233, 237 | |

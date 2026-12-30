@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (30): a figure for the closest prior objective
+
+`figures/fig_prior_objective.*`: headline on time of the Exp 245 stand-in for Elfar et al.'s objective and of ours, on
+the soft and walled Elfar-model chips at 30 x 30, 30 x 60, with 4 x 4 clusters, under the diagonal rule and on the
+realistic board, read from `results/ablation/SUMMARY_formal_synthesis.md`. Thirteen figures in all; the others
+rebuild unchanged.
+
 ## 2026-12-30 (29): regression check for Experiments 231-245
 
 Re-ran every analysis script added today (exp231 to exp245, exp236 for all four chip-life tracks) from the committed

@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (8): which part of our router carries the realistic boards' lead (Experiment 231)
+
+Exp 35's eight corners (the three ablation routers added) on V-soft-elfar-real and V-hard-elfar-real, tiers from Exp
+220's five-planner results. Effects (points, 2^3 contrast / 4, 95 % paired bootstrap CI):
+  | effect | V-soft-elfar-real | V-hard-elfar-real |
+  |---|---|---|
+  | health | +21.7 [+19.4, +24.0] | +15.3 [+14.3, +16.3] |
+  | speed | +17.0 [+15.2, +18.8] | +21.3 [+20.3, +22.3] |
+  | shape | +6.4 [+5.3, +7.6] | +12.6 [+11.9, +13.3] |
+  | health x speed | +9.2 [+7.6, +11.0] | +4.2 [+3.4, +5.0] |
+  | health x shape | +2.5 [+1.4, +3.6] | +0.7 [+0.1, +1.3] |
+  | speed x shape | +6.5 [+5.4, +7.6] | +11.7 [+11.0, +12.4] |
+  | health x speed x shape | +2.6 [+1.5, +3.7] | -0.1 [-0.8, +0.5] |
+The full router 48.7 % and 50.2 %; the best corner without shape (health + time, fixed shape) 30.7 % and 25.3 %.
+Corner tables: `results/ablation/SUMMARY_real.md`.
+
+What this says
+- On the realistic boards all three parts carry large effects, and they reinforce each other: five of the six
+  interactions are positive and clear of zero (health x speed +9.2 on the soft chip, speed x shape +11.7 on the
+  walled one). That is direct evidence for planning the three together: each part is worth more when the others are
+  there, so routers that add one of them alone (health-aware A*, Shiro 2022) get only part of the gain. On the frozen
+  30 x 30 boards only speed x shape was positive (+2.2 to +4.2) and health x speed was zero or negative (Exp 35), so
+  the realistic rules are where planning the three together pays most.
+
+Files: `experiments/exp231_ablation_real.py`, `results/ablation/SUMMARY_real.md`, `results/ablation/V-*-elfar-real_abl_long.csv`,
+`results/benchmark/V-*-elfar-real/abl-*.*`.
+
 ## 2026-12-30 (7): the connected Drive does not hold the papers still needed
 
 Searched Gokul's connected Google Drive for Shiro et al., Keszocze et al. and Kundu et al.: only the team's MEDA slide

@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (7): the connected Drive does not hold the papers still needed
+
+Searched Gokul's connected Google Drive for Shiro et al., Keszocze et al. and Kundu et al.: only the team's MEDA slide
+deck and unrelated files matched, none of the papers. Baseline-fidelity items (R4) and the Kundu check still wait
+for the PDFs (`papers_needed.md`).
+
 ## 2026-12-30 (6): the core evidence shortlist
 
 New `docs/research/core_evidence.md`: for each of the three claims (planning health, speed and shape together; self-

@@ -51,6 +51,13 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 ## Limits of the evidence
 
+7b. **The gain rests on an unmeasured link between shape and speed.** Shiro et al.'s rule that a move takes the
+   droplet's width or height in time steps is not measured on a chip (`realism.md`, 4). Weakening it by adding a
+   fixed 2 or 6 steps to every move and reshape cuts the realistic lead from +35.2 to +19.7 and +9.0 (soft) and from
+   +20.0 to +8.0 and +0.9 (walls) (Exp 291); with no link at all it is +0.4 (V-soft-unit). Ours stays first in every
+   case, but how much of the lead a real chip shows depends on how strongly speed follows shape there. The reshape
+   duration, the other unmeasured part, matters much less (+29 to +36 for one step to twice the v1.0 cost; Exp 290).
+
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.
    (CASES 2020) cite a charge limit of about 200 actuations and project lifetimes for limits of 200 to 1,000, the same
@@ -103,6 +110,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 605 of 607 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the two that do not are joint planning over sequential reshaping with two droplets on the realistic board at 3 T (+2.0, Holm p 0.096) and with a 1-bit sensor at 2 T (+5.0, Holm p 0.096).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 621 of 623 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the two that do not are joint planning over sequential reshaping with two droplets on the realistic board at 3 T (+2.0, Holm p 0.096) and with a 1-bit sensor at 2 T (+5.0, Holm p 0.096).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

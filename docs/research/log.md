@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (82): a weaker shape-speed link, a real limit (Experiment 291)
+
+Shiro et al.'s speed rule (a move takes the width or height in time steps) is not measured on a chip. New
+`move_overhead` (medaroute/shapes.py, medabench/tracks.py): every move and reshape takes that many extra steps, so a
+3 x 4 droplet's two speeds differ by 6:5 (overhead 2) or 10:9 (overhead 6) instead of 4:3. Frozen tracks
+V-*-elfar-real-o2 and -o6; deadlines recomputed. Five planners, each board's tiers:
+  | board | extra steps | ours | next best | lead |
+  |---|---|---|---|---|
+  | soft | 0 (v1.0, Exp 220) | 48.7 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | soft | 2 | 37.7 % | health-aware A* 18.0 % | +19.7 [+16.3, +23.0] |
+  | soft | 6 | 46.6 % | health-aware A* 37.6 % | +9.0 [+7.1, +10.9] |
+  | walls | 0 (v1.0, Exp 220) | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+  | walls | 2 | 51.4 % | health-aware A* 43.4 % | +8.0 [+6.2, +9.9] |
+  | walls | 6 | 52.0 % | health-aware A* 51.1 % | +0.9 [+0.3, +1.6] |
+
+What this says
+- The size of the lead depends strongly on how much speed follows shape: as the link weakens, the gain from changing
+  shape shrinks and health-aware A* (which already reads health) catches up. Ours is still first and every claim
+  holds (Holm with 16 new claims: 510 of 512, 621 of 623 in all; the smallest is +0.9 over health-aware A* on the
+  walled board with overhead 6, Holm p 0.027), but this is the main open question for a real chip. New limits.md 7b;
+  realism.md, 4 points to it. Frozen tasks: 2,520 fingerprints over 235 tracks; tests pass; single-droplet sweep
+  (Exp 249): first on 99 of 99, clear on 98.
+
+Files: `medaroute/shapes.py`, `medabench/tracks.py` (move_overhead, V-*-elfar-real-o2, -o6), `medabench/tasks/V-*-elfar-real-o{2,6}.json`,
+`experiments/exp291_speed_link_real.py`, `results/realistic/SUMMARY_speed_link.md`, `results/realistic/V-*-elfar-real-o*_long.csv`,
+`results/benchmark/V-*-elfar-real-o*/`.
+
 ## 2026-12-30 (81): the cost of a reshape on the realistic boards (Experiment 290)
 
 v1.0 charges a reshape the new shape's longer side, our own conservative reading of Shiro et al., whose paper gives

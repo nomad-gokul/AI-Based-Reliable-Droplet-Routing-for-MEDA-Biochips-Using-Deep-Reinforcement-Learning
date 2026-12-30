@@ -77,11 +77,13 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     median of 0.1-0.6 s but a 90th percentile of 0.8-8.5 s and a worst case of 172-278 s (Exp 270). A 5-node limit
     caps it at 2.5-10 s (90th percentile 0.7-1.7 s) for no clear loss (-0.8 [-1.8, +0.0] and +0.0 [-0.7, +0.8];
     Exp 271), but against a MEDA cycle of about 1 s a plan can still take several cycles before the droplets move.
+    The near-ceiling result is for 2-3 droplets: with four on the realistic board joint planning's lead over sequential
+    reshaping is +24.2 [+15.8, +33.3] (Exp 273), so the headroom there is not exhausted.
 
 ## What did not turn out to be a limit
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 525 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 528 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-hv-nodes-5",
+  "citation": "joint planning with a CBS limit of 5 nodes (Experiment 94; not a reference router)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r-real-k4",
+  "quick": false,
+  "seconds": 290.0,
+  "commit": "0228785",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.02,
+   "n": 30,
+   "on_time": 15,
+   "on_time_ci95": [
+    0.33153851227173764,
+    0.6684614877282624
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 210.36666666666667,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.04,
+   "n": 30,
+   "on_time": 18,
+   "on_time_ci95": [
+    0.42320052498273836,
+    0.7540960567391659
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 239.83333333333334,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.06,
+   "n": 30,
+   "on_time": 12,
+   "on_time_ci95": [
+    0.24590394326083403,
+    0.5767994750172616
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 233.83333333333334,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.08,
+   "n": 30,
+   "on_time": 14,
+   "on_time_ci95": [
+    0.30232127224128236,
+    0.6385798671847496
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 256.4,
+   "merges": 0
+  }
+ ]
+}

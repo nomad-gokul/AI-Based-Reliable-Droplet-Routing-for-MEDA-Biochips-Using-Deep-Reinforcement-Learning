@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "seq-shiro2022",
+  "citation": "Shiro et al., IEEE Access 2022 (velocity-aware), prioritised planning as in Experiment 12",
+  "uses_health": false,
+  "reshapes": true,
+  "track": "M-hard-r-real-k4",
+  "quick": false,
+  "seconds": 46.3,
+  "commit": "0228785",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.02,
+   "n": 30,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.03459925995971615,
+    0.25621441315266624
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 265.8666666666667,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.04,
+   "n": 30,
+   "on_time": 2,
+   "on_time_ci95": [
+    0.01847663532769335,
+    0.21323817721072091
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 334.8333333333333,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.06,
+   "n": 30,
+   "on_time": 1,
+   "on_time_ci95": [
+    0.0059084379948573795,
+    0.16670751396958874
+   ],
+   "delivered": 29,
+   "delivered_ci95": [
+    0.8332924860304112,
+    0.9940915620051425
+   ],
+   "mean_time_delivered": 336.7931034482759,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.08,
+   "n": 30,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.03459925995971615,
+    0.25621441315266624
+   ],
+   "delivered": 28,
+   "delivered_ci95": [
+    0.7867618227892791,
+    0.9815233646723066
+   ],
+   "mean_time_delivered": 374.9642857142857,
+   "merges": 0
+  }
+ ]
+}

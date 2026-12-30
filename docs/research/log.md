@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (64): four droplets on the realistic board (Experiment 273)
+
+Track (frozen) M-hard-r-real-k4: M-hard-r-real (Exp 222) with four droplets, 30 tasks per blockage level. Joint
+planning with the 5-node CBS limit (bounded planning time, Exp 271) against the sequential routers; on time at the
+2 x deadline, mean over settings:
+  | router | 4 droplets |
+  |---|---|
+  | joint planning, CBS limit 5 | 95.0 % |
+  | sequential reshaping (ours) | 70.8 % (-24.2 [-33.3, -15.8]) |
+  | Shiro 2022 (sequential) | 48.3 % (-46.7 [-55.8, -37.5]) |
+  | health-aware A* (sequential) | 21.7 % (-73.3 [-80.8, -65.0]) |
+
+What this says
+- With 2-3 droplets the realistic board is near the ceiling and joint planning leads sequential reshaping by +8.5
+  (Exp 222); with four the lead is about three times larger. The coordination gain grows with the number of
+  droplets, as on 30 x 30 (M-k4, +32.7). limits.md 11 updated. Holm with 3 new claims: 417 of 417, 528 of 528 in
+  all. Frozen tasks: 2,296 fingerprints over 223 tracks. Not in the multi-droplet sweep (Exp 252), which needs the
+  120-node joint planner on every track.
+
+Files: `medabench/tracks.py` (M-hard-r-real-k4), `medabench/tasks/M-hard-r-real-k4.json`,
+`experiments/exp273_four_droplets_real.py`, `results/m_hard/SUMMARY_multi_real_k4.md`, `results/m_hard/M-hard-r-real-k4_long.csv`,
+`results/benchmark/M-hard-r-real-k4/`.
+
 ## 2026-12-30 (63): the realistic boards with shapes up to 3:1 (Experiment 272)
 
 Tracks (frozen) V-soft-elfar-real-a3 and V-hard-elfar-real-a3: the realistic boards (Exp 220) with 2 x 6 and 6 x 2

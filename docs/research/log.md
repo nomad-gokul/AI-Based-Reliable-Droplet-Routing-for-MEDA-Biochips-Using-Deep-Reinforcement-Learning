@@ -54,6 +54,24 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (32): the bioassay comparison under v1.0's diagonal rule too (Experiment 246, extended)
+
+So that entry (31) is not tied to Shiro et al.'s rule, the stand-in also on A-*-30x60 (v1.0's max(h, w)), 20 chips:
+  | assay | rule | ours | stand-in | Shiro 2022 | ours - stand-in | chips ahead |
+  |---|---|---|---|---|---|---|
+  | PCR | max(h, w) | 19.2 | 15.8 | 13.1 | +3.4 [+2.5, +4.2] | 17/20 |
+  | in vitro | max(h, w) | 5.0 | 3.9 | 3.0 | +1.1 [+1.0, +1.2] | 20/20 |
+  | protein | max(h, w) | 2.9 | 2.0 | 2.0 | +0.8 [+0.7, +1.0] | 17/20 |
+  | PCR / in vitro / protein | h + w | 21.6 / 6.0 / 3.0 | 8.7 / 2.0 / 1.0 | 10.2 / 3.0 / 2.0 | +12.9 / +4.0 / +2.0 | 20/20 each |
+(runs before the first late run, means over chips; 95 % bootstrap over chips.)
+
+What this says
+- Under v1.0's rule the cycle-count objective is the strongest other planner on the bioassays (ahead of Shiro 2022),
+  and ours still gets 22-45 % more runs, on 17 to 20 of 20 chips. Under the h + w rule the gap grows to 2.5-3 times,
+  as on the single-droplet boards: the more droplet speed depends on shape, the more the cycle count misleads.
+- Holm with the 3 more claims: 306 of 306, 417 of 417 in all. Entry (31)'s sentence that the stand-in does worse than
+  Shiro 2022 holds only under the h + w rule.
+
 ## 2026-12-30 (31): the closest prior objective on the bioassays (Experiment 246)
 
 Exp 245's stand-in for Elfar et al.'s min-expected-cycles objective with morphing (abl-health-reshape) on the three
@@ -67,7 +85,7 @@ first late run, mean over chips; ours minus the stand-in, 95 % bootstrap over ch
 (The in vitro and protein intervals are a single value because every chip gives the same counts.)
 
 What this says
-- On the bioassays the cycle-count objective does worse than Shiro 2022, which ignores health, and ours gets 2.5 to
+- On the bioassays with the h + w rule the cycle-count objective does worse than Shiro 2022, which ignores health, and ours gets 2.5 to
   3 times as many runs out of each chip as it does. Holm with the 3 new claims: 303 of 303, 414 of 414 in all.
 
 Files: `experiments/exp246_prior_objective_assays.py`, `results/assay_life/SUMMARY_prior_objective.md`,

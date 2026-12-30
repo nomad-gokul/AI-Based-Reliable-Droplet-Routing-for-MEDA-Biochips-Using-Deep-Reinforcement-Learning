@@ -210,6 +210,6 @@ run experiments/exp242_multi_real_fresh.py        # ~1 min; needs 4 routers on M
 run experiments/exp243_coarse_sensor_real.py      # ~1 min; needs 6 routers on V-*-elfar-real-b1 (~12 min)
 run experiments/exp244_fast_wear_real.py          # seconds; needs 4 routers on L-elfar-real-w05/-w03 (~15 min)
 run experiments/exp245_formal_synthesis_objective.py  # ~1 min; after the ablations
-run experiments/exp246_prior_objective_assays.py  # seconds; needs abl-health-reshape on A-*-30x60-ds (~7 min)
+run experiments/exp246_prior_objective_assays.py  # seconds; needs abl-health-reshape on A-*-30x60 and -ds (~14 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

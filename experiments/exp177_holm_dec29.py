@@ -154,8 +154,7 @@ def main():
     for t in e245.LIFE:
         claims.append((t, "Elfar et al.'s objective with morphing (stand-in)",
                        *e100.pvalue([(life(t, "hv-reshaping"), life(t, "abl-health-reshape"))], rng)))
-    for a in ("pcr", "invitro", "protein"):                                                      # Exp 246
-        td = f"A-{a}-30x60-ds"
+    for td in [f"A-{a}-30x60{x}" for x in ("", "-ds") for a in ("pcr", "invitro", "protein")]:   # Exp 246
         rd = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in
                            np.load(os.path.join(RES, td, f"{r}.npz"))["success"].astype(bool)], float)
               for r in ("hv-reshaping", "abl-health-reshape")}

@@ -1,4 +1,4 @@
-# Core evidence: the experiments a paper would rest on (as of Experiment 231)
+# Core evidence: the experiments a paper would rest on (as of Experiment 232)
 
 A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
 `findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.
@@ -9,7 +9,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 |---|---|---|---|
 | Leaderboard against every published router, four boards | ours first on every single-droplet track | 34 | fig_blockage |
 | Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule) | 56, 137, 186, 194 | |
-| All three parts are needed | health x speed x shape ablation: every main effect > 0 on every board; on the realistic boards they reinforce each other (5 of 6 interactions > 0) | 35, 196, 197, 213, 231 | fig_ablation |
+| All three parts are needed | health x speed x shape ablation: every main effect > 0 on every board; on the realistic boards they reinforce each other (health x speed and speed x shape > 0, repeated on fresh task sets) | 35, 196, 197, 213, 231, 232 | fig_ablation |
 | Never behind on any setting | 0 of 2,542 per-setting comparisons behind | 205-210, 214, 220, 222 | |
 | The most realistic board | +35.2 (soft) and +20.0 (walls); +32.5 and +20.5 on fresh task sets | 220, 230 | fig_realistic |
 | Over a chip's life | +3.7 (L-elfar, 30 x 30), +6.1 (60 x 60), +10.2 (realistic track), ahead on 10/10 chips | 34, 128, 221 | fig_chip_life |

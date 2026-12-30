@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-231 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-232 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -196,5 +196,6 @@ run experiments/exp228_assay_calibration_real.py   # seconds; needs 2 routers on
 run experiments/exp229_sudden_fault_real.py       # seconds; needs 4 routers on L-elfar-real-step, 1 on L-elfar-real (~40 min)
 run experiments/exp230_fresh_real.py              # ~2 min; needs 5 routers on V-*-elfar-real-alt1 (~15 min)
 run experiments/exp231_ablation_real.py           # ~2 min; needs the 3 ablation routers on V-*-elfar-real (~10 min)
+run experiments/exp232_ablation_real_fresh.py     # ~2 min; needs the 3 ablation routers on V-*-elfar-real-alt1 (~10 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

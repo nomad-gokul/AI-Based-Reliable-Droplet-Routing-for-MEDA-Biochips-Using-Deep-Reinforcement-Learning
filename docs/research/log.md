@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (10): the realistic-board ablation on fresh task sets (Experiment 232)
+
+Exp 231 repeated on V-soft-elfar-real-alt1 and V-hard-elfar-real-alt1 (Exp 230's fresh sets, offset 1e6), tiers
+from Exp 230's five-planner results. Effects (points, 95 % paired bootstrap CI), frozen sets (Exp 231) in brackets:
+  | effect | soft, fresh | (soft, frozen) | walls, fresh | (walls, frozen) |
+  |---|---|---|---|---|
+  | health | +23.1 [+20.8, +25.4] | (+21.7) | +16.2 [+15.2, +17.1] | (+15.3) |
+  | speed | +16.8 [+15.0, +18.6] | (+17.0) | +21.9 [+20.9, +23.0] | (+21.3) |
+  | shape | +6.1 [+5.0, +7.2] | (+6.4) | +12.1 [+11.4, +12.8] | (+12.6) |
+  | health x speed | +7.3 [+5.5, +9.0] | (+9.2) | +5.2 [+4.3, +6.0] | (+4.2) |
+  | health x shape | +2.3 [+1.3, +3.4] | (+2.5) | -0.1 [-0.7, +0.5] | (+0.7) |
+  | speed x shape | +5.8 [+4.8, +7.0] | (+6.5) | +11.4 [+10.7, +12.1] | (+11.7) |
+  | health x speed x shape | +2.1 [+1.1, +3.1] | (+2.6) | -0.8 [-1.4, -0.1] | (-0.1) |
+Full router 48.7 % and 51.0 %; best corner without shape 32.3 % and 28.4 %.
+
+What this says
+- Every main effect and both large interactions (health x speed, speed x shape) repeat on fresh tasks within about
+  2 points, all clear of zero. The small health x shape and three-way terms on the walled chip are near zero and flip
+  sign between task sets, so the paper should claim only the two large interactions.
+- Correction to entry (8): there all six two-way interactions were clear of zero (the walled chip's health x shape
+  +0.7 [+0.1, +1.3] included), not five of six. Findings and core_evidence now state the claim that holds on both
+  task sets.
+
+Files: `experiments/exp232_ablation_real_fresh.py`, `results/ablation/SUMMARY_real_alt1.md`,
+`results/ablation/V-*-elfar-real-alt1_abl_long.csv`, `results/benchmark/V-*-elfar-real-alt1/abl-*.*`.
+
 ## 2026-12-30 (9): regression check for Experiments 228-231
 
 Re-ran exp228, exp229, exp230 and exp231 from the committed raw results, then `check_frozen_tasks.py` and
@@ -79,8 +105,8 @@ The full router 48.7 % and 50.2 %; the best corner without shape (health + time,
 Corner tables: `results/ablation/SUMMARY_real.md`.
 
 What this says
-- On the realistic boards all three parts carry large effects, and they reinforce each other: five of the six
-  interactions are positive and clear of zero (health x speed +9.2 on the soft chip, speed x shape +11.7 on the
+- On the realistic boards all three parts carry large effects, and they reinforce each other: all six two-way
+  interactions are positive and clear of zero [corrected in entry (10): this first said "five of the six"] (health x speed +9.2 on the soft chip, speed x shape +11.7 on the
   walled one). That is direct evidence for planning the three together: each part is worth more when the others are
   there, so routers that add one of them alone (health-aware A*, Shiro 2022) get only part of the gain. On the frozen
   30 x 30 boards only speed x shape was positive (+2.2 to +4.2) and health x speed was zero or negative (Exp 35), so

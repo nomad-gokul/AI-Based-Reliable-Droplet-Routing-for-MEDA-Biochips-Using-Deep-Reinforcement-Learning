@@ -16,9 +16,10 @@
 | M-hard-r-m15 | 74.1 % | Sequential reshaping (ours) 52.4 % | +21.8 [+18.6, +24.8] |
 | M-hard-r-real | 98.3 % | Sequential reshaping (ours) 89.8 % | +8.5 [+5.7, +11.5] |
 | M-hard-r-real-alt1 | 98.5 % | Sequential reshaping (ours) 87.5 % | +11.0 [+8.0, +14.2] |
+| M-hard-r-real-mh | 99.5 % | Shiro 2022 (sequential) 91.0 % | +8.5 [+6.0, +11.2] |
 | M-hard-r-s60 | 98.5 % | Shiro 2022 (sequential) 81.0 % | +17.5 [+12.5, +23.0] |
 | M-hard-r2 | 79.5 % | Sequential reshaping (ours) 50.0 % | +29.5 [+24.5, +34.2] |
 | M-k4 | 66.7 % | Sequential reshaping (ours) 34.0 % | +32.7 [+26.7, +38.7] |
 | multi-droplet | 53.9 % | Sequential reshaping (ours) 45.2 % | +8.7 [+7.6, +9.7] |
 
-Tracks: 18; joint planning first on 18; lead clear of zero on 18.
+Tracks: 19; joint planning first on 19; lead clear of zero on 19.

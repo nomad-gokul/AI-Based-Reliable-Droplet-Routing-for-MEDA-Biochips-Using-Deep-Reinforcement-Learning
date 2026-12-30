@@ -8,7 +8,7 @@ Every number is read from the scored files of Experiments 27-31 (`results/runner
 |---|---|---|---|
 | single droplet (five planners) | 89 | 89 | 88 (not the unit-speed check, V-soft-unit) |
 | chip life | 30 | 30 | 30 |
-| several droplets (joint planning) | 18 | 18 | 18 |
+| several droplets (joint planning) | 19 | 19 | 19 |
 | bioassays (runs before the first late run) | 32 | 30 first or level | 22 (short 30 x 30 assays tie; two low-sensor tracks without calibration n.s. behind) |
 
 Full tables: `results/benchmark_scoring/SUMMARY_first_{everywhere,life,multi,assays}.md`.

@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (51): several droplets on the realistic board under the mean-health model (Experiment 260)
+
+Track (frozen) M-hard-r-real-mh: M-hard-r-30x60 (routable tasks, walls, 2 and 3 droplets, mean-health model) with
+Shiro et al.'s diagonal rule and walls in 2 x 2 clusters, the counterpart of M-hard-r-real (Exp 222). On time at the
+2 x deadline, mean over settings; brackets are minus joint planning, 95 % paired CI:
+  | router | mean-health model | Elfar model (Exp 222) |
+  |---|---|---|
+  | joint planning (ours) | 99.5 % | 98.3 % |
+  | Shiro 2022 (sequential) | 91.0 % (-8.5 [-11.2, -6.0]) | 74.2 % (-24.0 [-28.2, -20.0]) |
+  | sequential reshaping (ours) | 90.2 % (-9.2 [-12.0, -6.5]) | 89.8 % (-8.5 [-11.5, -5.8]) |
+  | health-aware A* (sequential) | 49.0 % (-50.5 [-55.2, -45.5]) | 45.0 % (-53.2 [-58.2, -48.5]) |
+
+What this says
+- Joint planning stays first under the mean-health model. Its lead over Shiro 2022 is a third of what it is under
+  Elfar's model, while its lead over sequential reshaping is about the same (+9.2 against +8.5): the joint gain does
+  not depend on the move model, but Shiro 2022 suffers more from Elfar's frontier. Holm with 3 new claims: 343 of
+  343, 454 of 454 in all. Frozen tasks: 2,248 fingerprints over 217 tracks. The multi-droplet sweep (Exp 252) now has
+  19 tracks, joint planning first and clear of zero on all 19 (+8.1 to +32.7).
+
+Files: `medabench/tracks.py` (M-hard-r-real-mh), `medabench/tasks/M-hard-r-real-mh.json`,
+`experiments/exp260_multi_meanhealth_real.py`, `results/m_hard/SUMMARY_multi_real_meanhealth.md`,
+`results/m_hard/M-hard-r-real-mh_real_long.csv`, `results/benchmark/M-hard-r-real-mh/`, `results/benchmark_scoring/SUMMARY_first_multi.md`.
+
 ## 2026-12-30 (50): realistic chip life under the mean-health model (Experiment 259)
 
 Track (frozen) L-simple-real: L-simple-30x60 (Exp 183) with Shiro et al.'s diagonal rule, the mean-health counterpart

@@ -54,6 +54,14 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (90): a figure for the shape-speed link (no new runs)
+
+`experiments/make_figures.py` now draws fig_speed_link: ours minus the best other planner against the time steps
+added to every move (-1, 0, +2, +6; Exps 291, 297) on both realistic boards, at 1.5, 2 and 3 x the least time, all
+on the v1.0 board's headline settings (so the +2 points read +20.3 and +9.9 at 1.5 x, against +19.7 and +8.0 on that
+board's own tiers in Exp 291). It shows the two findings of (82)-(89) in one picture: the lead peaks at the v1.0
+link for the 1.5 x deadline, moves to looser deadlines as the link strengthens, and falls to about zero as it weakens.
+
 ## 2026-12-30 (89): a stronger shape-speed link (Experiment 297)
 
 The other side of Exp 291. Frozen V-soft-elfar-real-s1, V-hard-elfar-real-s1 and L-elfar-real-s1: every move and

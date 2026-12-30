@@ -581,6 +581,34 @@ def fig_realistic_robustness():
     save(fig, "fig_realistic_robustness")
 
 
+def fig_speed_link():
+    """Lead of ours over the best other planner against the strength of the shape-speed link (Exps 291, 295, 297)."""
+    from medaroute import scoring
+    ours = "Health- and velocity-aware reshaping (ours)"
+    steps = (-1, 0, 2, 6)
+    sfx = {-1: "-s1", 0: "", 2: "-o2", 6: "-o6"}
+    shades = {1.5: "#1b5fae", 2.0: "#5a9ee8", 3.0: "#a9cbf2"}
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.2), sharey=True)
+    for ax, (b, title) in zip(axes, (("soft", "soft-fault board"), ("hard", "walled board"))):
+        base = scoring.load(os.path.join(RES, "realistic", f"V-{b}-elfar-real_long.csv"))
+        tiers = scoring.tiers_from_results(base, 1.5)
+        S = [x for x in sorted(base) if tiers[x] in scoring.HEADLINE_TIERS]
+        for f, col in shades.items():
+            lead = []
+            for k in steps:
+                d = scoring.load(os.path.join(RES, "realistic", f"V-{b}-elfar-real{sfx[k]}_long.csv"))
+                H = {n: sum(scoring.on_time(d[x][n], f).mean() for x in S) / len(S) for n in d[S[0]]}
+                lead.append(100 * (H[ours] - max(v for n, v in H.items() if n != ours)))
+            ax.plot(steps, lead, color=col, marker="o", ms=4, lw=2, label=f"deadline {f:g} x", zorder=3)
+        ax.axhline(0, color=INK2, lw=0.8)
+        ax.set_xticks(steps, ["-1\n(stronger)", "0\n(v1.0)", "+2", "+6\n(weaker)"], fontsize=7)
+        ax.set_xlabel("time steps added to every move")
+        ax.set_title(title, fontsize=9, color=INK)
+    axes[0].set_ylabel("ours minus best other planner (points)")
+    axes[1].legend(fontsize=7, frameon=False, loc="upper right")
+    save(fig, "fig_speed_link")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -600,6 +628,7 @@ def main():
     fig_cost_form()
     fig_droplet_count()
     fig_multi_parts()
+    fig_speed_link()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

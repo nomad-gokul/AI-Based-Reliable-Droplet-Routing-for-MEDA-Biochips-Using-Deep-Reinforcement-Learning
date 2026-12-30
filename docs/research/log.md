@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (65): five and six droplets on the realistic board, and a figure (Experiment 274)
+
+Track (frozen) M-hard-r-real-k56: M-hard-r-real with five and six droplets, 20 tasks per blockage level. On time at the
+2 x deadline, mean over settings, minus joint planning (5-node CBS limit):
+  | router | 5 droplets | 6 droplets |
+  |---|---|---|
+  | joint planning, CBS limit 5 | 96.2 % | 93.7 % |
+  | sequential reshaping (ours) | 61.3 % (-35.0 [-45.0, -25.0]) | 42.5 % (-51.2 [-61.3, -40.0]) |
+  | Shiro 2022 (sequential) | 41.2 % (-55.0 [-66.2, -43.8]) | 28.8 % (-65.0 [-75.0, -55.0]) |
+  | health-aware A* (sequential) | 13.7 % (-82.5 [-90.0, -73.8]) | 6.2 % (-87.5 [-93.8, -80.0]) |
+From 2 to 6 droplets (2 and 3 from M-hard-r-real, 50 tasks per level; 4 from M-hard-r-real-k4, 30; 5 and 6 here, 20),
+joint planning 98.5, 98.0, 95.0, 96.2, 93.7 %; sequential reshaping 93.5, 86.0, 70.8, 61.3, 42.5 %.
+
+What this says
+- Joint planning holds 94-99 % on time from two to six droplets while every sequential router falls steeply; its lead
+  over our own sequential router grows from 5.0 to 51.2 points. This is the clearest scaling result for several
+  droplets. `figures/fig_droplet_count.*` plots it (sixteen figures). Holm with 6 new claims: 423 of 423, 534 of 534
+  in all. Frozen tasks: 2,312 fingerprints over 224 tracks.
+
+Files: `medabench/tracks.py` (M-hard-r-real-k56), `medabench/tasks/M-hard-r-real-k56.json`,
+`experiments/exp274_five_six_droplets_real.py`, `experiments/make_figures.py` (fig_droplet_count),
+`results/m_hard/SUMMARY_multi_real_k56.md`, `results/m_hard/M-hard-r-real-k56_long.csv`, `results/benchmark/M-hard-r-real-k56/`.
+
 ## 2026-12-30 (64): four droplets on the realistic board (Experiment 273)
 
 Track (frozen) M-hard-r-real-k4: M-hard-r-real (Exp 222) with four droplets, 30 tasks per blockage level. Joint

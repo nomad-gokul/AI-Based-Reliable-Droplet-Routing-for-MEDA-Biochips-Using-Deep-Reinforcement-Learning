@@ -398,6 +398,9 @@ TRACKS["M-hard-r-real-mh"] = _replace(TRACKS["M-hard-r-30x60"], name="M-hard-r-r
 TRACKS["M-hard-r-real-k4"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-k4", droplets=(4,), n=30,
                                       description=TRACKS["M-hard-r-real"].description + " Four droplets, 30 tasks "
                                       "per level (Experiment 273).")
+TRACKS["M-hard-r-real-k56"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-k56", droplets=(5, 6), n=20,
+                                       description=TRACKS["M-hard-r-real"].description + " Five and six droplets, "
+                                       "20 tasks per level (Experiment 274).")
 TRACKS["M-hard-r-real-alt1"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-alt1", seed_offset=1_000_000_000,
                                         description=TRACKS["M-hard-r-real"].description + " A fresh task set "
                                         "(Experiment 242).")

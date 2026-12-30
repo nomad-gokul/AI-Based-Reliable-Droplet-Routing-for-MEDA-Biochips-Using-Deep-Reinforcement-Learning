@@ -483,6 +483,32 @@ def fig_cost_form():
     save(fig, "fig_cost_form")
 
 
+def fig_droplet_count():
+    """On time against the number of droplets on the realistic board (Exps 271, 273, 274)."""
+    from medaroute import scoring
+    pts = {}
+    for f in ("M-hard-r-real_n5_long.csv", "M-hard-r-real-k4_long.csv", "M-hard-r-real-k56_long.csv"):
+        d = scoring.load(os.path.join(RES, "m_hard", f))
+        for k in sorted({x.split("_")[0] for x in d}):
+            S = [x for x in d if x.startswith(k + "_")]
+            for n in d[S[0]]:
+                pts.setdefault(n, {})[int(k[1:])] = 100 * sum(scoring.on_time(d[x][n], 2.0).mean() for x in S) / len(S)
+    fig, ax = plt.subplots(figsize=(4.6, 2.9))
+    for n, lab, col, mk in (("Joint planning, CBS limit 5", "joint planning (ours)", C["ours"], "o"),
+                            ("Sequential reshaping (ours)", "sequential reshaping (ours)", C["ours"], "s"),
+                            ("Shiro 2022 (sequential)", "Shiro 2022 (sequential)", C["shiro2022"], "^"),
+                            ("Health-aware A* (sequential)", "health-aware A* (sequential)", C["health-astar"], "v")):
+        k = sorted(pts[n])
+        ax.plot(k, [pts[n][i] for i in k], color=col, marker=mk, ms=5, lw=2,
+                ls="--" if n.startswith("Sequential") else "-", label=lab, zorder=3)
+    ax.set_xticks([2, 3, 4, 5, 6])
+    ax.set_xlabel("droplets on the chip")
+    ax.set_ylabel("on time at 2 x deadline (%)")
+    ax.set_ylim(0, 102)
+    ax.legend(fontsize=7, loc="lower left", frameon=False)
+    save(fig, "fig_droplet_count")
+
+
 def fig_realistic_robustness():
     """The realistic boards' lead under every variation tested (Exps 220, 230, 237, 243, 253, 257)."""
     def rows(path):
@@ -542,6 +568,7 @@ def main():
     fig_prior_objective()
     fig_realistic_robustness()
     fig_cost_form()
+    fig_droplet_count()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

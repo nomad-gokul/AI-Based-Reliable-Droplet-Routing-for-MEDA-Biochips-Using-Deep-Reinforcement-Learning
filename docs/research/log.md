@@ -54,6 +54,16 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (4): a figure for the realistic boards (figure 11)
+
+`figures/fig_realistic.*`: headline on time on the frozen 30 x 30 Elfar boards against the most realistic boards
+(Exp 220), and chip life on L-elfar against L-elfar-real (Exp 221), for ours, health-aware A*, Shiro 2022 and A*
+(A* was not run over chip life). Read from `results/realistic/SUMMARY.md`; nothing rescored. It shows the
+compounding of Exp 220: health-aware A* collapses under the h + w rule, Shiro 2022 stays low on the soft chip, and
+ours keeps or raises its level.
+
+Files: `experiments/make_figures.py` (fig_realistic), `figures/fig_realistic.png`, `figures/fig_realistic.pdf`.
+
 ## 2026-12-30 (3): a sudden sensor fault on the realistic chip-life track (Experiment 229)
 
 Track (frozen) L-elfar-real-step: L-elfar-real with the sensor correct for 150 jobs, then 0.25 low. Per-job success

@@ -24,6 +24,9 @@ Figures for the main findings, rebuilt from stored results (backlog T3). Writes 
 10. fig_blockage:       on time against blockage level on the four frozen 30 x 30 boards, ours, health-aware A*,
                         Shiro 2022 and A* (results/published_v1); the shaded levels are each board's headline
                         (medium + hard) settings.
+11. fig_realistic:      headline on time on the frozen 30 x 30 Elfar boards against the most realistic boards (30 x 60,
+                        Shiro et al.'s diagonal rule, 2 x 2 fault clusters; Exp 220) and chip life on L-elfar against
+                        L-elfar-real (Exp 221), ours, health-aware A*, Shiro 2022, A*.
 """
 import os
 import re
@@ -359,6 +362,41 @@ def fig_blockage():
     plt.close(fig)
 
 
+def fig_realistic():
+    rows = {r[0]: r for r in table(os.path.join(RES, "realistic", "SUMMARY.md"))[1:] if len(r) > 6}
+    hdr = table(os.path.join(RES, "realistic", "SUMMARY.md"))[0]
+    names = (("Health- and velocity-aware reshaping (ours)", "ours", C["ours"]),
+             ("Health-aware A*", "health-aware A*", C["health-astar"]),
+             ("Shiro 2022", "Shiro 2022", C["shiro2022"]), ("A*", "A*", C["astar"]))
+    col = {h: i for i, h in enumerate(hdr)}
+    life = {r[0]: r for r in table(os.path.join(RES, "realistic", "SUMMARY.md")) if r[0].startswith("L-elfar")}
+    lcol = {"Health- and velocity-aware reshaping (ours)": 1, "Health-aware A*": 2, "Shiro 2022": 3}
+    panels = (("soft chip (V-soft-elfar)", "V-soft-elfar", "V-soft-elfar-real", rows),
+              ("walled chip (V-hard-elfar)", "V-hard-elfar", "V-hard-elfar-real", rows),
+              ("chip life (L-elfar)", "L-elfar", "L-elfar-real", life))
+    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.9), sharey=True)
+    w = 0.2
+    for ax, (title, a, b, src) in zip(axes, panels):
+        for j, (n, lab, c) in enumerate(names):
+            if src is life and n not in lcol:
+                continue
+            idx = lcol[n] if src is life else col[n]
+            v = [float(src[t][idx].rstrip(" %")) for t in (a, b)]
+            ax.bar(np.arange(2) + (j - 1.5) * w, v, w * 0.9, color=c, label=lab, zorder=3)
+        ax.set_xticks([0, 1], ["30 x 30 (frozen)", "realistic"], fontsize=8)
+        ax.set_title(title, fontsize=9, color=INK)
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("on time (%)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, 1.0))
+    fig.text(0.01, 0.005, "Realistic: 30 x 60 chip, Elfar's move model, Shiro et al.'s diagonal rule (h + w), 2 x 2 fault "
+             "clusters (boards only). Boards: v1.0 headline; chip life: per-job success, A* not run.", fontsize=6.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.9))
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(OUT, f"fig_realistic.{ext}"), dpi=200)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -371,6 +409,7 @@ def main():
     fig_robustness()
     fig_bioassays()
     fig_blockage()
+    fig_realistic()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

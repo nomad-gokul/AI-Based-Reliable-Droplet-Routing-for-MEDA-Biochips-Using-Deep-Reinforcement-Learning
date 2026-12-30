@@ -1,4 +1,4 @@
-# Core evidence: the experiments a paper would rest on (as of Experiment 257)
+# Core evidence: the experiments a paper would rest on (as of Experiment 258)
 
 A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
 `findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.
@@ -13,12 +13,12 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 | Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule, realistic boards) | 56, 137, 186, 194, 234 | |
 | All three parts are needed | health x speed x shape ablation: every main effect > 0 on every board; on the realistic boards they reinforce each other (health x speed and speed x shape > 0, repeated on fresh task sets); health x speed needs the diagonal rule and holds for single routes only; over chip life all main effects and speed x shape hold | 35, 196, 197, 213, 231, 232, 235, 236, 239 | fig_ablation, fig_interactions |
 | Never behind on any setting | 0 of 3,018 per-setting comparisons behind | 205-210, 214, 220, 222, 233, 237 | |
-| The most realistic board | +35.2 (soft) and +20.0 (walls); +32.5 and +20.5 on fresh task sets; ahead under every variation tested | 220, 230, 237, 243, 253, 257 | fig_realistic, fig_realistic_robustness |
+| The most realistic board | +35.2 (soft) and +20.0 (walls); +32.5 and +20.5 on fresh task sets; ahead under every variation tested | 220, 230, 237, 243, 253, 257, 258 | fig_realistic, fig_realistic_robustness |
 | Over a chip's life | first on all 29 chip-life tracks (Exp 250); +3.7 (L-elfar, 30 x 30), +6.1 (60 x 60), +10.2 (realistic track; +9.5 on ten fresh chips), ahead on 10/10 chips | 34, 128, 221, 241, 250 | fig_chip_life |
 | Robustness | chip size, deadlines, wrong move model, fault clusters, fresh task sets | 36, 41, 143, 176-181, 203, 212 | fig_robustness, fig_chip_size |
 | Several droplets | first on all 18 multi-droplet tracks (Exp 252); joint planning ahead of every sequential router (+8.5 to +37; +11.0 on a fresh realistic set) | 86-99, 184, 209, 214, 222, 242, 252 | fig_droplets |
 | Cheap to run | tens of ms per plan up to 90 x 90; the exact optimum 5-17 x slower; Elfar et al.'s formal synthesis 5-48 s per job (their report) | 43, 238 | |
-| Statistics | 440 of 440 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
+| Statistics | 448 of 448 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
 
 ## Claim 2: self-calibrating health sensing
 

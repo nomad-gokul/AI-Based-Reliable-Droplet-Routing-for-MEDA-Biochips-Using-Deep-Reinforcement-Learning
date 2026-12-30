@@ -369,6 +369,10 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 220: every realism o
     TRACKS[f"{_b}-real-b1"] = _sensor(TRACKS[f"{_b}-real"], f"{_b}-real-b1", 1)   # Experiment 243
     TRACKS[f"{_b}-real-v20"] = _volume(TRACKS[f"{_b}-real"], f"{_b}-real-v20", 20)   # Experiment 253
     TRACKS[f"{_b}-real-n20"] = _noisy(TRACKS[f"{_b}-real"], f"{_b}-real-n20", 0.2)   # Experiment 257
+for _b in ("V-soft", "V-hard"):    # Experiment 258: the same realism options under the mean-health move model
+    TRACKS[f"{_b}-real"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-real", diag_sum=True, cluster=2,
+                                    description=TRACKS[f"{_b}-30x60"].description + " Shiro et al.'s diagonal rule "
+                                    "and dead electrodes in 2 x 2 clusters as well (Experiment 258).")
 TRACKS["L-elfar-real"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-real", diag_sum=True,
                                   description=TRACKS["L-elfar-30x60"].description + " Shiro et al.'s diagonal rule "
                                   "as well (Experiment 221).")

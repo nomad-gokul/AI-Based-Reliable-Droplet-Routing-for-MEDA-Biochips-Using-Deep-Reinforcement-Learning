@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "router": "health-astar",
+  "citation": "health-aware A*: step cost 1/p, as in Elfar et al. (TCAD 2023) baselines",
+  "uses_health": true,
+  "reshapes": false,
+  "track": "V-soft-real",
+  "quick": false,
+  "seconds": 16.7,
+  "commit": "e86d3f4",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "blockage": 0.1,
+   "n": 300,
+   "on_time": 130,
+   "on_time_ci95": [
+    0.3784503374689363,
+    0.48990211986409515
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 137.1,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.2,
+   "n": 300,
+   "on_time": 107,
+   "on_time_ci95": [
+    0.3045865042894623,
+    0.41237127897655523
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 139.42666666666668,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.3,
+   "n": 300,
+   "on_time": 66,
+   "on_time_ci95": [
+    0.17682672204095912,
+    0.2702535987577729
+   ],
+   "delivered": 300,
+   "delivered_ci95": [
+    0.9873565700022643,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 156.75,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.4,
+   "n": 300,
+   "on_time": 21,
+   "on_time_ci95": [
+    0.04623659396060609,
+    0.10463675583744661
+   ],
+   "delivered": 295,
+   "delivered_ci95": [
+    0.9615840563782944,
+    0.9928606279572277
+   ],
+   "mean_time_delivered": 190.47457627118644,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.5,
+   "n": 300,
+   "on_time": 8,
+   "on_time_ci95": [
+    0.013572906766976815,
+    0.051729540297546284
+   ],
+   "delivered": 292,
+   "delivered_ci95": [
+    0.9482704597024538,
+    0.9864270932330232
+   ],
+   "mean_time_delivered": 218.25,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.6,
+   "n": 300,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.0034065567627181124,
+    0.028984004635062833
+   ],
+   "delivered": 268,
+   "delivered_ci95": [
+    0.8532958822657974,
+    0.9234246194693172
+   ],
+   "mean_time_delivered": 282.72014925373134,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.7,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 238,
+   "delivered_ci95": [
+    0.7439440144288735,
+    0.8353051733057882
+   ],
+   "mean_time_delivered": 356.12605042016804,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.8,
+   "n": 300,
+   "on_time": 1,
+   "on_time_ci95": [
+    0.0005886425761407379,
+    0.018637164554943353
+   ],
+   "delivered": 102,
+   "delivered_ci95": [
+    0.2887193090239354,
+    0.3953265885753401
+   ],
+   "mean_time_delivered": 439.72549019607845,
+   "reshapes_per_task": 0.0
+  },
+  {
+   "blockage": 0.9,
+   "n": 300,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.012643429997735661
+   ],
+   "delivered": 10,
+   "delivered_ci95": [
+    0.018204749873650852,
+    0.0602624514575691
+   ],
+   "mean_time_delivered": 290.0,
+   "reshapes_per_task": 0.0
+  }
+ ]
+}

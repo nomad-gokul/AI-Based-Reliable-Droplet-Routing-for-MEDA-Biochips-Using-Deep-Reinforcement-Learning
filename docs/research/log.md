@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (48): the realistic options under the mean-health move model (Experiment 258)
+
+Tracks (frozen) V-soft-real and V-hard-real: the mean-health 30 x 60 boards (Exp 182) with Shiro et al.'s diagonal rule
+and 2 x 2 clusters, the same options as V-*-elfar-real. Five planners, each board's own tiers:
+  | board | move model | ours | next best | lead |
+  |---|---|---|---|---|
+  | soft | mean health | 51.0 % | Shiro 2022 21.8 % | +29.2 [+26.1, +32.3] |
+  | soft | Elfar frontier (Exp 220) | 48.7 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | walls | mean health | 63.3 % | Shiro 2022 51.3 % | +12.0 [+10.6, +13.6] |
+  | walls | Elfar frontier (Exp 220) | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+
+What this says
+- The realistic options give a large lead under either move model, so the realistic result is not an artefact of
+  Elfar's frontier model; the frontier model makes it larger (+6 and +8 points), as on the other boards. Holm with
+  the 8 new claims: 337 of 337, 448 of 448 in all. Frozen tasks: 2,230 fingerprints over 215 tracks, 0 mismatches.
+
+Files: `medabench/tracks.py` (V-soft-real, V-hard-real), `medabench/tasks/V-*-real.json`,
+`experiments/exp258_meanhealth_real.py`, `results/realistic/SUMMARY_meanhealth.md`, `results/realistic/V-{soft,hard}-real_long.csv`,
+`results/benchmark/V-{soft,hard}-real/`.
+
 ## 2026-12-30 (47): a figure for the realistic boards' robustness
 
 `figures/fig_realistic_robustness.*`: the lead of ours over the next best router (95 % CI) on the soft and walled

@@ -57,6 +57,9 @@ def _copy_rules(proxy, chip):
     for a in ("diag_sum", "reshape_one", "reshape_anchor"):
         if getattr(chip, a, False):
             setattr(proxy, a, True)
+    for a in ("reshape_mult", "move_overhead"):    # Exps 290-291 (no router used in those experiments plans on a proxy)
+        if a in vars(chip):
+            setattr(proxy, a, getattr(chip, a))
 
 
 # ---------------------------------------------------------------- ablations (Experiment 35)

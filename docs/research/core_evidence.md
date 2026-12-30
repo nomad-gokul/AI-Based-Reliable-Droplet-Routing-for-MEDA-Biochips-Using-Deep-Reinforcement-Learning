@@ -1,4 +1,4 @@
-# Core evidence: the experiments a paper would rest on (as of Experiment 293)
+# Core evidence: the experiments a paper would rest on (as of Experiment 294)
 
 A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
 `findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.

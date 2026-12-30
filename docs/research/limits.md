@@ -61,6 +61,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    reshaping 92.5-98.8 %); planning in time is ahead only with six droplets, and clearly only over the published
    routers (Exp 292). Over a chip's life the lead survives the weak link under Elfar wear (+14.2 over health-aware A*,
    +44.9 over Shiro 2022, all 10 chips) but not under mean-health wear, where every router is at 98-100 % (Exp 293).
+   Both parts of ours still add to that life lead (shape changes +8.5, durations +10.4), while on the fresh walled
+   board with the weak link neither adds anything (+0.9 and +0.0; Exp 294).
 
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.

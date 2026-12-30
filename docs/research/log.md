@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (85): which part of ours pays with a weak shape-speed link (Experiment 294)
+
+Ours against its two halves on the v1.0 and the 6-extra-step boards: abl-health-time (same expected-time cost, fixed
+3 x 4 shape), abl-health-reshape (expected attempts 1 / p with reshaping, durations ignored) and health-aware A*
+(neither). Single droplet: headline on time over the tiers set by the five planners (as Exp 291); chip life: share
+of jobs on time, 10 chips. Ours minus each, 95 % CI:
+  | track | ours | fixed shape | durations ignored | health-aware A* |
+  |---|---|---|---|---|
+  | V-soft-elfar-real | 48.7 % | 30.7 % (+18.0 [+14.7, +21.3]) | 13.3 % (+35.3 [+31.5, +39.2]) | 13.5 % (+35.2 [+31.3, +39.0]) |
+  | V-soft-elfar-real-o6 | 46.6 % | 41.3 % (+5.2 [+3.7, +6.8]) | 41.3 % (+5.2 [+3.8, +6.8]) | 37.6 % (+9.0 [+7.1, +10.9]) |
+  | V-hard-elfar-real | 50.2 % | 25.3 % (+24.8 [+23.0, +26.7]) | 13.1 % (+37.0 [+35.0, +39.0]) | 11.4 % (+38.8 [+36.8, +40.7]) |
+  | V-hard-elfar-real-o6 | 52.0 % | 51.1 % (+0.9 [+0.3, +1.6]) | 52.0 % (+0.0 [+0.0, +0.0]) | 51.1 % (+0.9 [+0.3, +1.6]) |
+  | L-elfar-real (chip life) | 37.5 % | 22.2 % (+15.3 [+14.0, +16.5]) | 16.6 % (+20.9 [+19.8, +22.3]) | 14.6 % (+22.9 [+21.5, +24.5]) |
+  | L-elfar-real-o6 (chip life) | 72.9 % | 64.4 % (+8.5 [+7.7, +9.3]) | 62.5 % (+10.4 [+9.7, +11.1]) | 58.7 % (+14.2 [+13.5, +14.9]) |
+
+What this says
+- With the weak link both halves shrink together, as expected: when every step costs about the same, expected time
+  and expected attempts pick nearly the same routes (identical on the walled board), and changing shape buys little
+  speed. Over a chip's life both halves still add 8-10 points each, so the combined cost keeps its value where wear
+  makes health matter. Not added to the Holm family (descriptive ablation; each CI is clear of zero except the
+  walled board's +0.0).
+- Code: `_copy_rules` (medabench/routers.py) now passes reshape_mult and move_overhead to the planning proxies; no
+  router used in Exps 290-294 plans on a proxy, so no result changes.
+
+Files: `experiments/exp294_speed_link_parts.py`, `results/realistic/SUMMARY_speed_link_parts.md`,
+`results/realistic/V-*-elfar-real*_parts_long.csv`, `results/benchmark/{V-*-elfar-real-o6,L-elfar-real-o6}/abl-*`.
+
 ## 2026-12-30 (84): chip life with a weak shape-speed link (Experiment 293)
 
 Frozen L-elfar-real-o6 and L-simple-real-o6: L-elfar-real (Exp 221) and L-simple-real (Exp 259) with 6 extra time steps

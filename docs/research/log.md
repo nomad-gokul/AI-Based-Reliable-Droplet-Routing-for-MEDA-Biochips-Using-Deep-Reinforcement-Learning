@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (44): re-choosing the route after each failure closes part of the gap, but costs more than the optimum itself (Experiment 256)
+
+Following entry (43): hv-adaptive makes Exp 255's choice again after every failed step, from the droplet's position
+and for the time left (deadline from the public rule); ours' expected-time route stays unless another is at least 1
+point more likely to arrive. Headline on time, adaptive minus ours, 95 % CI, and run time with four workers:
+  | board | ours | adaptive | optimum | adaptive - ours | gap closed | run time: ours / adaptive / optimum (s) |
+  |---|---|---|---|---|---|---|
+  | V-soft | 47.1 % | 47.9 % | 48.7 % | +0.8 [-0.2, +1.8] | 50 % | 15 / 1,052 / 162 |
+  | V-hard | 52.1 % | 52.1 % | 52.7 % | +0.1 [-0.3, +0.4] | 9 % | 5 / 70 / 41 |
+  | V-soft-elfar | 46.4 % | 46.6 % | 47.6 % | +0.1 [-0.8, +0.9] | 10 % | 39 / 3,146 / 160 |
+  | V-hard-elfar | 30.9 % | 31.9 % | 33.3 % | +1.0 [+0.1, +1.9] | 42 % | 8 / 199 / 38 |
+  | V-hard-elfar-real | 50.2 % | 50.8 % | 51.3 % | +0.7 [+0.2, +1.2] | 62 % | 36 / 1,340 / 168 |
+(The realistic soft board was not run: at this rate it would take several hours.)
+
+What this says
+- Adapting during the run is what closes the gap, as entry (43) inferred: up to 62 % of it, clear of zero on the two
+  walled Elfar boards. But this heuristic re-planning (five plans after every failed step) is 2 to 20 times slower
+  than the exact DP, which closes all of it. So it is no cheap middle ground: where the extra 1-2 points matter, the
+  DP is the better tool, and ours remains the fast choice. Not added to the Holm family; kept as a documented router.
+
+Files: `medabench/routers.py` (hv-adaptive), `experiments/exp256_adaptive.py`, `results/deadline_optimum/SUMMARY_adaptive.md`,
+`results/deadline_optimum/*_adaptive_long.csv`, `results/benchmark/*/hv-adaptive.*`.
+
 ## 2026-12-30 (43): choosing the route for the deadline does not close the last points to the optimum (Experiment 255)
 
 Question: ours is 1-2 points below the on-time optimum (Exps 56, 234). Can a cheap choice among fixed routes close

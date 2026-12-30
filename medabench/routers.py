@@ -141,6 +141,46 @@ class HVPickOnTime(_ShapePlanner):
         return best
 
 
+@register
+class HVAdaptive(HVPickOnTime):
+    """Ours, re-choosing the route after every failed step for the time left: at the start and after each failure,
+    the five candidate routes from the droplet's current state are compared by their on-time probability for the
+    remaining time (deadline from the public v1.0 rule), and ours' expected-time route is replaced only when another
+    is at least 1 point more likely. After the deadline it follows ours' route. Not a published router (Experiment 256)."""
+    name = "hv-adaptive"
+    citation = "ours, route re-chosen for the time left after every failed step (Experiment 256)"
+
+    def _choose(self, chip, start, goal, D):
+        best, best_p = None, -1.0
+        for c in self.costs:
+            path = plan(chip, start, goal, c, True)
+            if not path:
+                continue
+            q = _on_time_prob(chip, start, path, D) if D > 0 else 0.0
+            if best is None or q > best_p + self.margin:
+                best, best_p = path, q
+        return best
+
+    def route(self, chip, start, goal, act):
+        ref = plan(chip, start, goal, "time", True)
+        if ref is None:
+            return
+        D = min(int(np.ceil(self.slack * sum(d for _, d, _ in ref))), act.budget)
+        path = self._choose(chip, start, goal, D)
+        while path:
+            for v, _, _ in path:
+                r = act.attempt(v)
+                if r is None:
+                    return
+                if not r:                                   # failed: re-choose for the time left
+                    left = D - act.time
+                    path = (self._choose(chip, act.state, goal, left) if left > 0
+                            else plan(chip, act.state, goal, "health_time", True))
+                    break
+            else:
+                return
+
+
 # ---------------------------------------------------------------- sensor-aware planning (Experiment 49)
 @register
 class HVReshapingMidpoint(_ShapePlanner):

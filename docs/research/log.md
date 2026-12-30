@@ -54,6 +54,31 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (19): planning time against chip size (Experiment 238)
+
+Exp 43 measured planning time on V-soft only. Wall-clock ms per task, median / 90th percentile over 30 tasks at
+each board's middle setting, one process (the machine was otherwise idle, but read the numbers as relative); the
+deadline-aware DP has no separate plan step, so its whole route() call is timed:
+  | router | 30 x 30 (V-soft-elfar) | 60 x 60 (V-soft-elfar-s60) | 90 x 90 (V-soft-s90) | realistic, soft | realistic, walls |
+  |---|---|---|---|---|---|
+  | A* | 1.2 / 4.2 | 5.1 / 11.2 | 7.3 / 13.7 | 2.0 / 7.6 | 1.8 / 5.0 |
+  | Health-aware A* | 4.9 / 11.4 | 15.5 / 32.1 | 17.1 / 36.4 | 9.1 / 26.6 | 3.4 / 8.2 |
+  | Keszocze 2017 | 3.0 / 8.5 | 9.5 / 32.5 | 12.2 / 33.5 | 4.8 / 17.2 | 5.3 / 16.6 |
+  | Shiro 2022 | 5.6 / 13.7 | 19.7 / 40.6 | 20.1 / 68.7 | 12.1 / 35.3 | 8.2 / 28.7 |
+  | ours | 18.2 / 38.8 | 55.7 / 116.9 | 59.5 / 132.8 | 39.5 / 92.6 | 13.3 / 32.1 |
+  | deadline-aware DP | 85.4 / 129.3 | 446.2 / 581.7 | 989.2 / 1624.7 | 217.2 / 335.9 | 114.2 / 170.7 |
+(The 90 x 90 board uses the mean-health model; there is no Elfar-model 90 x 90 track.)
+
+What this says
+- Ours plans in tens of milliseconds, under 0.14 s at the 90th percentile even on a 90 x 90 chip: about 3 times
+  Shiro 2022 and 2 to 4 times health-aware A*, and 5 to 17 times faster than the exact optimum, whose cost grows
+  fastest with chip size (17 times ours at 90 x 90). So the 1-3 points that ours leaves below the optimum buy a large
+  saving in planning time, which matters most on large chips.
+- How these times compare with one actuation step on a real MEDA chip is not checked; it needs a hardware figure
+  from the literature.
+
+Files: `experiments/exp238_decision_time_scale.py`, `results/decision_time/SUMMARY_scale.md`.
+
 ## 2026-12-30 (18): Holm with the deadline claims of Experiment 237
 
 `exp177_holm_dec29.py` now also takes ours against each of the four other planners on the four realistic sets

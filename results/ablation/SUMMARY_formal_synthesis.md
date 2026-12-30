@@ -31,3 +31,16 @@ Chip life (share of jobs on time; bootstrap over 10 chips; chips where ours is a
 | L-elfar-ds | 16.7 % | 32.0 % | +15.3 [+14.4, +16.2] | 10/10 |
 | L-elfar-30x60 | 24.9 % | 31.5 % | +6.6 [+5.8, +7.6] | 10/10 |
 | L-elfar-real | 16.6 % | 37.5 % | +20.9 [+19.8, +22.3] | 10/10 |
+
+At looser deadlines (tiers from the five planners at that deadline):
+
+| board | deadline | stand-in | ours | ours minus it (95 % CI) |
+|---|---|---|---|---|
+| V-soft-elfar | 2 T | 33.3 % | 40.5 % | +7.2 [+4.3, +10.0] |
+| V-soft-elfar | 3 T | 48.3 % | 53.5 % | +5.2 [+2.5, +8.0] |
+| V-hard-elfar | 2 T | 37.5 % | 38.8 % | +1.3 [+0.5, +2.3] |
+| V-hard-elfar | 3 T | 34.9 % | 35.1 % | +0.2 [+0.0, +0.4] |
+| V-soft-elfar-real | 2 T | 19.6 % | 42.9 % | +23.3 [+20.7, +26.2] |
+| V-soft-elfar-real | 3 T | 40.3 % | 55.7 % | +15.3 [+12.3, +18.3] |
+| V-hard-elfar-real | 2 T | 35.1 % | 50.4 % | +15.3 [+13.0, +17.7] |
+| V-hard-elfar-real | 3 T | 51.2 % | 52.0 % | +0.8 [+0.2, +1.4] |

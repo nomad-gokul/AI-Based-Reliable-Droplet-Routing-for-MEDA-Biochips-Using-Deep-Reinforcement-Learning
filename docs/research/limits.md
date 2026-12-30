@@ -12,7 +12,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    the same ones. No router could do better there: at 2 x the exact optimum is 34.6 %, which ours reaches, and
    Shiro 2022 is 0.3 points below it (Exp 59). Under Elfar's move model the lead stays (+9.7 at 2 x, +3.2 at 3 x;
    Exps 144, 181). On the realistic walled board it narrows to +1.3 [+0.7, +2.1] at 3 x (fresh tasks +1.7), small but
-   clear of zero (Exp 237).
+   clear of zero (Exp 237). Against the closest prior objective (Elfar et al.'s, Exp 245) the gap there is +0.8 at
+   3 x (+0.2 on V-hard-elfar).
 2. **Soft chips with faults in large blocks.** At the same density, the lead over health-aware A* falls from +9.6
    (scattered) to +6.3 (2 x 2) and +2.7 [+1.6, +3.8] (4 x 4) on V-soft, and from +9.2 to +3.6 on V-soft-elfar
    (Exp 212). There nearly all the gain is from reading health (+23.6), which health-aware A* also does; speed and

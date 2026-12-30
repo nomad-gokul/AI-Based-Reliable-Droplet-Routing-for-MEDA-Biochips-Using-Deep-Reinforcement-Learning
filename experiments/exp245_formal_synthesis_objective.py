@@ -57,6 +57,21 @@ def main():
         md.append(f"| {t} | {100 * L['abl-health-reshape'].mean():.1f} % | {100 * L['hv-reshaping'].mean():.1f} % | "
                   f"{100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}] | "
                   f"{(L['hv-reshaping'] > L['abl-health-reshape']).sum()}/{len(L['hv-reshaping'])} |")
+    md += ["", "At looser deadlines (tiers from the five planners at that deadline):", "",
+           "| board | deadline | stand-in | ours | ours minus it (95 % CI) |", "|---|---|---|---|---|"]
+    for tr, f in SINGLE:
+        if not tr.endswith(("elfar", "elfar-real")):
+            continue
+        data = scoring.load(os.path.join(A, f))
+        five = {s: {n: v for n, v in data[s].items() if n not in ABL} for s in data}
+        for sl in (2.0, 3.0):
+            tiers = scoring.tiers_from_results(five, sl)
+            S = [s for s in sorted(data) if tiers[s] in scoring.HEADLINE_TIERS]
+            h = {n: sum(scoring.on_time(data[s][n], sl).mean() for s in S) / len(S) for n in (OURS, SYN)}
+            d = scoring.bootstrap_diff([(scoring.on_time(data[s][OURS], sl), scoring.on_time(data[s][SYN], sl)) for s in S],
+                                       n_boot=5000)
+            md.append(f"| {tr} | {sl:g} T | {100 * h[SYN]:.1f} % | {100 * h[OURS]:.1f} % | "
+                      f"{100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}] |")
     open(os.path.join(A, "SUMMARY_formal_synthesis.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 

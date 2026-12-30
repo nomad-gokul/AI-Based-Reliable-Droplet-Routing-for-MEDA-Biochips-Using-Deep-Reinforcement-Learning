@@ -54,6 +54,22 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (28): the closest prior objective at looser deadlines (Experiment 245, second table)
+
+The Exp 245 stand-in (Elfar et al.'s min-expected-cycles objective with morphing) against ours at 2 T and 3 T, tiers
+from the five planners at that deadline, 95 % CI:
+  | board | 2 T | 3 T |
+  |---|---|---|
+  | V-soft-elfar | +7.2 [+4.3, +10.0] | +5.2 [+2.5, +8.0] |
+  | V-hard-elfar | +1.3 [+0.5, +2.3] | +0.2 [+0.0, +0.4] |
+  | V-soft-elfar-real | +23.3 [+20.7, +26.2] | +15.3 [+12.3, +18.3] |
+  | V-hard-elfar-real | +15.3 [+13.0, +17.7] | +0.8 [+0.2, +1.4] |
+
+What this says
+- On walled chips a loose deadline lets the cycle-count objective catch up almost fully (+0.2 and +0.8 at 3 T), as
+  for every router there (limit 1): slow but safe routes also arrive. On soft chips, and on the realistic walled
+  chip up to 2 T, the gap stays large. The paper should give the deadline with this comparison.
+
 ## 2026-12-30 (27): ours against the closest prior objective, Elfar et al.'s synthesis with morphing (Experiment 245)
 
 The novelty check's highest-overlap papers (Elfar et al., DATE 2021 and TCAD 2022) model health and morphing together

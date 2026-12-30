@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (29): regression check for Experiments 231-245
+
+Re-ran every analysis script added today (exp231 to exp245, exp236 for all four chip-life tracks) from the committed
+raw results: all exit cleanly and every regenerated table matches the committed one byte for byte (working tree clean
+afterwards). Exp 238's timings were not re-run, since they vary with the machine.
+
 ## 2026-12-30 (28): the closest prior objective at looser deadlines (Experiment 245, second table)
 
 The Exp 245 stand-in (Elfar et al.'s min-expected-cycles objective with morphing) against ours at 2 T and 3 T, tiers

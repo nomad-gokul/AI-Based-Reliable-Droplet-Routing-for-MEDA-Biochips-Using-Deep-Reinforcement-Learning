@@ -54,6 +54,30 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (72): the step cost inside the multi-droplet planner (Experiment 283)
+
+Routers joint-prioritised-st-time and joint-prioritised-st-health: the planner of Exp 280 (in space and time, over
+droplet orders, with the dependency graph) with Shiro et al.'s least-time cost and with min expected cycles, reshaping
+allowed. A task with no joint plan falls back to sequential reshaping with our cost in every variant. On time at the
+2 x deadline, mean over the settings of each droplet count, minus ours (expected time):
+  | track | droplets | ours | least time | minus ours | min expected cycles | minus ours |
+  |---|---|---|---|---|---|---|
+  | M-hard-r-real | 2 | 99.0 % | 79.0 % | -20.0 [-26.0, -14.5] | 59.0 % | -40.0 [-47.0, -33.0] |
+  | M-hard-r-real | 3 | 98.0 % | 73.0 % | -25.0 [-31.5, -19.0] | 62.0 % | -36.0 [-43.0, -29.0] |
+  | M-hard-r-real-k4 | 4 | 95.0 % | 67.5 % | -27.5 [-35.8, -19.2] | 58.3 % | -36.7 [-45.0, -28.3] |
+  | M-hard-r-real-k56 | 5 | 95.0 % | 56.2 % | -38.7 [-48.8, -28.7] | 46.2 % | -48.8 [-58.8, -37.5] |
+  | M-hard-r-real-k56 | 6 | 93.7 % | 53.8 % | -40.0 [-52.5, -27.5] | 30.0 % | -63.7 [-73.8, -52.5] |
+
+What this says
+- Planning in time does not carry the multi-droplet result alone: with a published router's cost in the same planner
+  it loses 20 to 64 points, more with more droplets. Both parts are needed, our health- and speed-aware cost and
+  planning in time; this is the multi-droplet counterpart of the single-droplet ablation. With the least-time cost
+  the same planner even falls below sequential reshaping with our cost on 2-3 droplets (79.0 and 73.0 % against 93.5
+  and 86.0 %, Exp 282). Holm with 10 new claims: 433 of 433, 544 of 544 in all. Tests pass.
+
+Files: `medabench/multi.py` (joint-prioritised-st-time, -health), `experiments/exp283_multi_cost.py`,
+`results/m_hard/SUMMARY_multi_cost.md`, `results/m_hard/*_cost_long.csv`, `results/benchmark/*/joint-prioritised-st-{time,health}.*`.
+
 ## 2026-12-30 (71): does the order search matter? (Experiment 282)
 
 Router joint-prioritised-st-1order: prioritised planning in space and time with one droplet order only (longest task

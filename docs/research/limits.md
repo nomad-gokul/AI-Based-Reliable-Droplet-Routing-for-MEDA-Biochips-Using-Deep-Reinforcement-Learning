@@ -89,6 +89,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     within -1.3 to +0.5, every CI spanning zero; Exps 280, 281). The method should be described that way.
     Trying droplet orders adds 0 to 5 points (more with more droplets); with one order only it still beats sequential
     reshaping by far (88.8 % against 42.5 % with six droplets; Exp 282), so most of the gain is planning in time.
+    Planning in time is not enough on its own: with Shiro et al.'s cost in the same planner the realistic board loses
+    20-40 points, and with min expected cycles 36-64 (Exp 283). The gain needs both parts.
     The near-ceiling result is for 2-3 droplets: with four on the realistic board joint planning's lead over sequential
     reshaping is +24.2 [+15.8, +33.3], with five +35.0 and with six +51.2 (Exps 273, 274), so the headroom there is not
     exhausted.
@@ -97,6 +99,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 534 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 544 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

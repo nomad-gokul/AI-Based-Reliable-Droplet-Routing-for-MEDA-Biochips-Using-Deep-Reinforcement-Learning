@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-prioritised-st-health",
+  "citation": "prioritised planning in space and time over droplet orders with the min expected cycles step cost, reshaping allowed (Experiment 283)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r-real-k4",
+  "quick": false,
+  "seconds": 330.4,
+  "commit": "8c58e43",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.02,
+   "n": 30,
+   "on_time": 0,
+   "on_time_ci95": [
+    -1.3877787807814457e-17,
+    0.113517091390478
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 277.06666666666666,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.04,
+   "n": 30,
+   "on_time": 0,
+   "on_time_ci95": [
+    -1.3877787807814457e-17,
+    0.113517091390478
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 311.56666666666666,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.06,
+   "n": 30,
+   "on_time": 1,
+   "on_time_ci95": [
+    0.0059084379948573795,
+    0.16670751396958874
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 298.93333333333334,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.08,
+   "n": 30,
+   "on_time": 0,
+   "on_time_ci95": [
+    -1.3877787807814457e-17,
+    0.113517091390478
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 328.3666666666667,
+   "merges": 0
+  }
+ ]
+}

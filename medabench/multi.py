@@ -581,6 +581,11 @@ register(type("JointPrioritisedST", (JointHVReshaping,), dict(          # Experi
     name="joint-prioritised-st", max_nodes=0,
     citation="prioritised planning in space and time over droplet orders, executed with the action dependency graph "
              "(joint planning with no CBS nodes; Experiment 280)")))
+for _c, _lab in (("time", "least time (Shiro et al.'s cost)"), ("health", "min expected cycles")):   # Experiment 283
+    register(type(f"JointPrioritisedST_{_c}", (JointHVReshaping,), dict(
+        name=f"joint-prioritised-st-{_c}", max_nodes=0, cost=_c,
+        citation=f"prioritised planning in space and time over droplet orders with the {_lab} step cost, reshaping "
+                 "allowed (Experiment 283)")))
 register(type("JointPrioritisedST1", (JointHVReshaping,), dict(         # Experiment 282
     name="joint-prioritised-st-1order", max_nodes=0, max_orders=1,
     citation="prioritised planning in space and time, longest task first only (no order search), "

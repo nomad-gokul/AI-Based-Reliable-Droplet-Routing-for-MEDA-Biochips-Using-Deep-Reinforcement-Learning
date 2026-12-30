@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "router": "joint-prioritised-st-time",
+  "citation": "prioritised planning in space and time over droplet orders with the least time (Shiro et al.'s cost) step cost, reshaping allowed (Experiment 283)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-hard-r-real-k4",
+  "quick": false,
+  "seconds": 321.1,
+  "commit": "8c58e43",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.02,
+   "n": 30,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.03459925995971615,
+    0.25621441315266624
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 258.3,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.04,
+   "n": 30,
+   "on_time": 1,
+   "on_time_ci95": [
+    0.0059084379948573795,
+    0.16670751396958874
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 343.1333333333333,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.06,
+   "n": 30,
+   "on_time": 3,
+   "on_time_ci95": [
+    0.03459925995971615,
+    0.25621441315266624
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 330.1,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.08,
+   "n": 30,
+   "on_time": 4,
+   "on_time_ci95": [
+    0.05309569424218104,
+    0.2968168394441695
+   ],
+   "delivered": 30,
+   "delivered_ci95": [
+    0.8864829086095221,
+    1.0
+   ],
+   "mean_time_delivered": 337.6333333333333,
+   "merges": 0
+  }
+ ]
+}

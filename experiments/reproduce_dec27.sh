@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-269 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-271 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -234,5 +234,8 @@ run experiments/exp266_cycles_plus_time.py        # ~2 min; needs abl-health-lin
 run experiments/exp267_cost_exponent.py           # ~2 min; needs abl-time-k{05,075,125,15,2} on the four realistic boards (~30 min)
 run experiments/exp268_cost_exponent_life.py      # seconds; needs abl-time-k* on L-elfar-real and L-simple-real (~40 min)
 run experiments/exp269_cycles_plus_time_life.py   # seconds; needs abl-health-lin-{1,3,10} on L-elfar-real and L-simple-real (~25 min)
+run experiments/exp270_joint_plan_time.py         # ~25 min (the slowest joint plans take minutes)
+run experiments/exp271_joint_plan_time_n5.py      # ~5 min
+run experiments/exp271_joint_n5_scores.py         # ~1 min; needs joint-hv-nodes-5 on M-hard-r-real[-mh] (~5 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

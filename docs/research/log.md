@@ -54,6 +54,34 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (62): joint planning time on the realistic board (Experiments 270, 271)
+
+One plan per task (the first 10 tasks of every droplet count and blockage level, 40 tasks per row, one core, ms;
+median / 90th percentile / maximum):
+  | track | droplets | joint, CBS limit 120 | joint, CBS limit 5 | sequential reshaping |
+  |---|---|---|---|---|
+  | M-hard-r-real | 2 | 251 / 812 / 278,455 | 249 / 666 / 8,686 | 68 / 106 / 142 |
+  | M-hard-r-real | 3 | 618 / 8,535 / 27,073 | 468 / 1,662 / 5,476 | 116 / 203 / 269 |
+  | M-hard-r-real-mh | 2 | 111 / 1,357 / 172,069 | 110 / 1,364 / 10,215 | 42 / 70 / 89 |
+  | M-hard-r-real-mh | 3 | 277 / 4,831 / 22,846 | 227 / 1,132 / 2,486 | 74 / 121 / 149 |
+On time at the 2 x deadline, mean over settings (joint-hv-nodes-5 scored on both tracks):
+  | router | mean-health model | Elfar model |
+  |---|---|---|
+  | joint planning, limit 120 | 99.5 % | 98.3 % |
+  | joint planning, limit 5 | 98.8 % (-0.8 [-1.8, +0.0]) | 98.2 % (+0.0 [-0.7, +0.8]) |
+  | Shiro 2022 (sequential) | 91.0 % | 74.2 % |
+  | sequential reshaping (ours) | 90.2 % | 89.8 % |
+
+What this says
+- The joint plan's typical time is a fraction of a MEDA cycle (about 1 s), but its tail is long: one 2-droplet task
+  took 278 s with the 120-node limit. The 5-node limit (Exps 94-96) caps the worst case at 2.5-10 s for no clear
+  loss, and keeps every lead over the sequential routers (Holm with 6 new claims: 406 of 406, 517 of 517 in all).
+  A plan of several seconds still delays the start by several cycles; noted in limits.md, 11.
+
+Files: `experiments/exp270_joint_plan_time.py`, `experiments/exp271_joint_plan_time_n5.py`,
+`experiments/exp271_joint_n5_scores.py`, `results/planning_time_new/SUMMARY_joint_real{,_n5}.md`,
+`results/m_hard/SUMMARY_multi_real_n5.md`, `results/m_hard/M-hard-r-real*_n5_long.csv`, `results/benchmark/M-hard-r-real*/joint-hv-nodes-5.*`.
+
 ## 2026-12-30 (61): min expected cycles plus lambda x time over chip life (Experiment 269)
 
 abl-health-lin-{1,3,10} (Exp 266's best region) over 1,000 jobs on each of 10 chips; share on time, ours minus each:

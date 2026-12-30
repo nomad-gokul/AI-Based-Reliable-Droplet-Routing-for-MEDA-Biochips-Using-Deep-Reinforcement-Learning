@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (55): fewest cycles is not least time (Experiment 264)
+
+The 300 start and goal pairs of V-soft-elfar-real (level 0) on a fault-free 30 x 60 chip with h + w diagonals; planned
+duration over the least-time plan's:
+  | move model | plan | mean ratio | median | 90th pct | slower on | over 1.5 x | steps | reshapes |
+  |---|---|---|---|---|---|---|---|---|
+  | either | least time | 1.000 | 1.000 | 1.000 | 0 % | 0 % | 28.8 | 1.9 |
+  | either | min expected cycles | 1.559 | 1.526 | 2.002 | 100 % | 52 % | 21.6 | 0.0 |
+  | either | min expected cycles, ties by time | 1.184 | 1.205 | 1.275 | 95 % | 0 % | 21.6 | 0.0 |
+
+What this says
+- On a fault-free chip both move models give the same plans (every step succeeds). The cycle-count objective takes
+  the fewest steps with the fixed base shape and never reshapes, so it misses the faster shape; half its plans
+  would be late at the 1.5 T deadline before any fault. Breaking ties by time brings it to 1.18 x, but it still never
+  reshapes, because a reshape is an extra cycle. This is the mechanism behind Exps 245-247, 261 and 263.
+- Not explained yet: in the bioassays (Exp 263) breaking ties helped far less (PCR 2,274 against 2,320 time units,
+  ours 1,534) than these single transports suggest.
+
+Files: `experiments/exp264_cycles_vs_time.py`, `results/ablation/SUMMARY_cycles_vs_time.md`.
+
 ## 2026-12-30 (54): the closest prior objective's bioassay loss is not its ties (Experiment 263)
 
 abl-health-reshape-tb (Exp 247: min expected cycles, equal costs broken by least time) on the six realistic bioassay

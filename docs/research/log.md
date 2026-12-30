@@ -54,6 +54,15 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (12): the per-setting check on the fresh realistic task sets (Experiment 233)
+
+Exp 220's per-setting rule (Exp 205) on V-soft-elfar-real-alt1 and V-hard-elfar-real-alt1. Ours is behind no other
+planner on any setting: 55 pairs ahead, 13 level, 0 behind (frozen sets, Exp 220: 55, 13, 0). Worst pairs: soft
+chip, the excluded b0.70 setting against health-aware A*, +0.0 [-1.0, +1.0]; walled chip, b0.20 (hard) against
+Shiro 2022, +3.0 [+0.0, +6.0] (frozen +6.0). The never-behind count is now 2,610 comparisons.
+
+Files: `experiments/exp233_per_setting_real_fresh.py`, `results/fresh_task_sets/SUMMARY_per_setting.md`.
+
 ## 2026-12-30 (11): where the realistic boards' interactions come from (analysis of Exps 35, 196, 197, 213, 231)
 
 No new runs. The two-way interactions on the Elfar-model boards, read from the committed ablation summaries

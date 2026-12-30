@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (20): health x speed over chip life on four tracks (Experiment 239)
+
+Exp 236 left open why health x speed is negative over chip life. The same eight-corner ablation over the 10 chips of
+L-elfar (30 x 30), L-elfar-ds (30 x 30, diagonal rule) and L-elfar-30x60, with the 11 missing corners run now; share
+of jobs on time over chip life, contrasts / 4, 95 % paired bootstrap over chips, chips > 0 in brackets:
+  | effect | L-elfar | L-elfar-ds | L-elfar-30x60 | L-elfar-real (Exp 236) |
+  |---|---|---|---|---|
+  | health | +9.5 (10/10) | +11.3 (10/10) | +11.5 (10/10) | +12.1 (10/10) |
+  | speed | +5.0 (10/10) | +13.6 (10/10) | +5.3 (10/10) | +15.5 (10/10) |
+  | shape | +2.3 (10/10) | +5.6 (10/10) | +4.6 (10/10) | +8.5 (10/10) |
+  | health x speed | -3.5 [-4.0, -3.0] (0/10) | -2.3 [-2.8, -1.8] (0/10) | -2.2 [-2.7, -1.6] (0/10) | -1.2 [-1.6, -0.8] (1/10) |
+  | health x shape | -0.1 | -0.9 | +0.9 | +0.1 |
+  | speed x shape | +1.9 (10/10) | +5.3 (10/10) | +3.6 (10/10) | +7.5 (10/10) |
+  | health x speed x shape | -0.4 | -1.2 | -0.1 | -0.8 |
+
+What this says
+- Over chip life health x speed is negative on every track, so it is a property of chip life, not of the realistic
+  rules. The diagonal rule and the larger chip each move it towards zero (-3.5 to -2.3 and -2.2), and together they
+  give the least negative value (-1.2), the same direction as for single routes (Exps 197, 231).
+- Every main effect is positive on all 10 chips on all four tracks, and speed x shape is positive on all 40 chips.
+  So over chip life the three parts each help and speed and shape reinforce; health and speed partly cover for each
+  other. A likely reason, not tested: as a chip wears, the cells that are likely to fail are also the ones a
+  time-aware router avoids, because a failed step costs time, so speed already gives some of health's benefit.
+
+Files: `experiments/exp236_ablation_life_real.py` (TRACK=...), `results/ablation/SUMMARY_life_{L-elfar,L-elfar-ds,L-elfar-30x60}.md`,
+`results/benchmark/L-elfar{,-ds,-30x60}/` (the new corners).
+
 ## 2026-12-30 (19): planning time against chip size (Experiment 238)
 
 Exp 43 measured planning time on V-soft only. Wall-clock ms per task, median / 90th percentile over 30 tasks at

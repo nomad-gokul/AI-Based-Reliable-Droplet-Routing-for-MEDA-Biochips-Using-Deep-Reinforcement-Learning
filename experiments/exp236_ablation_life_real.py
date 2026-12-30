@@ -6,6 +6,7 @@ life. 2^3 factorial contrasts / 4 with a paired bootstrap over chips (the same c
 
     python -m medabench.score --router R --track L-elfar-real   (R = each corner not yet run)
     python experiments/exp236_ablation_life_real.py
+    TRACK=L-elfar|L-elfar-ds|L-elfar-30x60 python experiments/exp236_ablation_life_real.py   # Exp 239
 """
 import os
 import sys
@@ -17,7 +18,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments"))
 import exp231_ablation_real as e231                               # noqa: E402
 
-TRACK = "L-elfar-real"
+TRACK = os.environ.get("TRACK", "L-elfar-real")      # Exp 239: L-elfar, L-elfar-ds, L-elfar-30x60
 OUT = os.path.join(ROOT, "results", "ablation")
 
 
@@ -38,7 +39,7 @@ def main():
         lo, hi = np.percentile(per_chip[idx].mean(1), [2.5, 97.5])
         md.append(f"| {name} | {100 * per_chip.mean():+.1f} | [{100 * lo:+.1f}, {100 * hi:+.1f}] | "
                   f"{(per_chip > 0).sum()}/{n} |")
-    open(os.path.join(OUT, "SUMMARY_life_real.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(OUT, "SUMMARY_life_real.md" if TRACK == "L-elfar-real" else f"SUMMARY_life_{TRACK}.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
 

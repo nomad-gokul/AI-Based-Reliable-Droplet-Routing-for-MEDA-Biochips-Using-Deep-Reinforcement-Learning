@@ -1,4 +1,4 @@
-# Core evidence: the experiments a paper would rest on (as of Experiment 242)
+# Core evidence: the experiments a paper would rest on (as of Experiment 243)
 
 A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
 `findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.
@@ -16,7 +16,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 | Robustness | chip size, deadlines, wrong move model, fault clusters, fresh task sets | 36, 41, 143, 176-181, 203, 212 | fig_robustness, fig_chip_size |
 | Several droplets | joint planning ahead of every sequential router (+8.5 to +37; +11.0 on a fresh realistic set) | 86-99, 184, 209, 214, 222, 242 | fig_droplets |
 | Cheap to run | tens of ms per plan up to 90 x 90; the exact optimum 5-17 x slower | 43, 238 | |
-| Statistics | 373 of 373 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
+| Statistics | 381 of 381 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
 
 ## Claim 2: self-calibrating health sensing
 

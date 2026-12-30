@@ -54,6 +54,31 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (24): the realistic boards with a 1-bit health sensor (Experiment 243)
+
+Tracks (frozen) V-soft-elfar-real-b1 and V-hard-elfar-real-b1: the realistic boards (Exp 220) with a 1-bit sensor in
+place of 3 bits. Five planners plus ours with the bin-midpoint fix (hv-reshaping-mid, Exp 49); tiers from the five:
+  | board | sensor | ours | ours, midpoint | best other | ours - best other | midpoint - best other |
+  |---|---|---|---|---|---|---|
+  | V-soft-elfar-real | 3 bits | 48.7 % | - | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] | - |
+  | V-soft-elfar-real | 1 bit | 48.7 % | 44.5 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] | +31.0 [+27.3, +34.7] |
+  | V-hard-elfar-real | 3 bits | 50.2 % | - | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] | - |
+  | V-hard-elfar-real | 1 bit | 46.7 % | 49.8 % | Shiro 2022 30.1 % | +16.6 [+14.7, +18.5] | +19.7 [+17.9, +21.5] |
+
+What this says
+- On the soft chip nothing changes, by construction: its electrodes are either dead (health 0) or healthy (health 1)
+  at every setting (checked on two tasks per setting), so 1 bit reads them exactly as 3 bits do. The midpoint fix
+  hurts there (-4.2), because it reads a dead electrode's 0 as 0.25. So the fix belongs only where health is graded.
+- On the walled chip, where health is graded, 1 bit costs ours 3.5 points but the lead stays large (+16.6), and the
+  midpoint fix brings ours back to 49.8 %, 0.4 below the 3-bit level, as on 30 x 30 (Exp 49). Shiro 2022 does not
+  read health, so its score is the same at both sensor depths.
+- Holm with the 8 new claims (ours against each of the four others on both 1-bit boards): 270 of 270, 381 of 381
+  in all.
+
+Files: `medabench/tracks.py` (V-*-elfar-real-b1), `medabench/tasks/V-*-elfar-real-b1.json`,
+`experiments/exp243_coarse_sensor_real.py`, `results/realistic/SUMMARY_b1.md`, `results/realistic/V-*-elfar-real-b1_b1_long.csv`,
+`results/benchmark/V-*-elfar-real-b1/`.
+
 ## 2026-12-30 (23): several droplets on a fresh realistic task set (Experiment 242)
 
 Track (frozen) M-hard-r-real-alt1: M-hard-r-real (Exp 222) with seed offset 1e9. Mean on time over all settings at

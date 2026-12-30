@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (39): regression check for Experiments 245-252
+
+Re-ran exp245, exp246, exp247, exp249, exp250, exp251 and exp252 from the committed raw results: all exit cleanly and
+every regenerated table matches the committed one byte for byte. (Exp 248 recomputes from the task generators and
+was not re-run; it took about 5 minutes and has no random parts.)
+
 ## 2026-12-30 (38): joint planning is first on every multi-droplet track (Experiment 252)
 
 The same sweep for the 18 frozen multi-droplet tracks with results for joint planning and sequential reshaping:

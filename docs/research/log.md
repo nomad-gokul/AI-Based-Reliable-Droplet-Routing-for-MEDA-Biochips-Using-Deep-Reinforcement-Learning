@@ -54,6 +54,23 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (22): the realistic chip-life lead on ten fresh chips (Experiment 241)
+
+Track (frozen) L-elfar-real-alt1: L-elfar-real with chips 12-21, which no track used before (lifetime chips draw
+from rng 10,000 + chip id; every other chip-life track uses chips 2-11). 1,000 jobs per chip:
+  | track | ours | health-aware A* | Shiro 2022 | A* | ours - Shiro 2022 | ours - health-aware A* | chips ahead of both |
+  |---|---|---|---|---|---|---|---|
+  | L-elfar-real (chips 2-11) | 37.5 % | 14.6 % | 27.4 % | 2.3 % | +10.2 [+8.9, +11.3] | +22.9 [+21.5, +24.5] | 10/10 |
+  | L-elfar-real-alt1 (chips 12-21) | 37.2 % | 14.6 % | 27.7 % | 2.1 % | +9.5 [+8.3, +10.6] | +22.6 [+21.3, +24.1] | 10/10 |
+
+The lead repeats within 0.7 points and the order is the same. Holm (exp177) with the 3 new claims and one more that
+the run of A* on L-elfar-ds for Exp 239 made possible (ours against A* there): 259 of 259 hold, 370 of 370 in all.
+Frozen tasks: 2,074 fingerprints over 204 tracks, 0 mismatches.
+
+Files: `medabench/tracks.py` (L-elfar-real-alt1), `medabench/tasks/L-elfar-real-alt1.json`,
+`experiments/exp241_fresh_chips_life.py`, `results/fresh_task_sets/SUMMARY_life_real.md`,
+`results/benchmark/L-elfar-real-alt1/`, `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-30 (21): the wear reason for the chip-life overlap is wrong; the time savings overlap (Experiment 240)
 
 Entry (20) guessed that faster routes wear the chip less, so speed does part of health's work over chip life. Test,

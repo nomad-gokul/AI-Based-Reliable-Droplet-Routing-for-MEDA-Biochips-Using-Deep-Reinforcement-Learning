@@ -369,6 +369,9 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 220: every realism o
 TRACKS["L-elfar-real"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-real", diag_sum=True,
                                   description=TRACKS["L-elfar-30x60"].description + " Shiro et al.'s diagonal rule "
                                   "as well (Experiment 221).")
+TRACKS["L-elfar-real-alt1"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-alt1", chips=tuple(range(12, 22)),
+                                       description=TRACKS["L-elfar-real"].description + " Ten fresh chips, 12-21, "
+                                       "not used before (Experiment 241).")
 TRACKS["M-hard-r-real"] = _replace(TRACKS["M-hard-r-elfar-30x60"], name="M-hard-r-real", diag_sum=True, cluster=2,
                                    description=TRACKS["M-hard-r-elfar-30x60"].description + " Shiro et al.'s diagonal "
                                    "rule and walls in 2 x 2 clusters as well (Experiment 222).")

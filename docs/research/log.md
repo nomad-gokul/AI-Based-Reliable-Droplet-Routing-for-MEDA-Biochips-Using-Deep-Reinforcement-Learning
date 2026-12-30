@@ -54,6 +54,16 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (15): a figure for the interactions
+
+`figures/fig_interactions.*`: health x speed and speed x shape (points, 95 % CI) on the soft and walled Elfar-model
+chips at 30 x 30, 30 x 60, with 4 x 4 clusters, under the diagonal rule, and on the realistic board, read from the
+committed ablation summaries (Exps 35, 196, 197, 213, 231). It shows entry (11) at a glance: health x speed is
+negative or zero until the diagonal rule is on, and speed x shape is largest on the realistic walled chip. Twelve
+figures in all; the other eleven rebuild unchanged.
+
+Files: `experiments/make_figures.py` (fig_interactions), `figures/fig_interactions.png`, `figures/fig_interactions.pdf`.
+
 ## 2026-12-30 (14): why health x speed turns positive under the diagonal rule (Experiment 235)
 
 Entry (11) left open why health and speed reinforce each other only under Shiro et al.'s h + w diagonal rule. Test:

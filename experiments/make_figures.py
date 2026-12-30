@@ -397,6 +397,38 @@ def fig_realistic():
     plt.close(fig)
 
 
+def fig_interactions():
+    """Two-way interactions on the Elfar-model boards (log 2026-12-30 (11), Exps 35, 196, 197, 213, 231)."""
+    def effects(fname):
+        eff = {}
+        for part in open(os.path.join(RES, "ablation", fname)).read().split("## ")[1:]:
+            name = part.split()[0]
+            for line in part.splitlines():
+                c = [x.strip() for x in line.strip().strip("|").split("|")]
+                if len(c) == 3 and c[0] in ("health x speed", "speed x shape"):
+                    lo, hi = map(float, re.findall(r"[+-]?\d+\.\d+", c[2]))
+                    eff[name, c[0]] = (float(c[1]), lo, hi)
+        return eff
+    eff = {}
+    for f in ("SUMMARY.md", "SUMMARY_30x60.md", "SUMMARY_c4.md", "SUMMARY_ds.md", "SUMMARY_real.md"):
+        eff.update(effects(f))
+    boards = (("", "30 x 30"), ("-30x60", "30 x 60"), ("-c4", "4 x 4\nclusters"), ("-ds", "diagonal\nrule"),
+              ("-real", "all\n(realistic)"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), sharey=True)
+    for ax, (chip, title) in zip(axes, (("V-soft-elfar", "soft chip"), ("V-hard-elfar", "walled chip"))):
+        for j, (term, col) in enumerate((("health x speed", C["ours"]), ("speed x shape", C["shiro2022"]))):
+            m, lo, hi = map(np.array, zip(*[eff[chip + sfx, term] for sfx, _ in boards]))
+            x = np.arange(len(boards)) + (j - 0.5) * 0.36
+            ax.bar(x, m, 0.34, color=col, label=term, zorder=2)
+            ax.errorbar(x, m, yerr=[m - lo, hi - m], fmt="none", ecolor=INK, lw=1, capsize=2, zorder=3)
+        ax.axhline(0, color=INK2, lw=0.8)
+        ax.set_xticks(np.arange(len(boards)), [b for _, b in boards], fontsize=7)
+        ax.set_title(title, fontsize=9, color=INK)
+    axes[0].set_ylabel("interaction (points on time)")
+    axes[0].legend(loc="upper left", fontsize=7)
+    save(fig, "fig_interactions")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -410,6 +442,7 @@ def main():
     fig_bioassays()
     fig_blockage()
     fig_realistic()
+    fig_interactions()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

@@ -54,6 +54,23 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (25): planning time against a real MEDA chip's cycle; a charge-limit figure for the wear model
+
+Read (full text, open PDF on the authors' lab page): Liang, Zhong, Pajic and Chakrabarty, "Extending the Lifetime of
+MEDA Biochips by Selective Sensing on Microelectrodes," CASES 2020 / ESWEEK-TCAD special issue. They state, citing
+their earlier work: "The scan-chain operates on a 1 MHz clock", "The sensing operation takes 250 ms", and "An
+operational cycle requires a total of 1003.6 ms to finish all the four procedures." They also cite prior work that
+"the electrode can only be charged up to 200 times before it is completely degraded", and project lifetimes under
+charge limits of 200 to 1,000; the paper itself has no measured degradation curve.
+
+What this says
+- Against a cycle of about 1 s, ours plans in 18-60 ms (at most 133 ms at the 90th percentile, 90 x 90; Exp 238), so
+  planning a route costs at most about a seventh of one actuation step, and usually 2-6 %. The exact DP needs up
+  to about 1.6 s on 90 x 90, more than one cycle. This answers entry (19)'s open point, as the authors' figure.
+- The charge limit of 200 to 1,000 actuations is the MEDA-side figure the wear model lacks (limit 8): our Elfar wear
+  uses c in [500, 800] actuations per factor tau (realism.md), inside that span. Not the same quantity (a cutoff, not
+  a decay constant), so it supports the order of magnitude only; noted in limits.md and realism.md.
+
 ## 2026-12-30 (24): the realistic boards with a 1-bit health sensor (Experiment 243)
 
 Tracks (frozen) V-soft-elfar-real-b1 and V-hard-elfar-real-b1: the realistic boards (Exp 220) with a 1-bit sensor in
@@ -199,7 +216,7 @@ What this says
   fastest with chip size (17 times ours at 90 x 90). So the 1-3 points that ours leaves below the optimum buy a large
   saving in planning time, which matters most on large chips.
 - How these times compare with one actuation step on a real MEDA chip is not checked; it needs a hardware figure
-  from the literature. Hamachiyo et al. (Biosensors 2025, open full text read) give none: they count steps in abstract
+  from the literature [answered in entry (25): about 1 s per cycle]. Hamachiyo et al. (Biosensors 2025, open full text read) give none: they count steps in abstract
   time units. They report their exact ILP router's average solving time as 7,192 s (6,308 s with their extra
   constraint) against 11,538 s for the earlier exact method, on their own instances with a 50,000 s limit. Not the
   same instances, so not a direct comparison, but it places exact shape-aware routing in hours and ours in

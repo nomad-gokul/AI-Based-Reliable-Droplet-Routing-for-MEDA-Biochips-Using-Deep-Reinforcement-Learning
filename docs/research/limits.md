@@ -44,7 +44,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 ## Limits of the evidence
 
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
-   2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`).
+   2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.
+   (CASES 2020) cite a charge limit of about 200 actuations and project lifetimes for limits of 200 to 1,000, the same
+   order as our c in [500, 800]; no measured MEDA decay curve has been found.
 9. **Baseline fidelity.** The published routers are our implementations on the benchmark's move model; Elfar 2023
    is retrained here, not the authors' policy. Shiro et al.'s morphing time and anchoring and Keszocze et al.'s
    shape rules are still to be checked against the papers (`baseline_fidelity.md`, `papers_needed.md`).

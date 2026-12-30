@@ -346,6 +346,13 @@ clusters, headline on time:
 | V-soft-elfar-real | 48.7 % | health-aware A* 13.5 % | +35.2 |
 | V-hard-elfar-real | 50.2 % | Shiro 2022 30.1 % | +20.0 |
 | L-elfar-real (chip life, Exp 221) | 37.5 % | Shiro 2022 27.4 % | +10.2 |
+| M-hard-r-real (joint planning, 2 x deadline, Exp 222) | 98.3 % | sequential reshaping 89.8 % | +8.5 |
+| V-soft-elfar-real-alt1 (fresh task set, Exp 230) | 48.7 % | health-aware A* 16.2 % | +32.5 |
+| V-hard-elfar-real-alt1 (fresh task set, Exp 230) | 51.0 % | Shiro 2022 30.6 % | +20.5 |
+| L-elfar-real-alt1 (ten fresh chips, Exp 241) | 37.2 % | Shiro 2022 27.7 % | +9.5 |
+| M-hard-r-real-alt1 (fresh task set, Exp 242) | 98.5 % | sequential reshaping 87.5 % | +11.0 |
+
+On these boards ours is at 97 % (soft) and 98 % (walls) of the exact on-time optimum (Exp 234).
 
 Shiro et al.'s diagonal rule, a diagonal move takes h + w steps (Exp 190; proposal 20), headline on time:
 

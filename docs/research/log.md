@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (79): faster planning with identical plans (Experiment 289)
+
+Profiling twelve 4-droplet plans with the k + 1 orders: 46 % of the time was `_violates`, the linear scan of a step's
+rectangle and time against every constraint. Change in `medaroute/multi.py`, low_level: for each rectangle, the
+constraints spatially close to it are found once per search and kept; a check then only compares time intervals.
+Same answer by construction. Re-scoring joint-prioritised-st and joint-hv-nodes-5 on M-hard-r-real-k4 and
+joint-hv-reshaping on M-hard-r-real gives byte-identical arrays (the first run took 82.9 s against 215.5 s before);
+tests pass. Planning time (one core, ms, median / p90 / max, first 10 tasks per level):
+  | droplets | router | now | before (Exp 288) |
+  |---|---|---|---|
+  | 4 | k + 1 orders | 790 / 2,906 / 13,789 | 1,052 / 7,115 / 43,911 |
+  | 4 | every order | 758 / 3,037 / 23,118 | 1,103 / 7,140 / 82,265 |
+  | 5 | k + 1 orders | 997 / 5,502 / 38,046 | 1,569 / 11,986 / 123,406 |
+  | 5 | every order | 1,112 / 6,135 / 76,080 | 1,550 / 12,542 / 249,937 |
+
+What this says
+- With the two changes together (Exps 288, 289) the worst four- and five-droplet plans are 3-7 x faster and typical
+  ones about 1.4 x. A typical plan is now about one MEDA cycle; the worst still takes tens of cycles, so limits.md 11
+  keeps the caveat with the new numbers.
+
+Files: `medaroute/multi.py` (low_level), `experiments/exp289_indexed_checks_time.py`,
+`results/planning_time_new/SUMMARY_joint_real_indexed.md`.
+
 ## 2026-12-30 (78): k + 1 droplet orders are enough (Experiment 288)
 
 joint-prioritised-st tries every droplet order for up to five droplets and k + 1 orders (rotations of the longest-first

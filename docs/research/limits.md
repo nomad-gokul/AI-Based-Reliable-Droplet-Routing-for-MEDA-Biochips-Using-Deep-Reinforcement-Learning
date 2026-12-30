@@ -91,7 +91,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     reshaping by far (88.8 % against 42.5 % with six droplets; Exp 282), so most of the gain is planning in time.
     Trying only k + 1 orders (rotations and the reverse) instead of every order scores the same (within -1.3, every CI
     spanning zero) and halves the worst plans (four droplets 82 to 44 s, five 250 to 123 s; Exp 288), but the medians
-    stay at 1-1.6 s.
+    stay at 1-1.6 s. Indexing the constraint checks by rectangle (same plans; Exp 289) brings four droplets to a
+    median of 0.8 s and a worst case of 14 s, and five droplets to 1.0 s and 38 s, with the k + 1 orders.
     Planning in time is not enough on its own: with Shiro et al.'s cost in the same planner the realistic board loses
     20-40 points, and with min expected cycles 36-64 (Exp 283). The gain needs both parts.
     The near-ceiling result is for 2-3 droplets: with four on the realistic board joint planning's lead over sequential

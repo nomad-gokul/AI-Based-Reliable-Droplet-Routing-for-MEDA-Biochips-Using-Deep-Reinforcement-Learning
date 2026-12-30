@@ -189,6 +189,16 @@ def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horiz
     finite_end = max([b for _, a, b in cons if b < INF] + [0])
     permanent = [(R, a, b) for R, a, b in cons if b == INF]
     goal_r = rect(chip, goal)
+    near = {}                                        # rect -> time intervals of the constraints close to it (Exp 289)
+
+    def viol(r, t0, t1):                             # same answer as _violates(r, t0, t1, cons)
+        iv = near.get(r)
+        if iv is None:
+            iv = near[r] = [(a, b) for R, a, b in cons if rects_close(r, R)]
+        for a, b in iv:
+            if t0 < b and a < t1:
+                return True
+        return False
     horizon = horizon or 10 * (int(dist[start]) + 50)
 
     def shortcut(u, t):
@@ -197,10 +207,10 @@ def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horiz
         while cur != goal:
             v, dur, p = nxt[cur]
             e = _exp_time(dur, p)
-            if _violates(bbox(rect(chip, cur), rect(chip, v)), t, t + e, cons):
+            if viol(bbox(rect(chip, cur), rect(chip, v)), t, t + e):
                 return None
             steps.append((cur, v, t, t + e)); cur, t = v, t + e
-        if _violates(goal_r, t, INF, cons):
+        if viol(goal_r, t, INF):
             return None
         return steps
 
@@ -222,7 +232,7 @@ def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horiz
                     prev, step = parent[node]; steps.append(step); node = prev
                 steps.reverse()
                 return steps + sc, g + dist[u]
-        if u == goal and not _violates(goal_r, t, INF, cons):
+        if u == goal and not viol(goal_r, t, INF):
             steps, node = [], (u, t)
             while parent[node] is not None:
                 prev, step = parent[node]; steps.append(step); node = prev
@@ -239,7 +249,7 @@ def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horiz
             if tcache is not None:
                 tcache[u] = cand
         for v, e, r, c in cand:
-            if _violates(r, t, t + e, cons):
+            if viol(r, t, t + e):
                 continue
             ng = g + c
             key = (v, t + e)

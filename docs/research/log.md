@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (75): four to six droplets under the mean-health model (Experiment 285)
+
+Track (frozen) M-hard-r-real-mh-k456: M-hard-r-real-mh (Exp 260) with four, five and six droplets, 20 tasks per level.
+The planner in space and time over droplet orders (joint-prioritised-st) against the sequential routers; on time at the
+2 x deadline, mean over the settings of each droplet count, minus planning in time:
+  | router | 4 droplets | 5 droplets | 6 droplets |
+  |---|---|---|---|
+  | planning in time (ours) | 97.5 % | 97.5 % | 96.2 % |
+  | sequential reshaping (ours) | 78.8 % (-18.7 [-27.5, -10.0]) | 65.0 % (-32.5 [-42.5, -23.7]) | 57.5 % (-38.7 [-48.8, -28.7]) |
+  | Shiro 2022 (sequential) | 62.5 % (-35.0 [-46.2, -25.0]) | 60.0 % (-37.5 [-47.5, -27.5]) | 52.5 % (-43.7 [-53.8, -33.8]) |
+  | health-aware A* (sequential) | 32.5 % (-65.0 [-75.0, -55.0]) | 13.8 % (-83.7 [-91.2, -76.2]) | 11.2 % (-85.0 [-92.5, -77.5]) |
+
+What this says
+- Under the mean-health model the many-droplet result is the same shape as under Elfar's (Exps 273, 274): planning in
+  time stays at 96-98 % while the sequential routers fall, and its lead over sequential reshaping grows with the
+  droplet count (+18.7 to +38.7; Elfar model +24.2 to +51.2). Holm with 9 new claims: 462 of 462, 573 of 573 in all.
+  Frozen tasks: 2,336 fingerprints over 225 tracks.
+
+Files: `medabench/tracks.py` (M-hard-r-real-mh-k456), `medabench/tasks/M-hard-r-real-mh-k456.json`,
+`experiments/exp285_many_droplets_meanhealth.py`, `results/m_hard/SUMMARY_multi_real_mh_k456.md`,
+`results/m_hard/M-hard-r-real-mh-k456_long.csv`, `results/benchmark/M-hard-r-real-mh-k456/`.
+
 ## 2026-12-30 (74): the multi-droplet lead at other deadlines (Experiment 284)
 
 From the stored realistic-board results with 2 to 6 droplets (joint planning with the 5-node CBS limit, Exps 271, 273,

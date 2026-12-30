@@ -54,6 +54,36 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (21): the wear reason for the chip-life overlap is wrong; the time savings overlap (Experiment 240)
+
+Entry (20) guessed that faster routes wear the chip less, so speed does part of health's work over chip life. Test,
+from the per-chip fields already in the chip-life result files of the eight corners (Exps 236, 239): electrodes
+dead at the end of life (health < 0.1) and the total move time over all jobs; contrasts / 4, 95 % bootstrap over
+the 10 chips:
+  | track | dead: ours / A* | dead: health | dead: speed | dead: health x speed | time: health | time: speed | time: health x speed |
+  |---|---|---|---|---|---|---|---|
+  | L-elfar | 10 / 88 | -80 [-84, -76] | +2 [+0, +5] | -3 [-5, -1] | -1,326 | -973 | +621 [+506, +739] |
+  | L-elfar-ds | 25 / 94 | -86 [-91, -82] | +17 [+15, +19] | -13 [-16, -11] | -1,597 | -2,895 | +237 [+127, +339] |
+  | L-elfar-30x60 | 13 / 110 | -100 [-110, -91] | +2 [-0, +4] | -1 [-3, +1] | -1,976 | -1,721 | +341 [+188, +485] |
+  | L-elfar-real | 26 / 105 | -102 [-106, -99] | +19 [+15, +24] | -14 [-18, -9] | -2,086 | -4,490 | -138 [-242, -33] |
+(Time in steps summed over the chip's 1,000 jobs; all main effects on time are clear of zero. Full table with shape
+and speed x shape: `results/ablation/SUMMARY_wear.md`.)
+
+What this says
+- The wear guess is wrong. Speed does not keep the chip healthier: it leaves more dead electrodes (+2 to +19, most
+  under the diagonal rule, likely because fast routes send many jobs over the same cells; not checked). Health is what
+  keeps electrodes alive (80 to 102 fewer dead), and it also cancels most of speed's extra wear (health x speed -13
+  and -14 on the diagonal-rule tracks).
+- What overlaps is time. Health and speed each cut the total move time, and on three tracks together they cut less
+  than the sum (health x speed on time +237 to +621 steps): avoiding unhealthy cells already avoids the slow failed
+  steps that speed would also save. The order matches the on-time interaction: the largest time overlap (L-elfar,
+  +621) goes with the most negative on-time health x speed (-3.5), and on L-elfar-real, where the time savings
+  slightly reinforce (-138), the on-time value is least negative (-1.2). Four tracks only, so this is a pattern, not
+  a test.
+- Entry (20)'s reason is replaced by this one in the findings.
+
+Files: `experiments/exp240_wear_ablation.py`, `results/ablation/SUMMARY_wear.md`.
+
 ## 2026-12-30 (20): health x speed over chip life on four tracks (Experiment 239)
 
 Exp 236 left open why health x speed is negative over chip life. The same eight-corner ablation over the 10 chips of
@@ -77,7 +107,8 @@ What this says
   So over chip life the three parts each help and speed and shape reinforce; health and speed partly cover for each
   other. A likely reason, not tested: over many jobs both parts keep the chip healthy in their own way. Faster
   routes actuate fewer cells per job, so they wear the chip less, and health-aware routes spread the wear, so each
-  does part of the other's work for chip life. (A time-only router does not see health, so it cannot be avoiding
+  does part of the other's work for chip life. [Tested in entry (21): wrong; speed adds wear, and the overlap is in
+  move time.] (A time-only router does not see health, so it cannot be avoiding
   worn cells directly.) Measuring end-of-life wear per corner would test this; the result files keep only
   per-job success.
 

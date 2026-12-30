@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (40): the realistic boards with a 20-electrode droplet (Experiment 253)
+
+Tracks (frozen) V-soft-elfar-real-v20 and V-hard-elfar-real-v20: the realistic boards with a 20-electrode droplet
+(4 x 5 and 5 x 4 under the 2:1 limit) in place of 12 (3 x 4, 4 x 3). Five planners, each board's own tiers:
+  | board | droplet | ours | next best | lead |
+  |---|---|---|---|---|
+  | V-soft-elfar-real | 12 | 48.7 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | V-soft-elfar-real | 20 | 45.3 % | Shiro 2022 14.7 % | +30.7 [+26.8, +34.5] |
+  | V-hard-elfar-real | 12 | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+  | V-hard-elfar-real | 20 | 48.6 % | Shiro 2022 32.5 % | +16.1 [+14.4, +17.9] |
+
+What this says
+- The lead stays large with a bigger droplet and narrows by 4-5 points, as on 30 x 30 (Exp 54): with 4 x 5 and 5 x 4
+  the two shapes' speeds differ less (5 to 4 against 4 to 3), so choosing the shape buys less. Holm with the 8 new
+  claims: 319 of 319, 430 of 430 in all. Frozen tasks: 2,162 fingerprints over 211 tracks, 0 mismatches.
+
+Files: `medabench/tracks.py` (V-*-elfar-real-v20), `medabench/tasks/V-*-elfar-real-v20.json`,
+`experiments/exp253_volume_real.py`, `results/realistic/SUMMARY_v20.md`, `results/realistic/V-*-elfar-real-v20_long.csv`,
+`results/benchmark/V-*-elfar-real-v20/`.
+
 ## 2026-12-30 (39): regression check for Experiments 245-252
 
 Re-ran exp245, exp246, exp247, exp249, exp250, exp251 and exp252 from the committed raw results: all exit cleanly and

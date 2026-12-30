@@ -54,6 +54,24 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (13): ours is at 97-98 % of the optimum on the most realistic boards (Experiment 234)
+
+The deadline-aware DP (on-time optimum for a fixed chip, Exp 56) scored with v1.0's dice on V-soft-elfar-real and
+V-hard-elfar-real, headline settings from Exp 220's five-planner results:
+  | board | optimum | ours | best other | ours / optimum | ours' share of the headroom over the best other |
+  |---|---|---|---|---|---|
+  | V-soft-elfar-real | 50.2 % | 48.7 % | Health-aware A* 13.5 % | 97 % | 96 % |
+  | V-hard-elfar-real | 51.3 % | 50.2 % | Shiro 2022 30.1 % | 98 % | 95 % |
+
+What this says
+- The large leads on the realistic boards (+35.2 and +20.0) leave little room: ours is 1.5 and 1.1 points below the
+  provable best and covers 95-96 % of what any router could gain over the best published one. Together with the
+  ablation (Exps 231-232), the realistic boards give the paper's cleanest single-droplet result.
+- The DP runs took 429 s and 168 s with four workers.
+
+Files: `experiments/exp234_optimum_real.py`, `results/realistic/SUMMARY_optimum.md`,
+`results/realistic/V-*-elfar-real_opt_long.csv`, `results/benchmark/V-*-elfar-real/deadline-dp.*`.
+
 ## 2026-12-30 (12): the per-setting check on the fresh realistic task sets (Experiment 233)
 
 Exp 220's per-setting rule (Exp 205) on V-soft-elfar-real-alt1 and V-hard-elfar-real-alt1. Ours is behind no other

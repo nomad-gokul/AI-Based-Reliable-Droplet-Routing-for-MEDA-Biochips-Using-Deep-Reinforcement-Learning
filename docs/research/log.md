@@ -54,6 +54,17 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (80): eight droplets cannot be placed (Experiment 290, not run)
+
+A track with eight droplets on the realistic board (M-hard-r-real with droplets (8,)) cannot be frozen: the task
+generator (`medaroute.multi.sample_task`) draws starts and goals at random and keeps a draw only if every pair is at
+least two cells apart and every route is at least 6 cells long; with eight droplets and walls it found no such draw in
+10,000 tries and raised. The track was removed and nothing else changed. Six droplets (Exp 274) stays the largest
+count on the realistic board; a placement method that builds spaced positions instead of rejecting draws would be
+needed for more (noted for v1.1, not done).
+
+Also: Exps 284-288's scoring re-run from the stored results; every table is byte-identical.
+
 ## 2026-12-30 (79): faster planning with identical plans (Experiment 289)
 
 Profiling twelve 4-droplet plans with the k + 1 orders: 46 % of the time was `_violates`, the linear scan of a step's

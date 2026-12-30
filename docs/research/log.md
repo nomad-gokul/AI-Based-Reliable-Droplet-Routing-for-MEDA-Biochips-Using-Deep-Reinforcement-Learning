@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (16): the ablation over chip life on the realistic track (Experiment 236)
+
+Exp 35's eight corners over the 10 chips of L-elfar-real (L-elfar-30x60 with the diagonal rule, Exp 221), measured as
+the share of jobs on time over each chip's life; contrasts / 4, 95 % paired bootstrap over chips:
+  | effect | estimate | 95 % CI | chips > 0 |
+  |---|---|---|---|
+  | health | +12.1 | [+11.4, +12.8] | 10/10 |
+  | speed | +15.5 | [+14.7, +16.4] | 10/10 |
+  | shape | +8.5 | [+7.8, +9.3] | 10/10 |
+  | health x speed | -1.2 | [-1.6, -0.8] | 1/10 |
+  | health x shape | +0.1 | [-0.3, +0.6] | 5/10 |
+  | speed x shape | +7.5 | [+6.9, +8.2] | 10/10 |
+  | health x speed x shape | -0.8 | [-1.2, -0.5] | 0/10 |
+Corners: ours 37.5 %, Shiro 2022 27.4 %, health + time with a fixed shape 22.2 %, health + shape without speed 16.6 %,
+health-aware A* 14.6 %, time with a fixed shape 10.7 %, A* and Keszocze 2017 2.3 %.
+
+What this says
+- Over chip life every part again carries a large effect on all 10 chips, and speed x shape is again large (+7.5).
+- Health x speed does not carry over: it is slightly negative over chip life (-1.2) although the track uses the
+  diagonal rule. So the claim that health and speed reinforce each other holds for single routes on the realistic
+  boards (Exps 231-232), not over a chip's life. Why is not checked; a likely reason, not tested: over many jobs the
+  health term already steers droplets off worn cells, so adding speed brings less on top than it does for one route.
+- The case for planning all three together over chip life rests on the three main effects and on speed x shape.
+
+Files: `experiments/exp236_ablation_life_real.py`, `results/ablation/SUMMARY_life_real.md`,
+`results/benchmark/L-elfar-real/{abl-time,abl-health-time,abl-health-reshape,astar,keszocze2017}.*`.
+
 ## 2026-12-30 (15): a figure for the interactions
 
 `figures/fig_interactions.*`: health x speed and speed x shape (points, 95 % CI) on the soft and walled Elfar-model

@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 235)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 236)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -52,7 +52,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     choice, not a measurement. A one-step reshape makes droplets travel by reshaping (Exp 191), so the reshape time
     needs the paper's definition. The positive health x speed interaction, part of the case for planning the three
     together, also depends on the h + w rule (negative without it; Exps 35, 197, 231-232): under h + w a health-only router's
-    diagonal-heavy plans become slow (Exp 235).
+    diagonal-heavy plans become slow (Exp 235). It holds for single routes only: over chip life on the realistic track
+    it is -1.2 (Exp 236).
 11. **Several droplets.** The remaining headroom is coordination, not routing (Exp 60), and under the frontier model
     choosing the joint plan by its on-time probability adds little (+1.6, not significant; Exp 112).
     With every realism option the multi-droplet board is near the ceiling (joint planning 98.3 % on time) and joint

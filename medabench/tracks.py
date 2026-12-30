@@ -66,6 +66,7 @@ class Track:
     width: int = 0                # single droplet, lifetime, walled multi, bioassay: chip width (0 = square, width = size; Experiment 182)
     reshape_anchor: bool = False  # single droplet, lifetime: a reshape keeps the centre within half a cell (Exp 192)
     reshape_one: bool = False     # single droplet, lifetime: a reshape takes one step (Shiro et al.'s text; Exp 191)
+    reshape_mult: int = 1         # single droplet: a reshape takes reshape_mult x the new shape's longer side (Exp 290)
     diag_sum: bool = False        # single droplet, lifetime, bioassay: a diagonal move takes h + w steps (Shiro et al.; Exp 190)
     move_exp: float = 1.0         # both models: true step success is p ** move_exp (model mismatch, Exp 175)
     bias_step: tuple = ()         # lifetime, frontier model: (job, change): the offset jumps by change after that job (Exp 173)
@@ -369,6 +370,12 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 220: every realism o
     TRACKS[f"{_b}-real-b1"] = _sensor(TRACKS[f"{_b}-real"], f"{_b}-real-b1", 1)   # Experiment 243
     TRACKS[f"{_b}-real-v20"] = _volume(TRACKS[f"{_b}-real"], f"{_b}-real-v20", 20)   # Experiment 253
     TRACKS[f"{_b}-real-n20"] = _noisy(TRACKS[f"{_b}-real"], f"{_b}-real-n20", 0.2)   # Experiment 257
+    TRACKS[f"{_b}-real-r1"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-r1", reshape_one=True,   # Experiment 290
+                                       description=TRACKS[f"{_b}-real"].description + " A reshape takes one step "
+                                       "(Shiro et al.'s text; Experiment 290).")
+    TRACKS[f"{_b}-real-r2x"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-r2x", reshape_mult=2,   # Experiment 290
+                                        description=TRACKS[f"{_b}-real"].description + " A reshape takes twice the new "
+                                        "shape's longer side (Experiment 290).")
     TRACKS[f"{_b}-real-a3"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-a3", aspect=3.0,   # Experiment 272
                                        description=TRACKS[f"{_b}-real"].description + " Shapes up to 3:1 (2 x 6, "
                                        "6 x 2) in place of Elfar et al.'s 2:1 limit (Experiment 272).")
@@ -561,6 +568,8 @@ def make_single(track: Track, level_index: int, i: int, _attempt: int = 0):
         chip.diag_sum = True
     if track.reshape_one:
         chip.reshape_one = True
+    if track.reshape_mult != 1:
+        chip.reshape_mult = track.reshape_mult
     if track.reshape_anchor:
         chip.reshape_anchor = True
     start, goal = (*s, base), (*g, base)

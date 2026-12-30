@@ -54,7 +54,34 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
-## 2026-12-30 (80): eight droplets cannot be placed (Experiment 290, not run)
+## 2026-12-30 (81): the cost of a reshape on the realistic boards (Experiment 290)
+
+v1.0 charges a reshape the new shape's longer side, our own conservative reading of Shiro et al., whose paper gives
+three different durations and no chip measurement (realism.md, 4). New `reshape_mult` (medaroute/shapes.py,
+medabench/tracks.py) and frozen tracks V-*-elfar-real-r1 (one step, the existing reshape_one option) and
+V-*-elfar-real-r2x (twice the longer side). Deadlines are recomputed with each rule. Five planners, each board's tiers:
+  | board | reshape takes | ours | next best | lead |
+  |---|---|---|---|---|
+  | soft | one step | 39.9 % | Shiro 2022 3.7 % | +36.2 [+33.3, +39.1] |
+  | soft | longer side (v1.0, Exp 220) | 48.7 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | soft | twice the longer side | 44.1 % | health-aware A* 15.0 % | +29.1 [+26.2, +32.1] |
+  | walls | one step | 56.9 % | Shiro 2022 22.4 % | +34.4 [+32.4, +36.5] |
+  | walls | longer side (v1.0, Exp 220) | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+  | walls | twice the longer side | 59.8 % | Shiro 2022 30.4 % | +29.4 [+27.5, +31.4] |
+
+What this says
+- The realistic lead does not rest on the reshape duration: +29 to +36 over the next best published router under all
+  three rules. With one-step reshapes the fixed-shape routers fall to 0 % on time on the soft board, because the
+  deadline, computed with fast reshapes, assumes the shape changes they never make. Holm with 16 new claims: 494 of
+  496, 605 of 607 in all (the same two as in (77) fail). Frozen tasks: 2,452 fingerprints over 231 tracks; all
+  earlier tracks unchanged; tests pass. Single-droplet sweep (Exp 249): ours first on 95 of 95, clear on 94.
+  realism.md, 4 notes the result.
+
+Files: `medaroute/shapes.py`, `medabench/tracks.py` (reshape_mult, V-*-elfar-real-r1, -r2x), `medabench/tasks/V-*-elfar-real-r{1,2x}.json`,
+`experiments/exp290_reshape_cost_real.py`, `results/realistic/SUMMARY_reshape_cost.md`, `results/realistic/V-*-elfar-real-r*_long.csv`,
+`results/benchmark/V-*-elfar-real-r*/`.
+
+## 2026-12-30 (80): eight droplets cannot be placed (not run; the number 290 went to (81))
 
 A track with eight droplets on the realistic board (M-hard-r-real with droplets (8,)) cannot be frozen: the task
 generator (`medaroute.multi.sample_task`) draws starts and goals at random and keeps a draw only if every pair is at

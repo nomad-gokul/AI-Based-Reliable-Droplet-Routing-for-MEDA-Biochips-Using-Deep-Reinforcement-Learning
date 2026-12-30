@@ -383,6 +383,10 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 220: every realism o
     TRACKS[f"{_b}-real-o6"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-o6", move_overhead=6,   # Experiment 291
                                        description=TRACKS[f"{_b}-real"].description + " Every move and reshape takes "
                                        "6 extra time steps, so shape changes speed relatively less (Experiment 291).")
+    TRACKS[f"{_b}-real-s1"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-s1", move_overhead=-1,   # Experiment 297
+                                       description=TRACKS[f"{_b}-real"].description + " Every move and reshape takes "
+                                       "1 time step less, so shape changes speed relatively more (a 3 x 4 droplet "
+                                       "moves at 3:2 in place of 4:3; Experiment 297).")
     TRACKS[f"{_b}-real-a3"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-a3", aspect=3.0,   # Experiment 272
                                        description=TRACKS[f"{_b}-real"].description + " Shapes up to 3:1 (2 x 6, "
                                        "6 x 2) in place of Elfar et al.'s 2:1 limit (Experiment 272).")
@@ -396,6 +400,9 @@ TRACKS["L-simple-real"] = _replace(TRACKS["L-simple-30x60"], name="L-simple-real
 TRACKS["L-elfar-real"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-real", diag_sum=True,
                                   description=TRACKS["L-elfar-30x60"].description + " Shiro et al.'s diagonal rule "
                                   "as well (Experiment 221).")
+TRACKS["L-elfar-real-s1"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-s1", move_overhead=-1,
+                                     description=TRACKS["L-elfar-real"].description + " Every move and reshape takes "
+                                     "1 time step less (a stronger shape-speed link; Experiment 297).")
 for _b in ("L-elfar-real", "L-simple-real"):     # Experiment 293: chip life with a weaker shape-speed link
     TRACKS[f"{_b}-o6"] = _replace(TRACKS[_b], name=f"{_b}-o6", move_overhead=6,
                                   description=TRACKS[_b].description + " Every move and reshape takes 6 extra time "

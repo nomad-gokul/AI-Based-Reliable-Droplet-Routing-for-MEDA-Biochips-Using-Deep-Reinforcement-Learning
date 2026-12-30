@@ -54,6 +54,36 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (89): a stronger shape-speed link (Experiment 297)
+
+The other side of Exp 291. Frozen V-soft-elfar-real-s1, V-hard-elfar-real-s1 and L-elfar-real-s1: every move and
+reshape takes 1 time step less (move_overhead = -1), so a 3 x 4 droplet moves at 3:2 in place of 4:3 and a 2 x 6
+droplet at 5:1 in place of 3:1 (closer to the about 1.8 x geometry effect in (88)). Deadlines from the same faster
+moves. With this link almost no setting reaches the medium tier at 1.5 x, so the single-droplet rows score the v1.0
+board's headline settings, at 1.5, 2 and 3 x; ours, and ours minus the next best, 95 % CI:
+  | board | steps added | 1.5 x | 2 x | 3 x |
+  |---|---|---|---|---|
+  | soft | -1 | 3.0 % (+2.5 [+1.3, +3.8]) | 37.0 % (+26.3 [+22.7, +29.8]) | 89.8 % (+29.2 [+25.5, +32.8]) |
+  | soft | 0 | 48.7 % (+35.2 [+31.3, +39.0]) | 85.3 % (+38.5 [+34.7, +42.5]) | 95.3 % (+6.7 [+4.8, +8.7]) |
+  | soft | +6 | 96.2 % (+2.3 [+1.2, +3.5]) | 96.7 % (+0.3 [+0.0, +0.8]) | 96.8 % (+0.2 [+0.0, +0.5]) |
+  | walls | -1 | 1.6 % (+0.9 [+0.4, +1.5]) | 36.5 % (+19.7 [+18.0, +21.5], Shiro 2022) | 79.8 % (+6.6 [+5.6, +7.6], Shiro 2022) |
+  | walls | 0 | 50.2 % (+20.0 [+18.2, +22.0], Shiro 2022) | 78.9 % (+9.2 [+8.0, +10.4], Shiro 2022) | 80.5 % (+1.5 [+1.1, +2.0], Shiro 2022) |
+  | walls | +6 | 80.5 % (+0.7 [+0.4, +1.1]) | 80.5 % (+0.5 [+0.2, +0.8]) | 80.5 % (+0.5 [+0.2, +0.8]) |
+  (next best is health-aware A* unless named; the +6 rows here use the v1.0 settings, unlike Exp 291's own tiers)
+Chip life, L-elfar-real-s1, 1,000 jobs on 10 chips: ours 9.0 %, health-aware A* 1.2 %, Shiro 2022 4.7 %, A* 0.1 %;
+ours minus them +7.8 [+7.3, +8.4], +4.4 [+3.9, +5.0], +8.9; ours ahead on all 10 chips.
+
+What this says
+- A stronger link does not shrink the lead; it moves it to looser deadlines. At 1.5 x the least time (set by the
+  fastest shape) leaves almost no slack for anyone; at 2 x ours leads by +26.3 and +19.7, the walled lead twice its
+  v1.0 value at the same deadline. So across link strengths ours is first everywhere, and the size of the lead
+  depends on both the link and the deadline. Holm with the 3 life claims: 528 of 542 in the Exp 177 family, 639 of
+  653 in all (the same fourteen fail). The single-droplet -s1 rows are descriptive (their own tiers are empty).
+
+Files: `medabench/tracks.py` (V-*-elfar-real-s1, L-elfar-real-s1), `medabench/tasks/*-s1.json`,
+`experiments/exp297_speed_link_stronger.py`, `experiments/exp293_life_speed_link.py` (s1 row),
+`results/realistic/SUMMARY_speed_link_stronger.md`, `results/realistic/V-*-elfar-real-s1_long.csv`, `results/benchmark/*-s1/`.
+
 ## 2026-12-30 (88): what the literature says about the shape-speed link (no experiment)
 
 Searched for a measurement that would fix how strongly speed follows shape (the link Exps 291-296 show the lead

@@ -24,7 +24,7 @@ def main():
     md = ["# Experiment 293: chip life with a weaker shape-speed link (6 extra steps per move)", "",
           "| track | " + " | ".join(n for _, n in ROUTERS) + " | ours minus Shiro 2022 | ours minus health-aware A* | chips ahead of both |",
           "|---|" + "---|" * (len(ROUTERS) + 3)]
-    for tr in ("L-elfar-real", "L-elfar-real-o6", "L-simple-real", "L-simple-real-o6"):
+    for tr in ("L-elfar-real", "L-elfar-real-o6", "L-elfar-real-s1", "L-simple-real", "L-simple-real-o6"):  # s1: Exp 297
         L = {r: np.load(os.path.join(ROOT, "results", "benchmark", tr, f"{r}.npz"))["success"].mean(1)
              for r, _ in ROUTERS if os.path.exists(os.path.join(ROOT, "results", "benchmark", tr, f"{r}.npz"))}
         cells = [f"{100 * L[r].mean():.1f} %" if r in L else "-" for r, _ in ROUTERS]

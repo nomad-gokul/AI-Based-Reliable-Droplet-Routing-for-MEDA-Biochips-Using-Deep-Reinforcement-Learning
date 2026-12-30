@@ -67,6 +67,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    extra steps: +22.8 against +8.0), but with 6 extra steps the walled board stays near +1 at 1.25, 1.5 and 2 x (Exp 295).
    On the three bioassays the lead over health-aware A* falls to +1.1, +0.2 and +0.9 runs (PCR reaches the 30-run
    ceiling; Exp 296), so the bioassay gain also rests mainly on the shape-speed link.
+   In the other direction, a stronger link (1 step less per move) makes the 1.5 x deadline nearly impossible for every
+   planner (ours 3.0 and 1.6 % on the v1.0 headline settings), while at 2 x ours leads by +26.3 and +19.7 (Exp 297): the
+   deadline at which the benchmark separates planners depends on the link too.
 
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.
@@ -120,6 +123,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 636 of 650 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the fourteen that do not are seven of the nine multi-droplet claims under a weak shape-speed link, where every router is near the ceiling (Exp 292), the small multi-droplet leads over sequential reshaping with two and three droplets at 3 T and with two droplets and a 1-bit sensor (Exps 284, 287), +0.9 over health-aware A* on the walled realistic board with a weak shape-speed link (Exp 291), and three bioassay claims with that link, where every health-reading router is near the ceiling (in-vitro over health-aware A* and over the stand-in, PCR over the stand-in; Exp 296).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 639 of 653 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the fourteen that do not are seven of the nine multi-droplet claims under a weak shape-speed link, where every router is near the ceiling (Exp 292), the small multi-droplet leads over sequential reshaping with two and three droplets at 3 T and with two droplets and a 1-bit sensor (Exps 284, 287), +0.9 over health-aware A* on the walled realistic board with a weak shape-speed link (Exp 291), and three bioassay claims with that link, where every health-reading router is near the ceiling (in-vitro over health-aware A* and over the stand-in, PCR over the stand-in; Exp 296).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

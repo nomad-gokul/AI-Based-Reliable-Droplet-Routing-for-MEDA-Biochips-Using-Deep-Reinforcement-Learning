@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (73): a figure for what the multi-droplet result rests on (Exps 280, 282, 283)
+
+`figures/fig_multi_parts.*`: on time at the 2 x deadline on the realistic board, 2 to 6 droplets, for sequential
+reshaping (our cost, space only), planning in time over all orders with the least-time cost, with min expected cycles,
+with our cost and one order, and with our cost and all orders. Read from `results/m_hard/*_orders_long.csv` and
+`*_cost_long.csv`. Seventeen figures in all; the others rebuild unchanged.
+
 ## 2026-12-30 (72): the step cost inside the multi-droplet planner (Experiment 283)
 
 Routers joint-prioritised-st-time and joint-prioritised-st-health: the planner of Exp 280 (in space and time, over

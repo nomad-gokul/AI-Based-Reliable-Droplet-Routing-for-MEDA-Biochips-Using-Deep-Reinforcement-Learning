@@ -509,6 +509,36 @@ def fig_droplet_count():
     save(fig, "fig_droplet_count")
 
 
+def fig_multi_parts():
+    """What the multi-droplet result rests on, on the realistic board (Exps 280, 282, 283)."""
+    from medaroute import scoring
+    vals = {}
+    for tr in ("M-hard-r-real", "M-hard-r-real-k4", "M-hard-r-real-k56"):
+        for f in (f"{tr}_orders_long.csv", f"{tr}_cost_long.csv"):
+            d = scoring.load(os.path.join(RES, "m_hard", f))
+            for k in sorted({x.split("_")[0] for x in d}):
+                S = [x for x in d if x.startswith(k + "_")]
+                for n in d[S[0]]:
+                    vals.setdefault(n, {})[int(k[1:])] = 100 * sum(scoring.on_time(d[x][n], 2.0).mean() for x in S) / len(S)
+    series = [("Sequential reshaping (ours)", "sequential, our cost", C["ours"], "//"),
+              ("least time", "in time, all orders, least-time cost", C["shiro2022"], None),
+              ("min expected cycles", "in time, all orders, min-cycles cost", C["health-astar"], None),
+              ("one order", "in time, one order, our cost", "#9cc3f0", None),
+              ("prioritised in space and time", "in time, all orders, our cost", C["ours"], None)]
+    ks = [2, 3, 4, 5, 6]
+    fig, ax = plt.subplots(figsize=(7.0, 3.5))
+    w = 0.16
+    for j, (n, lab, col, hatch) in enumerate(series):
+        x = np.arange(len(ks)) + (j - 2) * w
+        ax.bar(x, [vals[n][k] for k in ks], w * 0.92, color="white" if hatch else col, edgecolor=col,
+               hatch=hatch, lw=1.2, label=lab, zorder=2)
+    ax.set_xticks(np.arange(len(ks)), [f"{k} droplets" for k in ks], fontsize=8)
+    ax.set_ylabel("on time at 2 x deadline (%)")
+    ax.set_ylim(0, 105)
+    ax.legend(loc="upper center", ncol=3, fontsize=7, frameon=False, bbox_to_anchor=(0.5, -0.1))
+    save(fig, "fig_multi_parts")
+
+
 def fig_realistic_robustness():
     """The realistic boards' lead under every variation tested (Exps 220, 230, 237, 243, 253, 257)."""
     def rows(path):
@@ -569,6 +599,7 @@ def main():
     fig_realistic_robustness()
     fig_cost_form()
     fig_droplet_count()
+    fig_multi_parts()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

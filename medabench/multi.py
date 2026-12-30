@@ -228,7 +228,8 @@ class JointHVReshaping(MultiRouter):
 
     def _cbs(self, chip, S, G):
         return _m.cbs(chip, S, G, self.cost, self.reshapes, max_nodes=self.max_nodes,
-                      fallback_exp=getattr(self, "fallback_exp", 100_000))[0]
+                      fallback_exp=getattr(self, "fallback_exp", 100_000),
+                      max_orders=getattr(self, "max_orders", None))[0]
 
     def begin(self, chip, starts, goals, budget):
         key = (tuple(starts), tuple(goals))
@@ -580,6 +581,10 @@ register(type("JointPrioritisedST", (JointHVReshaping,), dict(          # Experi
     name="joint-prioritised-st", max_nodes=0,
     citation="prioritised planning in space and time over droplet orders, executed with the action dependency graph "
              "(joint planning with no CBS nodes; Experiment 280)")))
+register(type("JointPrioritisedST1", (JointHVReshaping,), dict(         # Experiment 282
+    name="joint-prioritised-st-1order", max_nodes=0, max_orders=1,
+    citation="prioritised planning in space and time, longest task first only (no order search), "
+             "executed with the action dependency graph (Experiment 282)")))
 for _e in (5_000, 20_000):          # Experiment 278: a cheaper prioritised fallback
     register(type(f"JointNodes5Fb{_e // 1000}k", (JointHVReshaping,), dict(
         name=f"joint-hv-nodes-5-fb{_e // 1000}k", max_nodes=5, fallback_exp=_e,

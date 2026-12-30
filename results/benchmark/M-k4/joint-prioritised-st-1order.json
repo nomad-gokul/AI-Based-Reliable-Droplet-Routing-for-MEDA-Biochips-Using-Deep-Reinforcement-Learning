@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "router": "joint-prioritised-st-1order",
+  "citation": "prioritised planning in space and time, longest task first only (no order search), executed with the action dependency graph (Experiment 282)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "M-k4",
+  "quick": false,
+  "seconds": 61.7,
+  "commit": "492dc65",
+  "date": "2026-12-30"
+ },
+ "levels": [
+  {
+   "droplets": 4,
+   "blockage": 0.3,
+   "n": 100,
+   "on_time": 50,
+   "on_time_ci95": [
+    0.40382982859014716,
+    0.5961701714098528
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 104.08,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.4,
+   "n": 100,
+   "on_time": 7,
+   "on_time_ci95": [
+    0.034318824364064096,
+    0.13749671006529757
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 127.59,
+   "merges": 0
+  },
+  {
+   "droplets": 4,
+   "blockage": 0.5,
+   "n": 100,
+   "on_time": 0,
+   "on_time_ci95": [
+    0.0,
+    0.03699480747600191
+   ],
+   "delivered": 100,
+   "delivered_ci95": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "mean_time_delivered": 156.9,
+   "merges": 0
+  }
+ ]
+}

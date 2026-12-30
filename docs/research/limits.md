@@ -87,6 +87,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     Conflict-based search itself adds nothing measurable: going straight to prioritised planning in space and time
     over droplet orders matches CBS joint planning on all twelve multi-droplet settings tested (every difference
     within -1.3 to +0.5, every CI spanning zero; Exps 280, 281). The method should be described that way.
+    Trying droplet orders adds 0 to 5 points (more with more droplets); with one order only it still beats sequential
+    reshaping by far (88.8 % against 42.5 % with six droplets; Exp 282), so most of the gain is planning in time.
     The near-ceiling result is for 2-3 droplets: with four on the realistic board joint planning's lead over sequential
     reshaping is +24.2 [+15.8, +33.3], with five +35.0 and with six +51.2 (Exps 273, 274), so the headroom there is not
     exhausted.

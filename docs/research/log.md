@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (71): does the order search matter? (Experiment 282)
+
+Router joint-prioritised-st-1order: prioritised planning in space and time with one droplet order only (longest task
+first), executed with the dependency graph; if that order fails, the droplets are routed sequentially. On time at the
+2 x deadline, mean over the settings of each droplet count, one order minus every order (joint-prioritised-st):
+  | track | droplets | every order | one order | difference | sequential reshaping |
+  |---|---|---|---|---|---|
+  | M-hard-r-real | 2 | 99.0 % | 99.0 % | +0.0 [+0.0, +0.0] | 93.5 % |
+  | M-hard-r-real | 3 | 98.0 % | 98.5 % | +0.5 [+0.0, +1.5] | 86.0 % |
+  | M-hard-r-real-k4 | 4 | 95.0 % | 93.3 % | -1.7 [-4.2, +0.0] | 70.8 % |
+  | M-hard-r-real-k56 | 5 | 95.0 % | 91.2 % | -3.8 [-8.8, +0.0] | 61.3 % |
+  | M-hard-r-real-k56 | 6 | 93.7 % | 88.8 % | -5.0 [-11.2, +0.0] | 42.5 % |
+  | M-hard | 2 | 82.0 % | 81.8 % | -0.3 [-0.8, +0.0] | 69.7 % |
+  | M-hard | 3 | 72.2 % | 70.5 % | -1.8 [-3.3, -0.3] | 46.5 % |
+  | M-k4 | 4 | 65.3 % | 63.3 % | -2.0 [-4.0, -0.3] | 34.0 % |
+
+What this says
+- Trying orders adds a few points, more with more droplets. One order already keeps most of the lead over the
+  sequential router, which also uses one order (longest first) but plans in space only and waits reactively. So
+  the multi-droplet method is, in order of weight: planning each droplet in time around the others with our cost,
+  executing with the dependency graph, and searching over droplet orders; CBS adds nothing (Exps 280, 281). Tests pass.
+
+Files: `medaroute/multi.py` (cbs max_orders), `medabench/multi.py` (joint-prioritised-st-1order),
+`experiments/exp282_order_search.py`, `results/m_hard/SUMMARY_order_search.md`, `results/m_hard/*_orders_long.csv`,
+`results/benchmark/*/joint-prioritised-st-1order.*`.
+
 ## 2026-12-30 (70): conflict-based search is not needed (Experiments 280, 281)
 
 Router joint-prioritised-st: the joint planner with no CBS nodes, so it goes straight to prioritised planning in space

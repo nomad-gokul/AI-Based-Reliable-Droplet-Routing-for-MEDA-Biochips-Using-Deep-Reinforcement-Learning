@@ -264,7 +264,7 @@ def _first_conflict(segs):
     return best
 
 
-def cbs(chip, S, G, cost, reshape, max_nodes=120, fallback_exp=100_000):
+def cbs(chip, S, G, cost, reshape, max_nodes=120, fallback_exp=100_000, max_orders=None):
     """Conflict-Based Search. Returns (timed steps per droplet, sum of costs,
     solved_by_cbs). Falls back to prioritised space-time planning."""
     k = len(S)
@@ -303,7 +303,7 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120, fallback_exp=100_000):
         orders = [first] + [list(o) for o in itertools.permutations(range(k)) if list(o) != first]
     else:                       # k! orders is too many (8! = 40,320): rotations and the reverse (Experiment 110)
         orders = [first[r:] + first[:r] for r in range(k)] + [first[::-1]]
-    for order in orders:
+    for order in orders[:max_orders]:              # max_orders: Experiment 282 (None: every order listed)
         paths, cons, total = [None] * k, [], 0.0
         for i in order:
             st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=fallback_exp, tcache=tcs[i])

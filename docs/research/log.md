@@ -66,7 +66,8 @@ What this says
 - Ours plans a route in 18-60 ms (median, up to 90 x 90; Exp 238), so roughly 100 to 2,500 times faster than the
   formal-synthesis router as they report it (different machine and chips, so only the order of magnitude), and on
   the same order as their trained network, while also planning shape and being exact for expected time (Exp 248).
-- Their DRL router, like our rebuilt Elfar 2023 baseline, does not reshape; that matches `baseline_fidelity.md`.
+- Their DRL router does not reshape, and our rebuilt Elfar 2023 baseline uses the paper's actions, so it does not
+  either; `baseline_fidelity.md` now says so.
 
 ## 2026-12-30 (41): the closest prior objective with several droplets (Experiment 254)
 

@@ -63,6 +63,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    +44.9 over Shiro 2022, all 10 chips) but not under mean-health wear, where every router is at 98-100 % (Exp 293).
    Both parts of ours still add to that life lead (shape changes +8.5, durations +10.4), while on the fresh walled
    board with the weak link neither adds anything (+0.9 and +0.0; Exp 294).
+   A tighter deadline keeps more of the lead (soft, 6 extra steps: +12.2 at 1.25 x against +9.0 at 1.5 x; walls, 2
+   extra steps: +22.8 against +8.0), but with 6 extra steps the walled board stays near +1 at 1.25, 1.5 and 2 x (Exp 295).
 
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.

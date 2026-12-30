@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (86): the weak shape-speed link at three deadlines (Experiment 295)
+
+The stored five-planner runs of Exp 291 rescored at 1.25, 1.5 (v1.0) and 2 x the least time; headline settings stay
+those set at 1.5 x. Ours, and ours minus the next best at that deadline, 95 % CI:
+  | board | extra steps | 1.25 x | 1.5 x | 2 x |
+  |---|---|---|---|---|
+  | soft | 0 | 15.3 % (+10.8 [+8.3, +13.5], Shiro 2022) | 48.7 % (+35.2 [+31.3, +39.0]) | 85.3 % (+38.5 [+34.7, +42.5]) |
+  | soft | 2 | 23.7 % (+14.8 [+11.8, +17.8]) | 37.7 % (+19.7 [+16.3, +23.0]) | 58.0 % (+18.8 [+15.7, +22.0]) |
+  | soft | 6 | 40.6 % (+12.2 [+10.0, +14.4]) | 46.6 % (+9.0 [+7.1, +10.9]) | 50.6 % (+5.1 [+3.7, +6.7]) |
+  | walls | 0 | 11.5 % (+5.7 [+4.5, +6.8], Shiro 2022) | 50.2 % (+20.0 [+18.2, +22.0], Shiro 2022) | 78.9 % (+9.2 [+8.0, +10.4], Shiro 2022) |
+  | walls | 2 | 49.0 % (+22.8 [+20.1, +25.4]) | 51.4 % (+8.0 [+6.2, +9.9]) | 52.0 % (+1.6 [+0.8, +2.4]) |
+  | walls | 6 | 52.0 % (+1.4 [+0.8, +2.2]) | 52.0 % (+0.9 [+0.3, +1.6]) | 52.0 % (+0.9 [+0.3, +1.6]) |
+  (next best is health-aware A* unless named)
+
+What this says
+- Under a weak link the lead grows as the deadline tightens: the time a shape change saves is small, so it matters
+  only when there is little slack. With 6 extra steps the walled board's lead stays near +1 at every deadline, and
+  ours there caps at 52.0 % (the rest of the headline tasks are not deliverable in time by any planner). Descriptive
+  rescoring; not added to the Holm family.
+
+Files: `experiments/exp295_speed_link_deadlines.py`, `results/realistic/SUMMARY_speed_link_deadlines.md`.
+
 ## 2026-12-30 (85): which part of ours pays with a weak shape-speed link (Experiment 294)
 
 Ours against its two halves on the v1.0 and the 6-extra-step boards: abl-health-time (same expected-time cost, fixed

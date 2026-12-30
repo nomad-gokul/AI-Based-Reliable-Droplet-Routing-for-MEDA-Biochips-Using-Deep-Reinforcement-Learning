@@ -384,6 +384,9 @@ for _a in ("pcr", "invitro", "protein"):                   # Experiment 228: cal
     TRACKS[f"A-{_a}-real-bm25"] = _replace(TRACKS[f"A-{_a}-30x60-ds"], name=f"A-{_a}-real-bm25", bias=-0.25,
                                            description=TRACKS[f"A-{_a}-30x60-ds"].description + " The health sensor "
                                            "reads 0.25 low (Experiment 228).")
+TRACKS["L-elfar-real-step"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-step", bias_step=(150, -0.25),
+                                       description=TRACKS["L-elfar-real"].description + " The health sensor is correct "
+                                       "for the first 150 jobs, then reads 0.25 low (Experiment 229).")
 TRACKS["M-hard-r-c2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-c2", cluster=2,
                                  description=TRACKS["M-hard-r"].description + " Walls come in aligned 2 x 2 blocks of "
                                  "the same density (Experiment 214).")

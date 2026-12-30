@@ -54,6 +54,32 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (3): a sudden sensor fault on the realistic chip-life track (Experiment 229)
+
+Track (frozen) L-elfar-real-step: L-elfar-real with the sensor correct for 150 jobs, then 0.25 low. Per-job success
+over 10 chips x 1,000 jobs:
+  | router | whole life | jobs 1-150 | jobs 151-200 | jobs 201-250 | jobs 251-300 | jobs 301-400 | jobs 401-1000 |
+  |---|---|---|---|---|---|---|---|
+  | ours | 35.6 % | 99.7 % | 97.0 % | 92.2 % | 79.8 % | 51.2 % | 3.5 % |
+  | ours + self-calibration | 37.3 % | 99.7 % | 97.0 % | 92.4 % | 79.4 % | 56.0 % | 5.5 % |
+  | ours + self-calibration, window 500 | 37.3 % | 99.7 % | 97.4 % | 93.0 % | 78.4 % | 53.2 % | 6.0 % |
+  | health-aware A* | 17.8 % | 71.1 % | 54.6 % | 35.6 % | 24.0 % | 10.8 % | 0.6 % |
+  | ours, sensor always correct (L-elfar-real) | 37.5 % | 99.7 % | 97.2 % | 92.6 % | 79.8 % | 55.2 % | 5.9 % |
+  
+  - ours + self-calibration minus ours, whole life: +1.7 [+1.2, +2.2], ahead on 10/10 chips
+  - ours + self-calibration, window 500 minus ours, whole life: +1.7 [+1.4, +2.0], ahead on 10/10 chips
+With a correct sensor the calibrated routers score 37.3 % (window 2,000) and 37.6 % (window 500), against 37.5 % for ours.
+
+What this says
+- On the realistic track a sudden fault costs ours 1.9 points over the life, and self-calibration recovers it to the
+  correct-sensor level (37.3 % against 37.5 %), ahead on 10 of 10 chips, with no cost when the sensor is right. The
+  fault costs less than on L-elfar (Exp 173, 4.3 points), as with a constant low sensor under these rules (Exp 224).
+- Holm with the window-500 claim: 199 of 199, 310 of 310 in all.
+
+Files: `medabench/tracks.py` (L-elfar-real-step), `medabench/tasks/L-elfar-real-step.json`,
+`experiments/exp229_sudden_fault_real.py`, `results/stale_health/SUMMARY_sudden_fault_real.md`,
+`results/benchmark/L-elfar-real-step/`, `results/benchmark/L-elfar-real/hv-calibrated-chip.*`.
+
 ## 2026-12-30 (2): self-calibration on the realistic bioassays (Experiment 228)
 
 Tracks (frozen) A-pcr/-invitro/-protein-real-bm25: the 30 x 60 bioassays with Shiro et al.'s diagonal rule (Exp 193)

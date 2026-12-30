@@ -452,6 +452,48 @@ def fig_prior_objective():
     save(fig, "fig_prior_objective")
 
 
+def fig_realistic_robustness():
+    """The realistic boards' lead under every variation tested (Exps 220, 230, 237, 243, 253, 257)."""
+    def rows(path):
+        out = []
+        for line in open(os.path.join(RES, path)):
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if c and c[0].startswith("V-"):
+                out.append(c)
+        return out
+    def ci(cell):
+        m = CI.search(cell)
+        return tuple(float(x) for x in m.groups())
+    L = {}
+    for c in rows("realistic/SUMMARY_deadlines.md"):
+        if not c[0].endswith("alt1"):
+            L[c[0], {"1.25 T": "deadline 1.25 T", "1.5 T": "as built, 1.5 T", "2 T": "deadline 2 T", "3 T": "deadline 3 T"}[c[1]]] = ci(c[4])
+    for line in open(os.path.join(RES, "fresh_task_sets", "SUMMARY_real.md")):
+        if line.startswith("## "):
+            base = line[3:].strip()
+        if line.startswith("Lead of our router"):
+            L[base, "fresh task set"] = ci(line.split("fresh:")[1])
+    for c in rows("realistic/SUMMARY_b1.md"):
+        if c[1] == "1 bit":
+            L[c[0], "1-bit sensor"] = ci(c[5])
+    for f, lab, col in (("realistic/SUMMARY_n20.md", "sensor noise 0.2", 4), ("realistic/SUMMARY_v20.md", "20-electrode droplet", 4)):
+        r = rows(f)
+        L[r[0][0], lab], L[r[2][0], lab] = ci(r[1][col]), ci(r[3][col])
+    labs = ["as built, 1.5 T", "fresh task set", "deadline 1.25 T", "deadline 2 T", "deadline 3 T", "1-bit sensor",
+            "sensor noise 0.2", "20-electrode droplet"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True)
+    for ax, (b, title) in zip(axes, (("V-soft-elfar-real", "soft chip"), ("V-hard-elfar-real", "walled chip"))):
+        m, lo, hi = map(np.array, zip(*[L[b, k] for k in labs]))
+        y = np.arange(len(labs))[::-1]
+        ax.barh(y, m, 0.6, color=C["ours"], zorder=2)
+        ax.errorbar(m, y, xerr=[m - lo, hi - m], fmt="none", ecolor=INK, lw=1, capsize=2, zorder=3)
+        ax.set_yticks(y, labs, fontsize=7)
+        ax.set_title(title, fontsize=9, color=INK)
+        ax.set_xlabel("lead over the next best router (points)")
+        ax.axvline(0, color=INK2, lw=0.8)
+    save(fig, "fig_realistic_robustness")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     fig_chip_size()
@@ -467,6 +509,7 @@ def main():
     fig_realistic()
     fig_interactions()
     fig_prior_objective()
+    fig_realistic_robustness()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

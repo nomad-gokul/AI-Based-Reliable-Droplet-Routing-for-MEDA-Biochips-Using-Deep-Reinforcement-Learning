@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (47): a figure for the realistic boards' robustness
+
+`figures/fig_realistic_robustness.*`: the lead of ours over the next best router (95 % CI) on the soft and walled
+realistic boards as built (1.5 T), on fresh task sets, at 1.25, 2 and 3 T, with a 1-bit sensor, with sensor noise 0.2
+and with a 20-electrode droplet, read from the committed summaries (Exps 220, 230, 237, 243, 253, 257). Fourteen
+figures in all; the others rebuild unchanged.
+
 ## 2026-12-30 (46): the realistic boards with a noisy health sensor (Experiment 257)
 
 Tracks (frozen) V-soft-elfar-real-n20 and V-hard-elfar-real-n20: the realistic boards with Gaussian noise of sigma 0.2

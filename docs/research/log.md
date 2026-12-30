@@ -54,6 +54,20 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (42): how long the closest prior method takes to plan (from Elfar et al.'s DRL paper)
+
+Read (full text, authors' lab page): Elfar, Chang, Ku, Liang, Chakrabarty, Pajic, "Deep Reinforcement Learning-based
+Approach for Efficient and Reliable Droplet Routing on MEDA Biochips" (journal version of DATE 2022). They report, for
+their earlier formal-synthesis router: "t ranged from 5 to 48 sec" per routing job, against "t < 0.1 sec" for their
+trained network. Their DRL agent's actions are the eight directions only; the paper says droplet size stays fixed
+during a routing job, so it never reshapes, and its observation includes the health levels.
+
+What this says
+- Ours plans a route in 18-60 ms (median, up to 90 x 90; Exp 238), so roughly 100 to 2,500 times faster than the
+  formal-synthesis router as they report it (different machine and chips, so only the order of magnitude), and on
+  the same order as their trained network, while also planning shape and being exact for expected time (Exp 248).
+- Their DRL router, like our rebuilt Elfar 2023 baseline, does not reshape; that matches `baseline_fidelity.md`.
+
 ## 2026-12-30 (41): the closest prior objective with several droplets (Experiment 254)
 
 Joint planning with the cycle-count cost 1 / p (joint-health-only, Exp 84's ablation; the multi-droplet form of the

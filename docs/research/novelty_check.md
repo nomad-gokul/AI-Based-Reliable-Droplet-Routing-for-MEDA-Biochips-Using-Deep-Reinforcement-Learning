@@ -141,3 +141,5 @@ So the safe wording: the closest prior model already has health and morphing, bu
 ignores that a droplet's speed depends on its shape; planning expected time with both is what produces the gain, and
 it is what the morphing-in-the-model papers never evaluated.
 
+Planning time: Elfar et al.'s DRL paper (journal version of DATE 2022) reports their formal-synthesis router at "5 to
+48 sec" per routing job; ours plans in 18-60 ms (Exp 238), and is exact for expected time (Exp 248).

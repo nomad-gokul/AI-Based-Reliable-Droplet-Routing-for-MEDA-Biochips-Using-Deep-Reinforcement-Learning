@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 251)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 255)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -33,6 +33,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 5b. **Short bioassays on small chips.** On the 30 x 30 chip in vitro and protein chips last only 2 to 5 runs, so ours
    ties health-aware A* on most chips there and the lead is not clear of zero on 10 of 32 bioassay tracks (all 30 x 30,
    or in vitro at 48 x 48 with 5 chips). On every 30 x 60 bioassay track ours is ahead on every chip (Exp 251).
+5c. **The last points to the on-time optimum.** Ours is 1-2 points below the deadline-aware DP. Choosing among fixed
+   routes for the deadline does not close any of it (Exp 255); only an adaptive policy does, at 5-17 times the planning
+   time (Exp 238).
 
 ## What no router here handles
 

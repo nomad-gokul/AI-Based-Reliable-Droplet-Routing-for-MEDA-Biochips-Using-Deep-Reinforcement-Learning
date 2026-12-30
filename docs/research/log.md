@@ -54,6 +54,42 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (43): choosing the route for the deadline does not close the last points to the optimum (Experiment 255)
+
+Question: ours is 1-2 points below the on-time optimum (Exps 56, 234). Can a cheap choice among fixed routes close
+that? New router hv-pick-on-time: plans under five step costs (ours' d / p, risk-averse d / p^1.5 and d / p^2, least
+time, expected attempts with ties by time), computes each route's exact on-time probability on its own model for the
+deadline, and keeps another route only if it is at least 1 point more likely to arrive than ours.
+
+Two false starts, both fixed before the numbers below:
+- v1.0 scoring never tells a router the deadline: on-time is read from the run with the long budget (score.py keeps
+  r_nd's time), so a router that took its budget as the deadline saw every route as nearly sure to arrive. The router
+  now computes the deadline from the public rule, ceil(1.5 x least time, health ignored), as deadline-dp does.
+- Without the 1-point margin, near-zero on-time probabilities decided the pick on hopeless tasks.
+
+Headline on time (tiers from the five planners), choice minus ours, 95 % CI:
+  | board | ours | chosen for the deadline | optimum | choice - ours |
+  |---|---|---|---|---|
+  | V-soft | 47.1 % | 47.1 % | 48.7 % | -0.0 [-0.7, +0.7] |
+  | V-hard | 52.1 % | 51.8 % | 52.7 % | -0.2 [-0.4, -0.1] |
+  | V-soft-elfar | 46.4 % | 46.6 % | 47.6 % | +0.1 [-0.4, +0.7] |
+  | V-hard-elfar | 30.9 % | 30.9 % | 33.3 % | -0.0 [-0.7, +0.7] |
+  | V-soft-elfar-real | 48.7 % | 49.0 % | 50.2 % | +0.3 [-0.3, +1.0] |
+  | V-hard-elfar-real | 50.2 % | 50.2 % | 51.3 % | +0.0 [-0.3, +0.3] |
+  | V-soft-elfar-real-alt1 | 48.7 % | 48.7 % | - | -0.0 [-0.5, +0.5] |
+  | V-hard-elfar-real-alt1 | 51.0 % | 51.0 % | - | -0.0 [-0.2, +0.2] |
+
+What this says
+- A negative result: among fixed routes, ours' expected-time route is already as good as any for the deadline
+  (the only clear change is -0.2 on V-hard). The 1-2 points left to the optimum come from adapting during the run,
+  switching routes after failures according to the time left, which only the DP does. The paper can say this
+  plainly: the remaining gap is the price of committing to one route, not of the cost function.
+- It also plans 2-4 times slower than ours (five plans per task). Not added to the Holm family (no claim of a gain).
+
+Files: `medaroute/shapes.py` (costs health_time_k15, health_time_k2), `medabench/routers.py` (hv-pick-on-time),
+`experiments/exp255_pick_on_time.py`, `results/deadline_optimum/SUMMARY_pick_on_time.md`,
+`results/deadline_optimum/*_pick_long.csv`, `results/benchmark/*/hv-pick-on-time.*`.
+
 ## 2026-12-30 (42): how long the closest prior method takes to plan (from Elfar et al.'s DRL paper)
 
 Read (full text, authors' lab page): Elfar, Chang, Ku, Liang, Chakrabarty, Pajic, "Deep Reinforcement Learning-based

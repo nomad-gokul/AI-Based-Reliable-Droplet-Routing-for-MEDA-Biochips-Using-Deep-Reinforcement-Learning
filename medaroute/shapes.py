@@ -209,6 +209,8 @@ COSTS = {
     "health": lambda dur, p: 1.0 / max(p, 1e-3),            # health-aware A* (fixed speed)
     "health_time": lambda dur, p: dur / max(p, 1e-3),       # expected time (new)
     "health_tb": lambda dur, p: 1.0 / max(p, 1e-3) + 1e-4 * dur,   # expected attempts, ties broken by time (Exp 247)
+    "health_time_k15": lambda dur, p: dur / max(p, 1e-3) ** 1.5,   # risk-averse expected time (Exp 255)
+    "health_time_k2": lambda dur, p: dur / max(p, 1e-3) ** 2,      # more risk-averse (Exp 255)
 }
 
 

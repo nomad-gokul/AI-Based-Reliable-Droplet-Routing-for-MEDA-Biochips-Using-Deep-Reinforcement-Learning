@@ -91,6 +91,56 @@ class AblHealthReshapeTB(_ShapePlanner):
     cost, uses_health, reshapes = "health_tb", True, True
 
 
+def _on_time_prob(chip, start, path, D):
+    """P(a fixed route reaches its end within D time steps) on the router's own model, retrying each failed step."""
+    dist = np.zeros(D + 1)
+    dist[0] = 1.0
+    cur = start
+    for v, d, _ in path:
+        p = chip.step_prob(cur, v)
+        new = np.zeros(D + 1)
+        k, w = 1, p
+        while k * d <= D and w > 1e-12:
+            new[k * d:] += w * dist[:D + 1 - k * d]
+            k += 1
+            w *= 1 - p
+        dist = new
+        cur = v
+    return float(dist.sum())
+
+
+@register
+class HVPickOnTime(_ShapePlanner):
+    """Ours plus a deadline-aware choice among candidate routes: plans under several step costs (expected time, two
+    risk-averse versions that weight unreliable steps more, least time, expected attempts) and keeps the one with
+    the highest on-time probability for the deadline (computed by the public v1.0 rule, as deadline-dp does) on the
+    router's own model; another cost's route replaces the
+    expected-time route only if it is at least 1 point more likely to arrive on time. Not a
+    published router (Experiment 255)."""
+    name = "hv-pick-on-time"
+    citation = "ours with the route chosen for the deadline among five step costs (Experiment 255)"
+    cost, uses_health, reshapes = "health_time", True, True
+    costs = ("health_time", "health_time_k15", "health_time_k2", "time", "health_tb")
+    margin = 0.01                                # 1 point of on-time probability; tiny tail differences decide nothing
+
+    slack = 1.5
+
+    def plan(self, chip, start, goal, budget):
+        ref = plan(chip, start, goal, "time", True)        # the public v1.0 deadline rule, as deadline-dp uses it
+        if ref is None:
+            return None
+        D = min(int(np.ceil(self.slack * sum(d for _, d, _ in ref))), int(budget))
+        best, best_p = None, -1.0
+        for c in self.costs:                     # expected time first: another route must beat it by `margin`
+            path = plan(chip, start, goal, c, True)
+            if not path:
+                continue
+            q = _on_time_prob(chip, start, path, D)
+            if best is None or q > best_p + self.margin:
+                best, best_p = path, q
+        return best
+
+
 # ---------------------------------------------------------------- sensor-aware planning (Experiment 49)
 @register
 class HVReshapingMidpoint(_ShapePlanner):

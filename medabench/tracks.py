@@ -408,6 +408,9 @@ TRACKS["M-hard-r-real-k456-alt1"] = _replace(TRACKS["M-hard-r-real"], name="M-ha
                                              n=20, seed_offset=1_000_000_000,
                                              description=TRACKS["M-hard-r-real"].description + " Four, five and six "
                                              "droplets, 20 tasks per level, a fresh task set (Experiment 286).")
+TRACKS["M-hard-r-real-b1"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-b1", bits=1, droplets=(2, 4, 6), n=20,
+                                      description=TRACKS["M-hard-r-real"].description + " A 1-bit health sensor; two, "
+                                      "four and six droplets, 20 tasks per level (Experiment 287).")
 TRACKS["M-hard-r-real-alt1"] = _replace(TRACKS["M-hard-r-real"], name="M-hard-r-real-alt1", seed_offset=1_000_000_000,
                                         description=TRACKS["M-hard-r-real"].description + " A fresh task set "
                                         "(Experiment 242).")

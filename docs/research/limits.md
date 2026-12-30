@@ -99,6 +99,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 582 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 589 of 591 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the two that do not are joint planning over sequential reshaping with two droplets on the realistic board at 3 T (+2.0, Holm p 0.096) and with a 1-bit sensor at 2 T (+5.0, Holm p 0.096).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

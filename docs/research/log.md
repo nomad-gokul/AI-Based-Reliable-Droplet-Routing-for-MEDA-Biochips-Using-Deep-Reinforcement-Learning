@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (77): several droplets with a 1-bit sensor, and the first claims that do not hold (Experiment 287)
+
+Track (frozen) M-hard-r-real-b1: M-hard-r-real with a 1-bit health sensor, two, four and six droplets, 20 tasks per
+level. On time at the 2 x deadline, mean over settings, minus planning in time (joint-prioritised-st):
+  | router | 2 droplets | 4 droplets | 6 droplets |
+  |---|---|---|---|
+  | planning in time (ours) | 95.0 % | 93.8 % | 93.7 % |
+  | sequential reshaping (ours) | 90.0 % (-5.0 [-11.2, +0.0]) | 60.0 % (-33.8 [-45.0, -23.8]) | 43.8 % (-50.0 [-61.3, -38.8]) |
+  | Shiro 2022 (sequential) | 75.0 % (-20.0 [-30.0, -11.2]) | 47.5 % (-46.2 [-57.5, -35.0]) | 28.8 % (-65.0 [-75.0, -55.0]) |
+  | health-aware A* (sequential) | 48.8 % (-46.2 [-58.7, -33.8]) | 26.2 % (-67.5 [-78.7, -56.2]) | 10.0 % (-83.7 [-91.2, -75.0]) |
+
+What this says
+- With a coarse sensor the many-droplet result is unchanged (93-95 % on time, the lead grows with the droplet count).
+- Holm with the 9 new claims: 478 of 480 in the Exp 177 family, so 589 of 591 in all. Two claims no longer hold, both
+  joint planning over our own sequential router with two droplets: +5.0 here (one-sided p 0.054, Holm p 0.096), and
+  Exp 284's +2.0 at 3 T (p 0.048), which held at the edge before and fails now that the family is larger (Holm p
+  0.096). Both are small leads where two droplets on a 30 x 60 chip rarely interfere; neither touches a claim against
+  a published router. The docs now say 589 of 591 and name the two. Frozen tasks: 2,384 fingerprints over 227 tracks.
+
+Files: `medabench/tracks.py` (M-hard-r-real-b1), `medabench/tasks/M-hard-r-real-b1.json`, `experiments/exp287_multi_sensor_b1.py`,
+`results/m_hard/SUMMARY_multi_real_b1.md`, `results/m_hard/M-hard-r-real-b1_long.csv`, `results/benchmark/M-hard-r-real-b1/`.
+
 ## 2026-12-30 (76): four to six droplets on a fresh task set (Experiment 286)
 
 Track (frozen) M-hard-r-real-k456-alt1: M-hard-r-real (Elfar model) with four, five and six droplets, 20 tasks per

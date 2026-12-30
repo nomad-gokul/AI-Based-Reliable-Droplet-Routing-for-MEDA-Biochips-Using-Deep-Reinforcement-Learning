@@ -370,6 +370,10 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 220: every realism o
 TRACKS["L-elfar-real"] = _replace(TRACKS["L-elfar-30x60"], name="L-elfar-real", diag_sum=True,
                                   description=TRACKS["L-elfar-30x60"].description + " Shiro et al.'s diagonal rule "
                                   "as well (Experiment 221).")
+for _w, _sfx in ((0.5, "w05"), (0.3, "w03")):   # Experiment 244: wear nearer MEDA's cited ~200-actuation limit
+    TRACKS[f"L-elfar-real-{_sfx}"] = _replace(TRACKS["L-elfar-real"], name=f"L-elfar-real-{_sfx}", wear_scale=_w,
+                                              description=TRACKS["L-elfar-real"].description + f" Elfar's c x {_w:g} "
+                                              "(faster wear; Experiment 244).")
 TRACKS["L-elfar-real-alt1"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-alt1", chips=tuple(range(12, 22)),
                                        description=TRACKS["L-elfar-real"].description + " Ten fresh chips, 12-21, "
                                        "not used before (Experiment 241).")

@@ -46,7 +46,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.
    (CASES 2020) cite a charge limit of about 200 actuations and project lifetimes for limits of 200 to 1,000, the same
-   order as our c in [500, 800]; no measured MEDA decay curve has been found.
+   order as our c in [500, 800]; no measured MEDA decay curve has been found. With wear 2 and about 3 times faster
+   (c x 0.5, x 0.3) the realistic chip-life lead keeps the same relative size (Exp 244).
 9. **Baseline fidelity.** The published routers are our implementations on the benchmark's move model; Elfar 2023
    is retrained here, not the authors' policy. Shiro et al.'s morphing time and anchoring and Keszocze et al.'s
    shape rules are still to be checked against the papers (`baseline_fidelity.md`, `papers_needed.md`).
@@ -69,6 +70,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 381 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 387 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

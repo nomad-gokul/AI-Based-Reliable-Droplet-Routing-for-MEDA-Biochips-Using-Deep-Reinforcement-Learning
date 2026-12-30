@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (26): the realistic chip-life lead under faster wear (Experiment 244)
+
+Tracks (frozen) L-elfar-real-w05 and L-elfar-real-w03: L-elfar-real with Elfar's c x 0.5 and x 0.3 (wear 2 and about
+3 times as fast; c x 0.3 puts c in [150, 240], nearer the ~200-actuation limit Liang et al. cite, entry (25)).
+Share of jobs on time over each chip's life, 10 chips x 1,000 jobs, 95 % bootstrap over chips:
+  | wear | ours | health-aware A* | Shiro 2022 | A* | ours - Shiro 2022 | ours - health-aware A* | chips ahead of both |
+  |---|---|---|---|---|---|---|---|
+  | Elfar's c (Exp 221) | 37.5 % | 14.6 % | 27.4 % | 2.3 % | +10.2 [+8.9, +11.3] | +22.9 [+21.5, +24.5] | 10/10 |
+  | c x 0.5 | 18.6 % | 7.4 % | 13.8 % | 1.2 % | +4.7 [+4.2, +5.3] | +11.2 [+10.6, +11.9] | 10/10 |
+  | c x 0.3 | 11.3 % | 4.4 % | 8.3 % | 0.8 % | +3.0 [+2.6, +3.4] | +6.9 [+6.4, +7.4] | 10/10 |
+
+What this says
+- Faster wear shortens every router's useful life, and the lead in points shrinks with it, but ours stays ahead on
+  every chip and its relative gain over Shiro 2022 is the same at every rate (37 %, 34 %, 36 % more jobs on time).
+  As on 30 x 30 (Exp 103), the chip-life result does not hang on the borrowed wear constants.
+- Holm with the 6 new claims: 276 of 276, 387 of 387 in all. Frozen tasks: 2,128 fingerprints over 209 tracks, 0
+  mismatches. (The machine restarted during the runs; the c x 0.3 runs were started again from scratch.)
+
+Files: `medabench/tracks.py` (L-elfar-real-w05, -w03), `medabench/tasks/L-elfar-real-w0*.json`,
+`experiments/exp244_fast_wear_real.py`, `results/wear_rate/SUMMARY_real.md`, `results/benchmark/L-elfar-real-w0*/`.
+
 ## 2026-12-30 (25): planning time against a real MEDA chip's cycle; a charge-limit figure for the wear model
 
 Read (full text, open PDF on the authors' lab page): Liang, Zhong, Pajic and Chakrabarty, "Extending the Lifetime of

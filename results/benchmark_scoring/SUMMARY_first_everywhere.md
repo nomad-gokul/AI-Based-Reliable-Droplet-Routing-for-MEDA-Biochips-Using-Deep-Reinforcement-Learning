@@ -28,6 +28,7 @@
 | V-hard-elfar-r1 | 6 | 46.6 % | Shiro 2022 27.0 % | +19.6 [+17.8, +21.6] |
 | V-hard-elfar-ra | 5 | 30.9 % | Health-aware A* 21.9 % | +8.9 [+7.1, +10.7] |
 | V-hard-elfar-real | 8 | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.1, +21.9] |
+| V-hard-elfar-real-a3 | 8 | 57.9 % | Shiro 2022 37.0 % | +21.0 [+19.0, +22.9] |
 | V-hard-elfar-real-alt1 | 8 | 51.0 % | Shiro 2022 30.6 % | +20.5 [+18.7, +22.2] |
 | V-hard-elfar-real-b1 | 8 | 46.7 % | Shiro 2022 30.1 % | +16.6 [+14.7, +18.4] |
 | V-hard-elfar-real-n20 | 8 | 47.2 % | Shiro 2022 30.1 % | +17.0 [+15.0, +18.9] |
@@ -71,6 +72,7 @@
 | V-soft-elfar-r1 | 2 | 54.7 % | Shiro 2022 13.7 % | +41.0 [+37.0, +44.8] |
 | V-soft-elfar-ra | 3 | 46.4 % | Health-aware A* 37.2 % | +9.2 [+6.9, +11.8] |
 | V-soft-elfar-real | 2 | 48.7 % | Health-aware A* 13.5 % | +35.2 [+31.3, +38.8] |
+| V-soft-elfar-real-a3 | 2 | 43.2 % | Shiro 2022 16.2 % | +27.0 [+23.2, +30.7] |
 | V-soft-elfar-real-alt1 | 2 | 48.7 % | Health-aware A* 16.2 % | +32.5 [+28.8, +36.3] |
 | V-soft-elfar-real-b1 | 2 | 48.7 % | Health-aware A* 13.5 % | +35.2 [+31.3, +38.8] |
 | V-soft-elfar-real-n20 | 2 | 47.0 % | Health-aware A* 17.8 % | +29.2 [+25.3, +32.8] |
@@ -92,4 +94,4 @@
 | blockage-soft | 3 | 45.1 % | Shiro 2022 32.2 % | +12.9 [+10.4, +15.4] |
 | blockage-soft-elfar | 3 | 47.7 % | Health-aware A* 30.6 % | +17.1 [+14.6, +19.8] |
 
-Tracks: 89; ours first on 89; lead clear of zero on 88.
+Tracks: 91; ours first on 91; lead clear of zero on 90.

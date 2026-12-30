@@ -369,6 +369,9 @@ for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 220: every realism o
     TRACKS[f"{_b}-real-b1"] = _sensor(TRACKS[f"{_b}-real"], f"{_b}-real-b1", 1)   # Experiment 243
     TRACKS[f"{_b}-real-v20"] = _volume(TRACKS[f"{_b}-real"], f"{_b}-real-v20", 20)   # Experiment 253
     TRACKS[f"{_b}-real-n20"] = _noisy(TRACKS[f"{_b}-real"], f"{_b}-real-n20", 0.2)   # Experiment 257
+    TRACKS[f"{_b}-real-a3"] = _replace(TRACKS[f"{_b}-real"], name=f"{_b}-real-a3", aspect=3.0,   # Experiment 272
+                                       description=TRACKS[f"{_b}-real"].description + " Shapes up to 3:1 (2 x 6, "
+                                       "6 x 2) in place of Elfar et al.'s 2:1 limit (Experiment 272).")
 for _b in ("V-soft", "V-hard"):    # Experiment 258: the same realism options under the mean-health move model
     TRACKS[f"{_b}-real"] = _replace(TRACKS[f"{_b}-30x60"], name=f"{_b}-real", diag_sum=True, cluster=2,
                                     description=TRACKS[f"{_b}-30x60"].description + " Shiro et al.'s diagonal rule "

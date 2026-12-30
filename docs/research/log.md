@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (63): the realistic boards with shapes up to 3:1 (Experiment 272)
+
+Tracks (frozen) V-soft-elfar-real-a3 and V-hard-elfar-real-a3: the realistic boards (Exp 220) with 2 x 6 and 6 x 2
+allowed as well (aspect up to 3:1 in place of Elfar et al.'s 2:1). Five planners, each board's own tiers:
+  | board | shapes | ours | next best | lead |
+  |---|---|---|---|---|
+  | soft | up to 3:1 | 43.2 % | Shiro 2022 16.2 % | +27.0 [+23.3, +30.7] |
+  | soft | up to 2:1 (Exp 220) | 48.7 % | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | walls | up to 3:1 | 57.9 % | Shiro 2022 37.0 % | +21.0 [+19.1, +22.9] |
+  | walls | up to 2:1 (Exp 220) | 50.2 % | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+
+What this says
+- The lead does not depend on the 2:1 limit. On the walled board it is the same; on the soft board it is 8 points
+  smaller, and Shiro 2022, which also reshapes, becomes the next best there. (Tiers and deadlines are each board's
+  own, so the on-time levels of the two shape sets are not directly comparable.) Holm with 8 new claims: 414 of 414,
+  525 of 525 in all. Frozen tasks: 2,288 fingerprints over 222 tracks. Single-droplet sweep (Exp 249): ours first on
+  91 of 91 tracks, clear of zero on 90.
+
+Files: `medabench/tracks.py` (V-*-elfar-real-a3), `medabench/tasks/V-*-elfar-real-a3.json`, `experiments/exp272_aspect3_real.py`,
+`results/realistic/SUMMARY_aspect3.md`, `results/realistic/V-*-elfar-real-a3_long.csv`, `results/benchmark/V-*-elfar-real-a3/`.
+
 ## 2026-12-30 (62): joint planning time on the realistic board (Experiments 270, 271)
 
 One plan per task (the first 10 tasks of every droplet count and blockage level, 40 tasks per row, one core, ms;

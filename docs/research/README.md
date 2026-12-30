@@ -7,6 +7,7 @@ Gokul's laptop. Each day finishes the step it started, then stops.
 - [`backlog.md`](backlog.md): the ordered list of research steps still to do.
 - [`log.md`](log.md): one entry per day: what was done, the numbers, negative results, and the next step.
 - [`limits.md`](limits.md): every known limit of our router and of the evidence, with numbers and experiments.
+- [`core_evidence.md`](core_evidence.md): the shortlist of experiments and figures a paper would rest on.
 
 Goal (updated 8 Dec 2026): a **benchmark paper**: an open MEDA routing benchmark (frozen task sets,
 fixed metrics, a pip-installable package, all existing routers as baselines, a leaderboard) that

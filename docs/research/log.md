@@ -54,6 +54,12 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (6): the core evidence shortlist
+
+New `docs/research/core_evidence.md`: for each of the three claims (planning health, speed and shape together; self-
+calibrating health sensing; the benchmark), the experiments, numbers and figures a paper would rest on, the limits a
+reviewer will ask about first, and what is still open before submission. Every number is copied from the findings.
+
 ## 2026-12-30 (5): fresh task sets on the realistic boards (Experiment 230)
 
 Tracks (frozen) V-soft-elfar-real-alt1 and V-hard-elfar-real-alt1: one fresh task set per realistic board (seed offset

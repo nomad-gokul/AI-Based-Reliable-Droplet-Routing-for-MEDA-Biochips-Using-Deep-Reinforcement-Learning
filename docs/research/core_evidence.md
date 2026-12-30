@@ -1,0 +1,47 @@
+# Core evidence: the experiments a paper would rest on (as of Experiment 230)
+
+A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
+`findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.
+
+## Claim 1: planning health, speed and shape together beats every published router
+
+| evidence | numbers | experiments | figure |
+|---|---|---|---|
+| Leaderboard against every published router, four boards | ours first on every single-droplet track | 34 | fig_blockage |
+| Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule) | 56, 137, 186, 194 | |
+| All three parts are needed | health x speed x shape ablation: every main effect > 0 on every board | 35, 196, 197, 213 | fig_ablation |
+| Never behind on any setting | 0 of 2,542 per-setting comparisons behind | 205-210, 214, 220, 222 | |
+| The most realistic board | +35.2 (soft) and +20.0 (walls); +32.5 and +20.5 on fresh task sets | 220, 230 | fig_realistic |
+| Over a chip's life | +3.7 (L-elfar, 30 x 30), +6.1 (60 x 60), +10.2 (realistic track), ahead on 10/10 chips | 34, 128, 221 | fig_chip_life |
+| Robustness | chip size, deadlines, wrong move model, fault clusters, fresh task sets | 36, 41, 143, 176-181, 203, 212 | fig_robustness, fig_chip_size |
+| Several droplets | joint planning ahead of every sequential router (+8.5 to +37) | 86-99, 184, 209, 214, 222 | fig_droplets |
+| Statistics | 318 of 318 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
+
+## Claim 2: self-calibrating health sensing
+
+| evidence | numbers | experiments | figure |
+|---|---|---|---|
+| A low sensor costs most of the lead | 27.1 to 19.6 % on L-elfar | 146-149 | fig_self_calibration |
+| Calibration restores it, no cost when correct | back to the correct-sensor level at every offset, drift, gain error, sudden fault | 148-156, 173, 199, 224, 229 | fig_self_calibration, fig_sudden_fault |
+| As good as knowing the error | level with a router told the true offset (+0.8 on L-elfar) | 225 | |
+| Works for others too | health-aware A* and joint planning with the same add-on | 157, 171 | |
+
+## Claim 3: the benchmark
+
+| evidence | where |
+|---|---|
+| Frozen, versioned tracks; 197 frozen task sets rebuild exactly | `medabench/tasks/`, `experiments/check_frozen_tasks.py` |
+| Fixed v1.0 scoring and tiers | `docs/research/benchmark_spec.md`, `benchmark_metrics.md` |
+| Every published router as a baseline | `benchmark/LEADERBOARD.md`, `baseline_fidelity.md` |
+| Proposed v1.1 additions (30 x 60, diagonal rule, clusters, sensor faults) | `docs/research/v1_1_proposals.md` |
+
+## Limits to state
+
+See `limits.md`. The ones a reviewer will ask about first: loose deadlines on walled chips (no headroom, Exp 59),
+clustered faults on soft chips (a ceiling, Exp 217), sensor-missed defects (little headroom for any router, Exp
+218), joint planning adding little on a large chip with few droplets (Exps 226-227), simulation only.
+
+## Still open before submission
+
+- Kundu et al., ACM TIST 2025, sections 3-5: is morphing chosen because of electrode health? (novelty of claim 1)
+- Baseline fidelity: Shiro et al.'s morphing time and anchoring, Keszocze et al.'s shape rules (`papers_needed.md`).

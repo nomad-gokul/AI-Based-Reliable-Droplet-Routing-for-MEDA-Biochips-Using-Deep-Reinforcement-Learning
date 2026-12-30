@@ -1,4 +1,4 @@
-# Core evidence: the experiments a paper would rest on (as of Experiment 262)
+# Core evidence: the experiments a paper would rest on (as of Experiment 263)
 
 A shortlist of 230 experiments, so that a paper can use a dozen and point to the rest. Numbers are copied from
 `findings_2026-12-27.md`; each row names where the full result is. Figures are in `figures/`.
@@ -8,7 +8,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 | evidence | numbers | experiments | figure |
 |---|---|---|---|
 | Leaderboard against every published router | ours first on all 89 single-droplet tracks with all five planners, clear of zero on 88 | 34, 249 | fig_blockage |
-| Against the closest prior model (health + morphing, Elfar et al.) | their objective (min expected cycles) run as a stand-in: behind ours on all 20 boards and 4 chip-life tracks, +32 to +38 on the realistic boards (+36 to +50 under the mean-health model, +38 over chip life there); bioassays last 1.2-1.5 x (v1.0 rule) and 2.5-3 x (diagonal rule) as many runs (under the mean-health model it finishes no run on time: about 1.5 x slower); with several droplets +34 to +36 | 245-247, 254, 261, 262 | fig_prior_objective |
+| Against the closest prior model (health + morphing, Elfar et al.) | their objective (min expected cycles) run as a stand-in: behind ours on all 20 boards and 4 chip-life tracks, +32 to +38 on the realistic boards (+36 to +50 under the mean-health model, +38 over chip life there); bioassays last 1.2-1.5 x (v1.0 rule) and 2.5-3 x (diagonal rule) as many runs (under the mean-health model it finishes no run on time: about 1.5 x slower; breaking its ties by time does not fix it); with several droplets +34 to +36 | 245-247, 254, 261-263 | fig_prior_objective |
 | Exact for its objective | the plan is the minimum expected time over all adaptive policies (retry-in-place failures), checked by value iteration to 1e-16 | 248 | |
 | Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule, realistic boards) | 56, 137, 186, 194, 234 | |
 | All three parts are needed | health x speed x shape ablation: every main effect > 0 on every board; on the realistic boards they reinforce each other (health x speed and speed x shape > 0, repeated on fresh task sets); health x speed needs the diagonal rule and holds for single routes only; over chip life all main effects and speed x shape hold | 35, 196, 197, 213, 231, 232, 235, 236, 239 | fig_ablation, fig_interactions |
@@ -18,7 +18,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 | Robustness | chip size, deadlines, wrong move model, fault clusters, fresh task sets | 36, 41, 143, 176-181, 203, 212 | fig_robustness, fig_chip_size |
 | Several droplets | first on all 19 multi-droplet tracks (Exp 252); joint planning ahead of every sequential router (+8.5 to +37; +11.0 on a fresh realistic set, +8.5 on the realistic board under the mean-health model) | 86-99, 184, 209, 214, 222, 242, 252, 260 | fig_droplets |
 | Cheap to run | tens of ms per plan up to 90 x 90; the exact optimum 5-17 x slower; Elfar et al.'s formal synthesis 5-48 s per job (their report) | 43, 238 | |
-| Statistics | 475 of 475 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
+| Statistics | 481 of 481 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
 
 ## Claim 2: self-calibrating health sensing
 

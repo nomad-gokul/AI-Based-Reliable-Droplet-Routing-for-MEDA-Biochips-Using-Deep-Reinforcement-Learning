@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (54): the closest prior objective's bioassay loss is not its ties (Experiment 263)
+
+abl-health-reshape-tb (Exp 247: min expected cycles, equal costs broken by least time) on the six realistic bioassay
+tracks. Runs before the first late run, 20 chips (mean finishing time of a run in brackets):
+  | assay | model | ours | stand-in | ties by time | ours - stand-in | ours - ties-by-time | chips ahead | limit |
+  |---|---|---|---|---|---|---|---|---|
+  | PCR | mean health | 25.1 (1534) | 0.0 (2320) | 3.3 (2274) | +25.1 [+23.6, +26.6] | +21.8 [+20.2, +23.4] | 20/20 | 1772 |
+  | PCR | Elfar | 21.6 (1595) | 8.7 (2065) | 8.6 (2059) | +12.9 [+12.1, +13.8] | +13.0 [+12.2, +13.8] | 20/20 | 1772 |
+  | in-vitro | mean health | 6.0 (7524) | 0.0 (11145) | 1.0 (10998) | +6.0 [+5.5, +6.6] | +5.0 [+4.5, +5.6] | 20/20 | 8073 |
+  | in-vitro | Elfar | 6.0 (7789) | 2.0 (10741) | 2.0 (10686) | +4.0 [+4.0, +4.0] | +4.0 [+4.0, +4.0] | 20/20 | 8073 |
+  | protein | mean health | 3.5 (11686) | 0.0 (17192) | 0.0 (16965) | +3.5 [+3.2, +3.9] | +3.5 [+3.2, +3.9] | 20/20 | 11513 |
+  | protein | Elfar | 3.0 (11508) | 1.0 (13684) | 1.0 (13798) | +2.0 [+2.0, +2.0] | +2.0 [+2.0, +2.0] | 20/20 | 11513 |
+
+What this says
+- Breaking ties by time changes almost nothing (at most +3.3 runs, PCR under the mean-health model). The cause is the
+  objective, not its ties: on a fresh chip one transport (PCR chip 0, (0, 5) to (15, 40)) is planned by min expected
+  cycles in 35 steps and 185 time units with the fixed 3 x 4 shape, and by least time in 50 steps and 152 units with
+  both shapes. Fewer cycles is not less time when the speed depends on the shape. Holm with 6 new claims: 370 of 370,
+  481 of 481 in all.
+
+Files: `experiments/exp263_prior_ties_assays.py`, `results/assay_life/SUMMARY_prior_ties.md`,
+`results/benchmark/A-*-{real-mh,30x60-ds}/abl-health-reshape-tb.*`.
+
 ## 2026-12-30 (53): the realistic bioassays under the mean-health model (Experiment 262)
 
 The bioassay simulator knew only Elfar et al.'s wear: a first attempt with model="simple" gave results identical to the

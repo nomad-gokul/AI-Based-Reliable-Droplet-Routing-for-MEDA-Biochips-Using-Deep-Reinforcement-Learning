@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "router": "abl-health-reshape-tb",
+  "citation": "stand-in for Elfar et al.'s min-expected-cycles objective with morphing, equal-cycle routes broken by least time (Experiment 247)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "A-invitro-real-mh",
+  "quick": false,
+  "seconds": 63.6,
+  "commit": "1ecdf65",
+  "date": "2026-12-30"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10828.9,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 1,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11556.2,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 2,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10613.1,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 3,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10666.4,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 4,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11074.4,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 5,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11157.5,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 6,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10785.7,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 7,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10885.4,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 8,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10692.4,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 9,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11070.8,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 10,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11321.3,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 11,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11114.8,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 12,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10572.1,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 13,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11382.4,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 14,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11237.3,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 15,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11711.4,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 16,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11080.7,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 17,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 11083.6,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 18,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10505.7,
+   "success_curve": "1000000000"
+  },
+  {
+   "chip": 19,
+   "runs": 10,
+   "ideal_time": 5382,
+   "limit": 8073,
+   "successful_runs": 1,
+   "runs_before_first_failure": 1,
+   "mean_time_finished": 10625.0,
+   "success_curve": "1000000000"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "runs_before_first_failure": {
+   "mean": 1.0
+  },
+  "ideal_time": 5382,
+  "limit": 8073
+ }
+}

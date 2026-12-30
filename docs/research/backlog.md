@@ -61,7 +61,7 @@ Add new items where they belong; write down dead ends as negative results, do no
       sequential routers are at 25-67 % (Exp 31). Decide: denser ML levels or tiers from the median router.
 - [x] Q3. (2026-12-23, log entry "Q3": wheel builds and runs outside the repo; not on PyPI) Make it pip-installable (`pyproject.toml`, package name e.g. `medabench`), command-line
       runner `medabench run --router my_module --track blockage --tier medium`.
-- [ ] Q4. Liang meda-env compatibility track (uses `medaroute/liang_env.py`, with and without reshaping;
+- [ ] Q4. (2026-12-30 note: the L-simple / A-* wear is already Liang et al.'s law, a decay U(0.6, 1.0) on half the electrodes every 50 actuations, `medabench/tracks.py` WearingChip, `realism.md`; what is left is running inside Liang's own simulator) Liang meda-env compatibility track (uses `medaroute/liang_env.py`, with and without reshaping;
       reshaping moves already added in A1).
 
 ## R. Reference baselines and leaderboard

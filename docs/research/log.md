@@ -71,7 +71,9 @@ and speed x shape: `results/ablation/SUMMARY_wear.md`.)
 
 What this says
 - The wear guess is wrong. Speed does not keep the chip healthier: it leaves more dead electrodes (+2 to +19, most
-  under the diagonal rule, likely because fast routes send many jobs over the same cells; not checked). Health is what
+  under the diagonal rule). It is not that fast routes crowd onto the same cells: speed raises the number of
+  electrodes ever actuated (+40 to +103), and health raises it far more (+368 to +833), so both spread the traffic.
+  Why speed still leaves more dead electrodes is not known. Health is what
   keeps electrodes alive (80 to 102 fewer dead), and it also cancels most of speed's extra wear (health x speed -13
   and -14 on the diagonal-rule tracks).
 - What overlaps is time. Health and speed each cut the total move time, and on three tracks together they cut less

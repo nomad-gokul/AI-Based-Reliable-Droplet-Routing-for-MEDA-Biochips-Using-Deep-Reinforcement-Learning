@@ -24,7 +24,8 @@ TERMS = ["health", "speed", "shape", "health x speed", "speed x shape"]
 def main():
     rng = np.random.default_rng(0)
     md = ["# Experiment 240: dead electrodes at end of life and total move time, eight ablation corners", ""]
-    for key, lab in (("dead_electrodes", "dead electrodes at end of life"), ("total_time", "total move time (steps)")):
+    for key, lab in (("dead_electrodes", "dead electrodes at end of life"), ("total_time", "total move time (steps)"),
+                     ("electrodes_used", "electrodes ever actuated")):
         md += [f"## {lab}", "", "| track | ours | A* | " + " | ".join(TERMS) + " |", "|---|---|---|" + "---|" * len(TERMS)]
         for t in TRACKS:
             V = {k: np.array([c[key] for c in json.load(open(os.path.join(ROOT, "results", "benchmark", t, f"{r}.json")))["chips"]], float)

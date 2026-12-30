@@ -54,6 +54,33 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (87): the bioassays with a weak shape-speed link (Experiment 296)
+
+Frozen A-pcr-real-o6, A-invitro-real-o6, A-protein-real-o6: A-*-30x60-ds (Exp 193) with 6 extra time steps on every
+move and reshape; `ideal_time` and `make_bioassay` now take move_overhead, so each assay's deadline comes from the same
+slower moves. 20 chips, 30 runs each; chip life in runs before the first late run. Ours minus the next best
+published router and minus the stand-in for Elfar et al.'s objective (abl-health-reshape), 95 % bootstrap over chips:
+  | assay | extra steps | ours | next best published | ours minus it | chips ahead | stand-in | ours minus stand-in |
+  |---|---|---|---|---|---|---|---|
+  | pcr | 0 (Exp 193) | 21.6 | Shiro 2022 10.2 | +11.4 [+10.8, +12.0] | 20/20 | 8.7 | +12.9 [+12.1, +13.8] |
+  | pcr | 6 | 30.0 | health-aware A* 28.9 | +1.1 [+0.5, +1.9] | 9/20 | 29.6 | +0.5 [+0.1, +0.8] |
+  | invitro | 0 (Exp 193) | 6.0 | Shiro 2022 3.0 | +3.0 [+3.0, +3.0] | 20/20 | 2.0 | +4.0 [+4.0, +4.0] |
+  | invitro | 6 | 10.0 | health-aware A* 9.8 | +0.2 [+0.1, +0.5] | 4/20 | 9.8 | +0.1 [+0.0, +0.3] |
+  | protein | 0 (Exp 193) | 3.0 | Shiro 2022 2.0 | +1.0 [+1.0, +1.0] | 20/20 | 1.0 | +2.0 [+2.0, +2.0] |
+  | protein | 6 | 5.2 | health-aware A* 4.3 | +0.9 [+0.8, +1.1] | 18/20 | 4.5 | +0.7 [+0.5, +0.9] |
+
+What this says
+- With the weak link the looser deadlines let every health-reading router last much longer, and ours is only just
+  ahead (PCR is at the 30-run ceiling for ours). Unlike chip life on the 30 x 60 board (Exp 293), the bioassay gain
+  over health-aware A* does not survive the weak link in any useful size. Holm with the 12 new claims: 525 of 539 in
+  the Exp 177 family, 636 of 650 in all; the three that fail are in-vitro over health-aware A* (+0.2) and over the
+  stand-in (+0.1), and PCR over the stand-in (+0.5). Lead over A* and Shiro 2022 holds on all three (+3.2 to +21.1).
+  limits.md 7b extended.
+
+Files: `medabench/bioassay.py` (ideal_time), `medabench/tracks.py` (make_bioassay, A-*-real-o6),
+`medabench/tasks/A-*-real-o6.json`, `experiments/exp296_assays_speed_link.py`,
+`results/assay_life/SUMMARY_real_speed_link.md`, `results/benchmark/A-*-real-o6/`.
+
 ## 2026-12-30 (86): the weak shape-speed link at three deadlines (Experiment 295)
 
 The stored five-planner runs of Exp 291 rescored at 1.25, 1.5 (v1.0) and 2 x the least time; headline settings stay

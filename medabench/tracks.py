@@ -448,6 +448,9 @@ TRACKS["L-elfar-real-bm25"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-rea
                                        description=TRACKS["L-elfar-real"].description + " The health sensor reads 0.25 "
                                        "low (Experiment 224).")
 for _a in ("pcr", "invitro", "protein"):                   # Experiment 228: calibration on the realistic bioassays
+    TRACKS[f"A-{_a}-real-o6"] = _replace(TRACKS[f"A-{_a}-30x60-ds"], name=f"A-{_a}-real-o6", move_overhead=6,
+                                         description=TRACKS[f"A-{_a}-30x60-ds"].description + " Every move and reshape "
+                                         "takes 6 extra time steps (a weaker shape-speed link; Experiment 296).")
     TRACKS[f"A-{_a}-real-bm25"] = _replace(TRACKS[f"A-{_a}-30x60-ds"], name=f"A-{_a}-real-bm25", bias=-0.25,
                                            description=TRACKS[f"A-{_a}-30x60-ds"].description + " The health sensor "
                                            "reads 0.25 low (Experiment 228).")
@@ -792,12 +795,15 @@ def make_bioassay(track: Track, chip_id: int):
     dag = load_dag(track.assay)
     size = track.assay_size or ASSAY_SIZE
     simple = track.model == "simple"             # mean-health bioassays (Experiment 262)
-    ideal = ideal_time(dag, shapes, base, size, track.width, track.diag_sum, "simple" if simple else "elfar")
+    ideal = ideal_time(dag, shapes, base, size, track.width, track.diag_sum, "simple" if simple else "elfar",
+                       track.move_overhead)
     limit = math.ceil(track.slack * ideal)
     E = (SimpleAssayChip(50_000 + chip_id, size, shapes, track.width) if simple
          else ElfarChip(50_000 + chip_id, size, shapes, track.bias, track.width))
     if track.diag_sum:
         E.chip.diag_sum = True
+    if track.move_overhead:                      # a weaker shape-speed link (Experiment 296)
+        E.chip.move_overhead = track.move_overhead
     rng = np.random.default_rng(60_000 + chip_id)
     with open(assay_file(track.assay), "rb") as f:
         graph = f.read()

@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "router": "hv-reshaping",
+  "citation": "health- and velocity-aware reshaping (this repository, paper/draft.md)",
+  "uses_health": true,
+  "reshapes": true,
+  "track": "A-pcr-real-o6",
+  "quick": false,
+  "seconds": 260.6,
+  "commit": "d2c639e",
+  "date": "2026-12-30"
+ },
+ "chips": [
+  {
+   "chip": 0,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1719.8333333333333,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 1,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1694.7666666666667,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 2,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1676.4666666666667,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 3,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1716.5,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 4,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1719.4333333333334,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 5,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1783.9333333333334,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 6,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1681.8666666666666,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 7,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1759.5,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 8,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1698.5333333333333,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 9,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1704.6666666666667,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 10,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1716.3333333333333,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 11,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1712.1,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 12,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1748.9333333333334,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 13,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1726.3333333333333,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 14,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1666.1333333333334,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 15,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1675.1333333333334,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 16,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1694.2333333333333,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 17,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1726.6666666666667,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 18,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1738.9666666666667,
+   "success_curve": "111111111111111111111111111111"
+  },
+  {
+   "chip": 19,
+   "runs": 30,
+   "ideal_time": 3014,
+   "limit": 4521,
+   "successful_runs": 30,
+   "runs_before_first_failure": 30,
+   "mean_time_finished": 1753.8,
+   "success_curve": "111111111111111111111111111111"
+  }
+ ],
+ "summary": {
+  "successful_runs": {
+   "mean": 30.0,
+   "min": 30.0,
+   "max": 30.0
+  },
+  "runs_before_first_failure": {
+   "mean": 30.0
+  },
+  "ideal_time": 3014,
+  "limit": 4521
+ }
+}

@@ -80,3 +80,7 @@ stay as they are.
     components multiplied (inferred from the figure; the text does not say so). v1.0's diagonal step succeeds or
     fails as a whole. An option for this needs the executor to report where the droplet ended and every offline
     router to replan from there; the effect on the ranking is not known.
+
+23. **Tell routers the deadline (Exp 255).** v1.0's single-droplet scorer gives a router the long eventual budget and
+    reads on time from that run, so a deadline-aware router must recompute the deadline from the public rule. Pass it
+    as an explicit argument (and keep the budget for the eventual run), so that submitters cannot get it wrong.

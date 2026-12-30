@@ -106,6 +106,11 @@ Consequences for the benchmark
   1.5x left 8 of 16 M levels in the stress tier). M results also report the 1.5x number for comparison
   with Experiments 12/13.
 - **Eventual** budget 10 x the least time; a run that exceeds it is a failure.
+- **What a router is told.** In the medabench single-droplet scorer the router plans with the run's budget, not the
+  deadline: on time is read from the long-budget run (a fixed route gives the same time in both runs, since both use
+  the same random numbers). A router that wants to aim at the deadline computes it from the public rule, as
+  `deadline-dp` and `hv-pick-on-time` do: ceil(1.5 x least time of the time-only route on the sensed chip). Found when
+  a router took its budget for the deadline (log 2026-12-30 (43)); a v1.1 option could pass the deadline explicitly.
 - **LG**: Liang et al.'s own step limit (w + l = 90 for 30x60).
 - **Decision time** is reported, not limited, in v1.0 (Python routers on one CPU core). A
   real-time limit (for example 10 ms per step) is a candidate for v1.1.

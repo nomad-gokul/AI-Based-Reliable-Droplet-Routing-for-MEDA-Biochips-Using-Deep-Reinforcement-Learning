@@ -60,7 +60,7 @@ A sweep over every frozen single-droplet track with die-0 results for all five p
 every variant built since, sizes, deadlines' boards, move models, sensors, clusters, fresh sets, realistic boards).
 Headline on time with each track's own tiers, ours minus the best other planner, 95 % paired CI:
 - Ours is first on 83 of 83, and the lead is clear of zero on 82.
-- The one exception is V-soft-unit, where every step takes one time unit whatever the droplet's shape (Exp 46's
+- The one exception is V-soft-unit, where every step takes one time unit whatever the droplet's shape (Exp 62's
   check that the gain needs a shape-dependent speed): +0.4 [-0.1, +1.0] over health-aware A*. That is the expected
   result, not a failure: with no speed difference between shapes, ours and health-aware A* plan nearly the same routes.
 Full table: `results/benchmark_scoring/SUMMARY_first_everywhere.md`.

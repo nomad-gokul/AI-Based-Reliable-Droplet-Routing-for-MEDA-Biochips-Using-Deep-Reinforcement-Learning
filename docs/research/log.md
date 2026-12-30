@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (41): the closest prior objective with several droplets (Experiment 254)
+
+Joint planning with the cycle-count cost 1 / p (joint-health-only, Exp 84's ablation; the multi-droplet form of the
+Exp 245 stand-in) against joint planning with ours, on the realistic multi-droplet board and its fresh set; mean on
+time within 2 x the least time over all settings, 95 % paired CI:
+  | track | joint, ours | joint, cycle cost | best sequential | ours - cycle cost |
+  |---|---|---|---|---|
+  | M-hard-r-real | 98.3 % | 64.2 % | sequential reshaping 89.8 % | +34.0 [+29.5, +38.8] |
+  | M-hard-r-real-alt1 | 98.5 % | 62.5 % | sequential reshaping 87.5 % | +36.0 [+31.2, +40.5] |
+
+What this says
+- With several droplets the cycle objective costs even more: joint planning that counts cycles falls below
+  sequential reshaping (by 25 points), because on this board every slow diagonal or shape delays the other droplets
+  too. It also plans much more slowly (1,125 s for the frozen set against 642 s for ours with four workers), likely
+  because many joint plans tie on cycles; not checked. Holm with the 2 new claims: 321 of 321, 432 of 432 in all.
+
+Files: `experiments/exp254_prior_objective_multi.py`, `results/m_hard/SUMMARY_cycle_objective.md`,
+`results/m_hard/M-hard-r-real*_cycle_long.csv`, `results/benchmark/M-hard-r-real*/joint-health-only.*`.
+
 ## 2026-12-30 (40): the realistic boards with a 20-electrode droplet (Experiment 253)
 
 Tracks (frozen) V-soft-elfar-real-v20 and V-hard-elfar-real-v20: the realistic boards with a 20-electrode droplet

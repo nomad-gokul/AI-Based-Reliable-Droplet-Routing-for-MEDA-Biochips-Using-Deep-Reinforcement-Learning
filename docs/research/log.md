@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (17): the realistic boards' lead at other deadlines (Experiment 237)
+
+No new runs: the Exp 220 and Exp 230 results rescored at on time within ceil(s T), tiers from each set's own five
+planners at that deadline (so the headline settings change with s), lead of ours over the next best, 95 % CI:
+  | board | 1.25 T | 1.5 T | 2 T | 3 T |
+  |---|---|---|---|---|
+  | V-soft-elfar-real | +26.2 [+22.5, +30.0] | +35.2 | +26.2 [+23.4, +29.0] | +20.3 [+17.2, +23.7] |
+  | V-hard-elfar-real | +7.3 [+5.7, +9.0] | +20.0 | +8.2 [+6.4, +10.1] | +1.3 [+0.7, +2.1] |
+  | V-soft-elfar-real-alt1 | +30.5 [+26.8, +34.2] | +32.5 | +34.0 [+30.2, +37.8] | +19.2 [+16.0, +22.3] |
+  | V-hard-elfar-real-alt1 | +6.5 [+4.9, +8.3] | +20.5 | +7.7 [+5.9, +9.6] | +1.7 [+0.9, +2.6] |
+The next best is Shiro 2022 on the walled chip at every deadline and on the soft chip at 1.25 T, health-aware A*
+otherwise. Per setting (Exp 205's rule) at 1.25, 2 and 3 T over the four sets: 95 / 119 / 110 pairs ahead, 41 / 17 /
+26 level, 0 behind, so 0 of 408 more comparisons behind; the never-behind count is now 3,018.
+
+What this says
+- The lead is clear of zero at every deadline on all four sets. It is largest at the benchmark's 1.5 T. On the walled
+  chip a loose deadline (3 T) shrinks it to 1-2 points, as on the 30 x 30 Elfar boards (+3.2, Exp 181), because a
+  slow but healthy route then also arrives in time; it does not vanish as it does under the mean-health model
+  (limit 1).
+
+Files: `experiments/exp237_deadline_real.py`, `results/realistic/SUMMARY_deadlines.md`,
+`results/realistic/SUMMARY_per_setting_slack{125,2,3}.md`.
+
 ## 2026-12-30 (16): the ablation over chip life on the realistic track (Experiment 236)
 
 Exp 35's eight corners over the 10 chips of L-elfar-real (L-elfar-30x60 with the diagonal rule, Exp 221), measured as

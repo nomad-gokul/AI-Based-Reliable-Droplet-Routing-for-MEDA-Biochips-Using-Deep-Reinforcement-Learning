@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 236)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 237)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -11,7 +11,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    Exp 200). The hard settings there come down to whether a route exists, and every shape-changing router finds
    the same ones. No router could do better there: at 2 x the exact optimum is 34.6 %, which ours reaches, and
    Shiro 2022 is 0.3 points below it (Exp 59). Under Elfar's move model the lead stays (+9.7 at 2 x, +3.2 at 3 x;
-   Exps 144, 181).
+   Exps 144, 181). On the realistic walled board it narrows to +1.3 [+0.7, +2.1] at 3 x (fresh tasks +1.7), small but
+   clear of zero (Exp 237).
 2. **Soft chips with faults in large blocks.** At the same density, the lead over health-aware A* falls from +9.6
    (scattered) to +6.3 (2 x 2) and +2.7 [+1.6, +3.8] (4 x 4) on V-soft, and from +9.2 to +3.6 on V-soft-elfar
    (Exp 212). There nearly all the gain is from reading health (+23.6), which health-aware A* also does; speed and
@@ -64,8 +65,8 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 ## What did not turn out to be a limit
 
-Ours is behind no published router on any single setting in 2,610 comparisons (every tier, 30 x 30 and 30 x 60, both
+Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets; Exps 205-220, 233), and all 318 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and all 318 "ours beats X" claims hold after Holm (Exp 177 and earlier families).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

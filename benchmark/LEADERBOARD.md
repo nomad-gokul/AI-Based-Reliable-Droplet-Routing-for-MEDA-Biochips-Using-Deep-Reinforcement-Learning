@@ -385,6 +385,9 @@ headline on time (Exp 245, full table in `results/ablation/SUMMARY_formal_synthe
 | V-soft-elfar-real | 13.3 % | 48.7 % | +35.3 |
 | V-hard-elfar-real | 13.1 % | 50.2 % | +37.0 |
 | L-elfar-real (chip life) | 16.6 % | 37.5 % | +20.9 |
+| V-soft-real (mean-health model) | 10.7 % | 51.0 % | +40.3 |
+| V-hard-real (mean-health model) | 13.0 % | 63.3 % | +50.3 |
+| L-simple-real (chip life, mean-health model) | 7.5 % | 46.5 % | +39.0 |
 
 ## Not on the board yet
 

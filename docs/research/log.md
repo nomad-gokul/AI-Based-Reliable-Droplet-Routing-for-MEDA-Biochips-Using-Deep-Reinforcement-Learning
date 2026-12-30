@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (52): the closest prior objective on the mean-health realistic tracks (Experiment 261)
+
+The stand-in for Elfar et al.'s min-expected-cycles objective with morphing (abl-health-reshape, Exp 245) and its
+ties-by-time variant (Exp 247) on V-soft-real, V-hard-real (headline on time, tiers from the five planners) and
+L-simple-real (chip life, 10 chips):
+  | track | stand-in | ties by time | ours | ours - stand-in | ours - ties by time |
+  |---|---|---|---|---|---|
+  | V-soft-real | 10.7 % | 15.3 % | 51.0 % | +40.3 [+37.2, +43.3] | +35.7 [+32.7, +38.8] |
+  | V-hard-real | 13.0 % | 13.5 % | 63.3 % | +50.3 [+48.5, +52.3] | +49.9 [+48.0, +51.9] |
+  | L-simple-real (chip life) | 7.5 % | 8.4 % | 46.5 % | +39.0 [+37.6, +40.2] | +38.1 [+36.6, +39.3] |
+
+What this says
+- On the realistic options the closest prior objective falls further behind under the mean-health model than under
+  Elfar's own model (+35 and +37 there, Exp 245). It delivers as often as ours (81.0 % against 81.3 % on the soft
+  board, 80.5 % on both on the walled board, all tiers, long budget) but late: on time over all tiers it has 12.6 % and
+  13.0 % against our 39.5 % and 63.3 %. Ignoring time, not losing droplets, is what costs it. Holm with the 6 new claims: 349 of 349,
+  460 of 460 in all. The closest-prior table in the leaderboard has the three new rows.
+
+Files: `experiments/exp261_prior_objective_meanhealth.py`, `results/ablation/SUMMARY_formal_synthesis_meanhealth.md`,
+`results/ablation/V-{soft,hard}-real_prior_long.csv`, `results/benchmark/{V-soft-real,V-hard-real,L-simple-real}/abl-health-reshape*.`
+
 ## 2026-12-30 (51): several droplets on the realistic board under the mean-health model (Experiment 260)
 
 Track (frozen) M-hard-r-real-mh: M-hard-r-30x60 (routable tasks, walls, 2 and 3 droplets, mean-health model) with

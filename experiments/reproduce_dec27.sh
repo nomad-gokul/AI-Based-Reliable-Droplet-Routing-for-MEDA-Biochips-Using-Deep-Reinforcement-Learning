@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-260 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-261 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -225,5 +225,6 @@ run experiments/exp257_noise_real.py              # ~1 min; needs the five plann
 run experiments/exp258_meanhealth_real.py         # ~1 min; needs the five planners on V-*-real (~5 min)
 run experiments/exp259_meanhealth_life_real.py    # seconds; needs 4 routers on L-simple-real (~10 min)
 run experiments/exp260_multi_meanhealth_real.py   # seconds; needs 4 routers on M-hard-r-real-mh (~10 min)
+run experiments/exp261_prior_objective_meanhealth.py  # ~1 min; needs both stand-ins on V-*-real and L-simple-real (~15 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

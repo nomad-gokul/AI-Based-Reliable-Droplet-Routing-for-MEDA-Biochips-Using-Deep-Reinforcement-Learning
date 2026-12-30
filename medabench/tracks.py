@@ -387,6 +387,8 @@ for _a in ("pcr", "invitro", "protein"):                   # Experiment 228: cal
 TRACKS["L-elfar-real-step"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-step", bias_step=(150, -0.25),
                                        description=TRACKS["L-elfar-real"].description + " The health sensor is correct "
                                        "for the first 150 jobs, then reads 0.25 low (Experiment 229).")
+for _b in ("V-soft-elfar", "V-hard-elfar"):    # Experiment 230: fresh task sets on the realistic boards
+    TRACKS[f"{_b}-real-alt1"] = _fresh(TRACKS[f"{_b}-real"], f"{_b}-real-alt1", 1_000_000)
 TRACKS["M-hard-r-c2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-c2", cluster=2,
                                  description=TRACKS["M-hard-r"].description + " Walls come in aligned 2 x 2 blocks of "
                                  "the same density (Experiment 214).")

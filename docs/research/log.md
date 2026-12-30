@@ -54,6 +54,24 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (5): fresh task sets on the realistic boards (Experiment 230)
+
+Tracks (frozen) V-soft-elfar-real-alt1 and V-hard-elfar-real-alt1: one fresh task set per realistic board (seed offset
+1 million), five planners, each set's own tiers (as Exp 41). Headline on time, frozen / fresh:
+  | board | ours | health-aware A* | Shiro 2022 | lead, frozen | lead, fresh | order |
+  |---|---|---|---|---|---|---|
+  | V-soft-elfar-real | 48.7 / 48.7 % | 13.5 / 16.2 % | 12.7 / 13.8 % | +35.2 [+31.3, +39.0] | +32.5 [+29.0, +36.2] | same (tau 1.00) |
+  | V-hard-elfar-real | 50.2 / 51.0 % | 11.4 / 12.0 % | 30.1 / 30.6 % | +20.0 [+18.2, +22.0] | +20.5 [+18.6, +22.3] | same (tau 1.00) |
+Holm with the 8 claims: 207 of 207, 318 of 318 in all.
+
+What this says
+- The realistic boards' large leads are not a property of their frozen tasks: on fresh task sets they are +32.5 and
+  +20.5, with the same router order.
+
+Files: `medabench/tracks.py` (V-*-elfar-real-alt1), `medabench/tasks/V-*-elfar-real-alt1.json`, `experiments/exp230_fresh_real.py`,
+`results/fresh_task_sets/SUMMARY_real.md`, `results/fresh_task_sets/V-*-elfar-real*_long.csv`, `results/benchmark/V-*-elfar-real-alt1/`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-30 (4): a figure for the realistic boards (figure 11)
 
 `figures/fig_realistic.*`: headline on time on the frozen 30 x 30 Elfar boards against the most realistic boards

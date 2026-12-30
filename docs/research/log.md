@@ -54,6 +54,22 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (69): what joint planning is with many droplets (Experiment 279, a check)
+
+`medaroute.multi.cbs` with max_nodes 5 and the fallback switched off (fallback_exp 1, so only CBS can succeed) on the
+first 10 tasks of each level of the realistic multi tracks; tasks CBS itself solves:
+  | droplets | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|
+  | solved by CBS (of 40) | 34 | 19 | 9 | 6 | 1 |
+The others are planned by the fallback: prioritised planning in space and time (each droplet avoids the earlier
+droplets' timed occupancy), over droplet orders, then executed with the action dependency graph. The sequential
+routers instead plan in space only (a penalty near earlier routes) and wait reactively.
+
+What this says
+- With four or more droplets the 24-51 point lead of joint planning over sequential reshaping (Exps 273, 274) comes
+  mostly from planning in time and coordinating execution, not from conflict-based search itself. The paper should
+  describe the multi-droplet method that way. A descriptive check, not a claim for the Holm family.
+
 ## 2026-12-30 (68): a cheaper prioritised fallback, a negative result (Experiment 278)
 
 Routers joint-hv-nodes-5-fb20k and -fb5k: the 5-node joint planner with each failed single-droplet search in the

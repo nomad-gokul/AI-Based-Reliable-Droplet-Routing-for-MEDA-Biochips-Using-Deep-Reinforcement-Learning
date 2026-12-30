@@ -54,6 +54,22 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (37): the bioassay tracks, all of them (Experiment 251)
+
+The same sweep for the 32 frozen bioassay tracks with results for ours and health-aware A*: runs before the first late
+run, ours minus the best other router run there, 95 % bootstrap over chips.
+- Ours is first or level on 30 of 32 and clear of zero on 22. It is ahead on every chip on all six 30 x 60 tracks
+  (+0.8 to +11.4 runs, both diagonal rules) and on the 48 x 48 PCR and protein tracks.
+- The 10 tracks where the lead is not clear of zero are all on the 30 x 30 chip (or in vitro at 48 x 48 with 5 chips),
+  where in vitro and protein chips last only 2 to 5 runs, so most chips tie exactly (protein: 2.0 runs for ours and
+  health-aware A* on every chip of A-protein, -2x and -c20).
+- The two tracks where ours is behind (A-pcr-c20-bm25 -0.2 [-0.8, +0.4], A-invitro-c20-bm25 -0.1 [-0.3, +0.1], both not
+  significant) are the sensor-reads-low tracks, without the self-calibration add-on that restores them (Exp 151;
+  limit 7).
+Full table: `results/benchmark_scoring/SUMMARY_first_assays.md`.
+
+Files: `experiments/exp251_first_assays.py`, `results/benchmark_scoring/SUMMARY_first_assays.md`.
+
 ## 2026-12-30 (36): ours is first over chip life on every chip-life track (Experiment 250)
 
 The same sweep for chip life: every frozen chip-life track with results for ours, health-aware A* and Shiro 2022 (29

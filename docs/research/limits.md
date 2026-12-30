@@ -1,4 +1,4 @@
-# Known limits of health- and velocity-aware reshaping (as of Experiment 239)
+# Known limits of health- and velocity-aware reshaping (as of Experiment 251)
 
 Every limit found so far, with its numbers and the experiment that measured it. All numbers are copied from
 `findings_2026-12-27.md` and the result files named in `log.md`. "Lead" is ours minus the best other router on
@@ -30,6 +30,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    +9.6 and +4.0 on 30 x 30 (Exp 143). Routes are short there, and the lead grows with route length (Exps 129-131).
    Within one band of route length the walled chip gains about as much at 20 x 20 as at larger sizes; on the soft
    chip same-length tasks still gain less at 20 x 20 (+6.0 against +10.2 for T 31-60; Exp 216).
+5b. **Short bioassays on small chips.** On the 30 x 30 chip in vitro and protein chips last only 2 to 5 runs, so ours
+   ties health-aware A* on most chips there and the lead is not clear of zero on 10 of 32 bioassay tracks (all 30 x 30,
+   or in vitro at 48 x 48 with 5 chips). On every 30 x 60 bioassay track ours is ahead on every chip (Exp 251).
 
 ## What no router here handles
 

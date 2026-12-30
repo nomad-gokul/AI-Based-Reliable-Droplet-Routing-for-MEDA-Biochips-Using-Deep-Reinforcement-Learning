@@ -177,10 +177,11 @@ def _violates(r, t0, t1, cons):
     return False
 
 
-def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horizon=None):
+def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horizon=None, tcache=None):
     """Space-time A* for one droplet under constraints [(rect, a, b)]: the
     droplet may not come too close to rect during [a, b). Returns
-    (steps, cost) or (None, inf). steps = [(u, v, t0, t1)]."""
+    (steps, cost) or (None, inf). steps = [(u, v, t0, t1)]. tcache: an optional dict, shared by the calls of one
+    search on an unchanged chip, that keeps each state's candidate steps (Experiment 276: same result, less time)."""
     f = COSTS[cost]
     dist, nxt = ctg
     if start not in dist:
@@ -228,15 +229,19 @@ def low_level(chip, start, goal, cost, reshape, cons, ctg, max_exp=60_000, horiz
             return steps[::-1], g
         if t > horizon:
             continue
-        cand = [(u, 1, 1.0, 1)]                          # wait one time step
-        for v, dur, p in chip.transitions(u, reshape):
-            if v in dist:
-                cand.append((v, dur, p, _exp_time(dur, p)))
-        for v, dur, p, e in cand:
-            r = rect(chip, u) if v == u else bbox(rect(chip, u), rect(chip, v))
+        cand = tcache.get(u) if tcache is not None else None
+        if cand is None:
+            cand = [(u, 1, rect(chip, u), 1.0)]                       # wait one time step
+            for v, dur, p in chip.transitions(u, reshape):
+                if v in dist:
+                    cand.append((v, _exp_time(dur, p), rect(chip, u), 1.0) if v == u else
+                                (v, _exp_time(dur, p), bbox(rect(chip, u), rect(chip, v)), f(dur, p)))
+            if tcache is not None:
+                tcache[u] = cand
+        for v, e, r, c in cand:
             if _violates(r, t, t + e, cons):
                 continue
-            ng = g + (1.0 if v == u else f(dur, p))
+            ng = g + c
             key = (v, t + e)
             if ng < best.get(key, INF):
                 best[key] = ng
@@ -264,9 +269,10 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120):
     solved_by_cbs). Falls back to prioritised space-time planning."""
     k = len(S)
     ctgs = [cost_to_go(chip, G[i], cost, reshape) for i in range(k)]
+    tcs = [{} for _ in range(k)]                       # candidate steps per droplet (Experiment 276)
     root_paths, root_costs = [], []
     for i in range(k):
-        st, c = low_level(chip, S[i], G[i], cost, reshape, [], ctgs[i])
+        st, c = low_level(chip, S[i], G[i], cost, reshape, [], ctgs[i], tcache=tcs[i])
         if st is None:
             return None, INF, False
         root_paths.append(st); root_costs.append(c)
@@ -284,7 +290,7 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120):
         for me, other_seg in ((i, sj), (j, si)):
             new_cons = [list(c) for c in cons]
             new_cons[me].append(other_seg)
-            st, c = low_level(chip, S[me], G[me], cost, reshape, new_cons[me], ctgs[me])
+            st, c = low_level(chip, S[me], G[me], cost, reshape, new_cons[me], ctgs[me], tcache=tcs[me])
             if st is None:
                 continue
             new_paths = list(paths); new_paths[me] = st
@@ -300,7 +306,7 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120):
     for order in orders:
         paths, cons, total = [None] * k, [], 0.0
         for i in order:
-            st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=100_000)
+            st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=100_000, tcache=tcs[i])
             if st is None:
                 break
             paths[i] = st; total += c

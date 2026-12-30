@@ -54,6 +54,37 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (66): joint planning time with more droplets, and a faster planner (Experiments 275, 276)
+
+Exp 275, the 5-node joint planner with 4-6 droplets (first 10 tasks per level, one core, ms, median / p90 / max):
+  | track | droplets | before (Exp 275) | with the step cache (Exp 276) |
+  |---|---|---|---|
+  | M-hard-r-real-k4 | 4 | 1,505 / 8,870 / 105,701 | 1,086 / 5,987 / 82,231 |
+  | M-hard-r-real-k56 | 5 | 1,987 / 16,202 / 355,587 | 1,979 / 12,995 / 271,549 |
+  | M-hard-r-real-k56 | 6 | 3,853 / 16,673 / 171,572 | 3,276 / 14,216 / 151,910 |
+Profiling twelve 4-droplet plans: 85 % of the time is the space-time search (low_level), mostly recomputing each
+state's moves and success chances (transitions, step_prob) and checking constraints. Change in `medaroute/multi.py`:
+low_level takes a per-droplet cache, shared by the calls of one CBS search on an unchanged chip, that keeps each
+state's candidate steps (target, expected duration, swept rectangle, cost) in the same order. Plans are unchanged:
+re-scoring joint-hv-nodes-5 and joint-hv-reshaping on M-hard-r-real gives byte-identical arrays; tests pass.
+Exp 276 with the cache on 2-3 droplets (Exps 270, 271 before):
+  | track | droplets | limit 120 | limit 5 |
+  |---|---|---|---|
+  | M-hard-r-real | 2 | 249 / 487 / 117,897 (was 251 / 812 / 278,455) | 254 / 466 / 4,197 (was 249 / 666 / 8,686) |
+  | M-hard-r-real | 3 | 459 / 2,772 / 9,268 (was 618 / 8,535 / 27,073) | 449 / 928 / 3,284 (was 468 / 1,662 / 5,476) |
+  | M-hard-r-real-mh | 2 | 118 / 776 / 88,987 (was 111 / 1,357 / 172,069) | 110 / 756 / 6,048 (was 110 / 1,364 / 10,215) |
+  | M-hard-r-real-mh | 3 | 215 / 1,851 / 9,795 (was 277 / 4,831 / 22,846) | 210 / 787 / 1,572 (was 227 / 1,132 / 2,486) |
+
+What this says
+- The cache cuts the slow tail by 1.3-3 x and leaves the median about where it was. Joint planning with four or more
+  droplets still takes seconds typically and minutes in the worst case, which is too slow to plan between MEDA
+  cycles; limits.md 11 says so. A likely cause of the worst cases, not checked, is the prioritised fallback that
+  tries every droplet order when CBS fails.
+
+Files: `medaroute/multi.py` (low_level tcache), `experiments/exp275_joint_plan_time_k456.py`,
+`experiments/exp276_joint_plan_time_cached.py`, `results/planning_time_new/SUMMARY_joint_real_n5_k456.md`,
+`results/planning_time_new/SUMMARY_joint_real_cached.md`.
+
 ## 2026-12-30 (65): five and six droplets on the realistic board, and a figure (Experiment 274)
 
 Track (frozen) M-hard-r-real-k56: M-hard-r-real with five and six droplets, 20 tasks per blockage level. On time at the

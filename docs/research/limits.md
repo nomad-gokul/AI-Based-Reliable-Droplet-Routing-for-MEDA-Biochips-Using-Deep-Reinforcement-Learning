@@ -77,6 +77,10 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
     median of 0.1-0.6 s but a 90th percentile of 0.8-8.5 s and a worst case of 172-278 s (Exp 270). A 5-node limit
     caps it at 2.5-10 s (90th percentile 0.7-1.7 s) for no clear loss (-0.8 [-1.8, +0.0] and +0.0 [-0.7, +0.8];
     Exp 271), but against a MEDA cycle of about 1 s a plan can still take several cycles before the droplets move.
+    With more droplets it gets worse: with the 5-node limit, four to six droplets take a median of 1.5-3.9 s and a
+    worst case of 106-356 s (Exp 275). Keeping each state's steps for the whole search (Exp 276; same plans) cuts the
+    worst cases to 82-272 s but not the medians. Not checked: the long tails may come from the prioritised fallback,
+    which tries every droplet order (120 for five droplets) when CBS fails.
     The near-ceiling result is for 2-3 droplets: with four on the realistic board joint planning's lead over sequential
     reshaping is +24.2 [+15.8, +33.3], with five +35.0 and with six +51.2 (Exps 273, 274), so the headroom there is not
     exhausted.

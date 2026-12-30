@@ -211,6 +211,12 @@ COSTS = {
     "health_tb": lambda dur, p: 1.0 / max(p, 1e-3) + 1e-4 * dur,   # expected attempts, ties broken by time (Exp 247)
     "health_time_k15": lambda dur, p: dur / max(p, 1e-3) ** 1.5,   # risk-averse expected time (Exp 255)
     "health_time_k2": lambda dur, p: dur / max(p, 1e-3) ** 2,      # more risk-averse (Exp 255)
+    "health_lin_01": lambda dur, p: 1.0 / max(p, 1e-3) + 0.1 * dur,   # expected attempts plus 0.1 x time (Exp 266)
+    "health_lin_03": lambda dur, p: 1.0 / max(p, 1e-3) + 0.3 * dur,   # expected attempts plus 0.3 x time (Exp 266)
+    "health_lin_1": lambda dur, p: 1.0 / max(p, 1e-3) + 1.0 * dur,   # expected attempts plus 1.0 x time (Exp 266)
+    "health_lin_3": lambda dur, p: 1.0 / max(p, 1e-3) + 3.0 * dur,   # expected attempts plus 3.0 x time (Exp 266)
+    "health_lin_10": lambda dur, p: 1.0 / max(p, 1e-3) + 10.0 * dur,   # expected attempts plus 10.0 x time (Exp 266)
+    "health_lin_30": lambda dur, p: 1.0 / max(p, 1e-3) + 30.0 * dur,   # expected attempts plus 30.0 x time (Exp 266)
 }
 
 

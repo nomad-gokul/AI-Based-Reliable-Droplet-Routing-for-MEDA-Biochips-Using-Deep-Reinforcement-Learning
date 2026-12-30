@@ -54,6 +54,29 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (57): min expected cycles plus lambda x time (Experiment 266)
+
+Can the closest prior objective be rescued by adding time to its cost? Step cost 1 / p + lambda x duration, reshaping
+allowed (routers abl-health-lin-{01,03,1,3,10,30}), on the four realistic boards. Headline on time (tiers from the
+five planners):
+  | board | ours | 0.1 | 0.3 | 1 | 3 | 10 | 30 | time only (Shiro 2022) | ours - best lambda |
+  |---|---|---|---|---|---|---|---|---|---|
+  | V-soft-real | 51.0 % | 24.0 | 33.6 | 38.4 | 41.9 | 35.6 | 35.2 | 21.8 | +9.1 [+6.8, +11.4] (3) |
+  | V-hard-real | 63.3 % | 34.9 | 45.4 | 48.8 | 57.0 | 55.5 | 55.5 | 51.3 | +6.3 [+5.0, +7.6] (3) |
+  | V-soft-elfar-real | 48.7 % | 24.5 | 31.3 | 34.3 | 35.8 | 29.3 | 27.8 | 12.7 | +12.8 [+9.5, +16.2] (3) |
+  | V-hard-elfar-real | 50.2 % | 19.6 | 26.5 | 33.1 | 40.6 | 39.1 | 38.4 | 30.1 | +9.6 [+8.0, +11.2] (3) |
+
+What this says
+- Adding time to the cycle count helps a lot (lambda 3 is 11 to 22 points above lambda 0.1), peaks at lambda 3 on every
+  board and falls off towards time only. Even with lambda tuned on these boards, which favours the baseline, the
+  additive blend stays 6 to 13 points behind ours. The product duration / p (expected time) is not one point on this
+  line: it weighs a step's time more where failure is likely, which no fixed lambda does. Holm with all 24
+  comparisons (every lambda, every board): 394 of 394, 505 of 505 in all. Tests pass (new routers registered).
+
+Files: `medaroute/shapes.py` (health_lin_* costs), `medabench/routers.py` (abl-health-lin-*),
+`experiments/exp266_cycles_plus_time.py`, `results/ablation/SUMMARY_cycles_plus_time.md`,
+`results/ablation/V-*_lin_long.csv`, `results/benchmark/V-*/abl-health-lin-*`.
+
 ## 2026-12-30 (56): ties by time help only while the chip is fault-free (Experiment 265)
 
 The question left open by (55). One run planned on a fresh A-*-real-mh chip (chip 0):

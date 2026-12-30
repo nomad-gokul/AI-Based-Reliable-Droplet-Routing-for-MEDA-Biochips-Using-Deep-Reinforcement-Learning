@@ -91,6 +91,48 @@ class AblHealthReshapeTB(_ShapePlanner):
     cost, uses_health, reshapes = "health_tb", True, True
 
 
+@register
+class AblHealthLin01(_ShapePlanner):
+    name = "abl-health-lin-01"
+    citation = "min expected cycles plus 0.1 x duration, reshaping allowed (Experiment 266)"
+    cost, uses_health, reshapes = "health_lin_01", True, True
+
+
+@register
+class AblHealthLin03(_ShapePlanner):
+    name = "abl-health-lin-03"
+    citation = "min expected cycles plus 0.3 x duration, reshaping allowed (Experiment 266)"
+    cost, uses_health, reshapes = "health_lin_03", True, True
+
+
+@register
+class AblHealthLin1(_ShapePlanner):
+    name = "abl-health-lin-1"
+    citation = "min expected cycles plus 1 x duration, reshaping allowed (Experiment 266)"
+    cost, uses_health, reshapes = "health_lin_1", True, True
+
+
+@register
+class AblHealthLin3(_ShapePlanner):
+    name = "abl-health-lin-3"
+    citation = "min expected cycles plus 3 x duration, reshaping allowed (Experiment 266)"
+    cost, uses_health, reshapes = "health_lin_3", True, True
+
+
+@register
+class AblHealthLin10(_ShapePlanner):
+    name = "abl-health-lin-10"
+    citation = "min expected cycles plus 10 x duration, reshaping allowed (Experiment 266)"
+    cost, uses_health, reshapes = "health_lin_10", True, True
+
+
+@register
+class AblHealthLin30(_ShapePlanner):
+    name = "abl-health-lin-30"
+    citation = "min expected cycles plus 30 x duration, reshaping allowed (Experiment 266)"
+    cost, uses_health, reshapes = "health_lin_30", True, True
+
+
 def _on_time_prob(chip, start, path, D):
     """P(a fixed route reaches its end within D time steps) on the router's own model, retrying each failed step."""
     dist = np.zeros(D + 1)

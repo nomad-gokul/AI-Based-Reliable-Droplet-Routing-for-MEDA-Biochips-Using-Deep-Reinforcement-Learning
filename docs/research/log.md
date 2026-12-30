@@ -54,6 +54,34 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (34): our router's plan is the exact minimum expected time (Experiment 248)
+
+Why it should be: on the benchmark's executor a failed step costs its duration and leaves the droplet in place, so a
+step from u to v tried until it succeeds costs d / p in expectation, and the stochastic shortest path problem (pick a
+next step in every state to minimise the expected time to the goal) reduces to a shortest path with cost d / p, which
+our router solves with A*. Check, without assuming the reduction: value iteration over every reachable (position,
+shape) state with the general retry fixed point q = (c + p V(v)) / p, on the router's own model (sensor readings), for
+20 tasks at the middle setting of three boards; compared with the cost of the router's plan:
+  | board | objective | routable tasks | largest relative gap |
+  |---|---|---|---|
+  | V-soft-elfar | expected time (ours) | 20 | 1.4e-16 |
+  | V-soft-elfar | expected cycles (Exp 245 stand-in) | 20 | 2.2e-16 |
+  | V-hard-elfar | expected time (ours) | 11 | 2.1e-16 |
+  | V-hard-elfar | expected cycles | 11 | 2.4e-16 |
+  | V-hard-elfar-real (diagonal rule, clusters) | expected time (ours) | 17 | 4.0e-16 |
+  | V-hard-elfar-real | expected cycles | 17 | 5.4e-16 |
+
+What this says
+- Both planners are exact for their own objectives (gaps at floating-point rounding). So the paper can state as a
+  proposition: under retry-in-place failures, health- and velocity-aware reshaping returns the minimum expected
+  delivery time over all adaptive policies on the sensed model, in A* time rather than by model checking; and the Exp
+  245 stand-in is the exact minimum of Elfar et al.'s cycle objective. The difference between them in Exps 245-247 is
+  therefore purely the objective.
+- What it is not: the on-time optimum. Minimising expected time is not maximising the chance of meeting a deadline;
+  the deadline-aware DP does that, and ours reaches 96-99 % of it (Exps 56, 137, 186, 194, 234).
+
+Files: `experiments/exp248_expected_time_exact.py`, `results/deadline_optimum/SUMMARY_expected_time_exact.md`.
+
 ## 2026-12-30 (33): the closest prior objective with its ties broken by time (Experiment 247)
 
 Under step cost 1 / p many routes tie on expected cycles, and Dijkstra keeps whichever it reaches first, so Exp 245's

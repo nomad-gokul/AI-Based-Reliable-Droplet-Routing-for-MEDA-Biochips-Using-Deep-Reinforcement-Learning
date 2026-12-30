@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-247 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-248 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -212,5 +212,6 @@ run experiments/exp244_fast_wear_real.py          # seconds; needs 4 routers on 
 run experiments/exp245_formal_synthesis_objective.py  # ~1 min; after the ablations
 run experiments/exp246_prior_objective_assays.py  # seconds; needs abl-health-reshape on A-*-30x60 and -ds (~14 min)
 run experiments/exp247_prior_objective_ties.py    # ~2 min; needs abl-health-reshape-tb on 4 boards and L-elfar-real (~6 min)
+run experiments/exp248_expected_time_exact.py     # ~5 min
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

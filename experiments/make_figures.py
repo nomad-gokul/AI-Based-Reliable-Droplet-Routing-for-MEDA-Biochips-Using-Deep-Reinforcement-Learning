@@ -452,6 +452,37 @@ def fig_prior_objective():
     save(fig, "fig_prior_objective")
 
 
+def fig_cost_form():
+    """Min expected cycles plus lambda x time against ours on the four realistic boards (Exp 266)."""
+    from matplotlib.lines import Line2D
+    rows = {}
+    for line in open(os.path.join(RES, "ablation", "SUMMARY_cycles_plus_time.md")):
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if c and c[0].startswith("V-"):
+            rows[c[0]] = [float(x.rstrip(" %")) for x in c[1:9]]
+    lam = np.array([0.1, 0.3, 1, 3, 10, 30])
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.4), sharey=True)
+    for ax, (model, title) in zip(axes, (("", "mean-health model"), ("-elfar", "Elfar et al.'s model"))):
+        for board, ls, mfc in (("soft", "-", None), ("hard", "--", "white")):
+            v = rows[f"V-{board}{model}-real"]
+            ax.plot(lam, v[1:7], ls, color=C["health-astar"], marker="o", ms=4, lw=2, zorder=3)
+            ax.axhline(v[0], ls=ls, color=C["ours"], lw=2, zorder=2)
+            ax.plot([60], [v[7]], marker="s", ms=6, color=C["shiro2022"], mfc=mfc or C["shiro2022"], mew=1.5,
+                    ls="none", zorder=3)
+        ax.set_xscale("log")
+        ax.set_xticks(list(lam) + [60], ["0.1", "0.3", "1", "3", "10", "30", "time\nonly"], fontsize=7)
+        ax.set_xlabel("weight of time, lambda")
+        ax.set_title(title, fontsize=9, color=INK)
+    axes[0].set_ylabel("headline on time (%)")
+    h = [Line2D([], [], color=C["ours"], lw=2), Line2D([], [], color=C["health-astar"], lw=2, marker="o", ms=4),
+         Line2D([], [], color=C["shiro2022"], marker="s", ls="none", ms=6),
+         Line2D([], [], color=INK2, lw=1.5, ls="-"), Line2D([], [], color=INK2, lw=1.5, ls="--")]
+    lab = ["ours (time / p)", "cycles + lambda x time", "time only (Shiro 2022)", "soft chip (filled)", "walled chip (open)"]
+    fig.legend(h, lab, loc="lower center", ncol=5, fontsize=7, bbox_to_anchor=(0.5, -0.02), frameon=False)
+    fig.subplots_adjust(bottom=0.34)
+    save(fig, "fig_cost_form")
+
+
 def fig_realistic_robustness():
     """The realistic boards' lead under every variation tested (Exps 220, 230, 237, 243, 253, 257)."""
     def rows(path):
@@ -510,6 +541,7 @@ def main():
     fig_interactions()
     fig_prior_objective()
     fig_realistic_robustness()
+    fig_cost_form()
     print("wrote", ", ".join(sorted(f for f in os.listdir(OUT) if f.endswith(".png"))))
 
 

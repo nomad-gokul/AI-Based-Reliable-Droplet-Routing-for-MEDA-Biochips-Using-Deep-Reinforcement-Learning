@@ -54,6 +54,13 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (58): a figure for the cost form (Experiment 266)
+
+`figures/fig_cost_form.*`: headline on time of min expected cycles plus lambda x time (lambda 0.1 to 30) on the four
+realistic boards, with ours (time / p) as a line and time only (Shiro 2022) at the right; one panel per move model,
+solid for the soft board, dashed for the walled one. Read from `results/ablation/SUMMARY_cycles_plus_time.md`.
+Fifteen figures in all; the others rebuild unchanged.
+
 ## 2026-12-30 (57): min expected cycles plus lambda x time (Experiment 266)
 
 Can the closest prior objective be rescued by adding time to its cost? Step cost 1 / p + lambda x duration, reshaping

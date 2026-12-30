@@ -363,6 +363,18 @@ Shiro et al.'s diagonal rule, a diagonal move takes h + w steps (Exp 190; propos
 | V-soft-elfar-ds | 49.0 % | Shiro 2022 22.7 % | +26.3 |
 | V-hard-elfar-ds | 41.7 % | Shiro 2022 27.7 % | +14.0 |
 
+The closest prior model, Elfar et al. (DATE 2021, TCAD 2022), plans health and morphing for the fewest cycles.
+Its objective, run as a stand-in (the ablation corner `abl-health-reshape`; not the authors' code), against ours,
+headline on time (Exp 245, full table in `results/ablation/SUMMARY_formal_synthesis.md`):
+
+| track | stand-in | ours | lead |
+|---|---|---|---|
+| V-soft-elfar | 36.6 % | 46.4 % | +9.9 |
+| V-hard-elfar | 25.9 % | 30.9 % | +5.0 |
+| V-soft-elfar-real | 13.3 % | 48.7 % | +35.3 |
+| V-hard-elfar-real | 13.1 % | 50.2 % | +37.0 |
+| L-elfar-real (chip life) | 16.6 % | 37.5 % | +20.9 |
+
 ## Not on the board yet
 
 - The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

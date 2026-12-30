@@ -54,6 +54,24 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (1): three droplets at a time over a realistic chip's life (Experiment 227)
+
+Exp 168's replay (three droplets per job, 300 jobs, 10 chips) on L-elfar-real's chips (`EXP=227 K=3 TRACK=L-elfar-real`):
+  | router | on-time jobs | jobs 1-100 | 101-200 | 201-300 | joint minus this (95 % CI over chips) | chips joint ahead |
+  |---|---|---|---|---|---|---|
+  | joint-on-time-fast | 60.7 % | 100.0 % | 77.9 % | 4.3 % |  | |
+  | seq-hv-reshaping | 58.4 % | 99.0 % | 72.3 % | 3.9 % | +2.3 [+1.2, +3.7] | 9/10 |
+  | seq-health-astar | 30.5 % | 80.2 % | 11.3 % | 0.0 % | +30.2 [+27.6, +32.7] | 10/10 |
+On L-elfar (Exp 168): joint 42.7 %, sequential reshaping 37.9 % (+4.8 [+3.3, +6.0]), sequential health-aware A* 31.3 %.
+
+What this says
+- With three droplets joint planning pulls a little further ahead of sequential reshaping (+2.3 [+1.2, +3.7], 9 of
+  10 chips, against +0.5 with two, Exp 226), but on the realistic 30 x 60 chip coordination still adds less than on
+  30 x 30 (+4.8). Our single-droplet planning, run droplet by droplet, is again worth far more: +27.9 over
+  health-aware A* run the same way (58.4 against 30.5 %).
+
+Files: `results/multi_life/k3/L-elfar-real/`.
+
 ## 2026-12-29 (118): two droplets at a time over a chip's life on the realistic track (Experiment 226)
 
 Exp 167's replay (two droplets per job between disjoint site pairs, deadline 2 x the larger least time, the chip

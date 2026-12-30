@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-226 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-227 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -140,6 +140,7 @@ TRACK=L-elfar-bm25 run experiments/exp167_multi_life.py   # ~45 min with 4 proce
 CAL=1 TRACK=L-elfar-bm25 run experiments/exp167_multi_life.py   # ~50 min with 4 processes (Exp 171)
 CAL=1 run experiments/exp167_multi_life.py         # ~25 min with 4 processes (Exp 171, correct sensor)
 EXP=226 TRACK=L-elfar-real run experiments/exp167_multi_life.py   # ~40 min with 4 processes (Exp 226)
+EXP=227 K=3 TRACK=L-elfar-real run experiments/exp167_multi_life.py   # ~70 min with 4 processes (Exp 227)
 run experiments/exp172_calibration_wear.py         # seconds; needs the L-elfar-*-bm25 wear-variant runs (~15 min)
 run experiments/exp173_sudden_fault.py             # seconds; needs the L-elfar-step runs (~10 min)
 run experiments/exp174_window_500.py              # seconds; needs hv-calibrated-chip-w500-e8 on 12 L-elfar tracks (~25 min)

@@ -355,3 +355,20 @@ def test_die_option_uses_its_own_executor_stream():
                 assert out[1, i] == r.success and out[2, i] == r.time
     finally:
         sc.DIE = old
+
+
+def test_executor_durations_match_the_chip():
+    """Every executor charges the duration the chip's own transitions give, with every move rule (Experiment 299)."""
+    import numpy as np
+    from medabench.api import chip_step_duration, ChipView
+    from medaroute.shapes import ShapeChip, shape_library
+    shapes = shape_library(12)
+    for rules in ({}, {"diag_sum": True}, {"reshape_one": True}, {"move_overhead": 6}, {"move_overhead": -1},
+                  {"reshape_mult": 2}, {"unit_speed": True}, {"diag_sum": True, "move_overhead": 2}):
+        chip = ShapeChip(np.ones((20, 20)), shapes)
+        for k, v in rules.items():
+            setattr(chip, k, v)
+        for st in [(5, 5, s) for s in range(len(shapes))]:
+            for nxt, dur, _ in chip.transitions(st):
+                assert chip_step_duration(chip, st, nxt) == dur, (rules, st, nxt)
+                assert chip_step_duration(ChipView(chip), st, nxt) == dur, (rules, st, nxt)

@@ -19,7 +19,7 @@ import numpy as np
 from medaroute import multi as _m
 from medaroute.shapes import plan
 
-from .api import ChipView, step_duration, legal_step
+from .api import ChipView, step_duration, chip_step_duration, legal_step
 from .registry import register
 
 
@@ -72,8 +72,7 @@ class MultiActuator:
         if not self.safe(i, v):
             self.merged = True
             return False
-        dur = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
-                            getattr(chip, "reshape_one", False))
+        dur = chip_step_duration(chip, u, v)            # all move rules (Experiment 299)
         self._active[i] = (v, self.time + dur, chip.step_prob(u, v), u, dur)
         self.attempts += 1
         return True
@@ -298,8 +297,7 @@ def _plan_on_time(chip, S, paths, D):
         for u, v, t0, t1 in steps:
             if u == v:
                 continue
-            d, p = step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
-                                 getattr(chip, "reshape_one", False)), chip.step_prob(u, v)
+            d, p = chip_step_duration(chip, u, v), chip.step_prob(u, v)       # Experiment 299
             new, kk, w = np.zeros(D + 1), 1, p
             while kk * d <= D and w > 1e-12:
                 new[kk * d:] += w * dist[:D + 1 - kk * d]

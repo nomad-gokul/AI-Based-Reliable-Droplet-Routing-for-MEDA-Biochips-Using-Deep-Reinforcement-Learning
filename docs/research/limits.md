@@ -51,7 +51,7 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 ## Limits of the evidence
 
-7b. **The gain rests on an unmeasured link between shape and speed.** Shiro et al.'s rule that a move takes the
+7b. **The gain rests on an unmeasured link between shape and speed.** *(Numbers below are being corrected: the executors ignored the extra steps per move; log.md (91).)* Shiro et al.'s rule that a move takes the
    droplet's width or height in time steps is not measured on a chip (`realism.md`, 4). Weakening it by adding a
    fixed 2 or 6 steps to every move and reshape cuts the realistic lead from +35.2 to +19.7 and +9.0 (soft) and from
    +20.0 to +8.0 and +0.9 (walls) (Exp 291); with no link at all it is +0.4 (V-soft-unit). Ours stays first in every

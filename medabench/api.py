@@ -57,6 +57,14 @@ class ChipView:
         return getattr(self._chip, "reshape_one", False)
 
     @property
+    def move_overhead(self):                     # Exps 290-291
+        return getattr(self._chip, "move_overhead", 0)
+
+    @property
+    def reshape_mult(self):
+        return getattr(self._chip, "reshape_mult", 1)
+
+    @property
     def sensor_bits(self):
         """Bits of the health sensor (frontier model), or None where the router sees exact health."""
         return self._chip.bits if isinstance(self._chip, FrontierChip) and self._chip.bits else None
@@ -81,16 +89,24 @@ class ChipView:
         return self._chip.transitions(st, reshape)
 
 
-def step_duration(shapes, u, v, unit=False, diag_sum=False, reshape_one=False):
-    """Time steps a move or reshape takes (shape-dependent speed, Shiro et al. 2022; unit=True: 1)."""
-    if unit:
-        return 1
+def step_duration(shapes, u, v, unit=False, diag_sum=False, reshape_one=False, overhead=0, reshape_mult=1):
+    """Time steps a move or reshape takes (shape-dependent speed, Shiro et al. 2022; unit=True: 1). overhead and
+    reshape_mult follow medaroute.shapes.ShapeChip (Exps 290-291); before Experiment 299 the executors ignored them."""
     (y, x, s), (y2, x2, s2) = u, v
     if s != s2:
-        return 1 if reshape_one else max(shapes[s2])
+        return (1 if (unit or reshape_one) else reshape_mult * max(shapes[s2])) + overhead
+    if unit:
+        return 1 + overhead
     h, w = shapes[s]
     dy, dx = y2 - y, x2 - x
-    return w if dy == 0 else h if dx == 0 else (h + w if diag_sum else max(h, w))
+    return (w if dy == 0 else h if dx == 0 else (h + w if diag_sum else max(h, w))) + overhead
+
+
+def chip_step_duration(chip, u, v):
+    """step_duration with every move rule of the chip (or ChipView) applied."""
+    return step_duration(chip.shapes, u, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
+                         getattr(chip, "reshape_one", False), getattr(chip, "move_overhead", 0),
+                         getattr(chip, "reshape_mult", 1))
 
 
 def legal_step(shapes, u, v):
@@ -125,8 +141,7 @@ class Actuator:
             (h, w), (h2, w2) = chip.shapes[cur[2]], chip.shapes[v[2]]
             if abs((v[0] + h2 / 2) - (cur[0] + h / 2)) > 0.5 or abs((v[1] + w2 / 2) - (cur[1] + w / 2)) > 0.5:
                 raise ValueError(f"reshape {cur} -> {v} moves the droplet (anchored reshapes, Exp 192)")
-        dur = step_duration(chip.shapes, cur, v, getattr(chip, "unit_speed", False), getattr(chip, "diag_sum", False),
-                            getattr(chip, "reshape_one", False))
+        dur = chip_step_duration(chip, cur, v)          # all move rules (Experiment 299)
         p = chip.step_prob(cur, v)
         if self.time + dur > self.budget:
             self.time = self.budget

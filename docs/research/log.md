@@ -54,6 +54,26 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (91): correction: the executors ignored the extra steps per move (Experiment 299)
+
+Bug. `move_overhead` and `reshape_mult` (Exps 290-291) were added to `medaroute.shapes.ShapeChip.transitions`, which
+the planners and the least times (deadlines) use, but not to `medabench.api.step_duration`, which every executor
+(single droplet, chip life, bioassays, several droplets) uses to charge each move. So on the -r2x, -o2, -o6 and -s1
+tracks the deadlines and the plans used the changed rule while the chip charged the v1.0 times. The weaker-link
+tracks were too easy (deadlines too long) and the stronger-link tracks too hard (deadlines too short). Found in
+Exp 298, where a planner that assumed the wrong rule scored exactly like the right one on every board.
+
+Fix: `step_duration` takes overhead and reshape_mult, `chip_step_duration` applies every rule of a chip or ChipView,
+and all three executors call it; ChipView exposes move_overhead and reshape_mult. New test
+`test_executor_durations_match_the_chip` checks the executor against the chip's own transitions under every rule.
+v1.0 tracks are unchanged: hv-reshaping on V-hard-elfar-real reruns bit for bit, and with overhead 0 and reshape_mult 1
+the formula is the old one. reshape_one (Exp 290's -r1 rows) was always handled and is unaffected.
+
+Affected, now being rerun with every router stored on them: V-*-elfar-real-r2x (Exp 290's 2 x rows), -o2, -o6
+(Exps 291, 294, 295, 298), -s1 (Exp 297), M-hard-r-real-o6 (Exp 292), L-*-real-o6 and L-elfar-real-s1 (Exps 293, 297),
+A-*-real-o6 (Exp 296). Until (92) replaces them, the numbers in log entries (82)-(90), limits.md 7b, realism.md 4,
+the findings rows of Exps 290 (2 x reshape), 291-297 and fig_speed_link are wrong and must not be used.
+
 ## 2026-12-30 (90): a figure for the shape-speed link (no new runs)
 
 `experiments/make_figures.py` now draws fig_speed_link: ours minus the best other planner against the time steps

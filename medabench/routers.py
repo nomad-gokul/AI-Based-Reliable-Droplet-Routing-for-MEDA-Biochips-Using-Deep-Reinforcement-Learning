@@ -797,3 +797,50 @@ class HVDefectPosteriorChip(HVDefectPosterior):
     name = "hv-defect-posterior-chip"
     citation = "ours with a per-chip Bayesian belief in sensor-missed defects (Experiment 161)"
     per_chip = True
+
+
+# ---------------------------------------------------------------- a wrong speed model (Experiment 298)
+def _true_duration(chip, u, v):
+    for nxt, dur, _ in chip.transitions(u, reshape=True):
+        if nxt == v:
+            return dur
+    raise ValueError(f"no move from {u} to {v}")
+
+
+class _AssumedSpeed(_ShapePlanner):
+    """Plans with Shiro et al.'s v1.0 speed rule (no extra steps per move, reshape at 1 x) whatever the chip's real
+    rule is; the executor is told each step's real duration."""
+
+    def plan(self, chip, start, goal, budget):
+        real = getattr(chip, "_chip", chip)          # a ChipView plans on the chip's own transitions
+        keep = {a: vars(real)[a] for a in ("move_overhead", "reshape_mult") if a in vars(real)}
+        real.move_overhead, real.reshape_mult = 0, 1
+        try:
+            path = plan(chip, start, goal, self.cost, self.reshapes)
+        finally:
+            for a in ("move_overhead", "reshape_mult"):
+                if a in keep:
+                    setattr(real, a, keep[a])
+                else:
+                    delattr(real, a)
+        if not path:
+            return path
+        out, u = [], start
+        for v, _, p in path:
+            out.append((v, _true_duration(chip, u, v), p))
+            u = v
+        return out
+
+
+@register
+class HVReshapingV1Speed(_AssumedSpeed):
+    name = "hv-reshaping-v1speed"
+    citation = "ours planning with the v1.0 speed rule on a chip whose real rule differs (Experiment 298)"
+    cost, uses_health, reshapes = "health_time", True, True
+
+
+@register
+class Shiro2022V1Speed(_AssumedSpeed):
+    name = "shiro2022-v1speed"
+    citation = "Shiro 2022 planning with the v1.0 speed rule on a chip whose real rule differs (Experiment 298)"
+    cost, uses_health, reshapes = "time", False, True

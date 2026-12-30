@@ -54,6 +54,25 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (31): the closest prior objective on the bioassays (Experiment 246)
+
+Exp 245's stand-in for Elfar et al.'s min-expected-cycles objective with morphing (abl-health-reshape) on the three
+published bioassays at 30 x 60 with Shiro et al.'s diagonal rule (A-*-30x60-ds, 20 chips, Exp 193). Runs before the
+first late run, mean over chips; ours minus the stand-in, 95 % bootstrap over chips:
+  | assay | ours | stand-in | Shiro 2022 | ours - stand-in | chips ahead | successful runs, ours / stand-in |
+  |---|---|---|---|---|---|---|
+  | PCR | 21.6 | 8.7 | 10.2 | +12.9 [+12.1, +13.8] | 20/20 | 22.1 / 9.7 |
+  | in vitro | 6.0 | 2.0 | 3.0 | +4.0 [+4.0, +4.0] | 20/20 | 6.0 / 2.0 |
+  | protein | 3.0 | 1.0 | 2.0 | +2.0 [+2.0, +2.0] | 20/20 | 3.0 / 1.0 |
+(The in vitro and protein intervals are a single value because every chip gives the same counts.)
+
+What this says
+- On the bioassays the cycle-count objective does worse than Shiro 2022, which ignores health, and ours gets 2.5 to
+  3 times as many runs out of each chip as it does. Holm with the 3 new claims: 303 of 303, 414 of 414 in all.
+
+Files: `experiments/exp246_prior_objective_assays.py`, `results/assay_life/SUMMARY_prior_objective.md`,
+`results/benchmark/A-*-30x60-ds/abl-health-reshape.*`.
+
 ## 2026-12-30 (30): a figure for the closest prior objective
 
 `figures/fig_prior_objective.*`: headline on time of the Exp 245 stand-in for Elfar et al.'s objective and of ours, on

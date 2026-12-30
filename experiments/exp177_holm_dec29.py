@@ -14,7 +14,7 @@ ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on 
 sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life; Exp 203: ours against the four other
 planners on the fresh 30 x 60 task sets; Exp 204: joint planning against the three sequential routers on the fresh
 M-hard-r-30x60 set; Exp 209: the same on M-hard-r-ds, Shiro et al.'s diagonal rule; Exp 210: ours against the four other planners with
-2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real; Exp 222: joint planning on M-hard-r-real; Exp 224: self-calibration on L-elfar-real-bm25; Exp 228: self-calibration on A-pcr-real-bm25; Exp 229: on L-elfar-real-step; Exp 230: the realistic boards' fresh task sets; Exp 237: the realistic boards, frozen and fresh, at 1.25, 2 and 3 T; Exp 241: chip life on ten fresh realistic chips; Exp 242: joint planning on the fresh M-hard-r-real-alt1; Exp 243: the realistic boards with a 1-bit sensor; Exp 244: realistic chip life with faster wear; Exp 245: ours against a stand-in for Elfar et al.'s synthesis objective with morphing). Exp 100's one-sided shifted bootstrap.
+2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real; Exp 222: joint planning on M-hard-r-real; Exp 224: self-calibration on L-elfar-real-bm25; Exp 228: self-calibration on A-pcr-real-bm25; Exp 229: on L-elfar-real-step; Exp 230: the realistic boards' fresh task sets; Exp 237: the realistic boards, frozen and fresh, at 1.25, 2 and 3 T; Exp 241: chip life on ten fresh realistic chips; Exp 242: joint planning on the fresh M-hard-r-real-alt1; Exp 243: the realistic boards with a 1-bit sensor; Exp 244: realistic chip life with faster wear; Exp 245: ours against a stand-in for Elfar et al.'s synthesis objective with morphing; Exp 246: the same on the bioassays, runs). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -154,13 +154,20 @@ def main():
     for t in e245.LIFE:
         claims.append((t, "Elfar et al.'s objective with morphing (stand-in)",
                        *e100.pvalue([(life(t, "hv-reshaping"), life(t, "abl-health-reshape"))], rng)))
+    for a in ("pcr", "invitro", "protein"):                                                      # Exp 246
+        td = f"A-{a}-30x60-ds"
+        rd = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in
+                           np.load(os.path.join(RES, td, f"{r}.npz"))["success"].astype(bool)], float)
+              for r in ("hv-reshaping", "abl-health-reshape")}
+        claims.append((td, "Elfar et al.'s objective, stand-in (runs)",
+                       *e100.pvalue([(rd["hv-reshaping"], rd["abl-health-reshape"])], rng)))
     m = len(claims)
     order = np.argsort([c[3] for c in claims])
     adj, run = np.zeros(m), 0.0
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-245)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-246)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

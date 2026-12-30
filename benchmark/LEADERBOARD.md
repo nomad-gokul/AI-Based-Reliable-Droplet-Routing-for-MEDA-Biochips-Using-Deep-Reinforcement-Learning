@@ -389,6 +389,26 @@ headline on time (Exp 245, full table in `results/ablation/SUMMARY_formal_synthe
 | V-hard-real (mean-health model) | 13.0 % | 63.3 % | +50.3 |
 | L-simple-real (chip life, mean-health model) | 7.5 % | 46.5 % | +39.0 |
 
+## Many droplets on the realistic board (Experiments 271-286)
+
+On time at the 2 x deadline, mean over settings. Planning in time is joint-prioritised-st (Exp 280); for 2 and 3
+droplets and the frozen 4-6 droplet sets the joint planner with a 5-node CBS limit is shown, which scores the same
+(Exps 280, 281).
+
+| task set | droplets | planning in time (ours) | sequential reshaping (ours) | Shiro 2022 | health-aware A* |
+|---|---|---|---|---|---|
+| frozen, Elfar model | 2 | 98.5 % | 93.5 % | 77.5 % | 49.0 % |
+| frozen, Elfar model | 3 | 98.0 % | 86.0 % | 71.0 % | 41.0 % |
+| frozen, Elfar model | 4 | 95.0 % | 70.8 % | 48.3 % | 21.7 % |
+| frozen, Elfar model | 5 | 96.2 % | 61.3 % | 41.2 % | 13.7 % |
+| frozen, Elfar model | 6 | 93.7 % | 42.5 % | 28.8 % | 6.2 % |
+| fresh, Elfar model | 4 | 96.2 % | 65.0 % | 58.8 % | 26.2 % |
+| fresh, Elfar model | 5 | 95.0 % | 57.5 % | 47.5 % | 16.2 % |
+| fresh, Elfar model | 6 | 88.8 % | 46.2 % | 32.5 % | 12.5 % |
+| frozen, mean-health model | 4 | 97.5 % | 78.8 % | 62.5 % | 32.5 % |
+| frozen, mean-health model | 5 | 97.5 % | 65.0 % | 60.0 % | 13.8 % |
+| frozen, mean-health model | 6 | 96.2 % | 57.5 % | 52.5 % | 11.2 % |
+
 ## Not on the board yet
 
 - The learned plan critic (Exp 20) on track ML, and the learned routers on the sequence tracks S and D.

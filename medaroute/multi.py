@@ -264,7 +264,7 @@ def _first_conflict(segs):
     return best
 
 
-def cbs(chip, S, G, cost, reshape, max_nodes=120):
+def cbs(chip, S, G, cost, reshape, max_nodes=120, fallback_exp=100_000):
     """Conflict-Based Search. Returns (timed steps per droplet, sum of costs,
     solved_by_cbs). Falls back to prioritised space-time planning."""
     k = len(S)
@@ -306,7 +306,7 @@ def cbs(chip, S, G, cost, reshape, max_nodes=120):
     for order in orders:
         paths, cons, total = [None] * k, [], 0.0
         for i in order:
-            st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=100_000, tcache=tcs[i])
+            st, c = low_level(chip, S[i], G[i], cost, reshape, cons, ctgs[i], max_exp=fallback_exp, tcache=tcs[i])
             if st is None:
                 break
             paths[i] = st; total += c

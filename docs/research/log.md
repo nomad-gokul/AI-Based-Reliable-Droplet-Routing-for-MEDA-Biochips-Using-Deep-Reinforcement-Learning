@@ -54,6 +54,39 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (68): a cheaper prioritised fallback, a negative result (Experiment 278)
+
+Routers joint-hv-nodes-5-fb20k and -fb5k: the 5-node joint planner with each failed single-droplet search in the
+fallback capped at 20,000 or 5,000 expansions (100,000 before; `medaroute.multi.cbs` fallback_exp). Planning time
+(first 10 tasks per level, one core, ms, median / p90 / max; uncapped from Exp 276):
+  | droplets | uncapped | cap 20,000 | cap 5,000 |
+  |---|---|---|---|
+  | 2 | 254 / 466 / 4,197 | 266 / 621 / 3,778 | 262 / 416 / 3,677 |
+  | 3 | 449 / 928 / 3,284 | 451 / 945 / 3,341 | 500 / 1,069 / 3,601 |
+  | 4 | 1,086 / 5,987 / 82,231 | 1,553 / 17,620 / 47,133 | 1,549 / 10,863 / 12,794 |
+  | 5 | 1,979 / 12,995 / 271,549 | 1,546 / 84,565 / 300,425 | 1,795 / 48,212 / 55,540 |
+  | 6 | 3,276 / 14,216 / 151,910 | 2,839 / 11,899 / 29,924 | 2,716 / 4,945 / 6,390 |
+(The cap-5,000 scoring ran alongside the last rows of timing on two of the four cores.) On time at the 2 x deadline,
+mean over settings (cap 5,000 scored on all three realistic multi tracks):
+  | droplets | uncapped | cap 5,000 | difference | sequential reshaping |
+  |---|---|---|---|---|
+  | 2 | 98.5 % | 97.0 % | -1.5 [-3.5, +0.0] | 93.5 % |
+  | 3 | 98.0 % | 94.5 % | -3.5 [-6.5, -1.0] | 86.0 % |
+  | 4 | 95.0 % | 86.7 % | -8.3 [-14.2, -2.5] | 70.8 % |
+  | 5 | 96.2 % | 81.2 % | -15.0 [-22.5, -7.5] | 61.3 % |
+  | 6 | 93.7 % | 63.8 % | -30.0 [-40.0, -20.0] | 42.5 % |
+
+What this says
+- The cap trades quality for time, and the trade gets worse with more droplets; a looser cap is not even faster in
+  the tail, because failing searches sooner makes the fallback try more droplet orders. The long fallback searches
+  are what keep joint planning at 94-99 % with many droplets. The uncapped planner stays the reference; limits.md 11
+  says so. Not in the Holm family (a variant against its own reference). Tests pass.
+
+Files: `medaroute/multi.py` (cbs fallback_exp), `medabench/multi.py` (joint-hv-nodes-5-fb20k, -fb5k),
+`experiments/exp278_cheaper_fallback_time.py`, `experiments/exp278_cheaper_fallback_scores.py`,
+`results/planning_time_new/SUMMARY_joint_real_fallback.md`, `results/m_hard/SUMMARY_cheaper_fallback.md`,
+`results/m_hard/M-hard-r-real*_fb_long.csv`, `results/benchmark/M-hard-r-real*/joint-hv-nodes-5-fb5k.*`.
+
 ## 2026-12-30 (67): where the slowest joint plans come from (Experiment 277, a check)
 
 The 5-node CBS (`medaroute.multi.cbs`, max_nodes 5) on the first 10 four-droplet tasks of each level of

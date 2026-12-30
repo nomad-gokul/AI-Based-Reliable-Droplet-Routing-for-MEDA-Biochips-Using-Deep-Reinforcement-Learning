@@ -227,7 +227,8 @@ class JointHVReshaping(MultiRouter):
     max_nodes = 120
 
     def _cbs(self, chip, S, G):
-        return _m.cbs(chip, S, G, self.cost, self.reshapes, max_nodes=self.max_nodes)[0]
+        return _m.cbs(chip, S, G, self.cost, self.reshapes, max_nodes=self.max_nodes,
+                      fallback_exp=getattr(self, "fallback_exp", 100_000))[0]
 
     def begin(self, chip, starts, goals, budget):
         key = (tuple(starts), tuple(goals))
@@ -575,6 +576,10 @@ class JointOnTimeSerial(JointOnTime):
         return super().step(chip, act, t)
 
 
+for _e in (5_000, 20_000):          # Experiment 278: a cheaper prioritised fallback
+    register(type(f"JointNodes5Fb{_e // 1000}k", (JointHVReshaping,), dict(
+        name=f"joint-hv-nodes-5-fb{_e // 1000}k", max_nodes=5, fallback_exp=_e,
+        citation=f"joint planning, CBS limit 5, fallback searches capped at {_e:,} expansions (Experiment 278)")))
 for _n in (5, 20):
     register(type(f"JointNodes{_n}", (JointHVReshaping,), dict(
         name=f"joint-hv-nodes-{_n}", max_nodes=_n,

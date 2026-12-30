@@ -1,0 +1,961 @@
+track,setting,task,router,ok,t,T
+M,k4_b0.02,0,Health-aware A* (sequential),1,286,146
+M,k4_b0.02,1,Health-aware A* (sequential),1,361,107
+M,k4_b0.02,2,Health-aware A* (sequential),1,395,146
+M,k4_b0.02,3,Health-aware A* (sequential),1,343,160
+M,k4_b0.02,4,Health-aware A* (sequential),1,278,127
+M,k4_b0.02,5,Health-aware A* (sequential),1,249,140
+M,k4_b0.02,6,Health-aware A* (sequential),1,337,155
+M,k4_b0.02,7,Health-aware A* (sequential),1,253,163
+M,k4_b0.02,8,Health-aware A* (sequential),1,262,121
+M,k4_b0.02,9,Health-aware A* (sequential),1,333,122
+M,k4_b0.02,10,Health-aware A* (sequential),1,358,173
+M,k4_b0.02,11,Health-aware A* (sequential),1,249,92
+M,k4_b0.02,12,Health-aware A* (sequential),1,400,224
+M,k4_b0.02,13,Health-aware A* (sequential),1,347,167
+M,k4_b0.02,14,Health-aware A* (sequential),1,231,131
+M,k4_b0.02,15,Health-aware A* (sequential),1,155,103
+M,k4_b0.02,16,Health-aware A* (sequential),1,254,101
+M,k4_b0.02,17,Health-aware A* (sequential),1,550,176
+M,k4_b0.02,18,Health-aware A* (sequential),1,327,182
+M,k4_b0.02,19,Health-aware A* (sequential),1,382,145
+M,k4_b0.04,0,Health-aware A* (sequential),1,259,107
+M,k4_b0.04,1,Health-aware A* (sequential),1,354,182
+M,k4_b0.04,2,Health-aware A* (sequential),1,596,191
+M,k4_b0.04,3,Health-aware A* (sequential),1,337,183
+M,k4_b0.04,4,Health-aware A* (sequential),1,321,146
+M,k4_b0.04,5,Health-aware A* (sequential),1,265,158
+M,k4_b0.04,6,Health-aware A* (sequential),1,316,143
+M,k4_b0.04,7,Health-aware A* (sequential),1,358,128
+M,k4_b0.04,8,Health-aware A* (sequential),1,389,116
+M,k4_b0.04,9,Health-aware A* (sequential),1,478,182
+M,k4_b0.04,10,Health-aware A* (sequential),1,335,123
+M,k4_b0.04,11,Health-aware A* (sequential),1,347,134
+M,k4_b0.04,12,Health-aware A* (sequential),1,283,151
+M,k4_b0.04,13,Health-aware A* (sequential),1,305,134
+M,k4_b0.04,14,Health-aware A* (sequential),1,305,55
+M,k4_b0.04,15,Health-aware A* (sequential),1,320,128
+M,k4_b0.04,16,Health-aware A* (sequential),1,391,160
+M,k4_b0.04,17,Health-aware A* (sequential),1,264,134
+M,k4_b0.04,18,Health-aware A* (sequential),1,990,188
+M,k4_b0.04,19,Health-aware A* (sequential),1,353,167
+M,k4_b0.06,0,Health-aware A* (sequential),1,270,148
+M,k4_b0.06,1,Health-aware A* (sequential),1,244,123
+M,k4_b0.06,2,Health-aware A* (sequential),1,211,110
+M,k4_b0.06,3,Health-aware A* (sequential),1,298,156
+M,k4_b0.06,4,Health-aware A* (sequential),1,274,103
+M,k4_b0.06,5,Health-aware A* (sequential),1,168,84
+M,k4_b0.06,6,Health-aware A* (sequential),1,518,139
+M,k4_b0.06,7,Health-aware A* (sequential),1,373,177
+M,k4_b0.06,8,Health-aware A* (sequential),1,996,200
+M,k4_b0.06,9,Health-aware A* (sequential),1,183,89
+M,k4_b0.06,10,Health-aware A* (sequential),1,261,112
+M,k4_b0.06,11,Health-aware A* (sequential),1,353,149
+M,k4_b0.06,12,Health-aware A* (sequential),1,438,146
+M,k4_b0.06,13,Health-aware A* (sequential),1,604,160
+M,k4_b0.06,14,Health-aware A* (sequential),1,223,109
+M,k4_b0.06,15,Health-aware A* (sequential),1,171,107
+M,k4_b0.06,16,Health-aware A* (sequential),1,360,157
+M,k4_b0.06,17,Health-aware A* (sequential),1,294,103
+M,k4_b0.06,18,Health-aware A* (sequential),1,289,134
+M,k4_b0.06,19,Health-aware A* (sequential),1,211,97
+M,k4_b0.08,0,Health-aware A* (sequential),1,310,124
+M,k4_b0.08,1,Health-aware A* (sequential),1,311,143
+M,k4_b0.08,2,Health-aware A* (sequential),1,293,113
+M,k4_b0.08,3,Health-aware A* (sequential),1,340,178
+M,k4_b0.08,4,Health-aware A* (sequential),0,,285
+M,k4_b0.08,5,Health-aware A* (sequential),0,,253
+M,k4_b0.08,6,Health-aware A* (sequential),1,232,130
+M,k4_b0.08,7,Health-aware A* (sequential),1,421,207
+M,k4_b0.08,8,Health-aware A* (sequential),1,272,131
+M,k4_b0.08,9,Health-aware A* (sequential),0,,117
+M,k4_b0.08,10,Health-aware A* (sequential),1,294,113
+M,k4_b0.08,11,Health-aware A* (sequential),0,,122
+M,k4_b0.08,12,Health-aware A* (sequential),1,724,169
+M,k4_b0.08,13,Health-aware A* (sequential),1,139,59
+M,k4_b0.08,14,Health-aware A* (sequential),1,341,133
+M,k4_b0.08,15,Health-aware A* (sequential),1,640,207
+M,k4_b0.08,16,Health-aware A* (sequential),1,137,71
+M,k4_b0.08,17,Health-aware A* (sequential),1,393,116
+M,k4_b0.08,18,Health-aware A* (sequential),1,330,123
+M,k4_b0.08,19,Health-aware A* (sequential),1,744,185
+M,k5_b0.02,0,Health-aware A* (sequential),1,300,146
+M,k5_b0.02,1,Health-aware A* (sequential),1,254,148
+M,k5_b0.02,2,Health-aware A* (sequential),1,185,86
+M,k5_b0.02,3,Health-aware A* (sequential),1,293,125
+M,k5_b0.02,4,Health-aware A* (sequential),1,272,131
+M,k5_b0.02,5,Health-aware A* (sequential),1,284,127
+M,k5_b0.02,6,Health-aware A* (sequential),1,245,113
+M,k5_b0.02,7,Health-aware A* (sequential),1,313,133
+M,k5_b0.02,8,Health-aware A* (sequential),1,310,173
+M,k5_b0.02,9,Health-aware A* (sequential),1,803,161
+M,k5_b0.02,10,Health-aware A* (sequential),1,416,104
+M,k5_b0.02,11,Health-aware A* (sequential),1,255,131
+M,k5_b0.02,12,Health-aware A* (sequential),1,250,110
+M,k5_b0.02,13,Health-aware A* (sequential),1,291,131
+M,k5_b0.02,14,Health-aware A* (sequential),1,518,209
+M,k5_b0.02,15,Health-aware A* (sequential),1,417,161
+M,k5_b0.02,16,Health-aware A* (sequential),1,507,182
+M,k5_b0.02,17,Health-aware A* (sequential),1,284,159
+M,k5_b0.02,18,Health-aware A* (sequential),1,336,104
+M,k5_b0.02,19,Health-aware A* (sequential),1,388,158
+M,k5_b0.04,0,Health-aware A* (sequential),1,575,190
+M,k5_b0.04,1,Health-aware A* (sequential),1,440,166
+M,k5_b0.04,2,Health-aware A* (sequential),1,657,177
+M,k5_b0.04,3,Health-aware A* (sequential),1,663,151
+M,k5_b0.04,4,Health-aware A* (sequential),1,342,158
+M,k5_b0.04,5,Health-aware A* (sequential),1,313,158
+M,k5_b0.04,6,Health-aware A* (sequential),1,418,175
+M,k5_b0.04,7,Health-aware A* (sequential),1,374,170
+M,k5_b0.04,8,Health-aware A* (sequential),1,311,145
+M,k5_b0.04,9,Health-aware A* (sequential),1,457,144
+M,k5_b0.04,10,Health-aware A* (sequential),1,665,206
+M,k5_b0.04,11,Health-aware A* (sequential),1,318,166
+M,k5_b0.04,12,Health-aware A* (sequential),1,368,145
+M,k5_b0.04,13,Health-aware A* (sequential),1,407,210
+M,k5_b0.04,14,Health-aware A* (sequential),1,470,140
+M,k5_b0.04,15,Health-aware A* (sequential),1,456,235
+M,k5_b0.04,16,Health-aware A* (sequential),1,211,102
+M,k5_b0.04,17,Health-aware A* (sequential),1,794,157
+M,k5_b0.04,18,Health-aware A* (sequential),1,162,80
+M,k5_b0.04,19,Health-aware A* (sequential),1,328,132
+M,k5_b0.06,0,Health-aware A* (sequential),1,481,205
+M,k5_b0.06,1,Health-aware A* (sequential),1,542,187
+M,k5_b0.06,2,Health-aware A* (sequential),1,280,154
+M,k5_b0.06,3,Health-aware A* (sequential),1,323,142
+M,k5_b0.06,4,Health-aware A* (sequential),0,,148
+M,k5_b0.06,5,Health-aware A* (sequential),1,736,165
+M,k5_b0.06,6,Health-aware A* (sequential),1,426,178
+M,k5_b0.06,7,Health-aware A* (sequential),0,,145
+M,k5_b0.06,8,Health-aware A* (sequential),1,499,117
+M,k5_b0.06,9,Health-aware A* (sequential),1,409,175
+M,k5_b0.06,10,Health-aware A* (sequential),1,468,187
+M,k5_b0.06,11,Health-aware A* (sequential),1,538,164
+M,k5_b0.06,12,Health-aware A* (sequential),1,514,170
+M,k5_b0.06,13,Health-aware A* (sequential),1,345,151
+M,k5_b0.06,14,Health-aware A* (sequential),1,562,125
+M,k5_b0.06,15,Health-aware A* (sequential),1,533,224
+M,k5_b0.06,16,Health-aware A* (sequential),1,320,179
+M,k5_b0.06,17,Health-aware A* (sequential),1,393,191
+M,k5_b0.06,18,Health-aware A* (sequential),1,958,186
+M,k5_b0.06,19,Health-aware A* (sequential),1,297,114
+M,k5_b0.08,0,Health-aware A* (sequential),0,,224
+M,k5_b0.08,1,Health-aware A* (sequential),1,725,187
+M,k5_b0.08,2,Health-aware A* (sequential),1,452,199
+M,k5_b0.08,3,Health-aware A* (sequential),1,176,91
+M,k5_b0.08,4,Health-aware A* (sequential),1,591,231
+M,k5_b0.08,5,Health-aware A* (sequential),0,,166
+M,k5_b0.08,6,Health-aware A* (sequential),1,585,115
+M,k5_b0.08,7,Health-aware A* (sequential),1,487,120
+M,k5_b0.08,8,Health-aware A* (sequential),1,655,231
+M,k5_b0.08,9,Health-aware A* (sequential),0,,116
+M,k5_b0.08,10,Health-aware A* (sequential),1,176,94
+M,k5_b0.08,11,Health-aware A* (sequential),0,,242
+M,k5_b0.08,12,Health-aware A* (sequential),1,337,153
+M,k5_b0.08,13,Health-aware A* (sequential),1,464,186
+M,k5_b0.08,14,Health-aware A* (sequential),1,442,154
+M,k5_b0.08,15,Health-aware A* (sequential),1,374,176
+M,k5_b0.08,16,Health-aware A* (sequential),1,356,186
+M,k5_b0.08,17,Health-aware A* (sequential),1,425,156
+M,k5_b0.08,18,Health-aware A* (sequential),0,,102
+M,k5_b0.08,19,Health-aware A* (sequential),1,422,99
+M,k6_b0.02,0,Health-aware A* (sequential),1,418,167
+M,k6_b0.02,1,Health-aware A* (sequential),1,575,214
+M,k6_b0.02,2,Health-aware A* (sequential),1,563,151
+M,k6_b0.02,3,Health-aware A* (sequential),1,779,157
+M,k6_b0.02,4,Health-aware A* (sequential),1,464,191
+M,k6_b0.02,5,Health-aware A* (sequential),1,361,146
+M,k6_b0.02,6,Health-aware A* (sequential),1,342,140
+M,k6_b0.02,7,Health-aware A* (sequential),1,531,152
+M,k6_b0.02,8,Health-aware A* (sequential),1,470,173
+M,k6_b0.02,9,Health-aware A* (sequential),1,360,167
+M,k6_b0.02,10,Health-aware A* (sequential),1,295,168
+M,k6_b0.02,11,Health-aware A* (sequential),1,246,134
+M,k6_b0.02,12,Health-aware A* (sequential),1,447,142
+M,k6_b0.02,13,Health-aware A* (sequential),1,400,178
+M,k6_b0.02,14,Health-aware A* (sequential),1,421,134
+M,k6_b0.02,15,Health-aware A* (sequential),1,399,106
+M,k6_b0.02,16,Health-aware A* (sequential),1,482,182
+M,k6_b0.02,17,Health-aware A* (sequential),1,257,125
+M,k6_b0.02,18,Health-aware A* (sequential),1,435,177
+M,k6_b0.02,19,Health-aware A* (sequential),1,290,155
+M,k6_b0.04,0,Health-aware A* (sequential),1,436,125
+M,k6_b0.04,1,Health-aware A* (sequential),1,339,152
+M,k6_b0.04,2,Health-aware A* (sequential),1,232,119
+M,k6_b0.04,3,Health-aware A* (sequential),1,460,186
+M,k6_b0.04,4,Health-aware A* (sequential),1,657,125
+M,k6_b0.04,5,Health-aware A* (sequential),0,,162
+M,k6_b0.04,6,Health-aware A* (sequential),1,361,183
+M,k6_b0.04,7,Health-aware A* (sequential),1,406,149
+M,k6_b0.04,8,Health-aware A* (sequential),1,538,176
+M,k6_b0.04,9,Health-aware A* (sequential),1,572,143
+M,k6_b0.04,10,Health-aware A* (sequential),1,525,115
+M,k6_b0.04,11,Health-aware A* (sequential),1,469,179
+M,k6_b0.04,12,Health-aware A* (sequential),1,594,172
+M,k6_b0.04,13,Health-aware A* (sequential),1,422,125
+M,k6_b0.04,14,Health-aware A* (sequential),1,574,152
+M,k6_b0.04,15,Health-aware A* (sequential),1,329,164
+M,k6_b0.04,16,Health-aware A* (sequential),1,834,146
+M,k6_b0.04,17,Health-aware A* (sequential),1,615,160
+M,k6_b0.04,18,Health-aware A* (sequential),1,982,212
+M,k6_b0.04,19,Health-aware A* (sequential),1,354,178
+M,k6_b0.06,0,Health-aware A* (sequential),1,276,129
+M,k6_b0.06,1,Health-aware A* (sequential),1,486,165
+M,k6_b0.06,2,Health-aware A* (sequential),1,1043,156
+M,k6_b0.06,3,Health-aware A* (sequential),1,269,142
+M,k6_b0.06,4,Health-aware A* (sequential),0,,216
+M,k6_b0.06,5,Health-aware A* (sequential),1,685,113
+M,k6_b0.06,6,Health-aware A* (sequential),1,216,122
+M,k6_b0.06,7,Health-aware A* (sequential),1,209,113
+M,k6_b0.06,8,Health-aware A* (sequential),1,710,179
+M,k6_b0.06,9,Health-aware A* (sequential),1,417,179
+M,k6_b0.06,10,Health-aware A* (sequential),1,707,205
+M,k6_b0.06,11,Health-aware A* (sequential),1,347,125
+M,k6_b0.06,12,Health-aware A* (sequential),1,395,164
+M,k6_b0.06,13,Health-aware A* (sequential),1,325,145
+M,k6_b0.06,14,Health-aware A* (sequential),1,587,169
+M,k6_b0.06,15,Health-aware A* (sequential),1,410,160
+M,k6_b0.06,16,Health-aware A* (sequential),1,504,189
+M,k6_b0.06,17,Health-aware A* (sequential),1,587,184
+M,k6_b0.06,18,Health-aware A* (sequential),1,692,246
+M,k6_b0.06,19,Health-aware A* (sequential),0,,195
+M,k6_b0.08,0,Health-aware A* (sequential),1,484,154
+M,k6_b0.08,1,Health-aware A* (sequential),0,,187
+M,k6_b0.08,2,Health-aware A* (sequential),1,542,166
+M,k6_b0.08,3,Health-aware A* (sequential),0,,221
+M,k6_b0.08,4,Health-aware A* (sequential),1,431,192
+M,k6_b0.08,5,Health-aware A* (sequential),1,473,156
+M,k6_b0.08,6,Health-aware A* (sequential),1,400,174
+M,k6_b0.08,7,Health-aware A* (sequential),1,868,150
+M,k6_b0.08,8,Health-aware A* (sequential),1,277,98
+M,k6_b0.08,9,Health-aware A* (sequential),1,759,169
+M,k6_b0.08,10,Health-aware A* (sequential),1,1245,228
+M,k6_b0.08,11,Health-aware A* (sequential),1,513,167
+M,k6_b0.08,12,Health-aware A* (sequential),1,379,71
+M,k6_b0.08,13,Health-aware A* (sequential),1,843,160
+M,k6_b0.08,14,Health-aware A* (sequential),1,417,144
+M,k6_b0.08,15,Health-aware A* (sequential),1,342,91
+M,k6_b0.08,16,Health-aware A* (sequential),1,464,210
+M,k6_b0.08,17,Health-aware A* (sequential),0,,159
+M,k6_b0.08,18,Health-aware A* (sequential),1,698,176
+M,k6_b0.08,19,Health-aware A* (sequential),1,368,208
+M,k4_b0.02,0,Shiro 2022 (sequential),1,233,146
+M,k4_b0.02,1,Shiro 2022 (sequential),1,248,107
+M,k4_b0.02,2,Shiro 2022 (sequential),1,275,146
+M,k4_b0.02,3,Shiro 2022 (sequential),1,268,160
+M,k4_b0.02,4,Shiro 2022 (sequential),1,272,127
+M,k4_b0.02,5,Shiro 2022 (sequential),1,200,140
+M,k4_b0.02,6,Shiro 2022 (sequential),1,311,155
+M,k4_b0.02,7,Shiro 2022 (sequential),1,255,163
+M,k4_b0.02,8,Shiro 2022 (sequential),1,220,121
+M,k4_b0.02,9,Shiro 2022 (sequential),1,222,122
+M,k4_b0.02,10,Shiro 2022 (sequential),1,348,173
+M,k4_b0.02,11,Shiro 2022 (sequential),1,156,92
+M,k4_b0.02,12,Shiro 2022 (sequential),1,426,224
+M,k4_b0.02,13,Shiro 2022 (sequential),1,292,167
+M,k4_b0.02,14,Shiro 2022 (sequential),1,172,131
+M,k4_b0.02,15,Shiro 2022 (sequential),1,214,103
+M,k4_b0.02,16,Shiro 2022 (sequential),1,157,101
+M,k4_b0.02,17,Shiro 2022 (sequential),1,268,176
+M,k4_b0.02,18,Shiro 2022 (sequential),1,326,182
+M,k4_b0.02,19,Shiro 2022 (sequential),1,278,145
+M,k4_b0.04,0,Shiro 2022 (sequential),1,164,107
+M,k4_b0.04,1,Shiro 2022 (sequential),1,260,182
+M,k4_b0.04,2,Shiro 2022 (sequential),1,479,191
+M,k4_b0.04,3,Shiro 2022 (sequential),1,413,183
+M,k4_b0.04,4,Shiro 2022 (sequential),1,248,146
+M,k4_b0.04,5,Shiro 2022 (sequential),1,216,158
+M,k4_b0.04,6,Shiro 2022 (sequential),1,209,143
+M,k4_b0.04,7,Shiro 2022 (sequential),1,247,128
+M,k4_b0.04,8,Shiro 2022 (sequential),1,348,116
+M,k4_b0.04,9,Shiro 2022 (sequential),1,489,182
+M,k4_b0.04,10,Shiro 2022 (sequential),1,267,123
+M,k4_b0.04,11,Shiro 2022 (sequential),1,277,134
+M,k4_b0.04,12,Shiro 2022 (sequential),1,287,151
+M,k4_b0.04,13,Shiro 2022 (sequential),1,251,134
+M,k4_b0.04,14,Shiro 2022 (sequential),1,147,55
+M,k4_b0.04,15,Shiro 2022 (sequential),1,219,128
+M,k4_b0.04,16,Shiro 2022 (sequential),1,276,160
+M,k4_b0.04,17,Shiro 2022 (sequential),1,246,134
+M,k4_b0.04,18,Shiro 2022 (sequential),1,600,188
+M,k4_b0.04,19,Shiro 2022 (sequential),1,251,167
+M,k4_b0.06,0,Shiro 2022 (sequential),1,280,148
+M,k4_b0.06,1,Shiro 2022 (sequential),1,171,123
+M,k4_b0.06,2,Shiro 2022 (sequential),1,202,110
+M,k4_b0.06,3,Shiro 2022 (sequential),1,267,156
+M,k4_b0.06,4,Shiro 2022 (sequential),1,290,103
+M,k4_b0.06,5,Shiro 2022 (sequential),1,186,84
+M,k4_b0.06,6,Shiro 2022 (sequential),1,197,139
+M,k4_b0.06,7,Shiro 2022 (sequential),1,412,177
+M,k4_b0.06,8,Shiro 2022 (sequential),1,501,200
+M,k4_b0.06,9,Shiro 2022 (sequential),1,135,89
+M,k4_b0.06,10,Shiro 2022 (sequential),1,284,112
+M,k4_b0.06,11,Shiro 2022 (sequential),1,260,149
+M,k4_b0.06,12,Shiro 2022 (sequential),1,312,146
+M,k4_b0.06,13,Shiro 2022 (sequential),0,,160
+M,k4_b0.06,14,Shiro 2022 (sequential),1,323,109
+M,k4_b0.06,15,Shiro 2022 (sequential),1,280,107
+M,k4_b0.06,16,Shiro 2022 (sequential),1,248,157
+M,k4_b0.06,17,Shiro 2022 (sequential),1,150,103
+M,k4_b0.06,18,Shiro 2022 (sequential),1,212,134
+M,k4_b0.06,19,Shiro 2022 (sequential),1,175,97
+M,k4_b0.08,0,Shiro 2022 (sequential),1,168,124
+M,k4_b0.08,1,Shiro 2022 (sequential),1,271,143
+M,k4_b0.08,2,Shiro 2022 (sequential),1,394,113
+M,k4_b0.08,3,Shiro 2022 (sequential),1,290,178
+M,k4_b0.08,4,Shiro 2022 (sequential),0,,285
+M,k4_b0.08,5,Shiro 2022 (sequential),0,,253
+M,k4_b0.08,6,Shiro 2022 (sequential),1,654,130
+M,k4_b0.08,7,Shiro 2022 (sequential),1,325,207
+M,k4_b0.08,8,Shiro 2022 (sequential),1,253,131
+M,k4_b0.08,9,Shiro 2022 (sequential),1,628,117
+M,k4_b0.08,10,Shiro 2022 (sequential),1,205,113
+M,k4_b0.08,11,Shiro 2022 (sequential),1,345,122
+M,k4_b0.08,12,Shiro 2022 (sequential),1,365,169
+M,k4_b0.08,13,Shiro 2022 (sequential),1,112,59
+M,k4_b0.08,14,Shiro 2022 (sequential),1,550,133
+M,k4_b0.08,15,Shiro 2022 (sequential),1,307,207
+M,k4_b0.08,16,Shiro 2022 (sequential),1,135,71
+M,k4_b0.08,17,Shiro 2022 (sequential),1,247,116
+M,k4_b0.08,18,Shiro 2022 (sequential),1,247,123
+M,k4_b0.08,19,Shiro 2022 (sequential),1,443,185
+M,k5_b0.02,0,Shiro 2022 (sequential),1,281,146
+M,k5_b0.02,1,Shiro 2022 (sequential),1,257,148
+M,k5_b0.02,2,Shiro 2022 (sequential),1,179,86
+M,k5_b0.02,3,Shiro 2022 (sequential),1,222,125
+M,k5_b0.02,4,Shiro 2022 (sequential),1,342,131
+M,k5_b0.02,5,Shiro 2022 (sequential),1,227,127
+M,k5_b0.02,6,Shiro 2022 (sequential),1,230,113
+M,k5_b0.02,7,Shiro 2022 (sequential),1,245,133
+M,k5_b0.02,8,Shiro 2022 (sequential),1,296,173
+M,k5_b0.02,9,Shiro 2022 (sequential),1,386,161
+M,k5_b0.02,10,Shiro 2022 (sequential),1,206,104
+M,k5_b0.02,11,Shiro 2022 (sequential),1,454,131
+M,k5_b0.02,12,Shiro 2022 (sequential),1,178,110
+M,k5_b0.02,13,Shiro 2022 (sequential),1,255,131
+M,k5_b0.02,14,Shiro 2022 (sequential),1,423,209
+M,k5_b0.02,15,Shiro 2022 (sequential),1,447,161
+M,k5_b0.02,16,Shiro 2022 (sequential),1,295,182
+M,k5_b0.02,17,Shiro 2022 (sequential),1,311,159
+M,k5_b0.02,18,Shiro 2022 (sequential),1,287,104
+M,k5_b0.02,19,Shiro 2022 (sequential),1,267,158
+M,k5_b0.04,0,Shiro 2022 (sequential),1,309,190
+M,k5_b0.04,1,Shiro 2022 (sequential),1,570,166
+M,k5_b0.04,2,Shiro 2022 (sequential),1,484,177
+M,k5_b0.04,3,Shiro 2022 (sequential),1,310,151
+M,k5_b0.04,4,Shiro 2022 (sequential),1,274,158
+M,k5_b0.04,5,Shiro 2022 (sequential),1,236,158
+M,k5_b0.04,6,Shiro 2022 (sequential),1,387,175
+M,k5_b0.04,7,Shiro 2022 (sequential),1,325,170
+M,k5_b0.04,8,Shiro 2022 (sequential),1,276,145
+M,k5_b0.04,9,Shiro 2022 (sequential),1,377,144
+M,k5_b0.04,10,Shiro 2022 (sequential),1,564,206
+M,k5_b0.04,11,Shiro 2022 (sequential),1,380,166
+M,k5_b0.04,12,Shiro 2022 (sequential),1,190,145
+M,k5_b0.04,13,Shiro 2022 (sequential),1,295,210
+M,k5_b0.04,14,Shiro 2022 (sequential),1,302,140
+M,k5_b0.04,15,Shiro 2022 (sequential),1,415,235
+M,k5_b0.04,16,Shiro 2022 (sequential),1,193,102
+M,k5_b0.04,17,Shiro 2022 (sequential),1,357,157
+M,k5_b0.04,18,Shiro 2022 (sequential),1,153,80
+M,k5_b0.04,19,Shiro 2022 (sequential),1,227,132
+M,k5_b0.06,0,Shiro 2022 (sequential),1,319,205
+M,k5_b0.06,1,Shiro 2022 (sequential),1,536,187
+M,k5_b0.06,2,Shiro 2022 (sequential),1,303,154
+M,k5_b0.06,3,Shiro 2022 (sequential),1,246,142
+M,k5_b0.06,4,Shiro 2022 (sequential),1,474,148
+M,k5_b0.06,5,Shiro 2022 (sequential),1,375,165
+M,k5_b0.06,6,Shiro 2022 (sequential),1,309,178
+M,k5_b0.06,7,Shiro 2022 (sequential),1,453,145
+M,k5_b0.06,8,Shiro 2022 (sequential),1,213,117
+M,k5_b0.06,9,Shiro 2022 (sequential),1,325,175
+M,k5_b0.06,10,Shiro 2022 (sequential),1,459,187
+M,k5_b0.06,11,Shiro 2022 (sequential),1,460,164
+M,k5_b0.06,12,Shiro 2022 (sequential),1,492,170
+M,k5_b0.06,13,Shiro 2022 (sequential),1,297,151
+M,k5_b0.06,14,Shiro 2022 (sequential),1,202,125
+M,k5_b0.06,15,Shiro 2022 (sequential),1,1197,224
+M,k5_b0.06,16,Shiro 2022 (sequential),1,258,179
+M,k5_b0.06,17,Shiro 2022 (sequential),1,534,191
+M,k5_b0.06,18,Shiro 2022 (sequential),1,388,186
+M,k5_b0.06,19,Shiro 2022 (sequential),1,205,114
+M,k5_b0.08,0,Shiro 2022 (sequential),1,427,224
+M,k5_b0.08,1,Shiro 2022 (sequential),1,727,187
+M,k5_b0.08,2,Shiro 2022 (sequential),1,415,199
+M,k5_b0.08,3,Shiro 2022 (sequential),1,158,91
+M,k5_b0.08,4,Shiro 2022 (sequential),1,474,231
+M,k5_b0.08,5,Shiro 2022 (sequential),1,881,166
+M,k5_b0.08,6,Shiro 2022 (sequential),1,338,115
+M,k5_b0.08,7,Shiro 2022 (sequential),1,635,120
+M,k5_b0.08,8,Shiro 2022 (sequential),1,419,231
+M,k5_b0.08,9,Shiro 2022 (sequential),0,,116
+M,k5_b0.08,10,Shiro 2022 (sequential),1,150,94
+M,k5_b0.08,11,Shiro 2022 (sequential),0,,242
+M,k5_b0.08,12,Shiro 2022 (sequential),1,513,153
+M,k5_b0.08,13,Shiro 2022 (sequential),1,593,186
+M,k5_b0.08,14,Shiro 2022 (sequential),1,389,154
+M,k5_b0.08,15,Shiro 2022 (sequential),1,353,176
+M,k5_b0.08,16,Shiro 2022 (sequential),1,585,186
+M,k5_b0.08,17,Shiro 2022 (sequential),1,298,156
+M,k5_b0.08,18,Shiro 2022 (sequential),0,,102
+M,k5_b0.08,19,Shiro 2022 (sequential),1,521,99
+M,k6_b0.02,0,Shiro 2022 (sequential),1,343,167
+M,k6_b0.02,1,Shiro 2022 (sequential),1,524,214
+M,k6_b0.02,2,Shiro 2022 (sequential),1,404,151
+M,k6_b0.02,3,Shiro 2022 (sequential),1,451,157
+M,k6_b0.02,4,Shiro 2022 (sequential),1,388,191
+M,k6_b0.02,5,Shiro 2022 (sequential),1,367,146
+M,k6_b0.02,6,Shiro 2022 (sequential),1,355,140
+M,k6_b0.02,7,Shiro 2022 (sequential),1,383,152
+M,k6_b0.02,8,Shiro 2022 (sequential),1,691,173
+M,k6_b0.02,9,Shiro 2022 (sequential),1,468,167
+M,k6_b0.02,10,Shiro 2022 (sequential),1,309,168
+M,k6_b0.02,11,Shiro 2022 (sequential),1,245,134
+M,k6_b0.02,12,Shiro 2022 (sequential),1,250,142
+M,k6_b0.02,13,Shiro 2022 (sequential),1,549,178
+M,k6_b0.02,14,Shiro 2022 (sequential),1,467,134
+M,k6_b0.02,15,Shiro 2022 (sequential),1,354,106
+M,k6_b0.02,16,Shiro 2022 (sequential),1,327,182
+M,k6_b0.02,17,Shiro 2022 (sequential),1,254,125
+M,k6_b0.02,18,Shiro 2022 (sequential),1,354,177
+M,k6_b0.02,19,Shiro 2022 (sequential),1,237,155
+M,k6_b0.04,0,Shiro 2022 (sequential),1,397,125
+M,k6_b0.04,1,Shiro 2022 (sequential),1,368,152
+M,k6_b0.04,2,Shiro 2022 (sequential),1,164,119
+M,k6_b0.04,3,Shiro 2022 (sequential),1,533,186
+M,k6_b0.04,4,Shiro 2022 (sequential),1,676,125
+M,k6_b0.04,5,Shiro 2022 (sequential),1,388,162
+M,k6_b0.04,6,Shiro 2022 (sequential),1,294,183
+M,k6_b0.04,7,Shiro 2022 (sequential),1,415,149
+M,k6_b0.04,8,Shiro 2022 (sequential),1,360,176
+M,k6_b0.04,9,Shiro 2022 (sequential),1,476,143
+M,k6_b0.04,10,Shiro 2022 (sequential),1,489,115
+M,k6_b0.04,11,Shiro 2022 (sequential),1,344,179
+M,k6_b0.04,12,Shiro 2022 (sequential),1,366,172
+M,k6_b0.04,13,Shiro 2022 (sequential),1,450,125
+M,k6_b0.04,14,Shiro 2022 (sequential),1,379,152
+M,k6_b0.04,15,Shiro 2022 (sequential),1,255,164
+M,k6_b0.04,16,Shiro 2022 (sequential),1,274,146
+M,k6_b0.04,17,Shiro 2022 (sequential),1,460,160
+M,k6_b0.04,18,Shiro 2022 (sequential),1,370,212
+M,k6_b0.04,19,Shiro 2022 (sequential),1,439,178
+M,k6_b0.06,0,Shiro 2022 (sequential),1,252,129
+M,k6_b0.06,1,Shiro 2022 (sequential),1,291,165
+M,k6_b0.06,2,Shiro 2022 (sequential),1,523,156
+M,k6_b0.06,3,Shiro 2022 (sequential),1,267,142
+M,k6_b0.06,4,Shiro 2022 (sequential),1,518,216
+M,k6_b0.06,5,Shiro 2022 (sequential),1,458,113
+M,k6_b0.06,6,Shiro 2022 (sequential),1,174,122
+M,k6_b0.06,7,Shiro 2022 (sequential),1,212,113
+M,k6_b0.06,8,Shiro 2022 (sequential),1,463,179
+M,k6_b0.06,9,Shiro 2022 (sequential),1,453,179
+M,k6_b0.06,10,Shiro 2022 (sequential),1,484,205
+M,k6_b0.06,11,Shiro 2022 (sequential),1,211,125
+M,k6_b0.06,12,Shiro 2022 (sequential),1,290,164
+M,k6_b0.06,13,Shiro 2022 (sequential),1,567,145
+M,k6_b0.06,14,Shiro 2022 (sequential),1,312,169
+M,k6_b0.06,15,Shiro 2022 (sequential),1,334,160
+M,k6_b0.06,16,Shiro 2022 (sequential),1,1009,189
+M,k6_b0.06,17,Shiro 2022 (sequential),1,355,184
+M,k6_b0.06,18,Shiro 2022 (sequential),1,575,246
+M,k6_b0.06,19,Shiro 2022 (sequential),1,286,195
+M,k6_b0.08,0,Shiro 2022 (sequential),1,868,154
+M,k6_b0.08,1,Shiro 2022 (sequential),1,502,187
+M,k6_b0.08,2,Shiro 2022 (sequential),1,308,166
+M,k6_b0.08,3,Shiro 2022 (sequential),0,,221
+M,k6_b0.08,4,Shiro 2022 (sequential),1,709,192
+M,k6_b0.08,5,Shiro 2022 (sequential),1,371,156
+M,k6_b0.08,6,Shiro 2022 (sequential),1,417,174
+M,k6_b0.08,7,Shiro 2022 (sequential),1,432,150
+M,k6_b0.08,8,Shiro 2022 (sequential),1,239,98
+M,k6_b0.08,9,Shiro 2022 (sequential),1,867,169
+M,k6_b0.08,10,Shiro 2022 (sequential),1,444,228
+M,k6_b0.08,11,Shiro 2022 (sequential),1,376,167
+M,k6_b0.08,12,Shiro 2022 (sequential),1,130,71
+M,k6_b0.08,13,Shiro 2022 (sequential),1,760,160
+M,k6_b0.08,14,Shiro 2022 (sequential),1,374,144
+M,k6_b0.08,15,Shiro 2022 (sequential),1,342,91
+M,k6_b0.08,16,Shiro 2022 (sequential),1,476,210
+M,k6_b0.08,17,Shiro 2022 (sequential),1,747,159
+M,k6_b0.08,18,Shiro 2022 (sequential),1,461,176
+M,k6_b0.08,19,Shiro 2022 (sequential),1,361,208
+M,k4_b0.02,0,Sequential reshaping (ours),1,201,146
+M,k4_b0.02,1,Sequential reshaping (ours),1,239,107
+M,k4_b0.02,2,Sequential reshaping (ours),1,274,146
+M,k4_b0.02,3,Sequential reshaping (ours),1,248,160
+M,k4_b0.02,4,Sequential reshaping (ours),1,313,127
+M,k4_b0.02,5,Sequential reshaping (ours),1,200,140
+M,k4_b0.02,6,Sequential reshaping (ours),1,331,155
+M,k4_b0.02,7,Sequential reshaping (ours),1,236,163
+M,k4_b0.02,8,Sequential reshaping (ours),1,183,121
+M,k4_b0.02,9,Sequential reshaping (ours),1,203,122
+M,k4_b0.02,10,Sequential reshaping (ours),1,276,173
+M,k4_b0.02,11,Sequential reshaping (ours),1,161,92
+M,k4_b0.02,12,Sequential reshaping (ours),1,278,224
+M,k4_b0.02,13,Sequential reshaping (ours),1,345,167
+M,k4_b0.02,14,Sequential reshaping (ours),1,204,131
+M,k4_b0.02,15,Sequential reshaping (ours),1,152,103
+M,k4_b0.02,16,Sequential reshaping (ours),1,172,101
+M,k4_b0.02,17,Sequential reshaping (ours),1,304,176
+M,k4_b0.02,18,Sequential reshaping (ours),1,262,182
+M,k4_b0.02,19,Sequential reshaping (ours),1,274,145
+M,k4_b0.04,0,Sequential reshaping (ours),1,191,107
+M,k4_b0.04,1,Sequential reshaping (ours),1,295,182
+M,k4_b0.04,2,Sequential reshaping (ours),1,356,191
+M,k4_b0.04,3,Sequential reshaping (ours),1,308,183
+M,k4_b0.04,4,Sequential reshaping (ours),1,260,146
+M,k4_b0.04,5,Sequential reshaping (ours),1,277,158
+M,k4_b0.04,6,Sequential reshaping (ours),1,186,143
+M,k4_b0.04,7,Sequential reshaping (ours),1,249,128
+M,k4_b0.04,8,Sequential reshaping (ours),1,230,116
+M,k4_b0.04,9,Sequential reshaping (ours),1,415,182
+M,k4_b0.04,10,Sequential reshaping (ours),1,331,123
+M,k4_b0.04,11,Sequential reshaping (ours),1,244,134
+M,k4_b0.04,12,Sequential reshaping (ours),1,200,151
+M,k4_b0.04,13,Sequential reshaping (ours),1,247,134
+M,k4_b0.04,14,Sequential reshaping (ours),1,145,55
+M,k4_b0.04,15,Sequential reshaping (ours),1,223,128
+M,k4_b0.04,16,Sequential reshaping (ours),1,365,160
+M,k4_b0.04,17,Sequential reshaping (ours),1,203,134
+M,k4_b0.04,18,Sequential reshaping (ours),1,529,188
+M,k4_b0.04,19,Sequential reshaping (ours),1,221,167
+M,k4_b0.06,0,Sequential reshaping (ours),1,439,148
+M,k4_b0.06,1,Sequential reshaping (ours),1,159,123
+M,k4_b0.06,2,Sequential reshaping (ours),1,194,110
+M,k4_b0.06,3,Sequential reshaping (ours),1,254,156
+M,k4_b0.06,4,Sequential reshaping (ours),1,200,103
+M,k4_b0.06,5,Sequential reshaping (ours),1,422,84
+M,k4_b0.06,6,Sequential reshaping (ours),1,205,139
+M,k4_b0.06,7,Sequential reshaping (ours),1,400,177
+M,k4_b0.06,8,Sequential reshaping (ours),1,619,200
+M,k4_b0.06,9,Sequential reshaping (ours),1,174,89
+M,k4_b0.06,10,Sequential reshaping (ours),1,170,112
+M,k4_b0.06,11,Sequential reshaping (ours),1,273,149
+M,k4_b0.06,12,Sequential reshaping (ours),1,370,146
+M,k4_b0.06,13,Sequential reshaping (ours),1,311,160
+M,k4_b0.06,14,Sequential reshaping (ours),1,263,109
+M,k4_b0.06,15,Sequential reshaping (ours),1,234,107
+M,k4_b0.06,16,Sequential reshaping (ours),1,286,157
+M,k4_b0.06,17,Sequential reshaping (ours),1,140,103
+M,k4_b0.06,18,Sequential reshaping (ours),1,205,134
+M,k4_b0.06,19,Sequential reshaping (ours),1,146,97
+M,k4_b0.08,0,Sequential reshaping (ours),1,387,124
+M,k4_b0.08,1,Sequential reshaping (ours),1,288,143
+M,k4_b0.08,2,Sequential reshaping (ours),1,232,113
+M,k4_b0.08,3,Sequential reshaping (ours),1,263,178
+M,k4_b0.08,4,Sequential reshaping (ours),0,,285
+M,k4_b0.08,5,Sequential reshaping (ours),0,,253
+M,k4_b0.08,6,Sequential reshaping (ours),1,279,130
+M,k4_b0.08,7,Sequential reshaping (ours),1,316,207
+M,k4_b0.08,8,Sequential reshaping (ours),1,202,131
+M,k4_b0.08,9,Sequential reshaping (ours),1,180,117
+M,k4_b0.08,10,Sequential reshaping (ours),1,349,113
+M,k4_b0.08,11,Sequential reshaping (ours),1,512,122
+M,k4_b0.08,12,Sequential reshaping (ours),1,302,169
+M,k4_b0.08,13,Sequential reshaping (ours),1,82,59
+M,k4_b0.08,14,Sequential reshaping (ours),1,204,133
+M,k4_b0.08,15,Sequential reshaping (ours),1,437,207
+M,k4_b0.08,16,Sequential reshaping (ours),1,97,71
+M,k4_b0.08,17,Sequential reshaping (ours),1,270,116
+M,k4_b0.08,18,Sequential reshaping (ours),1,258,123
+M,k4_b0.08,19,Sequential reshaping (ours),1,524,185
+M,k5_b0.02,0,Sequential reshaping (ours),1,221,146
+M,k5_b0.02,1,Sequential reshaping (ours),1,207,148
+M,k5_b0.02,2,Sequential reshaping (ours),1,141,86
+M,k5_b0.02,3,Sequential reshaping (ours),1,315,125
+M,k5_b0.02,4,Sequential reshaping (ours),1,247,131
+M,k5_b0.02,5,Sequential reshaping (ours),1,197,127
+M,k5_b0.02,6,Sequential reshaping (ours),1,148,113
+M,k5_b0.02,7,Sequential reshaping (ours),1,223,133
+M,k5_b0.02,8,Sequential reshaping (ours),1,312,173
+M,k5_b0.02,9,Sequential reshaping (ours),1,568,161
+M,k5_b0.02,10,Sequential reshaping (ours),1,478,104
+M,k5_b0.02,11,Sequential reshaping (ours),1,216,131
+M,k5_b0.02,12,Sequential reshaping (ours),1,182,110
+M,k5_b0.02,13,Sequential reshaping (ours),1,207,131
+M,k5_b0.02,14,Sequential reshaping (ours),1,306,209
+M,k5_b0.02,15,Sequential reshaping (ours),1,322,161
+M,k5_b0.02,16,Sequential reshaping (ours),1,308,182
+M,k5_b0.02,17,Sequential reshaping (ours),1,235,159
+M,k5_b0.02,18,Sequential reshaping (ours),1,531,104
+M,k5_b0.02,19,Sequential reshaping (ours),1,335,158
+M,k5_b0.04,0,Sequential reshaping (ours),1,339,190
+M,k5_b0.04,1,Sequential reshaping (ours),1,457,166
+M,k5_b0.04,2,Sequential reshaping (ours),1,949,177
+M,k5_b0.04,3,Sequential reshaping (ours),1,275,151
+M,k5_b0.04,4,Sequential reshaping (ours),1,266,158
+M,k5_b0.04,5,Sequential reshaping (ours),1,239,158
+M,k5_b0.04,6,Sequential reshaping (ours),1,337,175
+M,k5_b0.04,7,Sequential reshaping (ours),1,254,170
+M,k5_b0.04,8,Sequential reshaping (ours),1,233,145
+M,k5_b0.04,9,Sequential reshaping (ours),1,251,144
+M,k5_b0.04,10,Sequential reshaping (ours),1,623,206
+M,k5_b0.04,11,Sequential reshaping (ours),1,308,166
+M,k5_b0.04,12,Sequential reshaping (ours),1,222,145
+M,k5_b0.04,13,Sequential reshaping (ours),1,418,210
+M,k5_b0.04,14,Sequential reshaping (ours),1,266,140
+M,k5_b0.04,15,Sequential reshaping (ours),1,316,235
+M,k5_b0.04,16,Sequential reshaping (ours),1,192,102
+M,k5_b0.04,17,Sequential reshaping (ours),1,223,157
+M,k5_b0.04,18,Sequential reshaping (ours),1,161,80
+M,k5_b0.04,19,Sequential reshaping (ours),1,224,132
+M,k5_b0.06,0,Sequential reshaping (ours),1,278,205
+M,k5_b0.06,1,Sequential reshaping (ours),1,271,187
+M,k5_b0.06,2,Sequential reshaping (ours),1,233,154
+M,k5_b0.06,3,Sequential reshaping (ours),1,621,142
+M,k5_b0.06,4,Sequential reshaping (ours),1,414,148
+M,k5_b0.06,5,Sequential reshaping (ours),1,276,165
+M,k5_b0.06,6,Sequential reshaping (ours),1,306,178
+M,k5_b0.06,7,Sequential reshaping (ours),1,382,145
+M,k5_b0.06,8,Sequential reshaping (ours),1,247,117
+M,k5_b0.06,9,Sequential reshaping (ours),1,363,175
+M,k5_b0.06,10,Sequential reshaping (ours),1,380,187
+M,k5_b0.06,11,Sequential reshaping (ours),1,469,164
+M,k5_b0.06,12,Sequential reshaping (ours),1,566,170
+M,k5_b0.06,13,Sequential reshaping (ours),1,183,151
+M,k5_b0.06,14,Sequential reshaping (ours),1,454,125
+M,k5_b0.06,15,Sequential reshaping (ours),1,418,224
+M,k5_b0.06,16,Sequential reshaping (ours),1,253,179
+M,k5_b0.06,17,Sequential reshaping (ours),1,280,191
+M,k5_b0.06,18,Sequential reshaping (ours),1,390,186
+M,k5_b0.06,19,Sequential reshaping (ours),1,280,114
+M,k5_b0.08,0,Sequential reshaping (ours),1,1205,224
+M,k5_b0.08,1,Sequential reshaping (ours),1,435,187
+M,k5_b0.08,2,Sequential reshaping (ours),1,413,199
+M,k5_b0.08,3,Sequential reshaping (ours),1,198,91
+M,k5_b0.08,4,Sequential reshaping (ours),1,290,231
+M,k5_b0.08,5,Sequential reshaping (ours),0,,166
+M,k5_b0.08,6,Sequential reshaping (ours),1,739,115
+M,k5_b0.08,7,Sequential reshaping (ours),1,465,120
+M,k5_b0.08,8,Sequential reshaping (ours),1,438,231
+M,k5_b0.08,9,Sequential reshaping (ours),0,,116
+M,k5_b0.08,10,Sequential reshaping (ours),1,127,94
+M,k5_b0.08,11,Sequential reshaping (ours),1,1017,242
+M,k5_b0.08,12,Sequential reshaping (ours),1,505,153
+M,k5_b0.08,13,Sequential reshaping (ours),1,601,186
+M,k5_b0.08,14,Sequential reshaping (ours),1,364,154
+M,k5_b0.08,15,Sequential reshaping (ours),1,305,176
+M,k5_b0.08,16,Sequential reshaping (ours),1,359,186
+M,k5_b0.08,17,Sequential reshaping (ours),1,272,156
+M,k5_b0.08,18,Sequential reshaping (ours),0,,102
+M,k5_b0.08,19,Sequential reshaping (ours),1,434,99
+M,k6_b0.02,0,Sequential reshaping (ours),1,318,167
+M,k6_b0.02,1,Sequential reshaping (ours),1,402,214
+M,k6_b0.02,2,Sequential reshaping (ours),1,430,151
+M,k6_b0.02,3,Sequential reshaping (ours),1,217,157
+M,k6_b0.02,4,Sequential reshaping (ours),1,330,191
+M,k6_b0.02,5,Sequential reshaping (ours),1,363,146
+M,k6_b0.02,6,Sequential reshaping (ours),1,250,140
+M,k6_b0.02,7,Sequential reshaping (ours),1,339,152
+M,k6_b0.02,8,Sequential reshaping (ours),1,342,173
+M,k6_b0.02,9,Sequential reshaping (ours),1,287,167
+M,k6_b0.02,10,Sequential reshaping (ours),1,372,168
+M,k6_b0.02,11,Sequential reshaping (ours),1,190,134
+M,k6_b0.02,12,Sequential reshaping (ours),1,232,142
+M,k6_b0.02,13,Sequential reshaping (ours),1,437,178
+M,k6_b0.02,14,Sequential reshaping (ours),1,270,134
+M,k6_b0.02,15,Sequential reshaping (ours),1,181,106
+M,k6_b0.02,16,Sequential reshaping (ours),1,378,182
+M,k6_b0.02,17,Sequential reshaping (ours),1,306,125
+M,k6_b0.02,18,Sequential reshaping (ours),1,305,177
+M,k6_b0.02,19,Sequential reshaping (ours),1,243,155
+M,k6_b0.04,0,Sequential reshaping (ours),1,280,125
+M,k6_b0.04,1,Sequential reshaping (ours),1,246,152
+M,k6_b0.04,2,Sequential reshaping (ours),1,167,119
+M,k6_b0.04,3,Sequential reshaping (ours),1,328,186
+M,k6_b0.04,4,Sequential reshaping (ours),1,225,125
+M,k6_b0.04,5,Sequential reshaping (ours),1,306,162
+M,k6_b0.04,6,Sequential reshaping (ours),1,394,183
+M,k6_b0.04,7,Sequential reshaping (ours),1,288,149
+M,k6_b0.04,8,Sequential reshaping (ours),1,399,176
+M,k6_b0.04,9,Sequential reshaping (ours),1,280,143
+M,k6_b0.04,10,Sequential reshaping (ours),0,,115
+M,k6_b0.04,11,Sequential reshaping (ours),1,318,179
+M,k6_b0.04,12,Sequential reshaping (ours),1,303,172
+M,k6_b0.04,13,Sequential reshaping (ours),1,298,125
+M,k6_b0.04,14,Sequential reshaping (ours),1,517,152
+M,k6_b0.04,15,Sequential reshaping (ours),1,374,164
+M,k6_b0.04,16,Sequential reshaping (ours),1,301,146
+M,k6_b0.04,17,Sequential reshaping (ours),1,387,160
+M,k6_b0.04,18,Sequential reshaping (ours),1,879,212
+M,k6_b0.04,19,Sequential reshaping (ours),1,283,178
+M,k6_b0.06,0,Sequential reshaping (ours),1,229,129
+M,k6_b0.06,1,Sequential reshaping (ours),1,252,165
+M,k6_b0.06,2,Sequential reshaping (ours),1,508,156
+M,k6_b0.06,3,Sequential reshaping (ours),1,220,142
+M,k6_b0.06,4,Sequential reshaping (ours),1,446,216
+M,k6_b0.06,5,Sequential reshaping (ours),1,362,113
+M,k6_b0.06,6,Sequential reshaping (ours),1,173,122
+M,k6_b0.06,7,Sequential reshaping (ours),1,175,113
+M,k6_b0.06,8,Sequential reshaping (ours),1,487,179
+M,k6_b0.06,9,Sequential reshaping (ours),1,321,179
+M,k6_b0.06,10,Sequential reshaping (ours),1,527,205
+M,k6_b0.06,11,Sequential reshaping (ours),1,279,125
+M,k6_b0.06,12,Sequential reshaping (ours),1,351,164
+M,k6_b0.06,13,Sequential reshaping (ours),1,229,145
+M,k6_b0.06,14,Sequential reshaping (ours),1,353,169
+M,k6_b0.06,15,Sequential reshaping (ours),1,355,160
+M,k6_b0.06,16,Sequential reshaping (ours),1,426,189
+M,k6_b0.06,17,Sequential reshaping (ours),1,279,184
+M,k6_b0.06,18,Sequential reshaping (ours),1,528,246
+M,k6_b0.06,19,Sequential reshaping (ours),1,293,195
+M,k6_b0.08,0,Sequential reshaping (ours),1,555,154
+M,k6_b0.08,1,Sequential reshaping (ours),1,351,187
+M,k6_b0.08,2,Sequential reshaping (ours),1,327,166
+M,k6_b0.08,3,Sequential reshaping (ours),0,,221
+M,k6_b0.08,4,Sequential reshaping (ours),1,415,192
+M,k6_b0.08,5,Sequential reshaping (ours),1,285,156
+M,k6_b0.08,6,Sequential reshaping (ours),0,,174
+M,k6_b0.08,7,Sequential reshaping (ours),1,424,150
+M,k6_b0.08,8,Sequential reshaping (ours),1,265,98
+M,k6_b0.08,9,Sequential reshaping (ours),1,373,169
+M,k6_b0.08,10,Sequential reshaping (ours),1,453,228
+M,k6_b0.08,11,Sequential reshaping (ours),1,361,167
+M,k6_b0.08,12,Sequential reshaping (ours),1,331,71
+M,k6_b0.08,13,Sequential reshaping (ours),1,492,160
+M,k6_b0.08,14,Sequential reshaping (ours),1,572,144
+M,k6_b0.08,15,Sequential reshaping (ours),1,340,91
+M,k6_b0.08,16,Sequential reshaping (ours),1,329,210
+M,k6_b0.08,17,Sequential reshaping (ours),0,,159
+M,k6_b0.08,18,Sequential reshaping (ours),1,579,176
+M,k6_b0.08,19,Sequential reshaping (ours),1,317,208
+M,k4_b0.02,0,Planning in time (ours),1,195,146
+M,k4_b0.02,1,Planning in time (ours),1,154,107
+M,k4_b0.02,2,Planning in time (ours),1,217,146
+M,k4_b0.02,3,Planning in time (ours),1,254,160
+M,k4_b0.02,4,Planning in time (ours),1,206,127
+M,k4_b0.02,5,Planning in time (ours),1,197,140
+M,k4_b0.02,6,Planning in time (ours),1,222,155
+M,k4_b0.02,7,Planning in time (ours),1,219,163
+M,k4_b0.02,8,Planning in time (ours),1,190,121
+M,k4_b0.02,9,Planning in time (ours),1,172,122
+M,k4_b0.02,10,Planning in time (ours),1,220,173
+M,k4_b0.02,11,Planning in time (ours),1,143,92
+M,k4_b0.02,12,Planning in time (ours),1,276,224
+M,k4_b0.02,13,Planning in time (ours),1,236,167
+M,k4_b0.02,14,Planning in time (ours),1,165,131
+M,k4_b0.02,15,Planning in time (ours),1,127,103
+M,k4_b0.02,16,Planning in time (ours),1,165,101
+M,k4_b0.02,17,Planning in time (ours),1,301,176
+M,k4_b0.02,18,Planning in time (ours),1,235,182
+M,k4_b0.02,19,Planning in time (ours),1,221,145
+M,k4_b0.04,0,Planning in time (ours),1,170,107
+M,k4_b0.04,1,Planning in time (ours),1,250,182
+M,k4_b0.04,2,Planning in time (ours),1,254,191
+M,k4_b0.04,3,Planning in time (ours),1,242,183
+M,k4_b0.04,4,Planning in time (ours),1,260,146
+M,k4_b0.04,5,Planning in time (ours),1,227,158
+M,k4_b0.04,6,Planning in time (ours),1,195,143
+M,k4_b0.04,7,Planning in time (ours),1,200,128
+M,k4_b0.04,8,Planning in time (ours),1,236,116
+M,k4_b0.04,9,Planning in time (ours),1,230,182
+M,k4_b0.04,10,Planning in time (ours),1,236,123
+M,k4_b0.04,11,Planning in time (ours),1,242,134
+M,k4_b0.04,12,Planning in time (ours),1,215,151
+M,k4_b0.04,13,Planning in time (ours),1,229,134
+M,k4_b0.04,14,Planning in time (ours),1,122,55
+M,k4_b0.04,15,Planning in time (ours),1,223,128
+M,k4_b0.04,16,Planning in time (ours),1,259,160
+M,k4_b0.04,17,Planning in time (ours),1,173,134
+M,k4_b0.04,18,Planning in time (ours),1,307,188
+M,k4_b0.04,19,Planning in time (ours),1,218,167
+M,k4_b0.06,0,Planning in time (ours),1,245,148
+M,k4_b0.06,1,Planning in time (ours),1,147,123
+M,k4_b0.06,2,Planning in time (ours),1,164,110
+M,k4_b0.06,3,Planning in time (ours),1,280,156
+M,k4_b0.06,4,Planning in time (ours),1,220,103
+M,k4_b0.06,5,Planning in time (ours),1,116,84
+M,k4_b0.06,6,Planning in time (ours),1,196,139
+M,k4_b0.06,7,Planning in time (ours),1,252,177
+M,k4_b0.06,8,Planning in time (ours),1,346,200
+M,k4_b0.06,9,Planning in time (ours),1,148,89
+M,k4_b0.06,10,Planning in time (ours),1,180,112
+M,k4_b0.06,11,Planning in time (ours),1,213,149
+M,k4_b0.06,12,Planning in time (ours),1,251,146
+M,k4_b0.06,13,Planning in time (ours),1,231,160
+M,k4_b0.06,14,Planning in time (ours),1,169,109
+M,k4_b0.06,15,Planning in time (ours),1,147,107
+M,k4_b0.06,16,Planning in time (ours),1,235,157
+M,k4_b0.06,17,Planning in time (ours),1,169,103
+M,k4_b0.06,18,Planning in time (ours),1,181,134
+M,k4_b0.06,19,Planning in time (ours),1,148,97
+M,k4_b0.08,0,Planning in time (ours),1,174,124
+M,k4_b0.08,1,Planning in time (ours),1,235,143
+M,k4_b0.08,2,Planning in time (ours),1,178,113
+M,k4_b0.08,3,Planning in time (ours),1,249,178
+M,k4_b0.08,4,Planning in time (ours),1,563,285
+M,k4_b0.08,5,Planning in time (ours),1,372,253
+M,k4_b0.08,6,Planning in time (ours),1,179,130
+M,k4_b0.08,7,Planning in time (ours),1,291,207
+M,k4_b0.08,8,Planning in time (ours),1,176,131
+M,k4_b0.08,9,Planning in time (ours),1,174,117
+M,k4_b0.08,10,Planning in time (ours),1,178,113
+M,k4_b0.08,11,Planning in time (ours),1,188,122
+M,k4_b0.08,12,Planning in time (ours),1,268,169
+M,k4_b0.08,13,Planning in time (ours),1,82,59
+M,k4_b0.08,14,Planning in time (ours),1,197,133
+M,k4_b0.08,15,Planning in time (ours),1,283,207
+M,k4_b0.08,16,Planning in time (ours),1,104,71
+M,k4_b0.08,17,Planning in time (ours),1,203,116
+M,k4_b0.08,18,Planning in time (ours),1,178,123
+M,k4_b0.08,19,Planning in time (ours),1,284,185
+M,k5_b0.02,0,Planning in time (ours),1,211,146
+M,k5_b0.02,1,Planning in time (ours),1,193,148
+M,k5_b0.02,2,Planning in time (ours),1,120,86
+M,k5_b0.02,3,Planning in time (ours),1,182,125
+M,k5_b0.02,4,Planning in time (ours),1,169,131
+M,k5_b0.02,5,Planning in time (ours),1,151,127
+M,k5_b0.02,6,Planning in time (ours),1,184,113
+M,k5_b0.02,7,Planning in time (ours),1,204,133
+M,k5_b0.02,8,Planning in time (ours),1,271,173
+M,k5_b0.02,9,Planning in time (ours),1,262,161
+M,k5_b0.02,10,Planning in time (ours),1,154,104
+M,k5_b0.02,11,Planning in time (ours),1,192,131
+M,k5_b0.02,12,Planning in time (ours),1,158,110
+M,k5_b0.02,13,Planning in time (ours),1,205,131
+M,k5_b0.02,14,Planning in time (ours),1,306,209
+M,k5_b0.02,15,Planning in time (ours),1,270,161
+M,k5_b0.02,16,Planning in time (ours),1,256,182
+M,k5_b0.02,17,Planning in time (ours),1,258,159
+M,k5_b0.02,18,Planning in time (ours),1,171,104
+M,k5_b0.02,19,Planning in time (ours),1,231,158
+M,k5_b0.04,0,Planning in time (ours),1,249,190
+M,k5_b0.04,1,Planning in time (ours),1,263,166
+M,k5_b0.04,2,Planning in time (ours),1,275,177
+M,k5_b0.04,3,Planning in time (ours),1,217,151
+M,k5_b0.04,4,Planning in time (ours),1,231,158
+M,k5_b0.04,5,Planning in time (ours),1,211,158
+M,k5_b0.04,6,Planning in time (ours),1,291,175
+M,k5_b0.04,7,Planning in time (ours),1,231,170
+M,k5_b0.04,8,Planning in time (ours),1,207,145
+M,k5_b0.04,9,Planning in time (ours),1,209,144
+M,k5_b0.04,10,Planning in time (ours),1,377,206
+M,k5_b0.04,11,Planning in time (ours),1,260,166
+M,k5_b0.04,12,Planning in time (ours),1,203,145
+M,k5_b0.04,13,Planning in time (ours),1,289,210
+M,k5_b0.04,14,Planning in time (ours),1,218,140
+M,k5_b0.04,15,Planning in time (ours),1,354,235
+M,k5_b0.04,16,Planning in time (ours),1,165,102
+M,k5_b0.04,17,Planning in time (ours),1,240,157
+M,k5_b0.04,18,Planning in time (ours),1,123,80
+M,k5_b0.04,19,Planning in time (ours),1,191,132
+M,k5_b0.06,0,Planning in time (ours),1,306,205
+M,k5_b0.06,1,Planning in time (ours),1,278,187
+M,k5_b0.06,2,Planning in time (ours),1,299,154
+M,k5_b0.06,3,Planning in time (ours),1,190,142
+M,k5_b0.06,4,Planning in time (ours),1,305,148
+M,k5_b0.06,5,Planning in time (ours),1,261,165
+M,k5_b0.06,6,Planning in time (ours),1,255,178
+M,k5_b0.06,7,Planning in time (ours),1,321,145
+M,k5_b0.06,8,Planning in time (ours),1,176,117
+M,k5_b0.06,9,Planning in time (ours),1,333,175
+M,k5_b0.06,10,Planning in time (ours),1,279,187
+M,k5_b0.06,11,Planning in time (ours),1,268,164
+M,k5_b0.06,12,Planning in time (ours),1,245,170
+M,k5_b0.06,13,Planning in time (ours),1,212,151
+M,k5_b0.06,14,Planning in time (ours),1,257,125
+M,k5_b0.06,15,Planning in time (ours),1,349,224
+M,k5_b0.06,16,Planning in time (ours),1,293,179
+M,k5_b0.06,17,Planning in time (ours),1,269,191
+M,k5_b0.06,18,Planning in time (ours),1,304,186
+M,k5_b0.06,19,Planning in time (ours),1,164,114
+M,k5_b0.08,0,Planning in time (ours),1,348,224
+M,k5_b0.08,1,Planning in time (ours),1,302,187
+M,k5_b0.08,2,Planning in time (ours),1,272,199
+M,k5_b0.08,3,Planning in time (ours),1,156,91
+M,k5_b0.08,4,Planning in time (ours),1,318,231
+M,k5_b0.08,5,Planning in time (ours),1,283,166
+M,k5_b0.08,6,Planning in time (ours),1,174,115
+M,k5_b0.08,7,Planning in time (ours),1,237,120
+M,k5_b0.08,8,Planning in time (ours),1,347,231
+M,k5_b0.08,9,Planning in time (ours),1,159,116
+M,k5_b0.08,10,Planning in time (ours),1,127,94
+M,k5_b0.08,11,Planning in time (ours),1,376,242
+M,k5_b0.08,12,Planning in time (ours),1,291,153
+M,k5_b0.08,13,Planning in time (ours),1,353,186
+M,k5_b0.08,14,Planning in time (ours),1,224,154
+M,k5_b0.08,15,Planning in time (ours),1,273,176
+M,k5_b0.08,16,Planning in time (ours),1,264,186
+M,k5_b0.08,17,Planning in time (ours),1,199,156
+M,k5_b0.08,18,Planning in time (ours),1,181,102
+M,k5_b0.08,19,Planning in time (ours),1,239,99
+M,k6_b0.02,0,Planning in time (ours),1,228,167
+M,k6_b0.02,1,Planning in time (ours),1,327,214
+M,k6_b0.02,2,Planning in time (ours),1,300,151
+M,k6_b0.02,3,Planning in time (ours),1,257,157
+M,k6_b0.02,4,Planning in time (ours),1,300,191
+M,k6_b0.02,5,Planning in time (ours),1,218,146
+M,k6_b0.02,6,Planning in time (ours),1,200,140
+M,k6_b0.02,7,Planning in time (ours),1,222,152
+M,k6_b0.02,8,Planning in time (ours),1,307,173
+M,k6_b0.02,9,Planning in time (ours),1,262,167
+M,k6_b0.02,10,Planning in time (ours),1,235,168
+M,k6_b0.02,11,Planning in time (ours),1,172,134
+M,k6_b0.02,12,Planning in time (ours),1,226,142
+M,k6_b0.02,13,Planning in time (ours),1,279,178
+M,k6_b0.02,14,Planning in time (ours),1,244,134
+M,k6_b0.02,15,Planning in time (ours),1,133,106
+M,k6_b0.02,16,Planning in time (ours),1,383,182
+M,k6_b0.02,17,Planning in time (ours),1,190,125
+M,k6_b0.02,18,Planning in time (ours),1,236,177
+M,k6_b0.02,19,Planning in time (ours),1,218,155
+M,k6_b0.04,0,Planning in time (ours),1,169,125
+M,k6_b0.04,1,Planning in time (ours),1,224,152
+M,k6_b0.04,2,Planning in time (ours),1,167,119
+M,k6_b0.04,3,Planning in time (ours),1,276,186
+M,k6_b0.04,4,Planning in time (ours),1,205,125
+M,k6_b0.04,5,Planning in time (ours),1,325,162
+M,k6_b0.04,6,Planning in time (ours),1,253,183
+M,k6_b0.04,7,Planning in time (ours),1,242,149
+M,k6_b0.04,8,Planning in time (ours),1,247,176
+M,k6_b0.04,9,Planning in time (ours),1,256,143
+M,k6_b0.04,10,Planning in time (ours),1,184,115
+M,k6_b0.04,11,Planning in time (ours),1,238,179
+M,k6_b0.04,12,Planning in time (ours),1,272,172
+M,k6_b0.04,13,Planning in time (ours),1,185,125
+M,k6_b0.04,14,Planning in time (ours),1,233,152
+M,k6_b0.04,15,Planning in time (ours),1,250,164
+M,k6_b0.04,16,Planning in time (ours),1,237,146
+M,k6_b0.04,17,Planning in time (ours),1,306,160
+M,k6_b0.04,18,Planning in time (ours),1,323,212
+M,k6_b0.04,19,Planning in time (ours),1,262,178
+M,k6_b0.06,0,Planning in time (ours),1,166,129
+M,k6_b0.06,1,Planning in time (ours),1,214,165
+M,k6_b0.06,2,Planning in time (ours),1,303,156
+M,k6_b0.06,3,Planning in time (ours),1,230,142
+M,k6_b0.06,4,Planning in time (ours),1,310,216
+M,k6_b0.06,5,Planning in time (ours),1,238,113
+M,k6_b0.06,6,Planning in time (ours),1,174,122
+M,k6_b0.06,7,Planning in time (ours),1,184,113
+M,k6_b0.06,8,Planning in time (ours),1,287,179
+M,k6_b0.06,9,Planning in time (ours),1,283,179
+M,k6_b0.06,10,Planning in time (ours),1,327,205
+M,k6_b0.06,11,Planning in time (ours),1,184,125
+M,k6_b0.06,12,Planning in time (ours),1,251,164
+M,k6_b0.06,13,Planning in time (ours),1,229,145
+M,k6_b0.06,14,Planning in time (ours),1,228,169
+M,k6_b0.06,15,Planning in time (ours),1,222,160
+M,k6_b0.06,16,Planning in time (ours),1,386,189
+M,k6_b0.06,17,Planning in time (ours),1,288,184
+M,k6_b0.06,18,Planning in time (ours),1,385,246
+M,k6_b0.06,19,Planning in time (ours),1,274,195
+M,k6_b0.08,0,Planning in time (ours),1,266,154
+M,k6_b0.08,1,Planning in time (ours),1,409,187
+M,k6_b0.08,2,Planning in time (ours),1,237,166
+M,k6_b0.08,3,Planning in time (ours),1,334,221
+M,k6_b0.08,4,Planning in time (ours),1,271,192
+M,k6_b0.08,5,Planning in time (ours),1,211,156
+M,k6_b0.08,6,Planning in time (ours),1,299,174
+M,k6_b0.08,7,Planning in time (ours),1,331,150
+M,k6_b0.08,8,Planning in time (ours),1,144,98
+M,k6_b0.08,9,Planning in time (ours),1,228,169
+M,k6_b0.08,10,Planning in time (ours),1,301,228
+M,k6_b0.08,11,Planning in time (ours),1,240,167
+M,k6_b0.08,12,Planning in time (ours),1,203,71
+M,k6_b0.08,13,Planning in time (ours),1,234,160
+M,k6_b0.08,14,Planning in time (ours),1,236,144
+M,k6_b0.08,15,Planning in time (ours),1,188,91
+M,k6_b0.08,16,Planning in time (ours),1,347,210
+M,k6_b0.08,17,Planning in time (ours),1,372,159
+M,k6_b0.08,18,Planning in time (ours),1,247,176
+M,k6_b0.08,19,Planning in time (ours),1,315,208

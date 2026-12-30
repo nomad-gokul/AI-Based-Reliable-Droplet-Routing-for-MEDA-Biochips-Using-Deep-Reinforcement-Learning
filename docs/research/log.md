@@ -54,6 +54,27 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (76): four to six droplets on a fresh task set (Experiment 286)
+
+Track (frozen) M-hard-r-real-k456-alt1: M-hard-r-real (Elfar model) with four, five and six droplets, 20 tasks per
+level, seed offset 1e9 (no task shared with Exps 273, 274). On time at the 2 x deadline, mean over settings, minus
+planning in time (joint-prioritised-st):
+  | router | 4 droplets | 5 droplets | 6 droplets |
+  |---|---|---|---|
+  | planning in time (ours) | 96.2 % | 95.0 % | 88.8 % |
+  | sequential reshaping (ours) | 65.0 % (-31.2 [-42.5, -21.2]) | 57.5 % (-37.5 [-47.5, -27.5]) | 46.2 % (-42.5 [-53.8, -31.2]) |
+  | Shiro 2022 (sequential) | 58.8 % (-37.5 [-47.5, -27.5]) | 47.5 % (-47.5 [-58.8, -36.3]) | 32.5 % (-56.2 [-67.5, -43.8]) |
+  | health-aware A* (sequential) | 26.2 % (-70.0 [-80.0, -60.0]) | 16.2 % (-78.8 [-87.5, -70.0]) | 12.5 % (-76.2 [-85.0, -66.3]) |
+
+What this says
+- The many-droplet result replicates on new tasks (frozen set: +24.2, +35.0, +51.2 over sequential reshaping; here
+  +31.2, +37.5, +42.5). Holm with 9 new claims: 471 of 471, 582 of 582 in all. Frozen tasks: 2,360 fingerprints over
+  226 tracks.
+
+Files: `medabench/tracks.py` (M-hard-r-real-k456-alt1), `medabench/tasks/M-hard-r-real-k456-alt1.json`,
+`experiments/exp286_many_droplets_fresh.py`, `results/m_hard/SUMMARY_multi_real_k456_alt1.md`,
+`results/m_hard/M-hard-r-real-k456-alt1_long.csv`, `results/benchmark/M-hard-r-real-k456-alt1/`.
+
 ## 2026-12-30 (75): four to six droplets under the mean-health model (Experiment 285)
 
 Track (frozen) M-hard-r-real-mh-k456: M-hard-r-real-mh (Exp 260) with four, five and six droplets, 20 tasks per level.

@@ -78,7 +78,9 @@ What this says
   fastest shape) leaves almost no slack for anyone; at 2 x ours leads by +26.3 and +19.7, the walled lead twice its
   v1.0 value at the same deadline. So across link strengths ours is first everywhere, and the size of the lead
   depends on both the link and the deadline. Holm with the 3 life claims: 528 of 542 in the Exp 177 family, 639 of
-  653 in all (the same fourteen fail). The single-droplet -s1 rows are descriptive (their own tiers are empty).
+  653 in all (the same fourteen fail). The single-droplet -s1 rows are descriptive. Single-droplet sweep (Exp 249)
+  rerun: first on 100 of 100 tracks, clear on 99 (V-hard-elfar-real-s1 has no medium or hard setting; V-soft-elfar-real-s1
+  +15.2 [+12.3, +18.2] over Shiro 2022 on its two hard settings).
 
 Files: `medabench/tracks.py` (V-*-elfar-real-s1, L-elfar-real-s1), `medabench/tasks/*-s1.json`,
 `experiments/exp297_speed_link_stronger.py`, `experiments/exp293_life_speed_link.py` (s1 row),

@@ -6,7 +6,7 @@ Every number is read from the scored files of Experiments 27-31 (`results/runner
 
 | kind | tracks with the reference routers run | ours first | lead clear of zero |
 |---|---|---|---|
-| single droplet (five planners) | 99 | 99 | 98 (not the unit-speed check, V-soft-unit) |
+| single droplet (five planners) | 100 | 100 | 99 (not the unit-speed check, V-soft-unit) |
 | chip life | 30 | 30 | 30 |
 | several droplets (joint planning) | 19 | 19 | 19 |
 | bioassays (runs before the first late run) | 35 | 33 first or level | 25 (short 30 x 30 assays tie; two low-sensor tracks without calibration n.s. behind) |

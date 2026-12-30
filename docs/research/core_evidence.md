@@ -7,7 +7,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 
 | evidence | numbers | experiments | figure |
 |---|---|---|---|
-| Leaderboard against every published router | ours first on all 99 single-droplet tracks with all five planners, clear of zero on 98 | 34, 249 | fig_blockage |
+| Leaderboard against every published router | ours first on all 100 single-droplet tracks with all five planners, clear of zero on 99 | 34, 249 | fig_blockage |
 | Against the closest prior model (health + morphing, Elfar et al.) | their objective (min expected cycles) run as a stand-in: behind ours on all 20 boards and 4 chip-life tracks, +32 to +38 on the realistic boards (+36 to +50 under the mean-health model, +38 over chip life there); bioassays last 1.2-1.5 x (v1.0 rule) and 2.5-3 x (diagonal rule) as many runs (under the mean-health model it finishes no run on time: about 1.5 x slower; breaking its ties by time does not fix it, and adding time to its cost with the best weight still leaves it 6 to 13 points behind, and 2.6 to 5.5 over chip life); with several droplets +34 to +36 | 245-247, 254, 261-266, 269 | fig_prior_objective, fig_cost_form |
 | Exact for its objective | the plan is the minimum expected time over all adaptive policies (retry-in-place failures), checked by value iteration to 1e-16 | 248 | |
 | Close to the provable best | 96-99 % of the exact on-time optimum (30 x 30, 60 x 60, 90 x 90, 30 x 60, diagonal rule, realistic boards) | 56, 137, 186, 194, 234 | |

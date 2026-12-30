@@ -380,6 +380,10 @@ for _sfx, _kw in (("ds", dict(diag_sum=True)), ("c2", dict(cluster=2))):   # Exp
 TRACKS["L-elfar-real-bm25"] = _replace(TRACKS["L-elfar-real"], name="L-elfar-real-bm25", bias=-0.25,
                                        description=TRACKS["L-elfar-real"].description + " The health sensor reads 0.25 "
                                        "low (Experiment 224).")
+for _a in ("pcr", "invitro", "protein"):                   # Experiment 228: calibration on the realistic bioassays
+    TRACKS[f"A-{_a}-real-bm25"] = _replace(TRACKS[f"A-{_a}-30x60-ds"], name=f"A-{_a}-real-bm25", bias=-0.25,
+                                           description=TRACKS[f"A-{_a}-30x60-ds"].description + " The health sensor "
+                                           "reads 0.25 low (Experiment 228).")
 TRACKS["M-hard-r-c2"] = _replace(TRACKS["M-hard-r"], name="M-hard-r-c2", cluster=2,
                                  description=TRACKS["M-hard-r"].description + " Walls come in aligned 2 x 2 blocks of "
                                  "the same density (Experiment 214).")

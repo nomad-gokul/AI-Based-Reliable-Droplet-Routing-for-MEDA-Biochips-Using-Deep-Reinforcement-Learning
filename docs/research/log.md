@@ -54,6 +54,28 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (2): self-calibration on the realistic bioassays (Experiment 228)
+
+Tracks (frozen) A-pcr/-invitro/-protein-real-bm25: the 30 x 60 bioassays with Shiro et al.'s diagonal rule (Exp 193)
+and the sensor 0.25 low. Chip life in runs before the first late run, 20 chips:
+  | assay | ours, correct sensor | + calibration, correct | ours, 0.25 low | + calibration, 0.25 low | calibration gain, 0.25 low (runs, 95 % CI, chips ahead) | calibration gain, correct |
+  |---|---|---|---|---|---|---|
+  | pcr | 21.6 | 21.8 | 20.3 | 21.8 | +1.4 [+0.9, +2.0], 15/20 | +0.1 [-0.1, +0.5], 6/20 |
+  | invitro | 6.0 | 6.0 | 5.9 | 6.0 | +0.1 [+0.0, +0.2], 2/20 | +0.0 [+0.0, +0.0], 0/20 |
+  | protein | 3.0 | 3.0 | 3.0 | 3.0 | +0.0 [+0.0, +0.0], 0/20 | +0.0 [+0.0, +0.0], 0/20 |
+
+What this says
+- Under the realistic move rules the low sensor costs little on the bioassays: 1.3 runs on PCR and none to speak of on
+  the in-vitro and protein assays, whose chips wear out within a few runs whatever the sensor says. Self-calibration
+  gives PCR its correct-sensor chip life back (21.8 against 21.6 runs) and costs nothing elsewhere.
+- Holm: only the PCR claim is added (the other two assays have no sensor cost to recover, so there is no claim to
+  make); 198 of 198, 309 of 309 in all.
+
+Files: `medabench/tracks.py` (A-*-real-bm25), `medabench/tasks/A-*-real-bm25.json`,
+`experiments/exp228_assay_calibration_real.py`, `results/stale_health/SUMMARY_assay_calibration_real.md`,
+`results/benchmark/A-*-real-bm25/`, `results/benchmark/A-*-30x60-ds/hv-calibrated-chip-w500-e8.*`,
+`experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-30 (1): three droplets at a time over a realistic chip's life (Experiment 227)
 
 Exp 168's replay (three droplets per job, 300 jobs, 10 chips) on L-elfar-real's chips (`EXP=227 K=3 TRACK=L-elfar-real`):

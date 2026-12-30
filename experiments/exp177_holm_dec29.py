@@ -14,7 +14,7 @@ ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on 
 sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life; Exp 203: ours against the four other
 planners on the fresh 30 x 60 task sets; Exp 204: joint planning against the three sequential routers on the fresh
 M-hard-r-30x60 set; Exp 209: the same on M-hard-r-ds, Shiro et al.'s diagonal rule; Exp 210: ours against the four other planners with
-2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real; Exp 222: joint planning on M-hard-r-real; Exp 224: self-calibration on L-elfar-real-bm25). Exp 100's one-sided shifted bootstrap.
+2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real; Exp 222: joint planning on M-hard-r-real; Exp 224: self-calibration on L-elfar-real-bm25; Exp 228: self-calibration on A-pcr-real-bm25). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -61,6 +61,11 @@ def main():
         S = [x for x in sorted(data) if tiers[x] in scoring.HEADLINE_TIERS]
         claims.append((f"{b}-h03", "Health-aware A*", *e100.pvalue([(scoring.on_time(data[x][OURS], 1.5),
                                                                     scoring.on_time(data[x]["Health-aware A*"], 1.5)) for x in S], rng)))
+    rb = {r: np.array([int(np.argmin(x)) if (~x).any() else len(x) for x in                    # Exp 228 (PCR only:
+                       np.load(os.path.join(RES, "A-pcr-real-bm25", f"{r}.npz"))["success"].astype(bool)], float)
+          for r in ("hv-reshaping", "hv-calibrated-chip-w500-e8")}                              # the low sensor costs
+    claims.append(("A-pcr-real-bm25", "ours (calibrated beats it; runs)",                       # nothing on the others)
+                   *e100.pvalue([(rb["hv-calibrated-chip-w500-e8"], rb["hv-reshaping"])], rng)))
     for t in ("L-elfar-m07", "L-elfar-m15", "L-simple-m07", "L-simple-m15"):
         claims.append((t, "health-aware A*", *e100.pvalue([(life(t, "hv-reshaping"), life(t, "health-astar"))], rng)))
     for b in ("V-soft-elfar", "V-hard-elfar", "V-soft", "V-hard"):
@@ -118,7 +123,7 @@ def main():
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-224)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-228)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

@@ -58,6 +58,8 @@ from where the droplet is if d changed. No knowledge of the fault, the sensor re
   with calibration, the correct-sensor level, on 10 of 10 chips (Exp 224).
 - Against a router told the true offset (+0.25): level on L-elfar-30x60-bm25 and L-elfar-real-bm25, +0.8 above it
   on L-elfar-bm25 (Exp 225). No room is left for a better estimator.
+- Realistic bioassays (30 x 60, diagonal rule), sensor 0.25 low: PCR 20.3 to 21.8 runs with calibration (correct
+  sensor 21.6); in-vitro and protein lose nothing to the low sensor (Exp 228).
 - Statistics: 10 of 10 "calibrated beats ours" claims on faulty-sensor tracks and 4 of 4 "ours + calibration beats
   calibrated health-aware A*" claims survive Holm (Exps 154, 169).
 

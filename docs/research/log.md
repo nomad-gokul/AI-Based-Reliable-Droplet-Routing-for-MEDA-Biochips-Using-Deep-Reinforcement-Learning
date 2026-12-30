@@ -54,6 +54,39 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (14): why health x speed turns positive under the diagonal rule (Experiment 235)
+
+Entry (11) left open why health and speed reinforce each other only under Shiro et al.'s h + w diagonal rule. Test:
+for the first 40 tasks of every setting (360 per board), plans by ours (health + time), health only
+(abl-health-reshape: expected attempts, durations ignored) and time only (Shiro 2022), with the share of diagonal
+steps and the planned move time (sum of step durations, retries not counted) relative to ours:
+  | board | router | diagonal steps | planned move time / ours |
+  |---|---|---|---|
+  | V-soft-elfar | ours | 26.9 % | 1.00 |
+  | V-soft-elfar | health only | 38.8 % | 1.05 |
+  | V-soft-elfar | time only | 42.1 % | 0.82 |
+  | V-soft-elfar-ds | ours | 6.9 % | 1.00 |
+  | V-soft-elfar-ds | health only | 38.8 % | 1.15 |
+  | V-soft-elfar-ds | time only | 3.6 % | 0.86 |
+  | V-hard-elfar | ours | 28.4 % | 1.00 |
+  | V-hard-elfar | health only | 33.7 % | 1.03 |
+  | V-hard-elfar | time only | 40.8 % | 0.93 |
+  | V-hard-elfar-ds | ours | 5.4 % | 1.00 |
+  | V-hard-elfar-ds | health only | 33.7 % | 1.09 |
+  | V-hard-elfar-ds | time only | 12.4 % | 0.97 |
+
+What this says
+- The hypothesis holds. A health-only router takes diagonal steps as often under either rule (39 % and 34 %), since a
+  diagonal covers two cells for one attempt and it ignores durations. Once a diagonal costs h + w, the routers that
+  see time drop diagonals to 4-12 % of steps, and the health-only router's plans grow from 5 % to 15 % slower than
+  ours (soft) and from 3 % to 9 % (walls). So adding speed to a health-aware router is worth more under the h + w
+  rule, which is the positive health x speed interaction (+7.0 soft, +1.0 walls, Exp 197): larger where the
+  health-only router's time penalty is larger.
+- This checks the planned routes, not on-time outcomes; the link to the interaction's size is by the matching order
+  across the two boards, not measured directly.
+
+Files: `experiments/exp235_diagonal_mechanism.py`, `results/ablation/SUMMARY_diagonal_mechanism.md`.
+
 ## 2026-12-30 (13): ours is at 97-98 % of the optimum on the most realistic boards (Experiment 234)
 
 The deadline-aware DP (on-time optimum for a fixed chip, Exp 56) scored with v1.0's dice on V-soft-elfar-real and

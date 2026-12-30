@@ -15,7 +15,7 @@ A shortlist of 230 experiments, so that a paper can use a dozen and point to the
 | Over a chip's life | +3.7 (L-elfar, 30 x 30), +6.1 (60 x 60), +10.2 (realistic track), ahead on 10/10 chips | 34, 128, 221 | fig_chip_life |
 | Robustness | chip size, deadlines, wrong move model, fault clusters, fresh task sets | 36, 41, 143, 176-181, 203, 212 | fig_robustness, fig_chip_size |
 | Several droplets | joint planning ahead of every sequential router (+8.5 to +37) | 86-99, 184, 209, 214, 222 | fig_droplets |
-| Statistics | 318 of 318 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
+| Statistics | 366 of 366 "ours beats X" claims hold after Holm | 100, 102, 139, 154, 169, 177 | |
 
 ## Claim 2: self-calibrating health sensing
 

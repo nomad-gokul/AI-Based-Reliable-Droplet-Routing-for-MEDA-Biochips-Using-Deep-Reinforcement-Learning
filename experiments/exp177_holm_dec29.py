@@ -14,7 +14,7 @@ ours on L-elfar-ds-bm25; Exp 199: self-calibration, window 500, against ours on 
 sensor-missed defects on the two Elfar-model 30 x 60 boards and over chip life; Exp 203: ours against the four other
 planners on the fresh 30 x 60 task sets; Exp 204: joint planning against the three sequential routers on the fresh
 M-hard-r-30x60 set; Exp 209: the same on M-hard-r-ds, Shiro et al.'s diagonal rule; Exp 210: ours against the four other planners with
-2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real; Exp 222: joint planning on M-hard-r-real; Exp 224: self-calibration on L-elfar-real-bm25; Exp 228: self-calibration on A-pcr-real-bm25; Exp 229: on L-elfar-real-step; Exp 230: the realistic boards' fresh task sets). Exp 100's one-sided shifted bootstrap.
+2 x 2 fault clusters, on 30 x 30 and, Exp 211, on 30 x 60; Exp 212: 4 x 4 clusters; Exp 214: joint planning against the sequential routers on M-hard-r-c2; Exp 220: the two realistic boards; Exp 221: chip life on L-elfar-real; Exp 222: joint planning on M-hard-r-real; Exp 224: self-calibration on L-elfar-real-bm25; Exp 228: self-calibration on A-pcr-real-bm25; Exp 229: on L-elfar-real-step; Exp 230: the realistic boards' fresh task sets; Exp 237: the realistic boards, frozen and fresh, at 1.25, 2 and 3 T). Exp 100's one-sided shifted bootstrap.
 
     python experiments/exp177_holm_dec29.py
 """
@@ -118,13 +118,22 @@ def main():
         for o in ("Sequential reshaping (ours)", "Shiro 2022 (sequential)", "Health-aware A* (sequential)"):
             claims.append((tr, o, *e100.pvalue([(scoring.on_time(data[s]["Joint planning (ours)"], 2.0),
                                                  scoring.on_time(data[s][o], 2.0)) for s in sorted(data)], rng)))
+    for tr, f in (("V-soft-elfar-real", "realistic"), ("V-hard-elfar-real", "realistic"),        # Exp 237: other deadlines
+                  ("V-soft-elfar-real-alt1", "fresh_task_sets"), ("V-hard-elfar-real-alt1", "fresh_task_sets")):
+        data = scoring.load(os.path.join(ROOT, "results", f, f"{tr}_long.csv"))
+        for sl in (1.25, 2.0, 3.0):
+            tiers = scoring.tiers_from_results(data, sl)
+            S = [s for s in sorted(data) if tiers[s] in scoring.HEADLINE_TIERS]
+            for o in sorted({r for s in S for r in data[s]} - {OURS}):
+                claims.append((f"{tr} @ {sl:g} T", o, *e100.pvalue([(scoring.on_time(data[s][OURS], sl),
+                                                                    scoring.on_time(data[s][o], sl)) for s in S], rng)))
     m = len(claims)
     order = np.argsort([c[3] for c in claims])
     adj, run = np.zeros(m), 0.0
     for k, i in enumerate(order):
         run = max(run, min(1.0, (m - k) * claims[i][3]))
         adj[i] = run
-    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-230)", "",
+    md = [f"# Experiment 177: Holm over {m} claims added after Exp 169 (Exps 172-237)", "",
           "| setting | ours against | lead | p | Holm p | holds at 0.05 |", "|---|---|---|---|---|---|"]
     for (tr, o, pt, p), q in zip(claims, adj):
         lead = f"{pt:+.1f} runs" if "runs)" in o else f"{100 * pt:+.1f} pts"

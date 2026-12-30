@@ -54,6 +54,16 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-30 (18): Holm with the deadline claims of Experiment 237
+
+`exp177_holm_dec29.py` now also takes ours against each of the four other planners on the four realistic sets
+(frozen and fresh) at 1.25, 2 and 3 T, headline settings at each deadline: 48 more claims. 255 of 255 hold after Holm
+at 0.05 (Exps 172-237), 366 of 366 in all. Among the new claims the smallest leads are the walled chip at 3 T against
+Shiro 2022 (+1.3 and +1.7 points, raw p 0.0011 and 0.0005); only V-hard-m07 against Shiro 2022 (Exp 176) has a larger
+raw p (0.00135). Every Holm p is at most 0.013.
+
+Files: `experiments/exp177_holm_dec29.py`, `results/holm/SUMMARY_dec29b.md`.
+
 ## 2026-12-30 (17): the realistic boards' lead at other deadlines (Experiment 237)
 
 No new runs: the Exp 220 and Exp 230 results rescored at on time within ceil(s T), tiers from each set's own five

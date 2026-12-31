@@ -844,3 +844,63 @@ class Shiro2022V1Speed(_AssumedSpeed):
     name = "shiro2022-v1speed"
     citation = "Shiro 2022 planning with the v1.0 speed rule on a chip whose real rule differs (Experiment 298)"
     cost, uses_health, reshapes = "time", False, True
+
+
+# ---------------------------------------------------------------- learning the speed rule on the chip (Experiment 300)
+@register
+class HVReshapingSpeedCal(_ShapePlanner):
+    """Ours, starting from Shiro et al.'s v1.0 speed rule and correcting it from the time each attempt takes: the
+    extra steps per move from a move's measured time, the reshape multiplier from a reshape's. It reads only the
+    actuator's clock (act.time), never the chip's rule; estimates are kept per chip across tasks."""
+    name = "hv-reshaping-speedcal"
+    citation = "ours with the speed rule learnt from measured move times (Experiment 300)"
+    cost, uses_health, reshapes = "health_time", True, True
+
+    def reset(self, track, chip_id):
+        self.est = {"move_overhead": 0, "reshape_mult": 1}
+
+    def _plan(self, chip, start, goal):
+        real = getattr(chip, "_chip", chip)
+        keep = {a: vars(real)[a] for a in self.est if a in vars(real)}
+        for a, v in self.est.items():
+            setattr(real, a, v)
+        try:
+            return plan(chip, start, goal, self.cost, self.reshapes)
+        finally:
+            for a in self.est:
+                if a in keep:
+                    setattr(real, a, keep[a])
+                else:
+                    delattr(real, a)
+
+    def plan(self, chip, start, goal, budget):
+        if not hasattr(self, "est"):
+            self.reset("", 0)
+        return self._plan(chip, start, goal)
+
+    def route(self, chip, start, goal, act):
+        from .api import step_duration
+        if not hasattr(self, "est"):
+            self.reset("", 0)
+        cur, path, i = start, self._plan(chip, start, goal), 0
+        while path and cur != goal:
+            v = path[i][0]
+            t0 = act.time
+            r = act.attempt(v)
+            if r is None:
+                return
+            seen = act.time - t0
+            base = step_duration(chip.shapes, cur, v, chip.unit_speed, chip.diag_sum, chip.reshape_one)
+            changed = False
+            if cur[2] == v[2] or chip.reshape_one or chip.unit_speed:
+                if seen - base != self.est["move_overhead"]:
+                    self.est["move_overhead"], changed = seen - base, True
+            else:
+                o = self.est["move_overhead"]
+                m = max(1, round((seen - o) / max(chip.shapes[v[2]])))
+                if m != self.est["reshape_mult"]:
+                    self.est["reshape_mult"], changed = m, True
+            if r:
+                cur, i = v, i + 1
+            if changed or i >= len(path):
+                path, i = (self._plan(chip, cur, goal) if cur != goal else None), 0

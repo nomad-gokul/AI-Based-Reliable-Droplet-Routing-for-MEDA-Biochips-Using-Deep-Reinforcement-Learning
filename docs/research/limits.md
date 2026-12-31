@@ -51,25 +51,17 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 ## Limits of the evidence
 
-7b. **The gain rests on an unmeasured link between shape and speed.** *(Numbers below are being corrected: the executors ignored the extra steps per move; log.md (91).)* Shiro et al.'s rule that a move takes the
-   droplet's width or height in time steps is not measured on a chip (`realism.md`, 4). Weakening it by adding a
-   fixed 2 or 6 steps to every move and reshape cuts the realistic lead from +35.2 to +19.7 and +9.0 (soft) and from
-   +20.0 to +8.0 and +0.9 (walls) (Exp 291); with no link at all it is +0.4 (V-soft-unit). Ours stays first in every
-   case, but how much of the lead a real chip shows depends on how strongly speed follows shape there. The reshape
-   duration, the other unmeasured part, matters much less (+29 to +36 for one step to twice the v1.0 cost; Exp 290).
-   With several droplets and the same weak link every router is near the ceiling at the 2 x deadline (sequential
-   reshaping 92.5-98.8 %); planning in time is ahead only with six droplets, and clearly only over the published
-   routers (Exp 292). Over a chip's life the lead survives the weak link under Elfar wear (+14.2 over health-aware A*,
-   +44.9 over Shiro 2022, all 10 chips) but not under mean-health wear, where every router is at 98-100 % (Exp 293).
-   Both parts of ours still add to that life lead (shape changes +8.5, durations +10.4), while on the fresh walled
-   board with the weak link neither adds anything (+0.9 and +0.0; Exp 294).
-   A tighter deadline keeps more of the lead (soft, 6 extra steps: +12.2 at 1.25 x against +9.0 at 1.5 x; walls, 2
-   extra steps: +22.8 against +8.0), but with 6 extra steps the walled board stays near +1 at 1.25, 1.5 and 2 x (Exp 295).
-   On the three bioassays the lead over health-aware A* falls to +1.1, +0.2 and +0.9 runs (PCR reaches the 30-run
-   ceiling; Exp 296), so the bioassay gain also rests mainly on the shape-speed link.
-   In the other direction, a stronger link (1 step less per move) makes the 1.5 x deadline nearly impossible for every
-   planner (ours 3.0 and 1.6 % on the v1.0 headline settings), while at 2 x ours leads by +26.3 and +19.7 (Exp 297): the
-   deadline at which the benchmark separates planners depends on the link too.
+7b. **The size of the gain rests on an unmeasured link between shape and speed.** Shiro et al.'s rule that a move
+   takes the droplet's width or height in time steps is not measured on a chip (`realism.md`, 4). Adding a fixed 2 or
+   6 steps to every move and reshape (a weaker link) cuts the realistic lead from +35.2 to +23.5 and +11.2 (soft) and
+   from +20.0 to +20.8 and +8.6 (walls), all still clear (Exp 291); taking 1 step off (a stronger link) raises it to
+   +33.9 and +27.7 (Exp 297); with no link at all it is +0.4 (V-soft-unit). Ours stays first in every case, but how
+   large the gain is on a real chip depends on how strongly speed follows shape there. With several droplets the weak
+   link widens the lead of joint planning (+11 to +49 over sequential reshaping; Exp 292). Where wear grows with
+   actuation time, the weak link wears every chip out fast and the lead nearly vanishes: realistic chip life +1.4 over
+   health-aware A* (Exp 293), and on the bioassays ours ties the health-reading routers (+0.0 to +0.5 runs; Exp 296).
+   The reshape duration matters less (+23 to +36 from one step to twice the v1.0 cost; Exp 290). All corrected in
+   Exp 299 (log.md (91), (92)): before it the executors ignored the changed rule.
 
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.
@@ -123,6 +115,6 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
 
 Ours is behind no published router on any single setting in 3,018 comparisons (every tier, 30 x 30 and 30 x 60, both
 diagonal rules, fresh task sets, fault clusters, deadlines 1.25 to 3 x, joint planning with several droplets, and the
-most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 639 of 653 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the fourteen that do not are seven of the nine multi-droplet claims under a weak shape-speed link, where every router is near the ceiling (Exp 292), the small multi-droplet leads over sequential reshaping with two and three droplets at 3 T and with two droplets and a 1-bit sensor (Exps 284, 287), +0.9 over health-aware A* on the walled realistic board with a weak shape-speed link (Exp 291), and three bioassay claims with that link, where every health-reading router is near the ceiling (in-vitro over health-aware A* and over the stand-in, PCR over the stand-in; Exp 296).
+most realistic board on frozen and fresh task sets at four deadlines; Exps 205-220, 233, 237), and 646 of 653 "ours beats X" claims hold after Holm (Exp 177 and earlier families); the seven that do not are the small multi-droplet leads over sequential reshaping with two and three droplets at 3 T and with two droplets and a 1-bit sensor (Exps 284, 287), and four bioassay claims with a weak shape-speed link (in-vitro and protein over health-aware A* and over the stand-in; Exp 296).
 On the most realistic board (30 x 60, Elfar's move model, Shiro et al.'s diagonal rule, clustered faults) the lead is
 the largest found: +35.2 (soft) and +20.0 (walls) (Exp 220; +32.5 and +20.5 on fresh task sets, Exp 230), and +10.2 over a chip's life (Exp 221).

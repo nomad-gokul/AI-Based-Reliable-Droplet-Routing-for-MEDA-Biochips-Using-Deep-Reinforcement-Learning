@@ -1,9 +1,9 @@
 """
 Experiment 297: a stronger shape-speed link. V-*-elfar-real-s1 take 1 time step off every move and reshape (Exp 291's
 move_overhead = -1), so a 3 x 4 droplet moves at 3:2 in place of 4:3 and a 2 x 6 droplet at 5:1 in place of 3:1.
-Frozen; five planners. With this link almost no setting reaches the medium tier at 1.5 x (the fastest shape sets a
-tight least time), so every row here scores the v1.0 board's headline settings (from V-*-elfar-real), at 1.5, 2
-and 3 x the least time; the 0 and 6 rows (Exp 291) are scored the same way. Ours, and ours minus the next best, 95 % CI.
+Frozen; five planners. Every row scores the v1.0 board's headline settings (from V-*-elfar-real), at 1.5, 2 and
+3 x the least time, so the three link strengths are compared on the same settings; the 0 and 6 rows (Exp 291) are
+scored the same way. (Before the Exp 299 fix the executor ignored the changed rule.) Ours, and ours minus the next best, 95 % CI.
 
     python -m medabench.score --router R --track V-<soft|hard>-elfar-real-s1   (R = the five planners)
     python experiments/exp297_speed_link_stronger.py

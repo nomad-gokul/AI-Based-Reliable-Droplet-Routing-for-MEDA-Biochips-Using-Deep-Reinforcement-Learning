@@ -54,6 +54,55 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-31 (92): corrected results for Exps 290-298 (Experiment 299)
+
+Every router stored on the 15 affected tracks rerun with the fixed executors (89 runs; (91)). The corrected numbers
+replace those of (82)-(90) and of Exp 290's 2 x rows; the findings rows, limits.md 7b, realism.md 4 and fig_speed_link
+are rewritten from them. v1.0 rows are unchanged.
+
+Exp 290, reshape cost (headline on time, lead over the next best):
+  one step +36.2 (soft), +34.4 (walls), unchanged; v1.0 +35.2, +20.0; twice the longer side: soft 38.2 % against
+  health-aware A* 15.0 % (+23.2 [+20.6, +26.0]), walls 53.3 % against Shiro 2022 22.6 % (+30.7 [+28.7, +32.7]).
+Exp 291, weaker link (each board's own tiers, 1.5 x):
+  | board | extra steps | ours | next best | lead |
+  |---|---|---|---|---|
+  | soft | 2 | 46.2 % | health-aware A* 22.7 % | +23.5 [+20.0, +27.0] |
+  | soft | 6 | 39.3 % | health-aware A* 28.2 % | +11.2 [+8.0, +14.5] |
+  | walls | 2 | 40.8 % | health-aware A* 20.1 % | +20.8 [+19.0, +22.6] |
+  | walls | 6 | 32.6 % | health-aware A* 24.0 % | +8.6 [+7.0, +10.2] |
+Exp 292, several droplets with 6 extra steps (2 x deadline; 2, 4, 6 droplets): planning in time 92.5, 87.5, 86.2 %;
+  sequential reshaping 81.2, 61.2, 37.5 %; health-aware A* 71.2, 42.5, 26.2 %; Shiro 2022 43.8, 31.2, 13.8 %.
+Exp 293, chip life with 6 extra steps (wear grows with actuation time): L-elfar-real-o6 ours 10.8 %, health-aware A*
+  9.4, Shiro 2022 7.2, A* 3.3 (+1.4 [+0.9, +1.8], +3.6 [+3.1, +4.1]); L-simple-real-o6 28.1 % against 18.1, 15.4, 5.9
+  (+10.0 [+8.7, +11.4], +12.7 [+10.9, +14.3]); ours first on all 10 chips in both.
+Exp 294, which part pays with 6 extra steps (ours minus fixed shape / durations ignored / health-aware A*): soft +5.3
+  [+2.8, +7.8] / +9.5 [+6.5, +12.7] / +11.2; walls +7.1 [+5.7, +8.5] / +5.2 [+3.6, +6.7] / +8.6; chip life +1.2 / +0.9 / +1.4.
+Exp 295, deadlines (each board's own tiers, 1.25 / 1.5 / 2 x): soft, 2 steps +7.5 / +23.5 / +18.0, 6 steps +2.8 / +11.2
+  / +8.8; walls, 2 steps +3.2 / +20.8 / +12.8, 6 steps +1.6 / +8.6 / +7.2.
+Exp 296, bioassays with 6 extra steps (runs before the first late run, of 30): PCR ours 7.1 against health-aware A* 6.6
+  (+0.5 [+0.2, +0.8]), in-vitro 2.0 against 1.9 (+0.1), protein 1.0 against 1.0 (+0.0); over A* +5.0, +1.9, +1.0 and
+  over Shiro 2022 +2.2, +1.0, +0.6 runs.
+Exp 297, stronger link (1 step less): own tiers soft 42.4 % against Shiro 2022 8.6 % (+33.9 [+30.9, +36.7]), walls
+  58.5 % against Shiro 2022 30.8 % (+27.7 [+25.8, +29.7]); on the v1.0 settings at 1.5 / 2 / 3 x: soft +44.0 / +52.3
+  / +13.0, walls +27.7 / +9.5 / +1.8. Chip life L-elfar-real-s1: ours 59.5 %, health-aware A* 13.8, Shiro 2022 35.7,
+  A* 1.3 (+45.7, +23.8, +58.2; all 10 chips).
+Exp 298, planning with the v1.0 rule on a chip with another one (wrong minus right, and wrong-rule ours minus the best
+  published router): soft +2 steps -3.2 [-6.0, -0.3] and +20.3 [+16.8, +24.0]; soft +6 steps -12.2 [-15.2, -9.2] and
+  -1.0 [-4.2, +2.2]; walls +2 steps -3.4 [-4.8, -2.0] and +17.4; walls +6 steps -13.1 [-14.7, -11.5] and -4.5 [-6.2,
+  -2.8]; with the stronger link (2 x) -1.0 and -0.3, still +51.3 and +9.2 ahead.
+
+What changes
+- The weak link is no longer "the lead nearly vanishes": on the single-droplet boards it stays +8.6 to +23.5, and
+  with several droplets joint planning's lead grows. A stronger link widens the lead everywhere. The one place it does
+  nearly vanish is where wear grows with actuation time (realistic chip life, bioassays): slow moves wear every chip
+  out and all health-reading routers end close together.
+- A wrong speed rule costs ours 12-13 points when the real link is much weaker, enough to fall behind health-aware A*
+  on the walled board; so the rule should be measured or learnt on the chip (Exp 300).
+- Holm (Exp 177 family with all the above): 535 of 542; 646 of 653 in all. The seven that fail: the three small
+  multi-droplet leads of Exps 284 and 287 (+2.0, +3.5, +5.0) and four bioassay claims with the weak link (in-vitro and
+  protein over health-aware A* and over the stand-in, +0.0 to +0.1 runs). Single-droplet sweep (Exp 249): first on
+  101 of 101 tracks, clear on 100. Tests 146 pass. Frozen tasks unchanged.
+
 ## 2026-12-30 (91): correction: the executors ignored the extra steps per move (Experiment 299)
 
 Bug. `move_overhead` and `reshape_mult` (Exps 290-291) were added to `medaroute.shapes.ShapeChip.transitions`, which

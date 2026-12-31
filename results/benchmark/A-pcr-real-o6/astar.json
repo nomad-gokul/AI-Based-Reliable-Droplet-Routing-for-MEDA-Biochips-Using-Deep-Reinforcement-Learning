@@ -6,9 +6,9 @@
   "reshapes": false,
   "track": "A-pcr-real-o6",
   "quick": false,
-  "seconds": 74.3,
-  "commit": "d2c639e",
-  "date": "2026-12-30"
+  "seconds": 32.9,
+  "commit": "79029ae",
+  "date": "2026-12-31"
  },
  "chips": [
   {
@@ -16,210 +16,210 @@
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 10,
-   "runs_before_first_failure": 10,
-   "mean_time_finished": 3199.909090909091,
-   "success_curve": "111111111100000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 6244.166666666667,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 1,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3427.3636363636365,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5030.6,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 2,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3095.2,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5201.8,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 3,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3027.8,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5299.4,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 4,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3049.0,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4910.6,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 5,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3214.7,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5047.2,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 6,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 8,
-   "runs_before_first_failure": 8,
-   "mean_time_finished": 2792.5555555555557,
-   "success_curve": "111111110000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5121.8,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 7,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2983.9,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4951.4,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 8,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2986.9,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5606.5,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 9,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2866.0,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5170.8,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 10,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2903.0,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 5099.4,
+   "success_curve": "111000000000000000000000000000"
   },
   {
    "chip": 11,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 8,
-   "runs_before_first_failure": 8,
-   "mean_time_finished": 2992.3333333333335,
-   "success_curve": "111111110000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 4558.25,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 12,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3445.7272727272725,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5588.4,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 13,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2941.8,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5169.4,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 14,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2928.9,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5225.8,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 15,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3273.6363636363635,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 5089.2,
+   "success_curve": "111000000000000000000000000000"
   },
   {
    "chip": 16,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2949.7,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 3,
+   "runs_before_first_failure": 3,
+   "mean_time_finished": 5367.2,
+   "success_curve": "111000000000000000000000000000"
   },
   {
    "chip": 17,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3348.4545454545455,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5260.0,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 18,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 2797.0,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5336.8,
+   "success_curve": "110000000000000000000000000000"
   },
   {
    "chip": 19,
    "runs": 30,
    "ideal_time": 3014,
    "limit": 4521,
-   "successful_runs": 9,
-   "runs_before_first_failure": 9,
-   "mean_time_finished": 3338.090909090909,
-   "success_curve": "111111111000000000000000000000"
+   "successful_runs": 2,
+   "runs_before_first_failure": 2,
+   "mean_time_finished": 5347.2,
+   "success_curve": "110000000000000000000000000000"
   }
  ],
  "summary": {
   "successful_runs": {
-   "mean": 8.95,
-   "min": 8.0,
-   "max": 10.0
+   "mean": 2.15,
+   "min": 2.0,
+   "max": 3.0
   },
   "runs_before_first_failure": {
-   "mean": 8.95
+   "mean": 2.15
   },
   "ideal_time": 3014,
   "limit": 4521

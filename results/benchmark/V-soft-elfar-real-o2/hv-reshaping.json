@@ -6,122 +6,122 @@
   "reshapes": true,
   "track": "V-soft-elfar-real-o2",
   "quick": false,
-  "seconds": 119.6,
-  "commit": "2dfbab9",
+  "seconds": 113.9,
+  "commit": "79029ae",
   "date": "2026-12-30"
  },
  "levels": [
   {
    "blockage": 0.1,
    "n": 300,
-   "on_time": 300,
+   "on_time": 293,
    "on_time_ci95": [
-    0.9873565700022643,
-    0.9999999999999999
+    0.952627445667121,
+    0.9886524844017043
    ],
    "delivered": 300,
    "delivered_ci95": [
     0.9873565700022643,
     0.9999999999999999
    ],
-   "mean_time_delivered": 101.05666666666667,
+   "mean_time_delivered": 152.27666666666667,
    "reshapes_per_task": 1.5466666666666666
   },
   {
    "blockage": 0.2,
    "n": 300,
-   "on_time": 299,
+   "on_time": 270,
    "on_time_ci95": [
-    0.9813628354450568,
-    0.9994113574238592
+    0.8608327216490343,
+    0.9290525343527771
    ],
    "delivered": 300,
    "delivered_ci95": [
     0.9873565700022643,
     0.9999999999999999
    ],
-   "mean_time_delivered": 107.86,
+   "mean_time_delivered": 165.06,
    "reshapes_per_task": 1.56
   },
   {
    "blockage": 0.3,
    "n": 300,
-   "on_time": 291,
+   "on_time": 191,
    "on_time_ci95": [
-    0.943976849008093,
-    0.9841383267940355
+    0.5808305794961457,
+    0.68904688297114
    ],
    "delivered": 297,
    "delivered_ci95": [
     0.9710159953649371,
     0.9965934432372818
    ],
-   "mean_time_delivered": 128.72390572390572,
+   "mean_time_delivered": 197.59259259259258,
    "reshapes_per_task": 1.9133333333333333
   },
   {
    "blockage": 0.4,
    "n": 300,
-   "on_time": 260,
+   "on_time": 86,
    "on_time_ci95": [
-    0.8235273610289742,
-    0.9005341236393531
+    0.238445210315098,
+    0.3402826531506026
    ],
    "delivered": 284,
    "delivered_ci95": [
     0.9151301612527315,
     0.966908374615958
    ],
-   "mean_time_delivered": 158.0105633802817,
-   "reshapes_per_task": 2.486666666666667
+   "mean_time_delivered": 245.82042253521126,
+   "reshapes_per_task": 2.4833333333333334
   },
   {
    "blockage": 0.5,
    "n": 300,
-   "on_time": 177,
+   "on_time": 20,
    "on_time_ci95": [
-    0.5335471696907381,
-    0.6441770129096693
+    0.04356717679698387,
+    0.10072379586772039
    ],
    "delivered": 263,
    "delivered_ci95": [
     0.8346254157811881,
     0.9091832002871845
    ],
-   "mean_time_delivered": 195.95437262357413,
-   "reshapes_per_task": 3.2533333333333334
+   "mean_time_delivered": 306.8060836501901,
+   "reshapes_per_task": 3.2466666666666666
   },
   {
    "blockage": 0.6,
    "n": 300,
-   "on_time": 49,
+   "on_time": 5,
    "on_time_ci95": [
-    0.12580582169498175,
-    0.2093740878368269
+    0.0071393720427721935,
+    0.038415943621705605
    ],
-   "delivered": 180,
+   "delivered": 179,
    "delivered_ci95": [
-    0.5436355502609683,
-    0.6538357637394846
+    0.5402701497811767,
+    0.6506187870859278
    ],
-   "mean_time_delivered": 267.84444444444443,
-   "reshapes_per_task": 4.306666666666667
+   "mean_time_delivered": 414.0111731843575,
+   "reshapes_per_task": 4.276666666666666
   },
   {
    "blockage": 0.7,
    "n": 300,
-   "on_time": 15,
+   "on_time": 3,
    "on_time_ci95": [
-    0.030531367290852585,
-    0.08084771970710952
+    0.0034065567627181124,
+    0.028984004635062833
    ],
-   "delivered": 51,
+   "delivered": 48,
    "delivered_ci95": [
-    0.13172947235659208,
-    0.21661519144191346
+    0.12285294152977377,
+    0.20574459086868646
    ],
-   "mean_time_delivered": 266.15686274509807,
-   "reshapes_per_task": 2.6
+   "mean_time_delivered": 380.375,
+   "reshapes_per_task": 2.5766666666666667
   },
   {
    "blockage": 0.8,
@@ -136,8 +136,8 @@
     0.005196877684679467,
     0.03377606084644991
    ],
-   "mean_time_delivered": 96.25,
-   "reshapes_per_task": 1.11
+   "mean_time_delivered": 149.75,
+   "reshapes_per_task": 1.1066666666666667
   },
   {
    "blockage": 0.9,
@@ -152,7 +152,7 @@
     0.0005886425761407379,
     0.018637164554943353
    ],
-   "mean_time_delivered": 112.0,
+   "mean_time_delivered": 160.0,
    "reshapes_per_task": 0.48
   }
  ]

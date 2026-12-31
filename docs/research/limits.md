@@ -62,6 +62,9 @@ v1.0's headline (medium + hard settings), 95 % paired bootstrap CI.
    health-aware A* (Exp 293), and on the bioassays ours ties the health-reading routers (+0.0 to +0.5 runs; Exp 296).
    The reshape duration matters less (+23 to +36 from one step to twice the v1.0 cost; Exp 290). All corrected in
    Exp 299 (log.md (91), (92)): before it the executors ignored the changed rule.
+   Planning with a wrong rule costs up to 13 points (Exp 298), but ours can learn the rule from the measured time of
+   its own moves and then matches ours with the right rule within 0.3 points on every board (Exp 300), so the
+   method does not need the rule in advance; it needs a chip that reports how long a move took.
 
 8. **Simulation only.** No experiment runs on a fabricated chip. The wear constants come from PCB-based DMFBs with
    2-4 mm electrodes, not MEDA microelectrodes (Elfar TCAD 2023 Sec. V.A; `realism.md`). For MEDA, Liang et al.

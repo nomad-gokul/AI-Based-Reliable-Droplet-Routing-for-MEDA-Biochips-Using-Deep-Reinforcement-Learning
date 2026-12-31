@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-run the analysis of Experiments 34-299 (27-28 Dec 2026) from the stored router results.
+# Re-run the analysis of Experiments 34-300 (27-28 Dec 2026) from the stored router results.
 #
 # Router results (results/benchmark/<track>/<router>.npz) come from `python -m medabench.score --router R --track T`;
 # the scripts below read them and rebuild the tables in results/<experiment>/SUMMARY.md and the numbers quoted in
@@ -265,5 +265,6 @@ run experiments/exp295_speed_link_deadlines.py    # seconds; reads the Exp 291 t
 run experiments/exp296_assays_speed_link.py       # seconds; needs 5 routers on A-*-real-o6 (~60 min)
 run experiments/exp297_speed_link_stronger.py     # seconds; needs the five planners on V-*-elfar-real-s1 (~10 min)
 run experiments/exp298_wrong_speed_model.py       # seconds; needs hv-reshaping-v1speed and shiro2022-v1speed on V-*-elfar-real-o2/-o6/-s1 (~15 min)
+run experiments/exp300_speed_rule_learnt.py       # seconds; needs hv-reshaping-speedcal on 8 V-*-elfar-real* and 2 L-elfar-real-* tracks (~40 min)
 run experiments/exp177_holm_dec29.py              # ~1 min
 run experiments/make_figures.py                    # seconds; figures/ from the stored results

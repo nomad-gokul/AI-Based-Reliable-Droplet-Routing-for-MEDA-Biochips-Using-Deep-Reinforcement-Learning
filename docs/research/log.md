@@ -54,6 +54,37 @@ Files: `medaroute/shapes.py` (ShapeChip.move_exp), `medabench/tracks.py` (V-soft
 `medabench/tasks/`, `experiments/exp178_model_mismatch_mean.py`, `results/stale_health/SUMMARY_model_mismatch_mean.md`,
 `results/stale_health/V-*-m*_mm_long.csv`, `results/benchmark/V-soft-m*/`, `V-hard-m*/`, `L-simple-m*/`.
 
+## 2026-12-31 (93): learning the speed rule on the chip (Experiment 300)
+
+New router `hv-reshaping-speedcal` (medabench/routers.py): ours, starting from Shiro et al.'s v1.0 speed rule and
+correcting it from the time each attempt takes (move: extra steps = measured - v1.0 time; reshape: multiplier from the
+measured time), replanning when the estimate changes. It reads only the actuator's clock, never the chip's rule;
+single-droplet tasks start from scratch, chip life keeps the estimate across a chip's jobs. Identical to ours on the
+v1.0 boards. Headline on time, each board's own tiers, 1.5 x:
+  | board | real rule | ours, right rule | ours, v1.0 rule | ours, learnt | learnt minus right | best published | learnt minus it |
+  |---|---|---|---|---|---|---|---|
+  | soft | v1.0 | 48.7 % | (same) | 48.7 % | +0.0 | health-aware A* 13.5 % | +35.2 [+31.3, +39.0] |
+  | soft | +2 | 46.2 % | 43.0 % | 46.5 % | +0.3 [+0.0, +0.8] | health-aware A* 22.7 % | +23.8 [+20.3, +27.5] |
+  | soft | +6 | 39.3 % | 27.2 % | 39.3 % | +0.0 | health-aware A* 28.2 % | +11.2 [+8.0, +14.5] |
+  | soft | -1 | 42.4 % | 42.0 % | 42.4 % | +0.0 | Shiro 2022 8.6 % | +33.9 [+31.0, +36.7] |
+  | walls | v1.0 | 50.2 % | (same) | 50.2 % | +0.0 | Shiro 2022 30.1 % | +20.0 [+18.2, +22.0] |
+  | walls | +2 | 40.8 % | 37.5 % | 40.6 % | -0.3 [-0.5, +0.0] | health-aware A* 20.1 % | +20.5 [+18.7, +22.3] |
+  | walls | +6 | 32.6 % | 19.5 % | 32.6 % | +0.0 [-0.2, +0.2] | health-aware A* 24.0 % | +8.6 [+7.0, +10.2] |
+  | walls | -1 | 58.5 % | 57.8 % | 58.5 % | +0.0 | Shiro 2022 30.8 % | +27.7 [+25.9, +29.7] |
+Chip life: L-elfar-real-o6 learnt 10.7 % against right-rule 10.8 % (-0.1 [-0.2, +0.0]) and health-aware A* 9.4 %
+(+1.3 [+0.8, +1.8]); L-elfar-real-s1 59.8 % against 59.5 % (+0.3 [-0.2, +0.7]) and 13.8 % (+46.0 [+43.5, +48.7]).
+
+What this says
+- One measured move is enough to fix the rule in this model, because the extra time is the same for every move; the
+  cost of starting from the wrong rule is the few moves before the first replan. So the 12-13 points a wrong rule
+  costs (Exp 298) are fully recovered, and the method needs a chip that reports move times rather than a known speed
+  rule. On a real chip the times would be noisy and a running estimate would be needed; not tested. CIs only; the
+  right-rule claims are already in the Holm family.
+
+Files: `medabench/routers.py` (hv-reshaping-speedcal), `experiments/exp300_speed_rule_learnt.py`,
+`results/realistic/SUMMARY_speed_rule_learnt.md`, `results/realistic/V-*-elfar-real*_learnt_long.csv`,
+`results/benchmark/*/hv-reshaping-speedcal.*`.
+
 ## 2026-12-31 (92): corrected results for Exps 290-298 (Experiment 299)
 
 Every router stored on the 15 affected tracks rerun with the fixed executors (89 runs; (91)). The corrected numbers
